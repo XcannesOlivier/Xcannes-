@@ -8,7 +8,6 @@ import FooterPro from "@/components/layout/FooterPro";
 import SEOHead from "@/components/layout/SEOHead";
 import SupportAssistantWidget from "@/components/layout/SupportAssistantWidget";
 import { useTranslation } from "next-i18next";
-import { getPageTranslations } from "@/i18n/getPageTranslations";
 import WalletProductSection from "@/components/home/WalletProductSection";
 import HomePillarFront from "@/components/home/HomePillarFront";
 import HomePillarBack from "@/components/home/HomePillarBack";
@@ -1271,15 +1270,21 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
 export async function getServerSideProps({ locale }) {
   const activeLocale = locale || "en";
-  const translations = await getPageTranslations(activeLocale, ["common"]);
-  const { initialI18nStore } = translations._nextI18Next;
-  const messages = {
-    ...initialI18nStore.en?.common,
-    ...initialI18nStore[activeLocale]?.common,
-  };
+  // Bundle the homepage catalogs so this route does not depend on public files at runtime.
+  const loadCatalog = require.context("../../public/locales", true, /\/common\.json$/, "lazy");
+  const english = await loadCatalog("./en/common.json");
+  const localized = activeLocale === "en" ? english : await loadCatalog(`./${activeLocale}/common.json`);
+  const messages = { ...english, ...localized };
   return {
     props: {
-      ...translations,
+      _nextI18Next: {
+        initialLocale: activeLocale,
+        ns: ["common"],
+        initialI18nStore: {
+          en: { common: english },
+          [activeLocale]: { common: localized },
+        },
+      },
       introSlogan: messages.home_intro_slogan || "Your money. Without borders.",
       heroTitleLineOne: messages.home_hero_title_line_one || "Your money.",
       heroTitleLineTwo: messages.home_hero_title_line_two || "Without borders.",
