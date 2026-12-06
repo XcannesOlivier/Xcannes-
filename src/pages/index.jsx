@@ -1271,10 +1271,15 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
 export async function getServerSideProps({ locale }) {
   const activeLocale = locale || "en";
-  const { default: messages } = await import(`../../public/locales/${activeLocale}/common.json`);
+  const translations = await getPageTranslations(activeLocale, ["common"]);
+  const { initialI18nStore } = translations._nextI18Next;
+  const messages = {
+    ...initialI18nStore.en?.common,
+    ...initialI18nStore[activeLocale]?.common,
+  };
   return {
     props: {
-      ...(await getPageTranslations(activeLocale, ["common"])),
+      ...translations,
       introSlogan: messages.home_intro_slogan || "Your money. Without borders.",
       heroTitleLineOne: messages.home_hero_title_line_one || "Your money.",
       heroTitleLineTwo: messages.home_hero_title_line_two || "Without borders.",
