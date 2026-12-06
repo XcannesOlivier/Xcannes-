@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Ainda não existem linhas.",
-  "demo_notice_desc": "Tudo é fictício: sem transações reais, sem ligação a wallet XRPL.",
   "demo_notice_title": "Modo demo",
   "demo_open_statement": "Abrir extrato",
   "demo_pay_cta": "Pagar (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Adicionar/remover linhas de moeda fictícias (off-chain).",
   "demo_trustlines_title": "Linhas de moeda (demo)",
   "demo_view_statement": "Ver extrato",
+  "demo_recipient_own_accounts": "Minhas contas",
+  "demo_recipient_external_accounts": "Contas externas",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Plataforma de troca descentralizada para RLUSD. Trading em tempo real no XRPL com pares RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Troca cripto instantânea",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Taxas otimizadas, conversão exibida antes da confirmação.",
   "home_v2_hero_pillar_3_title": "Econômico",
   "home_v2_hero_subtitle": "Pague, receba e converta com facilidade ⮕ rápido, seguro, econômico.",
+  "home_intro_slogan": "O seu dinheiro. Sem fronteiras.",
+  "home_hero_title_line_one": "O seu dinheiro.",
+  "home_hero_title_line_two": "Sem fronteiras.",
+  "home_hero_signup_message": "Crie a sua conta em instantes, sem comprovativo de identidade nem conta bancária.",
+  "home_hero_pillar_fronts": [
+    {"title": "Uma conta. Várias moedas.", "subtitle": "Faça a gestão do seu dinheiro com simplicidade."},
+    {"title": "O seu dinheiro. Sob o seu controlo.", "subtitle": "Só pode autorizar as suas transações quem é titular da conta."},
+    {"title": "Menos custos. Mais liberdade.", "subtitle": "Envie dinheiro para todo o mundo."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "O seu dinheiro, ao seu ritmo.", "description": "Envie, receba e converta moedas em segundos, onde quer que esteja.", "benefits": ["Várias moedas numa só conta", "Pagamentos internacionais em segundos", "Conversão instantânea de moedas", "Disponível 24 horas por dia, todos os dias"], "signature": "O seu dinheiro, sem restrições."},
+    {"title": "Só você mantém o controlo.", "description": "O seu smartphone é a sua chave pessoal de segurança. Mantenha o controlo da sua conta e das suas transações.", "benefits": ["Autenticação com Face ID ou Touch ID", "Validação de transações no smartphone", "Início de sessão seguro por código QR", "Acesso em smartphone, tablet e computador"], "signature": "O seu dinheiro. A sua autorização."},
+    {"title": "O seu dinheiro merece mais.", "description": "Envie dinheiro entre contas XCANNES com taxas quase inexistentes, mesmo para o outro lado do mundo.", "benefits": ["Pagamentos entre contas XCANNES com custo mínimo", "Sem comissão XCANNES nestes pagamentos", "Custos apresentados antes de cada confirmação", "Transparência em cada transação"], "signature": "O seu dinheiro vai mais longe."}
+  ],
+  "home_hero_values": [
+    {"title": "Acessibilidade financeira", "description": "Uma conta acessível a todos sem comprovativo de identidade na abertura."},
+    {"title": "A estabilidade do dólar", "description": "Um saldo baseado no dólar, consultável em mais de 160 moedas de referência."},
+    {"title": "Liberdade financeira", "description": "Envie, receba e gira o seu dinheiro onde quer que esteja."},
+    {"title": "O controlo do seu dinheiro", "description": "O seu smartphone é a chave de acesso e de validação das suas transações."},
+    {"title": "Utilização multiplataforma", "description": "Aceda à sua conta no smartphone, tablet e computador."}
+  ],
+  "home_hero_install": {
+    "title": "O seu smartphone. A sua chave de acesso.",
+    "download": "Transfira a aplicação XCANNES para criar a sua conta.",
+    "web": "Ou instale diretamente a aplicação web XCANNES.",
+    "scan": "Leia o código com o seu smartphone.",
+    "mobileTitle": "No seu smartphone",
+    "mobileBody": "Crie a sua conta, autentique-se e valide as suas transações com Face ID ou Touch ID.",
+    "desktopTitle": "No seu computador ou tablet",
+    "desktopBody": "Envie, receba, converta e gira o seu dinheiro. Inicie sessão e valide as suas transações através do smartphone.",
+    "smartphoneOnly": "A conta só pode ser criada num smartphone.",
+    "identityNotice": "A compra e a venda através dos nossos parceiros exigem a verificação da identidade."
+  },
   "home_v2_hero_title": "Seu dinheiro em 160+ moedas.",
   "home_v2_hero_title_emphasis": "Protegido contra a volatilidade.",
   "home_v2_infra_badge": "Infraestrutura (opcional)",

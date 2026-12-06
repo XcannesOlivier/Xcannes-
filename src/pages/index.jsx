@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
 import { QRCodeSVG } from "qrcode.react";
 import Header from "@/components/layout/Header";
 import FooterPro from "@/components/layout/FooterPro";
@@ -9,11 +10,22 @@ import SupportAssistantWidget from "@/components/layout/SupportAssistantWidget";
 import { useTranslation } from "next-i18next";
 import { getPageTranslations } from "@/i18n/getPageTranslations";
 import WalletProductSection from "@/components/home/WalletProductSection";
+import HomePillarFront from "@/components/home/HomePillarFront";
+import HomePillarBack from "@/components/home/HomePillarBack";
+import flipStyles from "@/components/home/HomePillarFlip.module.css";
+import HomeValuesCarousel from "@/components/home/HomeValuesCarousel";
 import MobileHeroCarousel from "@/components/home/MobileHeroCarousel";
+import HomeConclusion from "@/components/home/HomeConclusion";
+import { getHomeConclusionCopy } from "@/components/home/homeConclusionCopy";
+import useHomeImmersiveHeader from "@/components/home/useHomeImmersiveHeader";
+import immersiveStyles from "@/components/home/HomeImmersive.module.css";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 
-export default function Home() {
+const HOME_INTRO_DURATION_MS = 2000;
+
+export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, heroInstall, heroValues, heroPillarFronts, heroPillarBacks, conclusionCopy }) {
   const { t } = useTranslation("common");
+  const [keyboardFlippedCard, setKeyboardFlippedCard] = useState(null);
   const appStoreBadgeSrc =
     "https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/fr-fr?size=250x83";
   const googlePlayBadgeSrc =
@@ -39,8 +51,16 @@ export default function Home() {
   const [visibleCards, setVisibleCards] = useState(new Set());
   const cardRefs = useRef([]);
   const pillarGridRef = useRef(null);
+  const pillarsLayerRef = useRef(null);
+  const headerShellRef = useRef(null);
+  const walletSectionRef = useRef(null);
+  const coverLayerRef = useRef(null);
+  const conclusionRunwayRef = useRef(null);
+  const footerLayerRef = useRef(null);
+  const updateImmersiveHeader = useHomeImmersiveHeader(headerShellRef, pillarsLayerRef, walletSectionRef, coverLayerRef, conclusionRunwayRef, footerLayerRef);
+  const heroLayerRef = useRef(null);
+  const heroContentRef = useRef(null);
   const [pillarGridVisible, setPillarGridVisible] = useState(false);
-  const [desktopCarouselIndex, setDesktopCarouselIndex] = useState(0); // Carrousel desktop pour carte 4 et 5
   const isHeroModalOpen =
     speedModalOpen || securityModalOpen || feesModalOpen || valueModalOpen;
   
@@ -54,19 +74,51 @@ export default function Home() {
   const [showHeroCards, setShowHeroCards] = useState(false);
   const heroAnimationRef = useRef(false);
 
+  useEffect(() => {
+    const layer = heroLayerRef.current;
+    const content = heroContentRef.current;
+    if (!layer || !content) return;
+
+    const updateHeight = () => {
+      const bottomPadding = Number.parseFloat(window.getComputedStyle(content).paddingBottom);
+      const visibleContentHeight = Math.ceil(content.getBoundingClientRect().height - bottomPadding);
+      layer.style.setProperty("--home-hero-content-height", `${visibleContentHeight}px`);
+    };
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const layer = pillarsLayerRef.current;
+    if (!layer) return;
+
+    const updateHeight = () => {
+      layer.style.setProperty("--home-pillars-height", `${layer.offsetHeight}px`);
+    };
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(layer);
+    return () => observer.disconnect();
+  }, []);
+
   // Lecture sessionStorage côté client uniquement (après hydration)
   // Si déjà animé dans cette session, on affiche tout immédiatement
   useEffect(() => {
+    let showImmediately = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     try {
-      if (sessionStorage.getItem("xcannes_hero_animated") === "1") {
-        heroAnimationRef.current = true;
-        setShowHeroTitle(true);
-        setShowHeroSubtitle(true);
-        setShowHeroCarousel(true);
-        setShowHeroBadges(true);
-        setShowHeroCards(true);
-      }
+      showImmediately ||= sessionStorage.getItem("xcannes_hero_animated") === "1";
     } catch {}
+    if (!showImmediately) return;
+    heroAnimationRef.current = true;
+    setShowHeroTitle(true);
+    setShowHeroSubtitle(true);
+    setShowHeroCarousel(true);
+    setShowHeroBadges(true);
+    setShowHeroCards(true);
   }, []);
 
   const getModalCloseDelay = () => {
@@ -183,38 +235,36 @@ export default function Home() {
     }
   }, [valueModalOpen]);
 
-  // Animation séquencée du hero après l'animation du header
+  // Révéler le hero pendant le fondu de sortie de l'introduction.
   // Ne joue qu'une seule fois par session (comme le header)
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (heroAnimationRef.current) return;
     
-    // Durée de l'animation du header : 8 lettres * 120ms + 800ms (back-forward) + 600ms pause = 2360ms
-    const headerAnimationDuration = 2360;
-    
-    heroAnimationRef.current = true;
+    const heroRevealDelay = HOME_INTRO_DURATION_MS * 0.75;
     
     const timer1 = setTimeout(() => {
       setShowHeroTitle(true);
-    }, headerAnimationDuration);
+    }, heroRevealDelay);
     
     const timer2 = setTimeout(() => {
       setShowHeroSubtitle(true);
-    }, headerAnimationDuration + 200);
+    }, heroRevealDelay + 200);
     
     const timer3 = setTimeout(() => {
       setShowHeroCarousel(true);
-    }, headerAnimationDuration + 300);
+    }, heroRevealDelay + 300);
     
     const timer4 = setTimeout(() => {
       setShowHeroBadges(true);
-    }, headerAnimationDuration + 400);
+    }, heroRevealDelay + 400);
     
     const timer5 = setTimeout(() => {
       setShowHeroCards(true);
-      // Marquer comme fait dans sessionStorage (comme le header)
+      // Ne verrouiller la séquence qu'une fois terminée, même si React rejoue l'effet.
+      heroAnimationRef.current = true;
       try { sessionStorage.setItem("xcannes_hero_animated", "1"); } catch {}
-    }, headerAnimationDuration + 500);
+    }, HOME_INTRO_DURATION_MS);
     
     return () => {
       clearTimeout(timer1);
@@ -272,15 +322,6 @@ export default function Home() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  // Auto-avancement du carrousel desktop (cartes 4 et 5) toutes les 5 secondes
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setDesktopCarouselIndex((prev) => (prev === 1 ? 0 : 1)); // 2 cartes (0-1)
-    }, 5000);
-
-    return () => clearInterval(interval);
   }, []);
 
   const openValueModal = () => {
@@ -363,173 +404,147 @@ export default function Home() {
         canonical="/" />
 
 
-      <Header />
+      <div ref={headerShellRef} className={`${immersiveStyles.headerShell} page-fixed-layer`}>
+        <Header introDuration={HOME_INTRO_DURATION_MS} introSlogan={introSlogan} onPageScroll={updateImmersiveHeader} />
+      </div>
 
-      <div className="pt-16 home-content-wrapper">
+      <div className={`pt-16 home-content-wrapper ${immersiveStyles.content}`}>
 
-        {/* LAYER 1 : Hero – sticky, reste derrière (desktop) */}
-        <div className="sticky-layer sticky-layer--hero z-[1] bg-xcannes-surface-demo">
+        {/* LAYER 1 : Hero – reste derrière la section suivante */}
+        <div ref={heroLayerRef} className="sticky-layer sticky-layer--hero z-[1] bg-xcannes-surface-demo">
         <main className="relative overflow-hidden">
           <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.025),transparent_55%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-xcannes-surface-demo md:h-36" />
 
-            <div className="relative z-10 max-w-[1600px] mx-auto px-6 py-24 md:py-32">
+            <div ref={heroContentRef} className="relative z-10 max-w-[1600px] mx-auto px-6 pt-12 pb-24 md:pt-16 md:pb-32">
             <div className="mx-auto max-w-6xl text-center">
-                <h1 className={`text-[42px] sm:text-5xl md:text-7xl lg:text-8xl font-montserrat font-bold text-white leading-[1.05] tracking-tight transition-all duration-700 ${
+                <div className={`font-montserrat transition-all duration-700 ${
                   showHeroTitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 -translate-x-16 translate-y-8'
                 }`}>
-                  {t("home_v2_hero_title", "Votre argent, stable dans 160+ devises.")}
-                  <span className="block mt-3 md:mt-4 text-[26px] sm:text-[26px] md:text-[42px] lg:text-[52px] font-semibold text-white/90">
-                    {t("home_v2_hero_title_emphasis", "Indexation USD réglementée.")}
-                  </span>
-                </h1>
+                  <h1 className="break-words text-[42px] md:text-[60px] lg:text-[80px] font-bold text-white leading-[1.05] tracking-tight">
+                    <span className="block">{heroTitleLineOne}</span>
+                    <span className="block text-[color:var(--xcannes-emerald)]">{heroTitleLineTwo}</span>
+                  </h1>
+                  <p className="mt-3 md:mt-4 text-[20px] md:text-[24px] lg:text-[30px] font-normal leading-tight text-white/90">
+                    {heroTitleEmphasis}
+                  </p>
+                </div>
 
                 {/* Sous-titre sur mobile */}
-                <p className={`mt-6 text-[17px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
+                <div className={`mt-6 text-[16px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
                   showHeroSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}>
-                  <span dangerouslySetInnerHTML={{
-                    __html: t(
-                      "home_v2_hero_subtitle",
-                      "Payez, recevez et convertissez en toute simplicité.<br/>Rapide. Sécurisé. Transparent."
-                    ).replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
+                  <p dangerouslySetInnerHTML={{
+                    __html: heroSubtitle.replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
                   }} />
-                </p>
-
-                {/* Badges store – visible sur mobile sous le titre, sur desktop après le sous-titre */}
-                <div className={`mt-8 flex md:hidden flex-col items-center justify-center gap-4 transition-all duration-700 delay-300 ${
-                  showHeroBadges ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}>
-                  <p className="text-sm text-white/70">
-                    {t(
-                      "home_v2_hero_store_cta_hint",
-                      "Téléchargez l'application XCANNES sur votre mobile."
-                    )}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-4">
-                    <a
-                      href="#"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex"
-                      aria-label={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
-                    >
-                      <Image
-                        src={appStoreBadgeSrc}
-                        alt={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
-                        className="h-12 w-auto"
-                        width={250}
-                        height={83}
-                        loading="lazy"
-                        unoptimized
-                      />
-                    </a>
-                    <a
-                      href="#"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex"
-                      aria-label={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
-                    >
-                      <Image
-                        src={googlePlayBadgeSrc}
-                        alt={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
-                        className="h-[60px] w-auto"
-                        width={646}
-                        height={250}
-                        loading="lazy"
-                        unoptimized
-                      />
-                    </a>
-                  </div>
-                  {/* Lien PWA install — mobile uniquement */}
-                  <a
-                    href="/wallet-app/"
-                    className="mt-3 inline-flex items-center gap-2 text-xs text-white/50 hover:text-white/80 transition-colors"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0 0l-4-4m4 4l4-4" />
-                    </svg>
-                    {t("home_install_pwa_link", "Installer Xcannes App sur l'écran d'accueil")}
-                  </a>
+                  <p className="mt-3 text-center font-medium text-white">{heroSignupMessage}</p>
                 </div>
 
                 {/* Texte sur desktop uniquement */}
-                <p className={`mt-8 md:mt-12 text-lg md:text-xl lg:text-2xl text-white/90 font-light leading-relaxed hidden md:block transition-all duration-700 delay-200 ${
+                <div className={`mt-8 md:mt-12 text-[18px] lg:text-[20px] text-white/90 font-light leading-relaxed hidden md:block transition-all duration-700 delay-200 ${
                   showHeroSubtitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 translate-x-16 translate-y-8'
                 }`}>
-                  <span dangerouslySetInnerHTML={{
-                    __html: t(
-                      "home_v2_hero_subtitle",
-                      "Payez, recevez et convertissez en toute simplicité.<br/>Rapide. Sécurisé. Transparent."
-                    ).replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
+                  <p dangerouslySetInnerHTML={{
+                    __html: heroSubtitle.replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
                   }} />
-                </p>
-
-                <div className={`mt-10 hidden md:flex flex-col items-center justify-center gap-4 transition-all duration-700 delay-500 ${
-                  showHeroBadges ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 translate-x-16 translate-y-8'
-                }`}>
-                  <p className="text-sm text-white/70">
-                    {t(
-                      "home_v2_hero_store_cta_hint",
-                      "Téléchargez l'application XCANNES sur votre mobile."
-                    )}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-4">
-                    <a
-                      href="#"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex"
-                      aria-label={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
-                    >
-                      <Image
-                        src={appStoreBadgeSrc}
-                        alt={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
-                        className="h-12 w-auto"
-                        width={250}
-                        height={83}
-                        loading="lazy"
-                        unoptimized
-                      />
-                    </a>
-
-                    <a
-                      href="#"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex"
-                      aria-label={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
-                    >
-                      <Image
-                        src={googlePlayBadgeSrc}
-                        alt={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
-                        className="h-[60px] w-auto"
-                        width={646}
-                        height={250}
-                        loading="lazy"
-                        unoptimized
-                      />
-                    </a>
-                  </div>
-                  {/* QR code pour installer Xcannes App — desktop uniquement */}
-                  <div className="mt-5 flex flex-col items-center gap-2">
-                    <p className="text-xs text-white/45">
-                      {t("home_install_pwa_qr_label", "Ou installez Xcannes App (wallet web) :")}
-                    </p>
-                    <div className="inline-block rounded-xl bg-white p-2.5">
-                      <QRCodeSVG
-                        value={typeof window !== "undefined" ? `${window.location.origin}/wallet-app/` : "/wallet-app/"}
-                        size={120}
-                        level="M"
-                        includeMargin={false}
-                      />
-                    </div>
-                    <p className="text-[10px] text-white/30">
-                      {t("home_install_pwa_qr_hint", "Scannez pour installer Xcannes App sur votre mobile")}
-                    </p>
-                  </div>
+                  <p className="mt-3 text-center font-medium text-white">{heroSignupMessage}</p>
                 </div>
+
+                <div aria-hidden="true" className="mx-auto my-4 h-px w-[70%] max-w-[1000px] bg-[linear-gradient(to_right,transparent,rgba(255,255,255,0.15),transparent)]" />
+
+                <section
+                  aria-labelledby="home-install-title"
+                  className={`mx-auto max-w-[1100px] transition-all duration-700 delay-300 md:delay-500 ${
+                    showHeroBadges ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 translate-y-8 md:translate-x-16 md:translate-y-0'
+                  }`}
+                >
+                  <h2 id="home-install-title" className="text-lg font-medium text-white md:text-xl lg:text-2xl">
+                    {heroInstall.title}
+                  </h2>
+                  <div className="mt-2 grid items-start gap-4 md:grid-cols-3 md:gap-5 lg:gap-8">
+                    <div className="min-w-0">
+                      <p className="mb-2 text-[15px] leading-[19px] text-white/95">{heroInstall.download}</p>
+                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                        <a
+                          href="#"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex"
+                          aria-label={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
+                        >
+                          <Image
+                            src={appStoreBadgeSrc}
+                            alt={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
+                            className="h-12 w-auto"
+                            width={250}
+                            height={83}
+                            loading="lazy"
+                            unoptimized
+                          />
+                        </a>
+                        <a
+                          href="#"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex"
+                          aria-label={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
+                        >
+                          <Image
+                            src={googlePlayBadgeSrc}
+                            alt={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
+                            className="h-[60px] w-auto"
+                            width={646}
+                            height={250}
+                            loading="lazy"
+                            unoptimized
+                          />
+                        </a>
+                      </div>
+                      {/* Lien PWA install — mobile uniquement */}
+                      <a
+                        href="/wallet-app/"
+                        className="mt-2 inline-flex md:hidden items-center gap-2 text-xs text-white/75 hover:text-white transition-colors"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0 0l-4-4m4 4l4-4" />
+                        </svg>
+                        {t("home_install_pwa_link", "Installer Xcannes App sur l'écran d'accueil")}
+                      </a>
+                    </div>
+
+                    <div className="hidden min-w-0 flex-col items-center gap-1 md:flex">
+                      <p className="text-[15px] leading-[19px] text-white/95">{heroInstall.web}</p>
+                      <div className="inline-block rounded-xl bg-white p-2">
+                        <QRCodeSVG
+                          value={typeof window !== "undefined" ? `${window.location.origin}/wallet-app/` : "/wallet-app/"}
+                          size={120}
+                          level="M"
+                          includeMargin={false}
+                        />
+                      </div>
+                      <p className="text-[13px] leading-4 text-white/85">{heroInstall.scan}</p>
+                    </div>
+
+                    <div className="mx-auto grid min-w-0 max-w-sm gap-2 text-start md:mx-0">
+                      <div className="flex items-start gap-2.5">
+                        <DevicePhoneMobileIcon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#00D084]" strokeWidth={1.5} />
+                        <div className="min-w-0">
+                          <h3 className="text-[15px] font-semibold leading-[18px] text-white">{heroInstall.mobileTitle}</h3>
+                          <p className="text-[13px] leading-4 text-white/85">{heroInstall.mobileBody}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-2.5">
+                        <ComputerDesktopIcon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#00D084]" strokeWidth={1.5} />
+                        <div className="min-w-0">
+                          <h3 className="text-[15px] font-semibold leading-[18px] text-white">{heroInstall.desktopTitle}</h3>
+                          <p className="text-[13px] leading-4 text-white/85">{heroInstall.desktopBody}</p>
+                        </div>
+                      </div>
+                      <p className="text-[13px] font-medium leading-4 text-[#00D084]">{heroInstall.smartphoneOnly}</p>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs leading-snug text-white/80">{heroInstall.identityNotice}</p>
+                </section>
 
             </div>
           </div>
@@ -537,13 +552,19 @@ export default function Home() {
         </div>
 
         {/* LAYER 2 : Pillar cards – sticky, recouvrent le Hero */}
-        <div className="sticky-layer sticky-layer--cover z-[2] bg-xcannes-surface-demo">
-          <div className="relative z-10 max-w-[1600px] mx-auto px-6 pt-4 pb-10 md:pt-10 md:pb-24 overflow-visible">
+        <div ref={pillarsLayerRef} className="sticky-layer home-pillars-surface z-[2]">
+          <div className="relative z-10 max-w-[1600px] mx-auto px-6 md:pt-6 md:pb-8 overflow-visible">
             <div className="mx-auto max-w-6xl overflow-visible">
+
+                <div className="mb-2 md:hidden">
+                  <HomeValuesCarousel values={heroValues} />
+                </div>
 
                 {/* Carrousel des cartes sur mobile uniquement */}
                 <MobileHeroCarousel 
                   show={showHeroCarousel}
+                  pillarFronts={heroPillarFronts}
+                  pillarBacks={heroPillarBacks}
                   onSpeedClick={openSpeedModal}
                   onSecurityClick={openSecurityModal}
                   onFeesClick={openFeesModal}
@@ -610,47 +631,12 @@ export default function Home() {
                         <path d="M17 17H6l2 2" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
 
-                },
-                {
-                  title: t("home_v2_hero_pillar_4_title", "Stabilité réglementée"),
-                  desc: t(
-                    "home_v2_hero_pillar_4_desc",
-                    "Indexation USD conforme aux standards financiers.\nConversion multi-devises instantanée."
-                  ),
-	                  descClassName: "text-[16px] sm:text-[13px]",
-	                  link: {
-	                    label: t("home_v2_hero_pillar_4_link", "Détails"),
-	                    onClick: () => openValueModal(),
-                  },
-                  icon:
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-black/65">
-                        <path d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-
-                },
-                {
-                  title: t("home_v2_hero_pillar_5_title", "Pour qui ?"),
-                  desc: t(
-                    "home_v2_hero_pillar_5_desc",
-                    "Particuliers et entreprises recherchant stabilité et contrôle."
-                  ),
-	                  descClassName: "text-[16px] sm:text-[13px]",
-                  icon:
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-black/65">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-
                 }];
-                    
-                    const firstThreeCards = allCards.slice(0, 3);
-                    const carouselCards = allCards.slice(3, 5);
                     
                     return (
                       <>
                         {/* 3 premières cartes */}
-                        {firstThreeCards.map((item, index) => {
+                        {allCards.map((item, index) => {
                           const isClickable = Boolean(item.link?.onClick);
                           const isVisible = pillarGridVisible || visibleCards.has(index);
                   return (
@@ -659,13 +645,22 @@ export default function Home() {
                       ref={(el) => (cardRefs.current[index] = el)}
                       role={isClickable ? "button" : undefined}
                       tabIndex={isClickable ? 0 : undefined}
+                      aria-label={item.image ? heroPillarFronts[index].title : undefined}
+                      aria-pressed={item.image ? keyboardFlippedCard === index : undefined}
+                      onBlur={item.image ? () => setKeyboardFlippedCard(null) : undefined}
                       onClick={isClickable ? item.link.onClick : undefined}
                       onKeyDown={
                         isClickable
                           ? (event) => {
                               if (event.key === "Enter" || event.key === " ") {
                                 event.preventDefault();
-                                item.link.onClick();
+                                if (item.image) {
+                                  setKeyboardFlippedCard((current) => current === index ? null : index);
+                                } else {
+                                  item.link.onClick();
+                                }
+                              } else if (event.key === "Escape" && item.image) {
+                                setKeyboardFlippedCard(null);
                               }
                             }
                           : undefined
@@ -694,24 +689,15 @@ export default function Home() {
 	                      }}>
 
                     {item.image ? (
-                      <div className="flip-card" style={{ perspective: '1200px' }}>
+                      <div className="flip-card rounded-md" data-home-pillar-card={index} data-keyboard-flipped={keyboardFlippedCard === index} style={{ perspective: '1200px' }}>
                         <div className="flip-card-inner">
                           {/* RECTO */}
-                          <div className="flip-card-front">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              width={600}
-                              height={400}
-                              className="w-full h-auto rounded-md"
-                              unoptimized
-                            />
+                          <div className={`flip-card-front ${flipStyles.frontFace}`}>
+                            <HomePillarFront image={item.image} imageAlt={item.title} content={heroPillarFronts[index]} />
                           </div>
                           {/* VERSO */}
-                          <div className="flip-card-back">
-                            <span className="text-[28px] font-montserrat font-light tracking-wide text-white/90">
-                              Bonjour
-                            </span>
+                          <div className="flip-card-back home-pillar-back">
+                            <HomePillarBack index={index} content={heroPillarBacks[index]} />
                           </div>
                         </div>
                       </div>
@@ -771,54 +757,8 @@ export default function Home() {
                 );
               })}
                 
-                {/* Carrousel pour les cartes 4 et 5 */}
-                <div className="order-first sm:order-none lg:order-first lg:col-span-3 mb-5 sm:mb-0 lg:mb-6 relative">
-                  {carouselCards.map((card, idx) => {
-                    const cardIndex = idx + 3;
-                    const isCardClickable = Boolean(card.link?.onClick);
-                    return (
-                    <div
-                      key={card.title}
-                      className={`transition-all duration-500 ease-in-out ${
-                        idx === desktopCarouselIndex
-                          ? 'opacity-100 relative'
-                          : 'opacity-0 absolute inset-0 pointer-events-none'
-                      }`}
-                    >
-                      <div
-                        ref={(el) => (cardRefs.current[cardIndex] = el)}
-                        role={isCardClickable ? "button" : undefined}
-                        tabIndex={isCardClickable ? 0 : undefined}
-                        onClick={isCardClickable ? card.link.onClick : undefined}
-                        onKeyDown={
-                          isCardClickable
-                            ? (event) => {
-                                if (event.key === "Enter" || event.key === " ") {
-                                  event.preventDefault();
-                                  card.link.onClick();
-                                }
-                              }
-                            : undefined
-                          }
-                        className="flex items-start gap-2.5 bg-white/90 hover:bg-white/80 rounded-md px-4 py-5 md:py-4 min-h-[140px] cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black/30"
-                      >
-                        <div className="mt-0.5 flex items-center justify-center w-8 h-8 lg:w-11 lg:h-11 shrink-0">
-                          {card.icon}
-                        </div>
-                        <div className="min-w-0 text-left flex-1 h-full flex flex-col">
-                          <div className="flex w-full items-baseline justify-between gap-3">
-                            <div className="text-[18px] sm:text-[17px] font-semibold text-black/90">{card.title}</div>
-                          </div>
-                          {card.desc ? (
-                            <div className={["text-[17.5px] sm:text-[14.5px] text-black/75 leading-relaxed italic whitespace-pre-line", card.descClassName].filter(Boolean).join(" ")}>
-                              {card.desc}
-                            </div>
-                          ) : null}
-                        </div>
-                      </div>
-                    </div>
-                    );
-                  })}
+                <div className="order-first col-span-full min-w-0">
+                  <HomeValuesCarousel values={heroValues} />
                 </div>
               </>
             );
@@ -828,17 +768,19 @@ export default function Home() {
           </div>
         </div>
 
-        {/* LAYER 3 : Reste de la page – recouvre les cartes (desktop) */}
-        <div className="sticky-layer--cover relative z-[3] bg-xcannes-surface-demo">
-          <WalletProductSection />
-          <section className="relative py-14 sm:py-16 px-4 sm:px-6">
-            <div className="max-w-4xl mx-auto text-center">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-montserrat font-[300] text-white/90 tracking-[0.02em]">
-                {t("home_v2_demo_slogan", "Votre argent. Partout. Intact.")}
-              </h3>
-            </div>
-          </section>
-          <FooterPro />
+        <WalletProductSection sectionRef={walletSectionRef} />
+
+        <div ref={coverLayerRef} className={`sticky-layer--cover z-[4] ${immersiveStyles.coverLayer}`}>
+          <HomeConclusion
+            firstLine={heroTitleLineOne}
+            controlDescription={heroPillarFronts[1].subtitle}
+            copy={conclusionCopy}
+          />
+        </div>
+
+        <div ref={conclusionRunwayRef} aria-hidden="true" />
+        <div ref={footerLayerRef} className={`relative z-[5] ${immersiveStyles.footerLayer}`}>
+          <FooterPro showBrandLogo />
         </div>
 
         {speedModalRoot &&
@@ -1328,9 +1270,22 @@ export default function Home() {
 }
 
 export async function getServerSideProps({ locale }) {
+  const activeLocale = locale || "en";
+  const { default: messages } = await import(`../../public/locales/${activeLocale}/common.json`);
   return {
     props: {
-      ...(await getPageTranslations(locale, ["common"]))
+      ...(await getPageTranslations(activeLocale, ["common"])),
+      introSlogan: messages.home_intro_slogan || "Your money. Without borders.",
+      heroTitleLineOne: messages.home_hero_title_line_one || "Your money.",
+      heroTitleLineTwo: messages.home_hero_title_line_two || "Without borders.",
+      heroTitleEmphasis: messages.home_v2_hero_title_emphasis || "Send, receive, and manage your money worldwide.",
+      heroSubtitle: messages.home_v2_hero_subtitle || "A dollar-based account, accessible in more than 160 reference currencies.",
+      heroSignupMessage: messages.home_hero_signup_message,
+      heroInstall: messages.home_hero_install,
+      heroValues: messages.home_hero_values,
+      heroPillarFronts: messages.home_hero_pillar_fronts,
+      heroPillarBacks: messages.home_hero_pillar_backs,
+      conclusionCopy: getHomeConclusionCopy(activeLocale),
     }
   };
 }

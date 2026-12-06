@@ -6,6 +6,7 @@
  * render-slot so that DemoWalletDashboard stays focused on state logic.
  */
 
+import { useMemo } from "react";
 import DemoWalletDashboardSendModal from "../modals/DemoWalletDashboardSendModal";
 import DemoWalletDashboardPayreqModal from "../modals/DemoWalletDashboardPayreqModal";
 import DemoWalletDashboardSendChoiceModal from "../modals/DemoWalletDashboardSendChoiceModal";
@@ -14,22 +15,20 @@ import DemoWalletDashboardSwapModal from "../modals/DemoWalletDashboardSwapModal
 import DemoWalletDashboardCashModal from "../modals/DemoWalletDashboardCashModal";
 import DemoWalletDashboardStatementModals from "../modals/DemoWalletDashboardStatementModals";
 import DemoWalletInfoModal from "../modals/DemoWalletInfoModal";
-import DemoQRScanner from "./DemoQRScanner";
-import { QRCodeCanvas } from "qrcode.react";
+import DemoWalletScanPage from "./DemoWalletScanPage";
 import { DEMO_FAUX_PAYREQ_EXAMPLE } from "../utils/demoWalletHelpers";
+import { DEMO_COUNTERPARTIES, DEMO_EXTERNAL_RECIPIENTS } from "../DemoWalletModel";
 
 export default function DemoWalletModals({
-  inline = false,
   // Info modal
   walletInfoOpen,
   setWalletInfoOpen,
   // Send modal
   activeAction,
+  guidedEntry,
   setActiveAction,
   hasPayreq,
   setSendPaymentRequest,
-  renderWalletMeta,
-  renderWalletMetaNoAddress,
   selectableTokens,
   selectedSendToken,
   sendFxInfo,
@@ -43,13 +42,15 @@ export default function DemoWalletModals({
   demoSavedAddresses,
   sendDestination,
   setSendDestination,
-  handlePaymentRequestScan,
   handleSendSubmit,
   sendProcessing,
   // Payreq modal
   sendPaymentRequest,
   // Receive modal
   wallet,
+  receiveAccounts,
+  activeWalletId,
+  onSwitchReceiveAccount,
   requestAmount,
   setRequestAmount,
   requestCurrency,
@@ -58,9 +59,7 @@ export default function DemoWalletModals({
   requestMemo,
   setRequestMemo,
   rlusdPerUnitRates,
-  rlusdPerUnitSources,
   // Swap modal
-  currencyLinesSummary,
   currencyLines,
   swapCurrencyOptions,
   convertBaseCurrency,
@@ -69,16 +68,14 @@ export default function DemoWalletModals({
   setConvertQuoteCurrency,
   convertAmount,
   setConvertAmount,
-  convertPreview,
   handleDemoConvert,
   convertProcessing,
   // Cash modal
   walletContextLabel,
-  isWalletLabelLocked,
-  preferredCurrency,
   handleDemoBuy,
   handleDemoSell,
   cashModalTab,
+  cashAvailableUsd,
   setCashModalTab,
   // Statement modals
   previewGlobalMovements,
@@ -98,39 +95,39 @@ export default function DemoWalletModals({
   qrScannerOpen,
   handleDemoQrScan,
   setQrScannerOpen,
-  onOpenSendAfterScan,
-  showDemoMobileScannerQr,
-  isDesktop,
-  demoScannerQrSize,
 }) {
-  const modalWalletMeta = renderWalletMetaNoAddress || renderWalletMeta;
+  const sendRecipients = useMemo(() => {
+    const excludedAddresses = new Set(
+      [...receiveAccounts, ...DEMO_COUNTERPARTIES, ...DEMO_EXTERNAL_RECIPIENTS].map(({ address }) => address),
+    );
+    return [
+      ...receiveAccounts.map((account) => ({ ...account, internal: true })),
+      ...DEMO_EXTERNAL_RECIPIENTS,
+      ...demoSavedAddresses.filter((entry) => !excludedAddresses.has(entry?.address)),
+    ];
+  }, [receiveAccounts, demoSavedAddresses]);
 
   return (
     <>
       <DemoWalletDashboardSendChoiceModal
         open={activeAction === "sendChoice"}
+        initialView={guidedEntry === "payRequest" ? "payreq" : guidedEntry === "sendRecipient" ? "quickscan" : null}
         onClose={() => setActiveAction(null)}
-        renderWalletMeta={renderWalletMeta}
-        savedAddresses={demoSavedAddresses}
-        onChooseSimpleSend={() => {
+        accountLabel={walletContextLabel}
+        savedAddresses={sendRecipients}
+        walletAddress={wallet}
+        onChooseSimpleSend={(destination = "") => {
+          if (destination) setSendDestination(destination);
           setSendPaymentRequest(null);
           setActiveAction("send");
         }}
-        onChoosePayRequest={() => {
-          setSendPaymentRequest(null);
-          onOpenSendAfterScan?.();
-          setActiveAction(null);
-          setQrScannerOpen(true);
-        }}
-        inline={inline}
+        onChoosePayRequest={handleDemoQrScan}
       />
 
       <DemoWalletInfoModal
         isOpen={walletInfoOpen}
         onClose={() => setWalletInfoOpen(false)}
         isPreviewMode={true}
-        noticeVariant="demo"
-        inline={inline}
       />
 
       <DemoWalletDashboardSendModal
@@ -139,27 +136,23 @@ export default function DemoWalletModals({
           setActiveAction(null);
           setSendPaymentRequest(null);
         }}
-        isPreviewMode={true}
-        noticeVariant="demo"
-        renderWalletMeta={renderWalletMeta}
+        onBackToChoice={() => setActiveAction("sendChoice")}
+        walletAddress={wallet}
+        accountLabel={walletContextLabel}
         augmentedTokens={selectableTokens}
         selectedSendToken={selectedSendToken}
+        unallocatedUsd={allocationSummary.unallocatedRlusd}
         sendFxInfo={sendFxInfo}
         setSendAssetKey={setSendAssetKey}
         sendAmount={sendAmount}
         setSendAmount={setSendAmount}
-        selectLabelByAssetKey={selectLabelByAssetKey}
         selectLabelRightByAssetKey={selectLabelRightByAssetKey}
         selectIconByAssetKey={selectIconByAssetKey}
-        selectLabelMobileByAssetKey={selectLabelMobileByAssetKey}
-        savedAddresses={demoSavedAddresses}
+        savedAddresses={sendRecipients}
         sendDestination={sendDestination}
         setSendDestination={setSendDestination}
-        handlePaymentRequestScan={handlePaymentRequestScan}
         handleSendSubmit={handleSendSubmit}
         sendProcessing={sendProcessing}
-        enableSaveAddress={true}
-        inline={inline}
       />
 
       <DemoWalletDashboardPayreqModal
@@ -168,26 +161,30 @@ export default function DemoWalletModals({
           setActiveAction(null);
           setSendPaymentRequest(null);
         }}
-        isPreviewMode={true}
-        noticeVariant="demo"
-        renderWalletMeta={renderWalletMeta}
+        accountLabel={walletContextLabel}
+        walletAddress={wallet}
         selectedSendToken={selectedSendToken}
+        unallocatedUsd={allocationSummary.unallocatedRlusd}
+        sendFxInfo={sendFxInfo}
         sendPaymentRequest={sendPaymentRequest}
         sendDestination={sendDestination}
         sendAmount={sendAmount}
         sendProcessing={sendProcessing}
         handleSendSubmit={handleSendSubmit}
-        savedAddresses={demoSavedAddresses}
+        savedAddresses={sendRecipients}
         enableSaveAddress={true}
-        inline={inline}
       />
 
       <DemoWalletDashboardReceiveModal
         open={activeAction === "receive"}
+        initialView={guidedEntry === "receiveAddress" ? "share" : guidedEntry === "receiveRequest" ? "request" : "choice"}
+        receiveAccounts={receiveAccounts}
+        activeWalletId={activeWalletId}
+        onSwitchReceiveAccount={onSwitchReceiveAccount}
         onClose={() => setActiveAction(null)}
         isPreviewMode={true}
         noticeVariant="demo"
-        renderWalletMeta={modalWalletMeta}
+        accountLabel={walletContextLabel}
         wallet={wallet}
         handleCopyAddress={async () => {
           try {
@@ -208,16 +205,12 @@ export default function DemoWalletModals({
         augmentedTokens={selectableTokens}
         requestMemo={requestMemo}
         setRequestMemo={setRequestMemo}
-        inline={inline}
       />
 
       <DemoWalletDashboardSwapModal
         open={activeAction === "swap"}
         onClose={() => setActiveAction(null)}
-        renderWalletMeta={modalWalletMeta}
-        isPreviewMode={true}
-        noticeVariant="demo"
-        currencyLinesSummary={currencyLinesSummary}
+        walletLabel={walletContextLabel}
         currencyLines={currencyLines}
         swapCurrencyOptions={swapCurrencyOptions}
         convertBaseCurrency={convertBaseCurrency}
@@ -226,51 +219,34 @@ export default function DemoWalletModals({
         setConvertQuoteCurrency={setConvertQuoteCurrency}
         convertAmount={convertAmount}
         setConvertAmount={setConvertAmount}
-        convertPreview={convertPreview}
-        selectLabelByCurrency={selectLabelByAssetKey}
-        selectLabelRightByCurrency={selectLabelRightByAssetKey}
         selectIconByCurrency={selectIconByAssetKey}
-        selectLabelMobileByCurrency={selectLabelMobileByAssetKey}
         handleDemoConvert={handleDemoConvert}
         convertProcessing={convertProcessing}
         rlusdPerUnitRates={rlusdPerUnitRates}
-        inline={inline}
       />
 
       <DemoWalletDashboardCashModal
         open={activeAction === "cash"}
         onClose={() => setActiveAction(null)}
-        isPreviewMode={true}
-        noticeVariant="demo"
         walletLabel={walletContextLabel}
-        hideWalletAddress={isWalletLabelLocked}
-        preferredFiatCurrency={preferredCurrency}
-        demoMode={true}
+        availableUsd={cashAvailableUsd}
         onDemoBuy={handleDemoBuy}
         onDemoSell={handleDemoSell}
         cashModalTab={cashModalTab}
         setCashModalTab={setCashModalTab}
-        renderWalletMeta={modalWalletMeta}
         availableTokens={selectableTokens}
         rlusdPerUnitRates={rlusdPerUnitRates}
-        selectLabelByCurrency={selectLabelByAssetKey}
         selectLabelRightByCurrency={selectLabelRightByAssetKey}
         selectIconByCurrency={selectIconByAssetKey}
-        selectLabelMobileByCurrency={selectLabelMobileByAssetKey}
-        walletAddress={wallet || ""}
-        inline={inline}
       />
 
       <DemoWalletDashboardStatementModals
         augmentedTokens={selectableTokens}
         wallet={wallet}
         walletDisplayLabel={walletContextLabel}
-        isPreviewMode={true}
         noticeVariant="demo"
         previewGlobalMovements={previewGlobalMovements}
         previewCurrencyTransactions={previewCurrencyTransactions}
-        inlineGlobalStatement={isDesktop}
-        inlineCurrencyStatement={isDesktop}
         usdRates={effectiveUsdPerUnitRates}
         highlightTransactionId={highlightTransactionId}
         showGlobalStatement={showGlobalStatement}
@@ -282,29 +258,14 @@ export default function DemoWalletModals({
         statementBalance={statementBalance}
         statementTotalBalanceUsd={usdTotal}
         globalStatementTokens={globalStatementTokens}
-        inline={inline}
       />
 
-      <DemoQRScanner
-        isOpen={qrScannerOpen}
-        onScan={handleDemoQrScan}
-        onClose={() => setQrScannerOpen(false)}
-        enableCamera={!showDemoMobileScannerQr}
-        showStaticImage={showDemoMobileScannerQr}
-        hideWhenUnavailable={isDesktop}
-        inline={inline}
-        staticContent={
-          showDemoMobileScannerQr ? (
-            <QRCodeCanvas
-              value={DEMO_FAUX_PAYREQ_EXAMPLE}
-              size={demoScannerQrSize}
-              bgColor="#000000"
-              fgColor="#ffffff"
-            />
-          ) : null
-        }
-        staticContentClassName="bg-black/60"
-      />
+      {qrScannerOpen && (
+        <DemoWalletScanPage
+          onClose={() => setQrScannerOpen(false)}
+          onSimulate={() => handleDemoQrScan(DEMO_FAUX_PAYREQ_EXAMPLE)}
+        />
+      )}
     </>
   );
 }

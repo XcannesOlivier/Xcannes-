@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Brak linii.",
-  "demo_notice_desc": "Wszystko jest fikcyjne: brak prawdziwych transakcji, brak połączenia z walletem XRPL.",
   "demo_notice_title": "Tryb demo",
   "demo_open_statement": "Otwórz wyciąg",
   "demo_pay_cta": "Zapłać (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Dodawaj/usuwaj fikcyjne linie walut (off-chain).",
   "demo_trustlines_title": "Linie walut (demo)",
   "demo_view_statement": "Zobacz wyciąg",
+  "demo_recipient_own_accounts": "Mine konti",
+  "demo_recipient_external_accounts": "Eksterne konti",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Zdecentralizowana platforma wymiany dla RLUSD. Handel w czasie rzeczywistym na XRPL z parami RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Natychmiastowa wymiana krypto",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Optimerede gebyrer, konvertering vises før bekræftelse.",
   "home_v2_hero_pillar_3_title": "Økonomisk",
   "home_v2_hero_subtitle": "Betal, modtag og konverter med lethed ⮕ hurtigt, sikkert, økonomisk.",
+  "home_intro_slogan": "Dine penge. Uden grænser.",
+  "home_hero_title_line_one": "Dine penge.",
+  "home_hero_title_line_two": "Uden grænser.",
+  "home_hero_signup_message": "Opret din konto på få øjeblikke uden legitimation eller en bankkonto.",
+  "home_hero_pillar_fronts": [
+    {"title": "Én konto. Flere valutaer.", "subtitle": "Få nemt styr på dine penge."},
+    {"title": "Dine penge. Din kontrol.", "subtitle": "Kun du kan godkende dine transaktioner."},
+    {"title": "Færre gebyrer. Mere frihed.", "subtitle": "Send penge til hele verden."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Dine penge, i dit tempo.", "description": "Send, modtag og veksl valuta på få sekunder, uanset hvor du er.", "benefits": ["Flere valutaer på én konto", "Internationale betalinger på få sekunder", "Øjeblikkelig valutaveksling", "Tilgængelig døgnet rundt, alle ugens dage"], "signature": "Dine penge, uden begrænsninger."},
+    {"title": "Du alene har kontrollen.", "description": "Din smartphone er din personlige sikkerhedsnøgle. Behold kontrollen over din konto og dine transaktioner.", "benefits": ["Godkendelse med Face ID eller Touch ID", "Godkend transaktioner på din smartphone", "Sikkert login med QR-kode", "Adgang på smartphone, tablet og computer"], "signature": "Dine penge. Din godkendelse."},
+    {"title": "Dine penge fortjener bedre.", "description": "Send penge mellem XCANNES-konti med næsten ingen gebyrer, selv til den anden side af verden.", "benefits": ["Betalinger til minimal pris mellem XCANNES-konti", "Ingen XCANNES-kommission på disse betalinger", "Gebyrer vises før hver bekræftelse", "Gennemsigtighed ved hver transaktion"], "signature": "Dine penge rækker længere."}
+  ],
+  "home_hero_values": [
+    {"title": "Finansiel tilgængelighed", "description": "En konto for alle uden legitimation ved oprettelse."},
+    {"title": "Dollarens stabilitet", "description": "En dollarbaseret saldo, der kan vises i over 160 referencevalutaer."},
+    {"title": "Finansiel frihed", "description": "Send, modtag og administrer dine penge, uanset hvor du er."},
+    {"title": "Kontrol over dine penge", "description": "Din smartphone er nøglen til adgang og godkendelse af transaktioner."},
+    {"title": "Brug på flere platforme", "description": "Brug din konto på smartphone, tablet og computer."}
+  ],
+  "home_hero_install": {
+    "title": "Din smartphone. Din nøgle til adgang.",
+    "download": "Download XCANNES-appen for at oprette din konto.",
+    "web": "Eller installer XCANNES-webappen direkte.",
+    "scan": "Scan med din smartphone.",
+    "mobileTitle": "På din smartphone",
+    "mobileBody": "Opret din konto, log ind, og godkend dine transaktioner med Face ID eller Touch ID.",
+    "desktopTitle": "På din computer eller tablet",
+    "desktopBody": "Send, modtag, veksl og administrer dine penge. Log ind og godkend dine transaktioner fra din smartphone.",
+    "smartphoneOnly": "Kontoen kan kun oprettes på en smartphone.",
+    "identityNotice": "Køb og salg via vores partnere kræver identitetsbekræftelse."
+  },
   "home_v2_hero_title": "Dine penge i 160+ valutaer.",
   "home_v2_hero_title_emphasis": "Beskyttet mod volatilitet.",
   "home_v2_infra_badge": "Infrastruktura (opcjonalnie)",

@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { useWallet } from "@/context/WalletContext";
 
-export default function FooterPro() {
+export default function FooterPro({ showBrandLogo = false }) {
   const { t } = useTranslation("common");
   const router = useRouter();
   const { wallet, isConnected, isConnecting, connect, disconnect } = useWallet();
@@ -177,9 +177,19 @@ export default function FooterPro() {
         {/* Section principale épurée */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Colonne 1 - Branding */}
-          <div className="text-center md:text-left">
-            <h3 className="text-3xl md:text-2xl font-orbitron font-bold mb-2 text-white">{t("ui_xcannes_cf26c62438", "XCANNES")}
-
+          <div className={showBrandLogo ? "text-left" : "text-center md:text-left"}>
+            <h3 className={showBrandLogo ? "relative mb-2 h-[30px] sm:h-[38px] md:h-[44px]" : "text-3xl md:text-2xl font-orbitron font-bold mb-2 text-white"}>
+              {showBrandLogo ? (
+                <img
+                  src="/symbols/logoxcannestransaparent.png"
+                  alt="XCANNES"
+                  width={2172}
+                  height={724}
+                  className="absolute left-0 top-1/2 block h-auto w-[76.5px] [transform:translate(-3.18%,-50.14%)] sm:w-[97px] md:top-[0.65625rem] md:w-[112px]"
+                />
+              ) : (
+                t("ui_xcannes_cf26c62438", "XCANNES")
+              )}
             </h3>
             <p className="text-base md:text-sm text-white/60 mb-4">
               {t("footer_branding")}

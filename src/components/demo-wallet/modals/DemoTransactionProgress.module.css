@@ -1,0 +1,29 @@
+.check {
+  transform-origin: center;
+  animation: check-pop 320ms ease-out;
+}
+
+.stroke {
+  animation: check-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  stroke-dasharray: 1;
+}
+
+.progress {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 400ms ease;
+}
+
+@keyframes check-pop {
+  from { opacity: 0.7; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes check-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check, .stroke { animation: none; }
+  .progress { transition: none; }
+}

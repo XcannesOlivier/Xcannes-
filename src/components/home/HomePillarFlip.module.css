@@ -1,0 +1,4 @@
+.frontFace {
+  /* Give the recto its own 3D plane so Firefox culls its positioned overlays with it. */
+  transform: rotateY(0deg);
+}

@@ -1,0 +1,193 @@
+/* Wallet receive-choice effects, kept local to the demonstration. */
+@property --demo-receive-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.title,
+.subtitle,
+.card {
+  --entry-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.title {
+  animation: titleIn 520ms var(--entry-easing) both;
+}
+
+.subtitle {
+  animation: subtitleIn 520ms var(--entry-easing) 80ms both;
+}
+
+.card {
+  animation: cardIn 500ms var(--entry-easing) var(--entry-delay) both;
+  --fade-width: 0.8px;
+  --fade-mask: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.85) 8%, rgb(0 0 0 / 0.4) 22%, transparent 45%);
+  --fade-glow-opacity: 0.18;
+}
+
+.share {
+  --icon-color: 22 163 74;
+  --flow-color: 0 255 150;
+  --flow-peak: 190 255 225;
+  --flow-duration: 12s;
+  --flow-delay: 0s;
+  --entry-delay: 180ms;
+  --fade-border-opacity: 0.55;
+  --fade-inset-opacity: 0.25;
+  --glass-tint-opacity: 0.025;
+  --glass-delay: -3s;
+}
+
+.request {
+  --icon-color: 245 166 35;
+  --flow-color: 245 166 35;
+  --flow-peak: 255 215 140;
+  --flow-duration: 15s;
+  --flow-delay: -5s;
+  --entry-delay: 290ms;
+  --fade-border-opacity: 0.6;
+  --fade-inset-opacity: 0.28;
+  --glass-tint-opacity: 0.03;
+  --glass-delay: -18s;
+}
+
+.icon {
+  color: rgb(var(--icon-color));
+}
+
+.chevron {
+  color: rgb(var(--icon-color) / 0.9);
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.card::before {
+  inset: -1px;
+  z-index: 31;
+  padding: 1px;
+  border-radius: 21px;
+  background: conic-gradient(
+    from var(--demo-receive-border-angle),
+    transparent 0%,
+    transparent 68%,
+    rgb(var(--flow-color) / 0.04) 74%,
+    rgb(var(--flow-color) / 0.18) 80%,
+    rgb(var(--flow-color) / 0.32) 84%,
+    rgb(var(--flow-peak) / 0.50) 86.5%,
+    rgb(var(--flow-color) / 0.32) 89%,
+    rgb(var(--flow-color) / 0.14) 93%,
+    rgb(var(--flow-color) / 0.03) 97%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: borderFlow var(--flow-duration) linear var(--flow-delay) infinite;
+  transition: filter 400ms ease-out;
+}
+
+.card:active::before {
+  filter: brightness(1.6) saturate(1.4);
+}
+
+.card::after {
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  border: var(--fade-width) solid rgb(var(--flow-color) / var(--fade-border-opacity));
+  box-shadow:
+    inset 0 var(--fade-width) 0 rgb(var(--flow-color) / var(--fade-inset-opacity)),
+    0 0 24px rgb(var(--flow-color) / var(--fade-glow-opacity));
+  -webkit-mask-image: var(--fade-mask);
+  mask-image: var(--fade-mask);
+}
+
+.glassClip {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 32%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--flow-color) / var(--glass-tint-opacity)) 25%,
+    rgb(255 255 255 / 0.09) 50%,
+    rgb(var(--flow-color) / var(--glass-tint-opacity)) 75%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  animation: glassSweep 30s ease-in-out var(--glass-delay) infinite;
+  pointer-events: none;
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes subtitleIn {
+  from { opacity: 0; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes borderFlow {
+  to { --demo-receive-border-angle: 360deg; }
+}
+
+@keyframes glassSweep {
+  0% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+  1% { opacity: 0; }
+  2.5% { opacity: 1; }
+  5.5% { opacity: 0; }
+  7% { transform: translateX(260%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
+}
+
+@media (min-width: 768px) {
+  .card {
+    --fade-width: 0.5px;
+    --fade-mask: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.8) 6%, rgb(0 0 0 / 0.3) 14%, transparent 32%);
+    --fade-glow-opacity: 0.1;
+  }
+
+  .share {
+    --fade-border-opacity: 0.30;
+    --fade-inset-opacity: 0.12;
+  }
+
+  .request {
+    --fade-border-opacity: 0.32;
+    --fade-inset-opacity: 0.14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .subtitle,
+  .card,
+  .card::before,
+  .glass {
+    animation: none;
+  }
+}

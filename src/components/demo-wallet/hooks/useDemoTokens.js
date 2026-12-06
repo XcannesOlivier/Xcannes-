@@ -24,15 +24,16 @@ import {
 export function renderDemoTokenIcon(code) {
   const upper = String(code || "").toUpperCase();
   const display = getDisplayCurrencyCode(upper);
-  const iconSrc = CRYPTO_ICONS?.[display];
+  if (display !== upper) return getCurrencyFlag(display);
+  const iconSrc = upper === "XRP" ? "/symbols/xrp.png" : CRYPTO_ICONS[display];
   if (iconSrc) {
     return (
       <Image
         src={iconSrc}
         alt={display}
-        width={20}
-        height={20}
-        className="w-5 h-5 object-contain"
+        width={52}
+        height={52}
+        className="w-12 h-12 object-cover"
       />
     );
   }
@@ -283,14 +284,6 @@ export function useDemoTokens({
       });
   }, [augmentedTokens, rlusdPerUnitRates]);
 
-  const currencyLinesSummary = useMemo(() => {
-    return {
-      rlusdOnChain: allocationSummary.rlusdOnChain,
-      totalAllocatedRlusd: allocationSummary.totalAllocatedUsd,
-      unallocatedRlusd: allocationSummary.unallocatedRlusd,
-    };
-  }, [allocationSummary]);
-
   const currencyLines = useMemo(() => {
     const lines = [
       ...(currencyLinesBase || []),
@@ -348,7 +341,6 @@ export function useDemoTokens({
     selectLabelRightByAssetKey,
     selectLabelMobileByAssetKey,
     selectIconByAssetKey,
-    currencyLinesSummary,
     currencyLines,
     swapCurrencyOptions,
   };

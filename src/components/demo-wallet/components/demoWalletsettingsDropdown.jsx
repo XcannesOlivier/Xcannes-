@@ -1,13 +1,16 @@
 "use client";
 
-import { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
-import { QRCodeSVG } from "qrcode.react";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
-import { createPortal } from "react-dom";
+import styles from "../DemoWalletFrame.module.css";
+import { canStartDemoDismissDrag, DemoDismissButton, demoMouseCloseDistance, useDemoDismissLayer, useDemoDismissSurface } from "./DemoDismissControls";
+import DemoWalletNetworkActivity from "./DemoWalletNetworkActivity";
+import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 
 const AVAILABLE_DEFAULT_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "CAD", "JPY", "AUD"];
+const TOP_DEMO_CURRENCY_CODES = ["USD", "EUR", "GBP", "CHF", "CAD"];
 
 const CURRENCY_FLAG_OVERRIDES = {
   EUR: "🇪🇺",
@@ -31,17 +34,6 @@ function getCurrencyFlag(code) {
   return countryCodeToFlag(upper.slice(0, 2));
 }
 
-function useEscapeClose(isOpen, onClose) {
-  useEffect(() => {
-    if (!isOpen) return;
-    const handler = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [isOpen, onClose]);
-}
-
 function SettingsPageModal({
   isOpen,
   onClose,
@@ -52,15 +44,18 @@ function SettingsPageModal({
   children,
 }) {
   const { t } = useTranslation("common");
+  const dismissPage = useDemoDismissSurface(isOpen, onClose, 9999);
   if (!isOpen) return null;
   return (
     <div
-      className="fixed inset-0 z-[9999] bg-[#0b0f10]"
+      {...dismissPage.props}
+      className="fixed inset-0 z-[9999] flex flex-col bg-[#0b0f10]"
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel}
     >
-      <div className="h-full w-full flex flex-col">
+      {dismissPage.button}
+      <div className="min-h-0 flex-1 w-full flex flex-col">
         <div className="shrink-0 px-4 pt-4 pb-3 border-b border-white/10 bg-black/20">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -76,9 +71,11 @@ function SettingsPageModal({
                 <div className="text-[11px] font-semibold tracking-[0.24em] uppercase text-white/60">
                   {label}
                 </div>
-                <div className="text-[12px] text-white/80 mt-1 truncate">
-                  {subtitle}
-                </div>
+                {subtitle ? (
+                  <div className="text-[12px] text-white/80 mt-1 truncate">
+                    {subtitle}
+                  </div>
+                ) : null}
               </div>
             </div>
             <span className="h-10 w-10" aria-hidden="true" />
@@ -94,12 +91,8 @@ function SettingsPageModal({
 
 function DemoPreferredCurrencySelector({
   currentCurrency = "USD",
-  topCurrencies = [],
-  allCurrencies = [],
-  isLoading = false,
   allowedCurrencyCodes,
   onSelect,
-  onOpen,
 }) {
   const { t } = useTranslation("common");
   const rootRef = useRef(null);
@@ -107,72 +100,13 @@ function DemoPreferredCurrencySelector({
   const [search, setSearch] = useState("");
   const searchRef = useRef(null);
 
-  const normalizedTopCurrencies = useMemo(() => {
-    if (Array.isArray(topCurrencies) && topCurrencies.length > 0) return topCurrencies;
-    return ["USD", "EUR", "GBP", "CHF", "CAD"].map((code) => ({ code, name: "", symbol: "" }));
-  }, [topCurrencies]);
-
-  const topCodeSet = useMemo(() => {
-    return new Set(normalizedTopCurrencies.map((c) => c.code));
-  }, [normalizedTopCurrencies]);
-
   const uniqueCurrencies = useMemo(() => {
-    const list = [];
-    const seen = new Set();
-    const allowedSet =
-      Array.isArray(allowedCurrencyCodes) && allowedCurrencyCodes.length > 0
-        ? new Set(allowedCurrencyCodes.map((c) => String(c || "").toUpperCase()))
-        : new Set(AVAILABLE_DEFAULT_CURRENCIES.map((c) => String(c || "").toUpperCase()));
-
-    for (const code of allowedSet) {
-      if (!code || seen.has(code)) continue;
-      seen.add(code);
-      list.push({ code, name: "", symbol: "" });
-    }
-
-    const candidates = [
-      ...normalizedTopCurrencies,
-      ...(Array.isArray(allCurrencies) ? allCurrencies : []),
-    ];
-
-    for (const raw of candidates) {
-      const code = String(raw?.code || "").toUpperCase();
-      if (allowedSet.size > 0 && !allowedSet.has(code)) continue;
-      if (!code || seen.has(code)) continue;
-      seen.add(code);
-      list.push({
-        code,
-        name: String(raw?.name || ""),
-        symbol: String(raw?.symbol || ""),
-      });
-    }
-
-    if (Array.isArray(allCurrencies) && allCurrencies.length > 0) {
-      const metaByCode = new Map(
-        allCurrencies
-          .map((c) => ({
-            code: String(c?.code || "").toUpperCase(),
-            name: String(c?.name || ""),
-            symbol: String(c?.symbol || ""),
-          }))
-          .filter((c) => c.code)
-          .map((c) => [c.code, c]),
-      );
-      for (let i = 0; i < list.length; i += 1) {
-        const meta = metaByCode.get(list[i].code);
-        if (!meta) continue;
-        if (!list[i].name && meta.name) list[i].name = meta.name;
-        if (!list[i].symbol && meta.symbol) list[i].symbol = meta.symbol;
-      }
-    }
-
-    const current = String(currentCurrency || "").toUpperCase();
-    if (current && !seen.has(current)) {
-      list.unshift({ code: current, name: "", symbol: "" });
-    }
-
-    return list.sort((a, b) => a.code.localeCompare(b.code));
-  }, [allCurrencies, allowedCurrencyCodes, currentCurrency, normalizedTopCurrencies]);
+    const codes = new Set([...allowedCurrencyCodes, currentCurrency]);
+    return [...codes].sort().map((code) => ({
+      code,
+      name: getCurrencyDescription(code),
+    }));
+  }, [allowedCurrencyCodes, currentCurrency]);
 
   const filteredCurrencies = useMemo(() => {
     if (!search.trim()) return uniqueCurrencies;
@@ -184,9 +118,11 @@ function DemoPreferredCurrencySelector({
 
   const visibleCurrencies = useMemo(() => {
     if (search.trim()) return filteredCurrencies;
-    const rest = filteredCurrencies.filter((c) => !topCodeSet.has(c.code));
-    return [...normalizedTopCurrencies, ...rest];
-  }, [filteredCurrencies, normalizedTopCurrencies, search, topCodeSet]);
+    return [
+      ...TOP_DEMO_CURRENCY_CODES.flatMap((code) => filteredCurrencies.filter((c) => c.code === code)),
+      ...filteredCurrencies.filter((c) => !TOP_DEMO_CURRENCY_CODES.includes(c.code)),
+    ];
+  }, [filteredCurrencies, search]);
 
   const selectedCurrency = useMemo(() => {
     return uniqueCurrencies.find((c) => c.code === currentCurrency) || { code: currentCurrency, name: "", symbol: "" };
@@ -225,19 +161,18 @@ function DemoPreferredCurrencySelector({
         onClick={() => {
           setIsExpanded((v) => {
             const next = !v;
-            if (next) onOpen?.();
             if (next) setSearch("");
             return next;
           });
         }}
         className={[
-          "w-full flex items-center gap-3 px-3 py-2 md:py-3 rounded-[18px] transition-colors",
+          "w-full flex items-center gap-3 px-3 py-2  rounded-[18px] transition-colors",
           "bg-black/25 ring-1 ring-inset ring-white/10 hover:bg-black/30 hover:ring-white/15",
         ].join(" ")}
         aria-haspopup="listbox"
         aria-expanded={isExpanded}
       >
-        <span className="h-7 w-7 md:h-8 md:w-8 inline-flex items-center justify-center rounded-[8px] bg-transparent text-[22px] md:text-[22px] leading-none shrink-0">
+        <span className="h-7 w-7   inline-flex items-center justify-center rounded-[8px] bg-transparent text-[22px]  leading-none shrink-0">
           {getCurrencyFlag(currentCurrency)}
         </span>
         <div className="min-w-0 flex-1">
@@ -276,11 +211,6 @@ function DemoPreferredCurrencySelector({
               placeholder={t("search", "Rechercher")}
               className="w-full rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-[12px] text-white/85 placeholder:text-white/35 focus:outline-none focus:border-xcannes-green/60 focus:ring-2 focus:ring-xcannes-green/20"
             />
-            {isLoading ? (
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-white/35">
-                {t("loading", "Chargement…")}
-              </div>
-            ) : null}
           </div>
 
           <div className="max-h-56 overflow-y-auto overscroll-contain pr-1">
@@ -323,27 +253,17 @@ function DemoPreferredCurrencySelector({
  * Demo-only counterpart of `WalletSettingsDropdown` (same structure, independent implementation).
  */
 export default function DemoWalletSettingsDropdown({
-  position = "header",
-  isDesktopPanel = false,
   onOpenInfo,
-  onOpenXrplActivity,
-  onOpenSecurity,
-  onOpenHelp,
-  onOpenTerms,
+  onSelectDemoAccount,
+  networkBalance,
   preferredCurrency = "USD",
-  topCurrencies = [],
-  fawazCurrencies = [],
-  fawazLoading = false,
-  onLoadFawazCurrencies,
   onPreferredCurrencyChange,
   allowedCurrencyCodes = AVAILABLE_DEFAULT_CURRENCIES,
-  onCopyAddress,
-  onResetDemo,
-  resetDisabled = false,
 }) {
   const { t } = useTranslation("common");
   const [isOpen, setIsOpen] = useState(false);
   const [overlayDragging, setOverlayDragging] = useState(false);
+  const closeRequested = useRef(false);
   const [overlayTranslateY, setOverlayTranslateY] = useState(0);
   const overlayRef = useRef(null);
   const overlayListRef = useRef(null);
@@ -358,19 +278,16 @@ export default function DemoWalletSettingsDropdown({
     scrollLocked: false,
     lockedOverflowY: "",
   });
-  const [showQrModal, setShowQrModal] = useState(false);
+  const [showDemoAccountModal, setShowDemoAccountModal] = useState(false);
+  const [showNetworkActivity, setShowNetworkActivity] = useState(false);
   const [showSecurityModal, setShowSecurityModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [helpOpenIndex, setHelpOpenIndex] = useState(0);
   const ref = useRef(null);
-  const buttonRef = useRef(null);
   const menuRef = useRef(null);
   const hoverResetTimerRef = useRef(null);
   const lastMobileHoverElRef = useRef(null);
-  const [desktopMenuStyle, setDesktopMenuStyle] = useState(null);
-  const [desktopArrowX, setDesktopArrowX] = useState(null);
-  const [desktopPlacement, setDesktopPlacement] = useState("bottom");
 
   const settingsIconShellClassName =
     "inline-flex h-12 w-12 items-center justify-center rounded-[16px] bg-black/30 ring-1 ring-white/10 ring-inset shadow-[0_4px_12px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)] shrink-0";
@@ -493,19 +410,6 @@ export default function DemoWalletSettingsDropdown({
     </svg>
   );
 
-  const SettingsCopyIcon = () => (
-    <svg className="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 9h10v12H9z" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
-    </svg>
-  );
-
-  const SettingsResetIcon = () => (
-    <svg className="w-14 h-14" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
-      <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 .34-.02.67-.07 1h2.02c.03-.33.05-.66.05-1 0-4.42-3.58-8-8-8zm-6.93 7H3.05c-.03.33-.05.66-.05 1 0 4.42 3.58 8 8 8v3l4-4-4-4v3c-3.31 0-6-2.69-6-6 0-.34.02-.67.07-1z" />
-    </svg>
-  );
-
   const RETURN_FLAG = "__XCANNES_RETURN_TO_DEMO_SETTINGS_DROPDOWN__";
 
   const markReturnToSettings = useCallback(() => {
@@ -540,6 +444,7 @@ export default function DemoWalletSettingsDropdown({
     [reopenSettingsDropdown],
   );
 
+  const closeNetworkActivity = useMemo(() => makeModalCloser(setShowNetworkActivity), [makeModalCloser]);
   const closeSecurityModal = useMemo(() => makeModalCloser(setShowSecurityModal), [makeModalCloser]);
   const closeHelpModal = useMemo(() => makeModalCloser(setShowHelpModal), [makeModalCloser]);
   const closeTermsModal = useMemo(() => makeModalCloser(setShowTermsModal), [makeModalCloser]);
@@ -562,15 +467,23 @@ export default function DemoWalletSettingsDropdown({
     return () => document.removeEventListener("mousedown", handler);
   }, [isOpen]);
 
-  useEscapeClose(isOpen, () => setIsOpen(false));
-  useEscapeClose(showHelpModal, closeHelpModal);
-  useEscapeClose(showSecurityModal, closeSecurityModal);
-  useEscapeClose(showTermsModal, closeTermsModal);
+  const closeDemoAccount = () => setShowDemoAccountModal(false);
+  const dismissSettings = (distance = 0) => {
+    if (closeRequested.current) return;
+    closeRequested.current = true;
+    const height = window.innerHeight;
+    setOverlayDragging(false);
+    setOverlayTranslateY(Math.max(distance, height));
+    window.setTimeout(() => setIsOpen(false), 180);
+  };
+
+  useDemoDismissLayer(isOpen, dismissSettings, overlayRef, 50);
+  const dismissAccount = useDemoDismissSurface(showDemoAccountModal, closeDemoAccount, 9999);
 
   const HELP_QA = [
     {
       q: t("demo_help_q1", "Démo : comment fonctionne cette page ?"),
-      a: t("demo_help_a1", "Ce menu reprend la structure du wallet réel, mais fonctionne en mode démonstration."),
+      a: t("demo_help_a1", "Ce menu reprend la structure du wallet réel. Les interactions sont simulées."),
     },
     {
       q: t("demo_help_q2", "Démo : puis-je envoyer des fonds ?"),
@@ -582,102 +495,9 @@ export default function DemoWalletSettingsDropdown({
     },
   ];
 
-  const visibilityClass =
-    position === "header"
-      ? "hidden md:relative md:block"
-      : position === "footer"
-        ? "relative md:hidden"
-        : "relative";
-
-  const inlineButton = position === "inline";
-
-  const isDesktop =
-    typeof window !== "undefined"
-      ? window.matchMedia?.("(min-width: 768px)")?.matches
-      : false;
-
-  const isDesktopInlinePanel =
-    isDesktopPanel &&
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(min-width: 1024px)")?.matches;
-
-  const [desktopInlinePanelTarget, setDesktopInlinePanelTarget] = useState(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    if (!isDesktopInlinePanel) {
-      setDesktopInlinePanelTarget(null);
-      return;
-    }
-    try {
-      setDesktopInlinePanelTarget(document.getElementById("wallet-desktop-inline-panel"));
-    } catch {
-      setDesktopInlinePanelTarget(null);
-    }
-  }, [isDesktopInlinePanel, isOpen]);
-
-  const shouldPortalToInlinePanel = Boolean(isDesktopInlinePanel && desktopInlinePanelTarget);
-
-  const updateDesktopPosition = useCallback(() => {
-    if (typeof window === "undefined") return;
-    if (!window.matchMedia?.("(min-width: 768px)")?.matches) return;
-    if (isDesktopInlinePanel) return;
-    if (!buttonRef.current || !menuRef.current) return;
-
-    const margin = 12;
-    const viewportW = window.innerWidth;
-    const viewportH = window.innerHeight;
-
-    const buttonRect = buttonRef.current.getBoundingClientRect();
-    const menuW = menuRef.current.offsetWidth || 360;
-    const menuH = menuRef.current.offsetHeight || 480;
-
-    let left = buttonRect.right - menuW;
-    left = Math.max(margin, Math.min(left, viewportW - menuW - margin));
-
-    const fitsBelow = buttonRect.bottom + margin + menuH + margin <= viewportH;
-    const fitsAbove = buttonRect.top - margin - menuH >= margin;
-
-    let top;
-    let placement = "bottom";
-    if (!fitsBelow && fitsAbove) {
-      placement = "top";
-      top = Math.max(margin, buttonRect.top - margin - menuH);
-    } else {
-      top = Math.max(margin, Math.min(viewportH - menuH - margin, buttonRect.bottom + margin));
-    }
-
-    const buttonCenterX = buttonRect.left + buttonRect.width / 2;
-    const arrowX = Math.max(18, Math.min(menuW - 18, buttonCenterX - left));
-
-    setDesktopPlacement(placement);
-    setDesktopArrowX(arrowX);
-    setDesktopMenuStyle({ top: `${Math.round(top)}px`, left: `${Math.round(left)}px` });
-  }, [isDesktopInlinePanel]);
-
-  useLayoutEffect(() => {
-    if (!isOpen) return;
-    if (isDesktopInlinePanel) return;
-    updateDesktopPosition();
-
-    const onTick = () => updateDesktopPosition();
-    window.addEventListener("resize", onTick);
-    window.addEventListener("scroll", onTick, true);
-    return () => {
-      window.removeEventListener("resize", onTick);
-      window.removeEventListener("scroll", onTick, true);
-    };
-  }, [isDesktopInlinePanel, isOpen, updateDesktopPosition]);
-
   useEffect(() => {
     if (isOpen) return;
-    setDesktopMenuStyle(null);
-    setDesktopArrowX(null);
-    setDesktopPlacement("bottom");
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen) return;
+    closeRequested.current = false;
     try {
       const listEl = overlayListRef.current;
       const meta = overlayDragMetaRef.current;
@@ -716,8 +536,7 @@ export default function DemoWalletSettingsDropdown({
   };
 
   const maybeStartOverlayDrag = (event, source) => {
-    if (!event?.isPrimary) return false;
-    if (event.pointerType === "mouse") return false;
+    if (!canStartDemoDismissDrag(event) || closeRequested.current) return false;
     if (event.target?.closest?.("input,textarea,select")) return false;
 
     if (source === "list") {
@@ -726,6 +545,7 @@ export default function DemoWalletSettingsDropdown({
       if (listEl.scrollTop > 0) return false;
     }
 
+    if (event.pointerType === "mouse") event.preventDefault();
     overlayDragMetaRef.current = {
       startY: event.clientY,
       startAt: Date.now(),
@@ -785,7 +605,9 @@ export default function DemoWalletSettingsDropdown({
     const delta = meta.lastDelta || 0;
     const duration = Math.max(1, Date.now() - (meta.startAt || 0));
     const velocity = delta / duration;
-    const shouldClose = delta > 160 || velocity > 1.0;
+    const shouldClose = event.pointerType === "mouse"
+      ? event.type === "pointerup" && delta >= demoMouseCloseDistance(overlayRef.current)
+      : delta > 160 || velocity > 1.0;
 
     overlayDragMetaRef.current.pending = false;
     overlayDragMetaRef.current.dragging = false;
@@ -793,9 +615,7 @@ export default function DemoWalletSettingsDropdown({
     releaseOverlayScrollLock();
 
     if (shouldClose) {
-      const height = typeof window !== "undefined" ? window.innerHeight : 9999;
-      setOverlayTranslateY(Math.max(delta, height));
-      window.setTimeout(() => setIsOpen(false), 180);
+      dismissSettings(delta);
       return;
     }
 
@@ -813,28 +633,21 @@ export default function DemoWalletSettingsDropdown({
     };
   };
 
+  const swipeOpacity = Math.max(0, 1 - overlayTranslateY / 420);
+
   return (
-    <div className={visibilityClass} ref={ref}>
+    <div className="relative" ref={ref}>
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
-        ref={buttonRef}
-        className={[
-          inlineButton
-            ? "shrink-0 h-10 px-2.5 flex items-center justify-center gap-2 rounded-md transition-all active:scale-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]"
-            : "shrink-0 h-9 px-2.5 flex items-center justify-center gap-2 rounded-lg border transition-all active:scale-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]",
-          isOpen
-            ? inlineButton
-              ? "text-white"
-              : "border-transparent text-white"
-            : "border-transparent text-white/60 hover:text-white",
-        ].join(" ")}
+        data-demo-navigation="settings"
+        className={`flex h-10 shrink-0 items-center justify-center rounded-md px-2.5 transition-all active:scale-95 ${isOpen ? "text-white" : "text-white/60 hover:text-white"}`}
         aria-label={t("ui_settings_label", "Paramètres")}
         aria-haspopup="menu"
         aria-expanded={isOpen}
       >
         <svg
-          className={inlineButton ? "w-[22px] h-[22px] lg:w-[20px] lg:h-[20px] opacity-70 hover:opacity-90" : "w-6 h-6 lg:w-5 lg:h-5"}
+          className="h-[30px] w-[30px] opacity-70 hover:opacity-90"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -847,9 +660,6 @@ export default function DemoWalletSettingsDropdown({
           />
           <circle cx="12" cy="12" r="3" />
         </svg>
-        <span className="hidden lg:inline text-base font-medium">
-          {t("ui_settings_label", "Paramètres")}
-        </span>
       </button>
 
       {isOpen && (
@@ -858,15 +668,14 @@ export default function DemoWalletSettingsDropdown({
           <button
             type="button"
             aria-label={t("close", "Fermer")}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] md:hidden"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] "
             onClick={() => setIsOpen(false)}
             style={{
-              opacity: Math.max(0, Math.min(1, 1 - overlayTranslateY / 420)),
+              opacity: swipeOpacity,
+              transition: overlayDragging ? "none" : "opacity 180ms ease-out",
             }}
           />
 
-          {(() => {
-            const menu = (
               <div
                 role="menu"
                 ref={(node) => {
@@ -883,49 +692,24 @@ export default function DemoWalletSettingsDropdown({
                   scheduleMobileStickyHoverReset(el);
                 }}
                 style={{
-                  ...(shouldPortalToInlinePanel
-                    ? {}
-                    : isDesktop
-                      ? desktopMenuStyle || undefined
-                      : {
-                          transform: `translateY(${overlayTranslateY}px)`,
-                          transition: overlayDragging ? "none" : "transform 180ms ease-out",
-                        }),
+                  transform: `translateY(${overlayTranslateY}px)`,
+                  opacity: swipeOpacity,
+                  transition: overlayDragging ? "none" : "transform 180ms ease-out, opacity 180ms ease-out",
                 }}
-                className={[
-                  "fixed inset-0 z-50 overflow-y-auto bg-xcannes-surface-demo demo-wallet-tooltip-scope animate-walletSettingsIn flex flex-col",
-                  shouldPortalToInlinePanel ? "md:static md:inset-auto md:z-auto md:h-full" : "",
-                  !shouldPortalToInlinePanel ? "md:rounded-[28px] md:shadow-2xl md:border md:border-white/10 md:max-w-[420px] md:h-auto md:inset-auto" : "",
-                  !shouldPortalToInlinePanel && isDesktop ? "md:overflow-hidden" : "",
-                ].join(" ")}
+                className={`fixed inset-0 z-50 overflow-y-auto bg-[#0b0f10] demo-wallet-tooltip-scope flex flex-col ${styles.settings}`}
                 onPointerMove={handleOverlayPointerMove}
                 onPointerUp={handleOverlayPointerEnd}
                 onPointerCancel={handleOverlayPointerEnd}
               >
-                {!shouldPortalToInlinePanel ? (
-                  <div
-                    className="hidden md:block absolute h-3.5 w-3.5 bg-elevated border border-white/10 rotate-45"
-                    style={
-                      !isDesktop || desktopArrowX == null
-                        ? undefined
-                        : {
-                            left: `${Math.round(desktopArrowX - 7)}px`,
-                            top: desktopPlacement === "bottom" ? "-7px" : undefined,
-                            bottom: desktopPlacement === "top" ? "-7px" : undefined,
-                          }
-                    }
-                    aria-hidden
-                  />
-                ) : null}
-
+                <DemoDismissButton onClick={dismissSettings} />
                 <div
-                  className="shrink-0 md:hidden"
+                  className="shrink-0 "
                   onPointerDown={(event) => {
                     maybeStartOverlayDrag(event, "fixed");
                   }}
                 >
                   <div className="flex justify-center pt-3 pb-1">
-                    <div className="w-16 h-5 flex items-center justify-center" aria-hidden>
+                    <div className="w-16 h-5 flex items-center justify-center touch-none" aria-hidden>
                       <span className="block w-12 h-1.5 rounded-full bg-white/20" />
                     </div>
                   </div>
@@ -939,25 +723,14 @@ export default function DemoWalletSettingsDropdown({
                   </div>
                 </div>
 
-                <div className="hidden md:flex items-center justify-center px-4 py-4 border-b border-white/10">
-                  <div className="text-[18px] font-semibold text-white">
-                    {t("ui_settings_label", "Paramètres")}
-                  </div>
-                </div>
-
                 <div
                   ref={overlayListRef}
-                  className={[
-                    "flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pb-4 md:px-3 md:pb-3",
-                    shouldPortalToInlinePanel
-                      ? ""
-                      : "md:max-h-[min(680px,calc(100vh-140px))] md:overflow-y-auto md:overscroll-contain",
-                  ].join(" ")}
+                  className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 pb-4"
                   onPointerDown={(event) => {
                     maybeStartOverlayDrag(event, "list");
                   }}
                 >
-                  <div className="pt-2 md:pt-2.5">
+                  <div className="pt-2 ">
                     <div className="px-1.5 pb-2 text-[10px] font-semibold tracking-[0.22em] text-white/35">
                       {t("ui_settings_section_accounts", "Comptes")}
                     </div>
@@ -968,11 +741,7 @@ export default function DemoWalletSettingsDropdown({
                         onClick={(e) => {
                           e.preventDefault();
                           setIsOpen(false);
-                          if (isDesktop) {
-                            setShowQrModal(true);
-                          } else {
-                            window.open("/wallet-app/?action=choice", "_blank");
-                          }
+                          setShowDemoAccountModal(true);
                         }}
                         className={settingsRowClassName}
                       >
@@ -992,7 +761,6 @@ export default function DemoWalletSettingsDropdown({
                     </div>
                   </div>
 
-                  {onOpenXrplActivity ? (
                     <div className="mt-4">
                       <div className="px-1.5 pb-2 text-[10px] font-semibold tracking-[0.22em] text-white/35">
                         {t("ui_settings_section_network", "Réseau")}
@@ -1004,7 +772,7 @@ export default function DemoWalletSettingsDropdown({
                           onClick={() => {
                             markReturnToSettings();
                             setIsOpen(false);
-                            onOpenXrplActivity?.();
+                            setShowNetworkActivity(true);
                           }}
                           className={settingsRowClassName}
                         >
@@ -1023,7 +791,6 @@ export default function DemoWalletSettingsDropdown({
                         </button>
                       </div>
                     </div>
-                  ) : null}
 
                   {preferredCurrency && (
                     <div className="mt-4">
@@ -1034,12 +801,8 @@ export default function DemoWalletSettingsDropdown({
                         <div className="rounded-[20px] border border-white/10 bg-white/5 shadow-[inset_0_-34px_34px_-20px_rgba(0,0,0,0.95),inset_0_-18px_70px_-45px_rgba(0,0,0,0.9)] p-2.5 transition-colors duration-150">
                           <DemoPreferredCurrencySelector
                             currentCurrency={preferredCurrency}
-                            topCurrencies={topCurrencies}
-                            allCurrencies={fawazCurrencies}
-                            isLoading={fawazLoading}
                             allowedCurrencyCodes={allowedCurrencyCodes}
                             onSelect={(code) => onPreferredCurrencyChange?.(code)}
-                            onOpen={onLoadFawazCurrencies}
                           />
                         </div>
                       </div>
@@ -1073,59 +836,6 @@ export default function DemoWalletSettingsDropdown({
                         <span className="text-white/20 text-lg">↗</span>
                       </a>
 
-                      {onCopyAddress ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onCopyAddress?.();
-                            setIsOpen(false);
-                          }}
-                          className="wallet-settings-row w-full flex items-center gap-3 px-3 py-0 border-t border-white/10 text-left bg-white/5 shadow-[inset_0_-34px_34px_-20px_rgba(0,0,0,0.95),inset_0_-18px_70px_-45px_rgba(0,0,0,0.9)] hover:bg-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-xcannes-green/20 focus-visible:ring-inset"
-                        >
-                          <span className={`${settingsSupportIconShellClassName} text-white/85`}>
-                            <SettingsCopyIcon />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-[13px] font-medium text-white/85">
-                              {t("ui_copy_xrpl_address_4f63ed10fc", "Copier l'adresse XRPL")}
-                            </div>
-                            <div className="text-[11px] text-white/40 mt-0.5">
-                              {t("ui_copy_address_82d1cf6e94", "Copier l'adresse")}
-                            </div>
-                          </div>
-                          <span className="text-white/20 text-lg">›</span>
-                        </button>
-                      ) : null}
-
-                      {onResetDemo ? (
-                        <button
-                          type="button"
-                          disabled={resetDisabled}
-                          onClick={() => {
-                            if (resetDisabled) return;
-                            onResetDemo?.();
-                            setIsOpen(false);
-                          }}
-                          className={[
-                            "wallet-settings-row w-full flex items-center gap-3 px-3 py-0 border-t border-white/10 text-left bg-white/5 shadow-[inset_0_-34px_34px_-20px_rgba(0,0,0,0.95),inset_0_-18px_70px_-45px_rgba(0,0,0,0.9)] hover:bg-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-xcannes-green/20 focus-visible:ring-inset",
-                            resetDisabled ? "opacity-50 cursor-not-allowed" : "",
-                          ].join(" ")}
-                        >
-                          <span className={`${settingsSupportIconShellClassName} text-white/85`}>
-                            <SettingsResetIcon />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-[13px] font-medium text-white/85">
-                              {t("demo_reset", "Réinitialiser")}
-                            </div>
-                            <div className="text-[11px] text-white/40 mt-0.5">
-                              {t("demo_tt_reset", "Réinitialiser la démo.")}
-                            </div>
-                          </div>
-                          <span className="text-white/20 text-lg">›</span>
-                        </button>
-                      ) : null}
-
                       <button
                         type="button"
                         onClick={() => {
@@ -1154,10 +864,6 @@ export default function DemoWalletSettingsDropdown({
                         onClick={() => {
                           markReturnToSettings();
                           setIsOpen(false);
-                          if (isDesktopPanel) {
-                            onOpenSecurity?.();
-                            return;
-                          }
                           setShowSecurityModal(true);
                         }}
                         className="wallet-settings-row w-full flex items-center gap-3 px-3 py-0 border-t border-white/10 text-left bg-white/5 shadow-[inset_0_-34px_34px_-20px_rgba(0,0,0,0.95),inset_0_-18px_70px_-45px_rgba(0,0,0,0.9)] hover:bg-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-xcannes-green/20 focus-visible:ring-inset"
@@ -1181,10 +887,6 @@ export default function DemoWalletSettingsDropdown({
                         onClick={() => {
                           markReturnToSettings();
                           setIsOpen(false);
-                          if (isDesktopPanel) {
-                            onOpenHelp?.();
-                            return;
-                          }
                           setHelpOpenIndex(0);
                           setShowHelpModal(true);
                         }}
@@ -1209,10 +911,6 @@ export default function DemoWalletSettingsDropdown({
                         onClick={() => {
                           markReturnToSettings();
                           setIsOpen(false);
-                          if (isDesktopPanel) {
-                            onOpenTerms?.();
-                            return;
-                          }
                           setShowTermsModal(true);
                         }}
                         className="wallet-settings-row w-full flex items-center gap-3 px-3 py-0 border-t border-white/10 text-left bg-white/5 shadow-[inset_0_-34px_34px_-20px_rgba(0,0,0,0.95),inset_0_-18px_70px_-45px_rgba(0,0,0,0.9)] hover:bg-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-xcannes-green/20 focus-visible:ring-inset"
@@ -1234,52 +932,33 @@ export default function DemoWalletSettingsDropdown({
                   </div>
                 </div>
 
-                <div className="hidden md:flex pointer-events-none justify-center pt-6 pb-4" aria-hidden>
-                  <span className="block w-[120px] h-[4px] rounded-full bg-white/10" />
-                </div>
               </div>
-            );
-
-            if (shouldPortalToInlinePanel) return createPortal(menu, desktopInlinePanelTarget);
-            return menu;
-          })()}
-
-          <style jsx global>{`
-            @keyframes walletSettingsIn {
-              from {
-                opacity: 0;
-                transform: translateY(4px);
-              }
-              to {
-                opacity: 1;
-                transform: translateY(0);
-              }
-            }
-            .animate-walletSettingsIn {
-              animation: walletSettingsIn 150ms ease-out both;
-            }
-          `}</style>
         </>
       )}
 
-      {/* QR Code modal (desktop) — scanné par wallet-app mobile */}
-      {showQrModal && (
+      {/* Simulated account selection */}
+      {showDemoAccountModal && (
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm"
-          onClick={() => setShowQrModal(false)}
+          onClick={() => setShowDemoAccountModal(false)}
         >
           <div
             className="relative overflow-hidden bg-xcannes-surface-demo border border-white/10 rounded-2xl p-6 shadow-2xl max-w-xs w-full mx-4 text-center"
+            {...dismissAccount.props}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("ui_add_wallet", "Ajouter un compte")}
             onClick={(e) => e.stopPropagation()}
           >
+            {dismissAccount.button}
             <div className="pointer-events-none absolute inset-0" aria-hidden>
               <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.025),transparent_55%)]" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/5 to-black/65" />
             </div>
             <button
               type="button"
-              onClick={() => setShowQrModal(false)}
-              className="absolute top-4 right-4 z-20 p-2 text-white/45 hover:text-white/80 transition-colors"
+              onClick={() => setShowDemoAccountModal(false)}
+              className={`absolute top-4 right-4 z-20 p-2 text-white/45 hover:text-white/80 transition-colors ${styles.touchDismissButton}`}
               aria-label={t("close", "Fermer")}
             >
               <svg
@@ -1295,23 +974,31 @@ export default function DemoWalletSettingsDropdown({
             </button>
             <div className="relative z-10">
               <p className="text-sm text-white/80 font-medium mb-4 px-10 pt-1">
-                {t("ui_scan_qr_to_open_app", "Scannez avec votre mobile pour ouvrir XCANNES App")}
+                {t("demo_add_account_prompt", "Vous pouvez ouvrir le compte secondaire fictif.")}
               </p>
-              <div className="inline-block rounded-xl bg-white p-3">
-                <QRCodeSVG
-                  value={JSON.stringify({ type: "xcannes:navigate", screen: "choice", demo: true })}
-                  size={200}
-                  level="M"
-                  includeMargin={false}
-                />
-              </div>
-              <p className="mt-3 text-[11px] text-white/40">
-                {t("ui_create_or_import_wallet", "Créer ou importer un compte")}
-              </p>
+              <button
+                type="button"
+                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/85 hover:bg-white/10"
+                onClick={() => {
+                  onSelectDemoAccount?.();
+                  setShowDemoAccountModal(false);
+                }}
+              >
+                {t("demo_open_secondary_account", "Ouvrir le compte secondaire")}
+              </button>
             </div>
           </div>
         </div>
       )}
+
+      <SettingsPageModal
+        isOpen={showNetworkActivity}
+        onClose={closeNetworkActivity}
+        ariaLabel={t("ui_xrpl_network_activity_6c7a1d9b5e", "Activité du réseau XRPL")}
+        label={t("ui_xrpl_network_activity_6c7a1d9b5e", "Activité du réseau XRPL")}
+      >
+        <DemoWalletNetworkActivity displayBalance={networkBalance} />
+      </SettingsPageModal>
 
       {/* Fullscreen security modal */}
       <SettingsPageModal
@@ -1319,13 +1006,9 @@ export default function DemoWalletSettingsDropdown({
         onClose={closeSecurityModal}
         ariaLabel={t("ui_security", "Sécurité")}
         label={t("ui_security", "Sécurité")}
-        subtitle={t("demo_security_subtitle", "Sécurité (démo)")}
       >
         <div className="rounded-[14px] border border-white/10 bg-white/5 p-4">
-          <div className="text-[12px] tracking-[0.22em] uppercase text-white/45">
-            {t("demo_security_section", "Mode démo")}
-          </div>
-          <div className="mt-2 text-[13px] leading-relaxed text-white/75">
+          <div className="text-[13px] leading-relaxed text-white/75">
             {t(
               "demo_security_body",
               "Cette démo ne signe aucune transaction. Elle illustre uniquement l’interface et certains parcours.",
@@ -1399,7 +1082,6 @@ export default function DemoWalletSettingsDropdown({
         onClose={closeTermsModal}
         ariaLabel={t("ui_terms_of_use", "Conditions d'utilisations")}
         label={t("ui_terms_of_use", "Conditions d'utilisations")}
-        subtitle={t("demo_terms_subtitle", "Conditions d’utilisation (démo)")}
       >
         <div className="rounded-[14px] border border-white/10 bg-white/5 p-4">
           <div className="text-[12px] tracking-[0.22em] uppercase text-white/45">

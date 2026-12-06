@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "이 통화를 추가합니다.",
   "demo_tt_wallet_address": "XRPL 지갑 주소입니다.",
   "demo_no_lines": "아직 라인이 없습니다.",
-  "demo_notice_desc": "모든 내용은 가상입니다: 실제 거래 없음, XRPL 지갑 연결 없음.",
   "demo_notice_title": "데모 모드",
   "demo_open_statement": "명세서 열기",
   "demo_pay_cta": "결제 (데모)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "가상 통화 라인을 추가/삭제합니다(온체인 아님).",
   "demo_trustlines_title": "통화 라인 (데모)",
   "demo_view_statement": "명세서 보기",
+  "demo_recipient_own_accounts": "내 계정",
+  "demo_recipient_external_accounts": "외부 계정",
   "demo_wallet_label": "지갑",
   "dex_seo_description": "RLUSD를 위한 탈중앙화 거래 플랫폼. XRPL에서 RLUSD/XRP, RLUSD/XRP, XRP/RLUSD 페어로 실시간 거래.",
   "dex_seo_title": "DEX XCANNES - 즉시 암호화폐 거래소",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "최적화된 수수료, 확인 전에 변환을 표시.",
   "home_v2_hero_pillar_3_title": "경제적",
   "home_v2_hero_subtitle": "간편하게 결제, 수령 및 전환 ⮕ 빠르고 안전하며 경제적입니다.",
+  "home_intro_slogan": "당신의 돈. 국경 없이.",
+  "home_hero_title_line_one": "당신의 돈.",
+  "home_hero_title_line_two": "국경 없이.",
+  "home_hero_signup_message": "신분증이나 은행 계좌 없이 몇 초 만에 계정을 만드세요.",
+  "home_hero_pillar_fronts": [
+    {"title": "계좌 하나로 여러 통화를.", "subtitle": "내 돈을 간편하게 관리하세요."},
+    {"title": "내 돈은 내가 관리합니다.", "subtitle": "본인만 거래를 승인할 수 있습니다."},
+    {"title": "수수료는 낮게, 자유는 더 크게.", "subtitle": "전 세계로 돈을 보내세요."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "내 돈을, 내 속도에 맞춰.", "description": "어디서든 몇 초 만에 여러 통화로 송금하고, 받고, 환전하세요.", "benefits": ["계좌 하나로 여러 통화 이용", "몇 초 만에 국제 결제", "즉시 환전", "연중무휴 24시간 이용 가능"], "signature": "내 돈을, 제약 없이."},
+    {"title": "오직 나만 내 돈을 관리합니다.", "description": "스마트폰이 나만의 보안 키입니다. 계좌와 거래를 직접 관리하세요.", "benefits": ["Face ID 또는 Touch ID로 인증", "스마트폰에서 거래 승인", "QR 코드로 안전하게 로그인", "스마트폰, 태블릿, 컴퓨터에서 접속"], "signature": "내 돈. 내 승인."},
+    {"title": "내 돈에는 더 나은 선택이 필요합니다.", "description": "지구 반대편이라도 XCANNES 계정 간 거의 수수료 없이 돈을 보내세요.", "benefits": ["XCANNES 계정 간 최소 비용 결제", "해당 결제에 XCANNES 수수료 없음", "매번 확인하기 전에 수수료 표시", "모든 거래의 투명성"], "signature": "내 돈을 더 멀리."}
+  ],
+  "home_hero_values": [
+    {"title": "금융 접근성", "description": "계정 개설 시 신분증 없이 누구나 이용할 수 있습니다."},
+    {"title": "달러의 안정성", "description": "달러 기반 잔액을 160개 이상의 기준 통화로 확인하세요."},
+    {"title": "금융의 자유", "description": "어디서나 돈을 보내고 받고 관리하세요."},
+    {"title": "내 돈은 내가 관리", "description": "스마트폰이 계정 접속과 거래 승인의 열쇠입니다."},
+    {"title": "여러 기기에서 이용", "description": "스마트폰, 태블릿, 컴퓨터에서 계정을 이용하세요."}
+  ],
+  "home_hero_install": {
+    "title": "스마트폰이 곧 접속 열쇠입니다.",
+    "download": "계정을 만들려면 XCANNES 앱을 다운로드하세요.",
+    "web": "또는 XCANNES 웹 앱을 바로 설치하세요.",
+    "scan": "스마트폰으로 스캔하세요.",
+    "mobileTitle": "스마트폰에서",
+    "mobileBody": "Face ID 또는 Touch ID로 계정을 만들고 로그인하고 거래를 승인하세요.",
+    "desktopTitle": "컴퓨터 또는 태블릿에서",
+    "desktopBody": "돈을 보내고 받고 환전하고 관리하세요. 로그인과 거래 승인은 스마트폰에서 진행하세요.",
+    "smartphoneOnly": "계정은 스마트폰에서만 만들 수 있습니다.",
+    "identityNotice": "파트너를 통한 구매 및 판매에는 본인 확인이 필요합니다."
+  },
   "home_v2_hero_title": "160+개 통화로 된 귀하의 자금.",
   "home_v2_hero_title_emphasis": "변동성으로부터 보호됩니다.",
   "home_v2_infra_badge": "(옵션)",

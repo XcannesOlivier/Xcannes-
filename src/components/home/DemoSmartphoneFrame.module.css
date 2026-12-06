@@ -1,0 +1,187 @@
+.frame {
+  display: contents;
+}
+
+.hardware,
+.screenDetails {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .frame {
+    --rail: 7px;
+    --apron: 30px;
+    --curve: 39px;
+    --frame-width: calc(min(100%, 410px) + 2 * var(--rail));
+    --halo-size: 500px;
+    display: block;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .frame::before {
+    position: absolute;
+    z-index: -2;
+    top: 47%;
+    left: 50%;
+    width: var(--halo-size);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle closest-side,
+      rgb(0 208 132 / 0.09), rgb(0 208 132 / 0.06) 56%,
+      rgb(0 208 132 / 0.028) 78%, transparent);
+    pointer-events: none;
+    content: "";
+  }
+
+  /* The top apron and lower rim use the existing space around the wallet. */
+  .hardware {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * var(--apron));
+    bottom: calc(-1 * var(--rail));
+    left: 50%;
+    /* Match the dashboard's 410px screen, centered in its wider landing slot. */
+    width: var(--frame-width);
+    transform: translateX(-50%);
+    border: 1px solid #303535;
+    border-radius: var(--curve);
+    background:
+      linear-gradient(180deg, rgb(196 207 204 / 0.19), transparent 8%, transparent 68%, rgb(0 0 0 / 0.5)),
+      linear-gradient(103deg, transparent 1%, rgb(145 158 153 / 0.15) 14%, transparent 43%, rgb(0 0 0 / 0.58) 87%),
+      linear-gradient(90deg, #454d4e, #242a2b 12%, #171c1d 72%, #333b3b 99%);
+    box-shadow:
+      inset 0 1px 0 rgb(221 231 228 / 0.19),
+      inset 1px 0 0 rgb(174 189 184 / 0.12),
+      inset -1px 0 0 rgb(0 0 0 / 0.68),
+      inset 0 -1px 0 rgb(0 0 0 / 0.75),
+      0 2px 8px rgb(0 0 0 / 0.64),
+      0 14px 24px -9px rgb(0 0 0 / 0.63),
+      0 33px 62px -22px rgb(0 0 0 / 0.73);
+    pointer-events: none;
+  }
+
+  .hardware::before {
+    position: absolute;
+    inset: calc(var(--rail) - 4px);
+    border: 1px solid #111516;
+    border-radius: calc(var(--curve) - var(--rail) + 3px);
+    background: #0b0f10;
+    box-shadow:
+      0 1px 0 rgb(156 169 165 / 0.11),
+      inset 0 1px 1px rgb(0 0 0 / 0.96),
+      inset 0 0 0 2px #060808;
+    content: "";
+  }
+
+  /* Keep the artwork above the screen where it crosses the apron seam. */
+  .screenDetails {
+    --status-height: 17px;
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: calc(16px - var(--apron));
+    left: 50%;
+    width: calc(var(--frame-width) - 2px);
+    height: var(--status-height);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .statusBar {
+    position: absolute;
+    inset: 0 29px auto;
+    height: var(--status-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: rgb(255 255 255 / 0.89);
+  }
+
+  .time {
+    font: 600 12px/1 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .indicators {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .island {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 94px;
+    height: var(--status-height);
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #030404;
+    box-shadow: inset 0 1px 2px #000, 0 1px 0 rgb(203 224 221 / 0.06);
+  }
+
+  .island::after {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 44% 39%, #24323e, #10161c 35%, #040506 72%);
+    content: "";
+  }
+
+  .actionButton,
+  .volumeButtons,
+  .volumeButtons::after,
+  .powerButton {
+    position: absolute;
+    width: 4px;
+    border-radius: 2px 1px 1px 2px;
+    background: linear-gradient(90deg, #202525, #424b4a 60%, #272d2e);
+    box-shadow: inset 0 1px 0 rgb(207 219 214 / 0.19), 0 1px 2px rgb(0 0 0 / 0.72);
+  }
+
+  .actionButton {
+    top: 12%;
+    left: -4px;
+    height: 21px;
+  }
+
+  .volumeButtons {
+    top: calc(12% + 37px);
+    left: -4px;
+    height: 44px;
+  }
+
+  .volumeButtons::after {
+    top: 54px;
+    left: 0;
+    height: inherit;
+    content: "";
+  }
+
+  .powerButton {
+    top: calc(12% + 58px);
+    right: -4px;
+    height: 58px;
+    border-radius: 1px 2px 2px 1px;
+    background: linear-gradient(90deg, #171b1c, #394140 45%, #202625);
+  }
+
+  /* Replace only the demo screen's outer ring and shadow when framed. */
+  .frame :global(.demo-wallet-demo-scope) > div > :global(.ring-1) {
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    --rail: 8px;
+    --apron: 32px;
+    --curve: 42px;
+    --halo-size: min(560px, calc(50vw - 16px));
+  }
+}

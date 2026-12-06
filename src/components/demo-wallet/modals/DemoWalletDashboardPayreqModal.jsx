@@ -1,408 +1,248 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { useModalTransition } from "@/hooks/useModalTransition";
-import { formatAmountWithSymbol } from "../demoWalletDashboardConfig";
+import DemoAccountPill from "../components/DemoAccountPill";
+import { DemoSwipeFade, useDemoDismissSurface } from "../components/DemoDismissControls";
+import DemoHomeIndicator from "../components/DemoHomeIndicator";
+import DemoTransactionProgress from "./DemoTransactionProgress";
+import { useDemoWalletPortal } from "../components/DemoWalletPortal";
+import { formatAmountWithSymbol, getDisplayCurrencyCode } from "../demoWalletDashboardConfig";
+
+const enabledButtonStyle = {
+  background: "linear-gradient(180deg, #f5a623 0%, #d98c0f 100%)",
+  boxShadow: "0 22px 42px rgba(0,0,0,0.78), 0 10px 22px rgba(0,0,0,0.55), 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -16px 26px rgba(0,0,0,0.55), inset 0 12px 22px rgba(0,0,0,0.18)",
+};
+const disabledButtonStyle = {
+  background: "linear-gradient(180deg, rgba(245,166,35,0.34) 0%, rgba(217,140,15,0.34) 100%)",
+  boxShadow: "0 12px 24px rgba(0,0,0,0.44), 0 5px 12px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -10px 16px rgba(0,0,0,0.24)",
+};
+const summaryRow = "flex items-baseline justify-between gap-4";
+const summaryLabel = "shrink-0 text-[15px] text-white/50";
 
 export default function DemoWalletDashboardPayreqModal({
   open,
   onClose,
-  isPreviewMode = false,
-  noticeVariant = "preview",
-  renderWalletMeta,
+  accountLabel,
+  walletAddress,
   selectedSendToken,
+  unallocatedUsd,
+  sendFxInfo,
   sendPaymentRequest,
   sendDestination,
   sendAmount,
   sendProcessing,
   handleSendSubmit,
-  savedAddresses,
+  savedAddresses = [],
   enableSaveAddress = false,
-  inline = false,
 }) {
+  const renderPortal = useDemoWalletPortal();
   const { t, i18n } = useTranslation("common");
   const locale = i18n?.language || "en";
-
   const [saveNewAddress, setSaveNewAddress] = useState(false);
-  const [showFullAccountNumber, setShowFullAccountNumber] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState("idle"); // idle | processing | success | error
+  const [showFullAddress, setShowFullAddress] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState("idle");
   const [submitError, setSubmitError] = useState("");
+  const [receipt, setReceipt] = useState(null);
+  const panelRef = useRef(null);
+  const scrollRef = useRef(null);
+  const submitRevision = useRef(0);
+  const showSummary = open && submitStatus !== "success";
+  const showProgress = open && (submitStatus === "processing" || submitStatus === "success");
+  const { shouldRender, isClosing } = useModalTransition(showSummary);
+  const dismiss = useDemoDismissSurface(showSummary && !showProgress, onClose, 10001, {
+    ref: panelRef,
+    scrollContainerRef: scrollRef,
+  });
 
-  const normalizedDestination = useMemo(
-    () => String(sendDestination || "").trim(),
-    [sendDestination],
-  );
-  const isSavedDestination = useMemo(() => {
-    return (savedAddresses || []).some(
-      (addr) => addr.address === normalizedDestination,
-    );
-  }, [savedAddresses, normalizedDestination]);
-  const canSaveDestination =
-    enableSaveAddress && normalizedDestination && !isSavedDestination;
-  const normalizedSendAmount = Number(String(sendAmount || "").trim());
-  const canManualSend =
-    Boolean(selectedSendToken) &&
-    Boolean(normalizedDestination) &&
-    Number.isFinite(normalizedSendAmount) &&
-    normalizedSendAmount > 0;
+  const destination = String(sendPaymentRequest?.to || sendDestination || "").trim();
+  const compactAddress = destination.length > 14
+    ? `${destination.slice(0, 6)}...${destination.slice(-4)}`
+    : destination;
+  const savedRecipient = savedAddresses.find(({ address }) => address?.trim() === destination);
+  const beneficiary = String(sendPaymentRequest?.beneficiaryLabel || savedRecipient?.label || "").trim();
+  const memo = String(sendPaymentRequest?.memo || "").trim();
+  const canSaveDestination = Boolean(enableSaveAddress && destination && !savedRecipient && !beneficiary);
+  const currency = getDisplayCurrencyCode(sendPaymentRequest?.displayCurrency || sendPaymentRequest?.targetCurrencyCode || selectedSendToken?.currency);
+  const amount = Number(sendAmount);
+  const requestAmount = Number(sendPaymentRequest?.displayAmount ?? sendPaymentRequest?.amountRlusd ?? amount);
+  const requestAmountLabel = currency && Number.isFinite(requestAmount) && requestAmount > 0
+    ? formatAmountWithSymbol(locale, requestAmount, currency, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : "—";
 
-  const requestCurrencyCode = String(
-    sendPaymentRequest?.displayCurrency ||
-      sendPaymentRequest?.targetCurrencyCode ||
-      selectedSendToken?.currency ||
-      "",
-  )
-    .trim()
-    .toUpperCase();
-  const requestAmountValue =
-    sendPaymentRequest?.displayAmount ??
-    sendPaymentRequest?.amountRlusd ??
-    (Number.isFinite(normalizedSendAmount) && normalizedSendAmount > 0
-      ? normalizedSendAmount
-      : null);
-  const requestAmountLabel =
-    requestAmountValue != null && requestCurrencyCode
-      ? formatAmountWithSymbol(
-          locale,
-          Number(requestAmountValue),
-          requestCurrencyCode,
-          {
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 6,
-          },
-        )
-      : null;
-  const requestBeneficiaryLabel = sendPaymentRequest?.beneficiaryLabel
-    ? String(sendPaymentRequest.beneficiaryLabel)
-    : "";
-  const requestDestination = String(
-    sendPaymentRequest?.to || normalizedDestination || "",
-  ).trim();
-  const requestDestinationLabel =
-    requestDestination.length > 14
-      ? `${requestDestination.slice(0, 6)}...${requestDestination.slice(-4)}`
-      : requestDestination;
-
-  const handleManualSend = async () => {
-    if (submitStatus === "processing") return;
-    setSubmitStatus("processing");
-    setSubmitError("");
-    const result = await handleSendSubmit?.({
-      saveDestination:
-        saveNewAddress && canSaveDestination ? normalizedDestination : "",
-      saveLabel: "",
-      closeOnSuccess: false,
-    });
-    if (result?.ok) {
-      setSaveNewAddress(false);
-      setSubmitStatus("success");
-      window.setTimeout(() => {
-        onClose?.();
-      }, 650);
-      return;
-    }
-    if (result?.error) {
-      setSubmitError(String(result.error));
-    } else {
-      setSubmitError(t("demo_error_generic", "Action impossible (démo)."));
-    }
-    setSubmitStatus("error");
-  };
+  const balance = selectedSendToken?.currency === "RLUSD" ? unallocatedUsd : selectedSendToken?.value;
+  const availableUnits = Math.max(0, Number(balance) || 0);
+  const feeUnits = sendFxInfo?.rlusdPerUnit > 0 ? sendFxInfo.spreadFeeRlusd / sendFxInfo.rlusdPerUnit : 0;
+  const selfSend = Boolean(destination && destination === walletAddress);
+  const insufficient = Boolean(selectedSendToken) && (amount > availableUnits || (feeUnits > 0 && amount + feeUnits > availableUnits + 1e-9));
+  const warning = selfSend
+    ? t("ui_cannot_send_to_self_short", "Comptes expéditeur et destinataire identiques.")
+    : insufficient
+      ? t("ui_insufficient_balance_short", "Solde insuffisant. Disponible : {{amount}} {{currency}}", {
+          amount: availableUnits.toLocaleString(locale, { maximumFractionDigits: 2 }),
+          currency: getDisplayCurrencyCode(selectedSendToken?.currency),
+        })
+      : "";
+  const processing = sendProcessing || submitStatus === "processing";
+  const disabled = processing || submitStatus === "success" || Boolean(warning) ||
+    !selectedSendToken || !destination || !Number.isFinite(amount) || amount <= 0;
 
   useEffect(() => {
     if (!open) {
       setSaveNewAddress(false);
-      setShowFullAccountNumber(false);
+      setShowFullAddress(false);
       setSubmitStatus("idle");
       setSubmitError("");
+      setReceipt(null);
     }
+    return () => {
+      submitRevision.current += 1;
+    };
   }, [open]);
 
   useEffect(() => {
-    if (!canSaveDestination) {
-      setSaveNewAddress(false);
-    }
+    if (!canSaveDestination) setSaveNewAddress(false);
   }, [canSaveDestination]);
 
-  const shouldAnimate = !inline;
-  const { shouldRender, isClosing } = useModalTransition(open, {
-    enabled: shouldAnimate,
-  });
+  async function confirmPayment() {
+    if (disabled) return;
+    const revision = ++submitRevision.current;
+    setSubmitStatus("processing");
+    setSubmitError("");
+    try {
+      const result = await handleSendSubmit?.({
+        saveDestination: saveNewAddress && canSaveDestination ? destination : "",
+        saveLabel: "",
+        closeOnSuccess: false,
+      });
+      if (revision !== submitRevision.current) return;
+      if (result?.ok) {
+        setSaveNewAddress(false);
+        setReceipt({ address: destination, recipientLabel: beneficiary, amount: requestAmount, currency, event: result.event });
+        setSubmitStatus("success");
+      } else {
+        setSubmitError(result?.error || t("demo_error_generic", "Action impossible (démo)."));
+        setSubmitStatus("error");
+      }
+    } catch {
+      if (revision !== submitRevision.current) return;
+      setSubmitError(t("demo_error_generic", "Action impossible (démo)."));
+      setSubmitStatus("error");
+    }
+  }
 
-  if (!shouldRender) return null;
+  if (showProgress) return renderPortal(<DemoTransactionProgress receipt={receipt} onClose={onClose} />);
+  if (!shouldRender || submitStatus === "success") return null;
 
-  const wrapperClass = inline
-    ? "relative w-full h-full flex"
-    : "fixed inset-0 z-[10001] flex items-end justify-center pointer-events-none";
-  const panelClass = [
-    "relative w-full wallet-modal-panel wallet-send-modal wallet-payreq-modal wallet-modal-no-top-highlight-mobile p-4 pt-0 space-y-3 overflow-y-auto flex flex-col min-h-0 overscroll-contain pointer-events-auto pb-[env(safe-area-inset-bottom)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_-26px_46px_rgba(0,0,0,0.55)]",
-    inline
-      ? "h-full max-h-none rounded-xl"
-      : "h-screen rounded-none",
-    noticeVariant === "demo" ? "bg-xcannes-surface-demo" : "bg-elevated",
-    noticeVariant === "demo" ? "demo-wallet-tooltip-scope" : "",
-    inline ? "wallet-inline-zoom-in" : "",
-    !inline
-      ? isClosing
-        ? "wallet-modal-lift-out"
-        : "wallet-modal-lift-in"
-      : "",
-  ].join(" ");
+  const title = t("ui_payreq_summary_title", "Résumé de la demande");
+  const buttonLabel = processing
+    ? t("ui_sending_3b8c1a7d5e", "Envoi en cours…")
+    : t("ui_payreq_verify_validate", "Vérifier et valider");
 
-  const sendButtonDisabled = sendProcessing || !canManualSend;
-  const sendButtonLabel = sendProcessing
-    ? t("ui_sending_3b8c1a7d5e", "Sending...")
-    : t("ui_confirm_payment_button", "Confirmer le paiement");
-
-  const content = (
-    <>
-      {!inline ? (
+  return renderPortal(
+    <DemoSwipeFade dismiss={dismiss} className="z-[10001]">
+      <div aria-hidden="true" className={`absolute inset-0 bg-black/80 ${isClosing ? "wallet-modal-backdrop-out" : "wallet-modal-backdrop-in"}`} />
+      <section
+        {...dismiss.props}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`wallet-modal-panel wallet-send-modal wallet-payreq-modal pointer-events-auto relative flex h-full w-full flex-col bg-[#0b0f10] pt-4 shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${isClosing ? "wallet-modal-lift-out" : "wallet-modal-lift-in"}`}
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_circle_at_100%_50%,rgba(245,166,35,0.07),transparent_60%)]" />
+        {dismiss.button}
+        <div {...dismiss.handleProps} className="relative flex shrink-0 touch-none justify-center pb-[110px]" aria-hidden="true">
+          <span className="block h-1.5 w-12 rounded-full bg-white/20" />
+        </div>
+        <button type="button" onClick={onClose} className="sr-only">{t("close", "Fermer")}</button>
         <div
-          className={`fixed inset-0 z-[10000] bg-black/80 ${
-            isClosing ? "wallet-modal-backdrop-out" : "wallet-modal-backdrop-in"
-          }`}
-          onClick={onClose}
-        />
-      ) : null}
-
-      <div className={wrapperClass}>
-        <div
-          className={panelClass}
-          style={{ WebkitOverflowScrolling: "touch" }}
-          onClick={(e) => {
-            if (!inline) e.stopPropagation();
-          }}
+          ref={scrollRef}
+          {...dismiss.scrollProps}
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8"
         >
-          {!inline ? (
-            <div className="flex justify-center -mt-1 pt-1 pb-2" aria-hidden>
-              <span className="block w-12 h-1.5 rounded-full bg-white/20" />
-            </div>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose?.();
-            }}
-            className="sr-only"
-          >
-            {t("close", "Fermer")}
-          </button>
-
-          <div className={inline ? "flex-1 min-h-0 flex flex-col" : ""}>
+          <div className="flex flex-col gap-3">
             <div className="space-y-6">
-              <div className="text-center space-y-2 pt-1">
-                <h3 className="text-[26px] font-semibold text-white/95 tracking-tight">
-                  {t("ui_payreq_summary_title", "Résumé de la demande")}
-                </h3>
-                <p className="text-[14px] text-white/60 max-w-[34ch] mx-auto leading-relaxed">
-                  {t(
-                    "ui_payreq_summary_subtitle",
-                    "Vérifiez les détails avant de confirmer le paiement.",
-                  )}
+              <div className="space-y-2 pt-1 text-center">
+                <h3 className="text-[30px] font-light tracking-tight text-white">{title}</h3>
+                <p className="mx-auto max-w-[34ch] text-[19px] font-light leading-tight text-white/50">
+                  {t("ui_payreq_summary_subtitle", "Vérifiez les détails avant de confirmer le paiement.")}
                 </p>
-
-                {noticeVariant === "demo" ? (
-                  <span className="mt-2 inline-flex items-center text-white/80 text-sm font-semibold px-2 py-1 leading-none">
-                    {t("demo_notice_title", "Mode démo")}
-                  </span>
-                ) : null}
-
-                <div className="mt-[40px] flex justify-center">
-                  {renderWalletMeta?.({
-                    variant: "pill-column",
-                    className: "flex justify-center",
-                    prefix: t("moonpay_from_account", "Compte source"),
-                    pillClassName:
-                      "bg-elevated shadow-[0_4px_12px_rgba(0,0,0,0.4),0_0_8px_rgba(255,255,255,0.12)]",
-                  })}
+                <div className="flex justify-center">
+                  <DemoAccountPill accountLabel={accountLabel} accent="amber" raised />
                 </div>
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[15px] text-white/50">
-                    {t("ui_payreq_requested_by_label", "Demandé par")}
-                  </span>
-                  <span className="text-[22px] font-semibold text-white truncate text-right">
-                    {requestBeneficiaryLabel ||
-                      t("ui_wallet_unknown", "Unknown wallet")}
+                <div className={summaryRow}>
+                  <span className={summaryLabel}>{t("ui_payreq_requested_by_label", "Demandé par")}</span>
+                  <span className="truncate text-right text-[22px] font-light text-white">
+                    {beneficiary || t("ui_wallet_unknown", "Wallet inconnu")}
                   </span>
                 </div>
-
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[15px] text-white/50">
-                    {t("ui_address", "Adresse")}
-                  </span>
+                <div className={summaryRow}>
+                  <span className={summaryLabel}>{t("ui_address", "Adresse")}</span>
                   <button
                     type="button"
-                    onClick={() => setShowFullAccountNumber((prev) => !prev)}
-                    className="font-mono text-[15px] text-white/70 text-right underline decoration-white/25 underline-offset-2 hover:decoration-white/60 transition-colors truncate max-w-[60%]"
-                    title={t(
-                      "ui_toggle_full_account_number",
-                      "Afficher/masquer l'adresse complète",
-                    )}
+                    aria-expanded={showFullAddress}
+                    onClick={() => setShowFullAddress((current) => !current)}
+                    className={`max-w-[60%] text-right font-mono text-[15px] text-white/70 underline decoration-white/25 underline-offset-2 transition-colors hover:decoration-white/60 ${showFullAddress ? "break-all" : "truncate"}`}
+                    title={t("ui_toggle_full_account_number", "Afficher/masquer l’adresse complète")}
                   >
-                    {showFullAccountNumber
-                      ? requestDestination
-                      : requestDestinationLabel || requestDestination || "—"}
+                    {showFullAddress ? destination : compactAddress || "—"}
                   </button>
                 </div>
-
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[15px] text-white/50">
-                    {t("ui_currency_label", "Devise")}
-                  </span>
-                  <span className="text-[17px] text-white/90">
-                    {requestCurrencyCode || "—"}
-                  </span>
+                <div className={summaryRow}>
+                  <span className={summaryLabel}>{t("ui_currency_label", "Devise")}</span>
+                  <span className="text-[17px] text-white/90">{currency || "—"}</span>
                 </div>
-
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[20px] text-white/90">
-                    {t("ui_total_to_send_label", "Total à envoyer")}
-                  </span>
-                  <span className="text-3xl font-semibold text-white">
-                    {requestAmountLabel || "—"}
-                  </span>
+                {memo && (
+                  <div className={summaryRow}>
+                    <span className={summaryLabel}>{t("ui_memo_label", "Motif")}</span>
+                    <span className="max-w-[60%] break-words text-right text-[15px] text-white/80">{memo}</span>
+                  </div>
+                )}
+                <div className={summaryRow}>
+                  <span className="text-[20px] text-white">{t("ui_total_to_send_label", "Total à envoyer")}</span>
+                  <span className="text-right text-3xl font-light text-white">{requestAmountLabel}</span>
                 </div>
               </div>
 
-              {canSaveDestination ? (
-                <div className="rounded-lg bg-gradient-to-b from-white/[0.08] to-white/[0.03] px-3 py-2 space-y-2 ring-1 ring-white/10 ring-inset shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_-18px_28px_rgba(0,0,0,0.55)]">
+              {canSaveDestination && (
+                <div className="rounded-lg bg-gradient-to-b from-white/[0.08] to-white/[0.03] px-3 py-2 ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_-18px_28px_rgba(0,0,0,0.55)]">
                   <label className="flex items-center gap-2 text-xs text-white/60">
-                    <input
-                      type="checkbox"
-                      checked={saveNewAddress}
-                      onChange={(e) => setSaveNewAddress(e.target.checked)}
-                      className="accent-xcannes-green"
-                    />
-                    {t("ui_save_this_address_7ef65aa11c", "Save this address?")}
+                    <input type="checkbox" checked={saveNewAddress} onChange={(event) => setSaveNewAddress(event.target.checked)} className="accent-xcannes-green" />
+                    {t("ui_save_this_address_7ef65aa11c", "Enregistrer cette adresse ?")}
                   </label>
                 </div>
-              ) : null}
+              )}
+            </div>
 
-              <div className="pt-6 pb-[env(safe-area-inset-bottom)]">
-                {submitStatus === "error" && submitError ? (
-                  <div className="mb-3 rounded-[16px] ring-1 ring-orange-400/30 ring-inset bg-orange-400/10 px-4 py-3 text-xs text-orange-200/90">
-                    <div className="font-semibold">
-                      {t("ui_send_failed", "Paiement impossible")}
-                    </div>
-                    <div className="mt-1 text-orange-200/80">{submitError}</div>
-                  </div>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleManualSend();
-                  }}
-                  disabled={
-                    sendButtonDisabled ||
-                    submitStatus === "processing" ||
-                    submitStatus === "success"
-                  }
-                  className={[
-                    "w-full h-14 rounded-[20px] text-lg font-semibold transition-all duration-200 tracking-[-0.01em]",
-                    sendButtonDisabled
-                      ? sendProcessing
-                        ? "opacity-45 cursor-not-allowed"
-                        : "bg-xcannes-green/[0.07] text-xcannes-green/60 cursor-not-allowed ring-[0.5px] ring-xcannes-green/40 ring-inset"
-                      : "text-white hover:scale-[1.01] active:scale-[0.98]",
-                  ].join(" ")}
-                  style={
-                    sendButtonDisabled
-                      ? sendProcessing
-                        ? {
-                            background:
-                              "linear-gradient(180deg, rgba(34,154,86,0.65) 0%, rgba(14,103,58,0.65) 100%)",
-                            color: "rgba(255,255,255,0.4)",
-                          }
-                        : undefined
-                      : {
-                          background:
-                            "linear-gradient(180deg, rgba(34,154,86,1) 0%, rgba(14,103,58,1) 100%)",
-                          boxShadow:
-                            "0 14px 28px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -12px 20px rgba(0,0,0,0.28)",
-                        }
-                  }
-                >
-                  {submitStatus === "success" ? (
-                    <span className="inline-flex items-center justify-center gap-2 text-white/90">
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 ring-inset">
-                        <svg
-                          className="w-3.5 h-3.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          strokeWidth={2}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M5 13l4 4L19 7"
-                          />
-                        </svg>
-                      </span>
-                      {t("ui_done", "Terminé")}
-                    </span>
-                  ) : sendButtonDisabled && !sendProcessing ? (
-                    <span className="inline-flex items-center gap-1.5 text-white/20">
-                      <span className="text-xs">
-                        {t(
-                          "ui_send_fill_cta",
-                          "Choisissez la devise et le montant",
-                        )}
-                      </span>
-                      <span className="inline-flex items-end gap-[3px] mb-[-1px]">
-                        <span
-                          className="payreq-modal-dot"
-                          style={{ animationDelay: "0s" }}
-                        >
-                          ·
-                        </span>
-                        <span
-                          className="payreq-modal-dot"
-                          style={{ animationDelay: "0.6s" }}
-                        >
-                          ·
-                        </span>
-                        <span
-                          className="payreq-modal-dot"
-                          style={{ animationDelay: "1.2s" }}
-                        >
-                          ·
-                        </span>
-                      </span>
-                    </span>
-                  ) : (
-                    sendButtonLabel
-                  )}
-                </button>
-                <style>{`
-                  @keyframes payreqModalDotBlink {
-                    0%, 70%, 100% { opacity: 0.1; }
-                    35% { opacity: 0.9; }
-                  }
-                  .payreq-modal-dot {
-                    font-size: 20px;
-                    line-height: 1;
-                    animation: payreqModalDotBlink 2.4s ease-in-out infinite;
-                    color: inherit;
-                  }
-                `}</style>
-              </div>
+            <div className="space-y-2 pt-8 pb-3">
+              {submitError && <p role="alert" className="rounded-[16px] bg-orange-400/10 px-4 py-3 text-xs text-orange-200/90 ring-1 ring-inset ring-orange-400/30">{submitError}</p>}
+              <button
+                type="button"
+                onClick={confirmPayment}
+                disabled={disabled}
+                className={`flex min-h-[52px] w-full items-center justify-center rounded-[14px] font-light tracking-[-0.01em] text-white transition-all duration-200 ${disabled ? "cursor-not-allowed ring-[0.5px] ring-inset ring-[#f5a623]/30" : "hover:scale-[1.01] active:scale-[0.98]"}`}
+                style={{ ...(disabled ? disabledButtonStyle : enabledButtonStyle), color: processing ? "rgba(255,255,255,0.4)" : undefined }}
+              >
+                {warning && !processing ? (
+                  <span className="inline-flex items-start gap-1.5 px-3 text-[15px] leading-snug text-white/90">
+                    <svg viewBox="0 0 24 24" className="mt-0.5 size-4 shrink-0" fill="none" aria-hidden="true">
+                      <path d="M12 3.5 21.5 20h-19L12 3.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                      <path d="M12 10v4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      <circle cx="12" cy="17.25" r="0.9" fill="currentColor" />
+                    </svg>
+                    {warning}
+                  </span>
+                ) : <span className="text-[22px]">{buttonLabel}</span>}
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </>
+        <DemoHomeIndicator />
+      </section>
+    </DemoSwipeFade>,
   );
-
-  if (inline) return content;
-  if (typeof document === "undefined") return null;
-  return createPortal(content, document.body);
 }

@@ -1,0 +1,283 @@
+.dialog,
+.scrim {
+  --explanation-motion: 240ms;
+}
+
+.dialog {
+  --explanation-accent: #00d084;
+  --explanation-inset: clamp(8px, 3vw, 28px);
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--explanation-inset);
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10070;
+  background: rgb(0 0 0 / 0.70);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  animation: backdrop-in var(--explanation-motion) ease both;
+}
+
+/* Gecko can paint the dimmer without sampling the page beneath a top-layer dialog. */
+@supports (-moz-appearance: none) {
+  :global(body):has(> .scrim) :global(.home-content-wrapper),
+  :global(body):has(> .scrim) :global(.page-fixed-layer) > header {
+    filter: blur(4px);
+  }
+
+  .scrim { backdrop-filter: none; }
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  inline-size: min(100%, 640px);
+  max-block-size: calc(100dvh - var(--explanation-inset) * 2);
+  border: 1px solid rgb(255 255 255 / 0.10);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 0% 0%, rgb(0 84 61 / 0.26), transparent 65%), #0b1513;
+  box-shadow: 0 24px 72px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  animation: panel-in var(--explanation-motion) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.header,
+.body,
+.footer {
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: clamp(14px, 3dvh, 26px) 10px;
+}
+
+.header h2 {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 650;
+  line-height: 1.16;
+}
+
+.close {
+  display: grid;
+  flex: 0 0 36px;
+  block-size: 36px;
+  place-items: center;
+  border-radius: 50%;
+  color: #aebcb8;
+  transition: color 180ms ease;
+}
+
+.close:hover { color: white; }
+
+.body {
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  padding-block-end: 12px;
+  color: #cdd7d4;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.intro { margin-block-end: 16px; }
+
+.tabs,
+.subtabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.035);
+}
+
+.subtabs {
+  margin-block-start: 6px;
+  background: transparent;
+}
+
+.subtabs[aria-hidden="true"] { visibility: hidden; }
+
+.tab {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: #cdd7d4;
+  font-weight: 550;
+  line-height: 1.3;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.tab[aria-pressed="true"] {
+  color: var(--explanation-accent);
+  background: rgb(0 208 132 / 0.10);
+}
+
+.paths {
+  display: grid;
+  margin-block-start: 16px;
+}
+
+.paths > section { grid-area: 1 / 1; }
+
+.paths > section[data-current="false"] { visibility: hidden; }
+
+.body h3 {
+  color: #f9fbfa;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.pathIntro { margin-block-start: 4px; }
+
+.timeline {
+  margin-block-start: 16px;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.step:not(:last-child) { padding-block-end: 16px; }
+
+.step:not(:last-child)::after {
+  position: absolute;
+  inset-block: 28px 0;
+  inset-inline-start: 13px;
+  inline-size: 1px;
+  background: rgb(0 208 132 / 0.20);
+  content: "";
+}
+
+.number {
+  display: grid;
+  inline-size: 28px;
+  block-size: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--explanation-accent);
+  background: rgb(0 208 132 / 0.10);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepCopy h4 {
+  margin-block-start: 2px;
+  color: #f9fbfa;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.stepCopy h4 + p { margin-block-start: 2px; }
+
+.bullets {
+  padding-inline-start: 1.1em;
+  margin-block-start: 5px;
+  list-style: disc;
+}
+
+.bullets li::marker { color: var(--explanation-accent); }
+
+.note {
+  margin-block-start: 7px;
+  color: #b4c1bd;
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: 12px clamp(14px, 3dvh, 24px);
+  border-block-start: 1px solid rgb(255 255 255 / 0.07);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--explanation-accent);
+  color: #071510;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.cta span { flex: none; }
+.dialog[dir="rtl"] .cta span { transform: scaleX(-1); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover { color: var(--explanation-accent); }
+
+  .cta:hover {
+    background: #1bdb96;
+    transform: translateY(-1px);
+  }
+}
+
+.dialog button:focus-visible {
+  outline: 2px solid var(--explanation-accent);
+  outline-offset: 2px;
+}
+
+.dialog[data-closing] { pointer-events: none; }
+.scrim[data-closing] { animation-name: backdrop-out; }
+.dialog[data-closing] .panel { animation-name: panel-out; }
+
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes panel-in { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
+@keyframes panel-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.975); } }
+
+@media (max-width: 480px) {
+  .cta { inline-size: 100%; }
+}
+
+@media (max-height: 340px) {
+  .header { padding-block-start: 8px; }
+  .footer { padding-block: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .panel { animation: none; }
+  .dialog button { transition: none; }
+  .cta:hover { transform: none; }
+}

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useDemoDismissSurface } from "./DemoDismissControls";
+import { useDemoWalletPortal } from "./DemoWalletPortal";
+import styles from "../DemoWalletFrame.module.css";
 import { useTranslation } from "next-i18next";
 import Image from "next/image";
 import { useModalTransition } from "@/hooks/useModalTransition";
@@ -32,6 +34,7 @@ export default function DemoQRScanner({
   hideWhenUnavailable = false,
   onCameraUnavailableChange = null,
 }) {
+  const renderPortal = useDemoWalletPortal();
   const { t } = useTranslation("common");
   const html5QrCodeRef = useRef(null);
   const readerIdRef = useRef(
@@ -45,6 +48,8 @@ export default function DemoQRScanner({
   const [isScanning, setIsScanning] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
   const [qrBoxSize, setQrBoxSize] = useState(0);
+
+  const dismissScanner = useDemoDismissSurface(isOpen && !embedded, () => onClose?.(), 10100);
 
   const stopScanner = async () => {
     const instance = html5QrCodeRef.current;
@@ -370,6 +375,7 @@ export default function DemoQRScanner({
 
   const scannerCard = (
     <div
+      {...(!embedded ? dismissScanner.props : {})}
       className={[
         embedded
           ? edgeToEdge
@@ -388,6 +394,7 @@ export default function DemoQRScanner({
         .filter(Boolean)
         .join(" ")}
     >
+      {!embedded && dismissScanner.button}
       {showEmbeddedFauxQr ? (
         <div
           aria-hidden="true"
@@ -407,7 +414,7 @@ export default function DemoQRScanner({
             className={
               embedded
                 ? "absolute top-3 right-3 text-white/60 hover:text-white transition-colors"
-                : "absolute top-4 right-4 text-white/60 hover:text-white transition-colors z-10"
+                : `absolute top-4 right-4 text-white/60 hover:text-white transition-colors z-10 ${styles.touchDismissButton}`
             }
           >
             <svg
@@ -594,6 +601,6 @@ export default function DemoQRScanner({
 
   if (hideScannerCard) return null;
   if (inline) return content;
-  // Utiliser createPortal pour rendre dans document.body
-  return typeof document !== "undefined" ? createPortal(content, document.body) : null;
+  // Render inside the mounted demo frame.
+  return typeof document !== "undefined" ? renderPortal(content) : null;
 }

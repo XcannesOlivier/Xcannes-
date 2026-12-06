@@ -6,14 +6,12 @@ export function useDemoConvertForm({
   defaultBaseCurrency = "",
   defaultQuoteCurrency = "",
   defaultAmount = "",
-  defaultPreview = "",
 } = {}) {
   const [convertBaseCurrency, setConvertBaseCurrency] =
     useState(defaultBaseCurrency);
   const [convertQuoteCurrency, setConvertQuoteCurrency] =
     useState(defaultQuoteCurrency);
   const [convertAmount, setConvertAmount] = useState(defaultAmount);
-  const [convertPreview, setConvertPreview] = useState(defaultPreview);
   const [convertProcessing, setConvertProcessing] = useState(false);
 
   return {
@@ -23,8 +21,6 @@ export function useDemoConvertForm({
     setConvertQuoteCurrency,
     convertAmount,
     setConvertAmount,
-    convertPreview,
-    setConvertPreview,
     convertProcessing,
     setConvertProcessing,
   };

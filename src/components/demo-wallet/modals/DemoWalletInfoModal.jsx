@@ -1,13 +1,13 @@
 "use client";
 
-import { createPortal } from "react-dom";
+import { useDemoDismissSurface } from "../components/DemoDismissControls";
+import { useDemoWalletPortal } from "../components/DemoWalletPortal";
 import { useTranslation } from "next-i18next";
 import { useModalTransition } from "@/hooks/useModalTransition";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
 
 export function WalletInfoContent({
   isPreviewMode = false,
-  noticeVariant = "preview",
   onBack,
 }) {
   const { t } = useTranslation("common");
@@ -177,34 +177,31 @@ export default function DemoWalletInfoModal({
   isOpen,
   onClose,
   isPreviewMode = false,
-  noticeVariant = "preview",
-  inline = false,
 }) {
+  const renderPortal = useDemoWalletPortal();
   const { t } = useTranslation("common");
-  const shouldAnimate = !inline;
-  const { shouldRender, isClosing } = useModalTransition(isOpen, {
-    enabled: shouldAnimate,
-  });
+  const { shouldRender, isClosing } = useModalTransition(isOpen);
+
+  const dismissSurface = useDemoDismissSurface(isOpen, onClose, 11001);
 
   if (!shouldRender) return null;
 
   const content = (
     <div
-      className={`fixed inset-0 z-[11001] bg-[#0b0f10] ${
+      {...dismissSurface.props}
+      className={`fixed inset-0 z-[11001] flex flex-col bg-[#0b0f10] ${
         isClosing ? "wallet-modal-lift-out" : "wallet-modal-lift-in"
       }`}
     >
-      <div className="h-full">
+      {dismissSurface.button}
+      <div className="min-h-0 flex-1">
         <WalletInfoContent
           isPreviewMode={isPreviewMode}
-          noticeVariant={noticeVariant}
           onBack={() => onClose && onClose()}
         />
       </div>
     </div>
   );
 
-  if (inline) return content;
-  if (typeof document === "undefined") return null;
-  return createPortal(content, document.body);
+  return renderPortal(content);
 }

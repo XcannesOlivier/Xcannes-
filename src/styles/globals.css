@@ -45,6 +45,7 @@
 
   /* Accents (global) */
   --accent-primary: #16a34a; /* proche xcannes-green, légèrement adouci */
+  --xcannes-emerald: #00d084;
   --accent-secondary: #38bdf8;
 
   /* Accent spécifique RLUSD */
@@ -866,17 +867,15 @@ body {
 /* ====== HOME PAGE CONTENT WRAPPER (ajustement pour animation header) ====== */
 
 .home-content-wrapper {
+  --home-header-height: 4rem;
   transition: padding-top 500ms ease-in-out;
-}
-
-body.header-hero-mode .home-content-wrapper {
-  padding-top: 384px !important; /* h-96 = 24rem = 384px */
 }
 
 /* Ajustement du padding pour le header desktop agrandi (h-20 au lieu de h-16) */
 @media (min-width: 768px) {
   .home-content-wrapper {
-    padding-top: 80px; /* h-20 = 5rem = 80px sur desktop */
+    --home-header-height: 5rem;
+    padding-top: var(--home-header-height);
   }
 }
 
@@ -888,6 +887,9 @@ body.header-hero-mode .home-content-wrapper {
 
 /* Le hero occupe la pleine hauteur du viewport */
 .sticky-layer--hero {
+  /* Pin beneath the header, or reveal the bottom of tall content before pinning. */
+  top: min(var(--home-header-height), calc(100vh - var(--home-hero-content-height, 0px)));
+  top: min(var(--home-header-height), calc(100svh - var(--home-hero-content-height, 0px)));
   min-height: 100vh;
   min-height: 100svh; /* safe viewport height pour iOS */
 }
@@ -895,6 +897,30 @@ body.header-hero-mode .home-content-wrapper {
 /* Ombre portée sur le bord supérieur des couches qui recouvrent */
 .sticky-layer--cover {
   box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.home-pillars-surface + .sticky-layer--cover {
+  /* Give the pillars a viewport-relative scroll interval before the cover meets their pinned bottom. */
+  margin-block-start: 8vh;
+  margin-block-start: 8dvh;
+}
+
+.home-pillars-surface {
+  /* Tall content can scroll through the viewport before this layer pins. */
+  top: min(var(--home-header-height), calc(100vh - var(--home-pillars-height, 0px)));
+  top: min(var(--home-header-height), calc(100svh - var(--home-pillars-height, 0px)));
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.20);
+}
+
+.home-pillars-surface,
+.home-pillars-surface + .sticky-layer--cover {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 15, 16, 0.30) 0px,
+    rgba(11, 15, 16, 0.60) 10px,
+    rgba(11, 15, 16, 0.85) 20px,
+    #0b0f10 30px
+  );
 }
 
 /* Animation slide-in depuis la droite pour les cartes mobile */
@@ -916,6 +942,149 @@ body.header-hero-mode .home-content-wrapper {
 /* ====== 3D FLIP CARD ====== */
 .flip-card {
   perspective: 1200px;
+}
+
+[data-home-pillar-card="0"] {
+  --pillar-back-effect: radial-gradient(ellipse at 0% 0%, rgb(0 84 61 / 0.26), transparent 65%);
+}
+
+[data-home-pillar-card="1"] {
+  --pillar-back-effect: radial-gradient(ellipse at center, rgb(0 84 61 / 0.18), transparent 70%);
+}
+
+[data-home-pillar-card="2"] {
+  --pillar-back-effect: linear-gradient(135deg, rgb(16 44 36 / 0.42), transparent 74%);
+}
+
+[data-home-pillar-card] .home-pillar-back {
+  background: var(--pillar-back-effect), #0B1513;
+}
+
+.home-pillar-copy {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: auto;
+}
+
+.home-pillar-copy-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  gap: clamp(8px, 3cqh, 16px);
+  padding: clamp(10px, 4cqh, 24px) clamp(10px, 6cqw, 26px);
+  overflow-wrap: anywhere;
+}
+
+.home-pillar-copy-body {
+  display: grid;
+  gap: clamp(6px, 2.5cqh, 14px);
+  margin-block: auto;
+}
+
+.home-pillar-copy h3 {
+  font-size: clamp(16px, 7.5cqw, 28px);
+  line-height: 1.1;
+}
+
+.home-pillar-copy-description,
+.home-pillar-copy-benefits,
+.home-pillar-copy-signature {
+  font-size: clamp(11px, 4cqw, 15px);
+  line-height: 1.35;
+}
+
+.home-pillar-copy-benefits {
+  display: grid;
+  gap: clamp(4px, 1.65cqh, 9px);
+}
+
+.home-pillar-copy-signature {
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  padding-top: clamp(5px, 2cqh, 12px);
+}
+
+.home-pillar-front {
+  position: relative;
+  aspect-ratio: 1025 / 1535;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #080f12;
+  container-type: inline-size;
+}
+
+.flip-card-front .home-pillar-front {
+  border-radius: inherit;
+}
+
+[data-home-pillar-card="2"] .home-pillar-front {
+  aspect-ratio: 1024 / 1535;
+}
+
+.home-pillar-front-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-pillar-front-copy {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  padding: 32px 24px clamp(20px, 8cqw, 25px);
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.24) 40%, rgb(0 0 0 / 0.78));
+  pointer-events: none;
+}
+
+.home-pillar-front-copy h3 {
+  font-size: clamp(17px, 6.4cqw, 22px);
+  font-weight: 600;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.home-pillar-front-copy p {
+  color: #d1d5db;
+  font-size: clamp(12px, 4.6cqw, 14px);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .home-pillar-front-copy h3 {
+    font-size: 24px;
+  }
+}
+
+.home-pillar-flip-indicator {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+  color: #fff;
+  opacity: 0.5;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+[data-home-pillar-card]:is(:hover, :focus-visible) .home-pillar-flip-indicator,
+[role="button"]:focus-visible .home-pillar-flip-indicator {
+  opacity: 1;
+}
+
+.flip-card[data-keyboard-flipped="true"] .flip-card-inner {
+  transform: rotateY(180deg);
+  transition-delay: 0s;
 }
 
 .flip-card-inner {

@@ -1,0 +1,153 @@
+.panel {
+  background-color: #0b0f10;
+}
+
+.choiceBackground {
+  mask-image: linear-gradient(to bottom, transparent 20px, black 180px);
+}
+
+.choiceBackground::after {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -26px 46px rgb(0 0 0 / 0.55);
+  content: "";
+}
+
+.text45 {
+  color: rgb(255 255 255 / 0.45) !important;
+}
+
+.text55 {
+  color: rgb(255 255 255 / 0.55) !important;
+}
+
+.dot {
+  animation: blink 2.4s ease-in-out infinite;
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}
+
+.choiceSafeArea {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bankBuy {
+  --cash-primary: 34 154 86;
+  --cash-secondary: 14 103 58;
+  --cash-accent: #16a34a;
+  --cash-flow: 22 163 74;
+}
+
+.bankSell {
+  --cash-primary: 124 58 237;
+  --cash-secondary: 91 33 182;
+  --cash-accent: #7c3aed;
+  --cash-flow: 124 58 237;
+}
+
+.stableBuy {
+  --cash-primary: 240 185 11;
+  --cash-secondary: 217 168 10;
+  --cash-accent: #f0b90b;
+}
+
+.stableSell {
+  --cash-primary: 8 112 248;
+  --cash-secondary: 7 101 223;
+  --cash-accent: #0870f8;
+}
+
+.glow {
+  background: radial-gradient(700px circle at 100% 50%, rgb(var(--cash-primary) / 0.07), transparent 60%);
+}
+
+.cta {
+  background: linear-gradient(180deg, rgb(var(--cash-primary)), rgb(var(--cash-secondary)));
+  box-shadow:
+    0 14px 28px rgb(0 0 0 / 0.52),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -12px 20px rgb(0 0 0 / 0.28);
+}
+
+.cta[data-stable] {
+  box-shadow:
+    0 20px 40px rgb(0 0 0 / 0.72),
+    0 10px 22px rgb(0 0 0 / 0.5),
+    0 4px 10px rgb(0 0 0 / 0.32),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -14px 24px rgb(0 0 0 / 0.42);
+}
+
+.cta:disabled {
+  background: linear-gradient(180deg, rgb(var(--cash-primary) / 0.34), rgb(var(--cash-secondary) / 0.34));
+  box-shadow:
+    0 0 0 0.5px rgb(var(--cash-primary) / 0.3),
+    0 12px 24px rgb(0 0 0 / 0.44),
+    0 5px 12px rgb(0 0 0 / 0.24),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -10px 16px rgb(0 0 0 / 0.24);
+}
+
+.accent {
+  color: var(--cash-accent);
+}
+
+.accentDot {
+  background: var(--cash-accent);
+  --tw-ring-color: rgb(var(--cash-flow, var(--cash-primary)) / 0.25);
+}
+
+.amount::-webkit-inner-spin-button,
+.amount::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.amount {
+  appearance: textfield;
+}
+
+.controlCard {
+  color: rgb(255 255 255 / 0.85);
+  background: rgb(var(--cash-flow, var(--cash-primary)) / 0.1);
+  box-shadow:
+    0 0 0 1px rgb(var(--cash-flow, var(--cash-primary)) / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.flowAccent {
+  color: var(--cash-accent);
+}
+
+.flowLine {
+  background: rgb(var(--cash-flow, var(--cash-primary)) / 0.3);
+}
+
+.flowDot {
+  background: rgb(var(--cash-flow, var(--cash-primary)) / 0.4);
+}
+
+.selectedRow {
+  background: rgb(var(--cash-primary) / 0.1);
+}
+
+.popularActive {
+  background: rgb(var(--cash-primary) / 0.1);
+  --tw-ring-color: rgb(var(--cash-primary) / 0.35);
+}

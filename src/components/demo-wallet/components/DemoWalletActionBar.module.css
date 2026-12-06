@@ -1,0 +1,153 @@
+.card {
+  position: relative;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.38));
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+[data-demo-actions-scrolled="true"] .card::before {
+  opacity: 1;
+}
+
+/* The demo frame uses the compact mobile layout at every viewport width. */
+.button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0.45rem 0.5rem;
+  overflow: visible;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.02);
+  transition: all 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.icon {
+  position: relative;
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: #16a34a;
+  transition: all 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.button[data-demo-action="send"] .icon {
+  color: #fff;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.01em;
+  transition: color 120ms;
+  pointer-events: none;
+}
+
+.button[data-demo-action="send"] .label {
+  font-size: 16px;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: rgb(255 255 255 / 0.05);
+    transform: translateY(-1px);
+  }
+
+  .button:hover .label {
+    color: rgb(255 255 255 / 0.95);
+  }
+}
+
+.button[data-touched="true"] {
+  background: rgb(255 255 255 / 0.05);
+  transform: translateY(-1px);
+}
+
+.button[data-touched="true"] .label {
+  color: rgb(255 255 255 / 0.95);
+}
+
+.button:active {
+  background: rgb(255 255 255 / 0.03);
+  transform: translateY(0) scale(0.97);
+  transition-duration: 60ms;
+}
+
+.button:focus-visible {
+  z-index: 10;
+  outline: 2px solid rgb(0 255 163 / 0.6);
+  outline-offset: 3px;
+}
+
+.button[data-demo-action="send"]:focus-visible {
+  outline-color: rgb(95 201 248 / 0.7);
+}
+
+@media (prefers-contrast: high) {
+  .button,
+  .icon {
+    border-width: 2px;
+    border-color: rgb(255 255 255 / 0.55);
+  }
+
+  .button[data-demo-action="send"] {
+    border-width: 3px;
+  }
+
+  .button[data-demo-action="send"] .icon {
+    border-color: transparent;
+  }
+
+  .label {
+    color: rgb(255 255 255 / 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon,
+  .label {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+
+  .button:active {
+    opacity: 0.8;
+  }
+}

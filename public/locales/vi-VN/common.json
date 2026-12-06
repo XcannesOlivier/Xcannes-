@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Chưa có dòng nào.",
-  "demo_notice_desc": "Mọi thứ đều là giả lập: không có giao dịch thật, không kết nối wallet XRPL.",
   "demo_notice_title": "Chế độ demo",
   "demo_open_statement": "Mở báo cáo",
   "demo_pay_cta": "Thanh toán (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Thêm / xóa các dòng tiền tệ giả lập (không on-chain).",
   "demo_trustlines_title": "Dòng tiền tệ (demo)",
   "demo_view_statement": "Xem sao kê",
+  "demo_recipient_own_accounts": "Tài khoản của tôi",
+  "demo_recipient_external_accounts": "Tài khoản bên ngoài",
   "demo_wallet_label": "Wallet A",
   "dex_seo_description": "Nền tảng giao dịch phi tập trung cho RLUSD. Giao dịch thời gian thực trên XRPL với các cặp RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Giao dịch crypto tức thì",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Phí tối ưu, chuyển đổi hiển thị trước khi xác nhận.",
   "home_v2_hero_pillar_3_title": "Tiết kiệm",
   "home_v2_hero_subtitle": "Thanh toán, nhận và chuyển đổi dễ dàng ⮕ nhanh chóng, an toàn, tiết kiệm.",
+  "home_intro_slogan": "Tiền của bạn. Không biên giới.",
+  "home_hero_title_line_one": "Tiền của bạn.",
+  "home_hero_title_line_two": "Không biên giới.",
+  "home_hero_signup_message": "Tạo tài khoản chỉ trong chốc lát, không cần giấy tờ tùy thân hay tài khoản ngân hàng.",
+  "home_hero_pillar_fronts": [
+    {"title": "Một tài khoản. Nhiều loại tiền tệ.", "subtitle": "Quản lý tiền của bạn thật dễ dàng."},
+    {"title": "Tiền của bạn, do bạn kiểm soát.", "subtitle": "Chỉ bạn mới có thể phê duyệt giao dịch của mình."},
+    {"title": "Ít phí hơn. Nhiều tự do hơn.", "subtitle": "Gửi tiền đi khắp thế giới."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Tiền của bạn, theo nhịp của bạn.", "description": "Gửi, nhận và chuyển đổi tiền tệ trong vài giây, dù bạn ở đâu.", "benefits": ["Nhiều loại tiền tệ trong một tài khoản", "Thanh toán quốc tế trong vài giây", "Chuyển đổi tiền tệ tức thì", "Có thể sử dụng 24/7"], "signature": "Tiền của bạn, không ràng buộc."},
+    {"title": "Chỉ bạn nắm quyền kiểm soát.", "description": "Điện thoại thông minh là khóa bảo mật cá nhân của bạn. Luôn chủ động kiểm soát tài khoản và các giao dịch của bạn.", "benefits": ["Xác thực bằng Face ID hoặc Touch ID", "Xác nhận giao dịch trên điện thoại thông minh", "Đăng nhập an toàn bằng mã QR", "Truy cập trên điện thoại, máy tính bảng và máy tính"], "signature": "Tiền của bạn. Quyền phê duyệt của bạn."},
+    {"title": "Tiền của bạn xứng đáng được nhiều hơn.", "description": "Gửi tiền giữa các tài khoản XCANNES với phí gần như bằng không, dù ở bên kia thế giới.", "benefits": ["Thanh toán chi phí thấp giữa các tài khoản XCANNES", "XCANNES không thu hoa hồng cho các khoản thanh toán này", "Phí được hiển thị trước mỗi lần xác nhận", "Minh bạch trong mọi giao dịch"], "signature": "Tiền của bạn đi xa hơn."}
+  ],
+  "home_hero_values": [
+    {"title": "Tài chính dễ tiếp cận", "description": "Tài khoản dành cho mọi người, không cần giấy tờ tùy thân khi mở."},
+    {"title": "Sự ổn định của đồng đô la", "description": "Số dư dựa trên đồng đô la, có thể xem theo hơn 160 đồng tiền tham chiếu."},
+    {"title": "Tự do tài chính", "description": "Gửi, nhận và quản lý tiền của bạn ở bất cứ đâu."},
+    {"title": "Kiểm soát tiền của bạn", "description": "Điện thoại thông minh là chìa khóa truy cập và xác nhận giao dịch của bạn."},
+    {"title": "Sử dụng trên nhiều thiết bị", "description": "Truy cập tài khoản trên điện thoại thông minh, máy tính bảng và máy tính."}
+  ],
+  "home_hero_install": {
+    "title": "Điện thoại của bạn. Chìa khóa truy cập.",
+    "download": "Tải ứng dụng XCANNES để tạo tài khoản.",
+    "web": "Hoặc cài đặt trực tiếp ứng dụng web XCANNES.",
+    "scan": "Quét bằng điện thoại thông minh của bạn.",
+    "mobileTitle": "Trên điện thoại thông minh",
+    "mobileBody": "Tạo tài khoản, đăng nhập và xác nhận giao dịch bằng Face ID hoặc Touch ID.",
+    "desktopTitle": "Trên máy tính hoặc máy tính bảng",
+    "desktopBody": "Gửi, nhận, quy đổi và quản lý tiền của bạn. Đăng nhập và xác nhận giao dịch từ điện thoại thông minh.",
+    "smartphoneOnly": "Bạn chỉ có thể tạo tài khoản trên điện thoại thông minh.",
+    "identityNotice": "Dịch vụ mua và bán qua các đối tác của chúng tôi yêu cầu xác minh danh tính."
+  },
   "home_v2_hero_title": "Tiền của bạn trong 160+ loại tiền tệ.",
   "home_v2_hero_title_emphasis": "Được bảo vệ khỏi biến động.",
   "home_v2_infra_badge": "Hạ tầng (tùy chọn)",

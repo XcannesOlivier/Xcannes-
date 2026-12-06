@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Nog geen lijnen.",
-  "demo_notice_desc": "Alles is fictief: geen echte transacties, geen XRPL-walletverbinding.",
   "demo_notice_title": "Demomodus",
   "demo_open_statement": "Overzicht openen",
   "demo_pay_cta": "Betalen (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Fictieve valutalijnen toevoegen/verwijderen (off-chain).",
   "demo_trustlines_title": "Valutalijnen (demo)",
   "demo_view_statement": "Overzicht bekijken",
+  "demo_recipient_own_accounts": "Mijn rekeningen",
+  "demo_recipient_external_accounts": "Externe rekeningen",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Gedecentraliseerd handelsplatform voor RLUSD. Realtime trading op XRPL met paren RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Directe crypto-uitwisseling",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Geoptimaliseerde kosten, conversie zichtbaar vóór bevestiging.",
   "home_v2_hero_pillar_3_title": "Voordelig",
   "home_v2_hero_subtitle": "Betaal, ontvang en converteer met gemak ⮕ snel, veilig, voordelig.",
+  "home_intro_slogan": "Je geld. Zonder grenzen.",
+  "home_hero_title_line_one": "Je geld.",
+  "home_hero_title_line_two": "Zonder grenzen.",
+  "home_hero_signup_message": "Open in enkele ogenblikken je account, zonder identiteitsbewijs of bankrekening.",
+  "home_hero_pillar_fronts": [
+    {"title": "Eén rekening. Meerdere valuta’s.", "subtitle": "Beheer je geld met gemak."},
+    {"title": "Jouw geld. Jij houdt de controle.", "subtitle": "Alleen jij kunt je transacties goedkeuren."},
+    {"title": "Lagere kosten. Meer vrijheid.", "subtitle": "Verstuur geld over de hele wereld."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Je geld, in jouw tempo.", "description": "Verstuur, ontvang en wissel valuta in enkele seconden, waar je ook bent.", "benefits": ["Meerdere valuta in één rekening", "Internationale betalingen in enkele seconden", "Direct valuta wisselen", "Dag en nacht beschikbaar, elke dag"], "signature": "Je geld, zonder beperkingen."},
+    {"title": "Alleen jij houdt de controle.", "description": "Je smartphone is je persoonlijke beveiligingssleutel. Houd de controle over je rekening en transacties.", "benefits": ["Verificatie met Face ID of Touch ID", "Transacties goedkeuren op je smartphone", "Veilig inloggen met een QR-code", "Toegang op smartphone, tablet en computer"], "signature": "Jouw geld. Jouw goedkeuring."},
+    {"title": "Je geld verdient beter.", "description": "Verstuur geld tussen XCANNES-accounts met vrijwel geen kosten, zelfs naar de andere kant van de wereld.", "benefits": ["Betalen tussen XCANNES-accounts tegen minimale kosten", "Geen XCANNES-commissie op deze betalingen", "Kosten zichtbaar vóór elke bevestiging", "Transparantie bij elke transactie"], "signature": "Met je geld kom je verder."}
+  ],
+  "home_hero_values": [
+    {"title": "Financiële toegankelijkheid", "description": "Een account voor iedereen, zonder identiteitsbewijs bij het openen."},
+    {"title": "De stabiliteit van de dollar", "description": "Een saldo op basis van de dollar, te bekijken in meer dan 160 referentievaluta’s."},
+    {"title": "Financiële vrijheid", "description": "Verstuur, ontvang en beheer je geld, waar je ook bent."},
+    {"title": "Controle over je geld", "description": "Je smartphone blijft je sleutel tot toegang en goedkeuring van transacties."},
+    {"title": "Op meerdere apparaten te gebruiken", "description": "Open je account op smartphone, tablet en computer."}
+  ],
+  "home_hero_install": {
+    "title": "Je smartphone. Je toegangssleutel.",
+    "download": "Download de XCANNES-app om je account aan te maken.",
+    "web": "Of installeer de XCANNES-webapp rechtstreeks.",
+    "scan": "Scan met je smartphone.",
+    "mobileTitle": "Op je smartphone",
+    "mobileBody": "Maak je account aan, log in en bevestig je transacties met Face ID of Touch ID.",
+    "desktopTitle": "Op je computer of tablet",
+    "desktopBody": "Verstuur, ontvang, wissel en beheer je geld. Log in en bevestig je transacties vanaf je smartphone.",
+    "smartphoneOnly": "Je kunt alleen op een smartphone een account aanmaken.",
+    "identityNotice": "Kopen en verkopen via onze partners vereist identiteitsverificatie."
+  },
   "home_v2_hero_title": "Jouw geld in 160+ valuta.",
   "home_v2_hero_title_emphasis": "Beschermd tegen volatiliteit.",
   "home_v2_infra_badge": "Infrastructuur (optioneel)",

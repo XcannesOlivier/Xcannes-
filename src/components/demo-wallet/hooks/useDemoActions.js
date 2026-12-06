@@ -6,10 +6,8 @@
  * - handleSendSubmit (full UI-level send flow with address save)
  * - submitConvert / handleDemoConvert
  * - handleDemoBuy / handleDemoSell
- * - convert preview useEffect
  */
 
-import { useEffect } from "react";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import {
@@ -17,6 +15,7 @@ import {
   applyDemoConvert,
   applyDemoSend,
   ensureAllocation,
+  getWalletAddress,
 } from "../DemoWalletModel";
 import { computeSpreadQuote } from "../utils/demoWalletSpread";
 import {
@@ -32,7 +31,6 @@ export function useDemoActions({
   activeWalletId,
   walletAddress,
   effectiveUsdPerUnitRates,
-  rlusdPerUnitRates,
   recordStatementHighlight,
   // send
   selectedSendToken,
@@ -49,59 +47,11 @@ export function useDemoActions({
   convertBaseCurrency,
   convertQuoteCurrency,
   convertAmount,
-  setConvertPreview,
   setConvertProcessing,
 }) {
   const { t } = useTranslation("common");
   const router = useRouter();
   const locale = router?.locale || "en";
-
-  // ── Convert preview ──────────────────────────────────────────
-  useEffect(() => {
-    const amt = Number.parseFloat(convertAmount || "0");
-    if (!Number.isFinite(amt) || amt <= 0) {
-      setConvertPreview("");
-      return;
-    }
-    const base = String(convertBaseCurrency || "").toUpperCase();
-    const quote = String(convertQuoteCurrency || "").toUpperCase();
-    if (!base || !quote || base === quote) {
-      setConvertPreview("");
-      return;
-    }
-    const baseUsd = Number(rlusdPerUnitRates?.[base] || 0);
-    const quoteUsd = Number(rlusdPerUnitRates?.[quote] || 0);
-    if (!baseUsd || !quoteUsd) {
-      setConvertPreview("");
-      return;
-    }
-    const usdGross = amt * baseUsd;
-    const feeUsd = (usdGross * 100) / 10_000;
-    const usdNet = Math.max(0, usdGross - feeUsd);
-    const toAmount = usdNet / quoteUsd;
-    const amountLabel = toAmount.toLocaleString(locale, {
-      maximumFractionDigits: 2,
-    });
-    const usdLabel = usdNet.toLocaleString(locale, {
-      maximumFractionDigits: 2,
-    });
-    const feeLabel = feeUsd.toLocaleString(locale, {
-      maximumFractionDigits: 2,
-    });
-    const baseLabel = t("demo_quote_backed", "USD base");
-    const feeLabelText = t("demo_quote_fee", "fee");
-    setConvertPreview(
-      `≈ ${amountLabel} ${quote} · ${baseLabel} ${usdLabel} · ${feeLabelText} ${feeLabel}`,
-    );
-  }, [
-    convertAmount,
-    convertBaseCurrency,
-    convertQuoteCurrency,
-    locale,
-    rlusdPerUnitRates,
-    setConvertPreview,
-    t,
-  ]);
 
   // ── Submit send (core logic) ─────────────────────────────────
   const submitSend = ({
@@ -192,12 +142,13 @@ export function useDemoActions({
       }
     }
 
-    const toWalletId =
-      toAddress &&
-      walletAddress &&
-      String(toAddress).trim() === String(walletAddress).trim()
-        ? activeWalletId
-        : null;
+    const destination = String(toAddress || "").trim();
+    const toWalletId = destination
+      ? Object.keys(nextState.wallets || {}).find((id) =>
+          destination === getWalletAddress(nextState, id) ||
+          (id === activeWalletId && destination === String(walletAddress || "").trim()),
+        ) ?? null
+      : null;
 
     const result = applyDemoSend({
       state: nextState,
@@ -224,6 +175,10 @@ export function useDemoActions({
     }
 
     if (isFxSend && spreadFeeRlusd > 0) {
+      if (sendEvent) {
+        sendEvent.feeUsd = spreadFeeRlusd;
+        sendEvent.feeAmount = spreadFeeRlusd / Number(effectiveUsdPerUnitRates[currency]);
+      }
       const fromWallet = nextState.wallets?.[activeWalletId];
       if (fromWallet) {
         ensureAllocation(fromWallet, currency);
@@ -243,7 +198,7 @@ export function useDemoActions({
     }
 
     setState(nextState);
-    return { ok: true };
+    return { ok: true, event: sendEvent };
   };
 
   // ── Submit convert (core logic) ──────────────────────────────
@@ -407,84 +362,52 @@ export function useDemoActions({
   };
 
   // ── Convert handler ──────────────────────────────────────────
-  const handleDemoConvert = () => {
-    void (async () => {
-      const amt = Number.parseFloat(convertAmount || "0");
-      if (!Number.isFinite(amt) || amt <= 0) return;
-      const from = String(convertBaseCurrency || "").toUpperCase();
-      const to = String(convertQuoteCurrency || "").toUpperCase();
-      if (!from || !to || from === to) return;
-      setConvertProcessing(true);
-      try {
-        await sleep(getDemoLatencyMs());
-        const res = submitConvert({ amount: amt, from, to });
-        if (res?.error) alert(res.error);
-        if (res?.ok) {
-          const event = res.event || {};
-          if (event?.id) {
-            const fromCode = event.fromCurrency || from;
-            const toCode = event.toCurrency || to;
-            if (fromCode)
-              recordStatementHighlight(activeWalletId, fromCode, event.id);
-            if (toCode)
-              recordStatementHighlight(activeWalletId, toCode, event.id);
-          }
-        }
-        setActiveAction(null);
-      } finally {
-        setConvertProcessing(false);
+  const handleDemoConvert = async () => {
+    const amount = Number(convertAmount || 0);
+    const from = convertBaseCurrency === "USD" ? "RLUSD" : convertBaseCurrency;
+    const to = convertQuoteCurrency === "USD" ? "RLUSD" : convertQuoteCurrency;
+    setConvertProcessing(true);
+    try {
+      await sleep(getDemoLatencyMs());
+      const result = submitConvert({ amount, from, to });
+      if (result.error) return result;
+      if (result.event?.id) {
+        recordStatementHighlight(activeWalletId, from, result.event.id);
+        recordStatementHighlight(activeWalletId, to, result.event.id);
       }
-    })();
+      return result;
+    } finally {
+      setConvertProcessing(false);
+    }
   };
 
   // ── Cash (buy / sell) ────────────────────────────────────────
-  const handleDemoBuy = async ({ amount }) => {
-    await sleep(getDemoLatencyMs());
+  const submitCashOperation = async ({ side, amount, currency, stablecoin }) => {
     const nextState = clone(state);
-    const res = applyDemoBuySell({
+    const result = applyDemoBuySell({
       state: nextState,
       walletId: activeWalletId,
-      side: "buy",
-      amountUsd: Number(amount),
-      memo: "MoonPay (demo)",
+      side,
+      amountUnits: amount,
+      currency,
+      ratesUsdPerUnit: effectiveUsdPerUnitRates,
+      memo: stablecoin ? "SimpleSwap" : "MoonPay (demo)",
     });
-    if (!res.ok)
+    if (!result.ok) {
       return {
-        error: t("demo_error_generic", "Action impossible (démo)."),
+        error: result.error === "insufficient_funds"
+          ? t("demo_error_insufficient", "Solde insuffisant (démo).")
+          : t("demo_error_generic", "Action impossible (démo)."),
       };
-    const event = res?.event || null;
-    if (event?.id) {
-      recordStatementHighlight(activeWalletId, "RLUSD", event.id);
     }
+    recordStatementHighlight(activeWalletId, currency, result.event.id);
     setState(nextState);
+    await sleep(getDemoLatencyMs());
     return { ok: true };
   };
 
-  const handleDemoSell = async ({ amount }) => {
-    await sleep(getDemoLatencyMs());
-    const nextState = clone(state);
-    const res = applyDemoBuySell({
-      state: nextState,
-      walletId: activeWalletId,
-      side: "sell",
-      amountUsd: Number(amount),
-      memo: "MoonPay (demo)",
-    });
-    if (!res.ok) {
-      return {
-        error:
-          res.error === "insufficient_funds"
-            ? t("demo_error_insufficient", "Solde insuffisant (démo).")
-            : t("demo_error_generic", "Action impossible (démo)."),
-      };
-    }
-    const event = res?.event || null;
-    if (event?.id) {
-      recordStatementHighlight(activeWalletId, "RLUSD", event.id);
-    }
-    setState(nextState);
-    return { ok: true };
-  };
+  const handleDemoBuy = (details) => submitCashOperation({ ...details, side: "buy" });
+  const handleDemoSell = (details) => submitCashOperation({ ...details, side: "sell" });
 
   return {
     handleSendSubmit,

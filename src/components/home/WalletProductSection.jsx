@@ -1,12 +1,83 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
+import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
 import WalletEssentialsCards from "@/components/home/WalletEssentialsCards";
+import immersiveStyles from "./HomeImmersive.module.css";
+import useWalletProductLayout from "./useWalletProductLayout";
+import { getWalletProductCopy } from "./walletProductCopy";
 
-export default function WalletProductSection() {
-  const { t } = useTranslation("common");
+// Keep room for one whole currency row on very short viewports.
+const demoFrameHeight =
+  "h-[clamp(500px,calc(100svh_-_var(--home-header-height,64px)),800px)]";
+
+function flowTop(section) {
+  const container = section.parentElement;
+  let top = window.scrollY + container.getBoundingClientRect().top
+    + parseFloat(getComputedStyle(container).paddingTop);
+  for (const layer of container.children) {
+    const style = getComputedStyle(layer);
+    top += parseFloat(style.marginTop);
+    if (layer === section) return top;
+    top += layer.offsetHeight + parseFloat(style.marginBottom);
+  }
+  return top;
+}
+
+export default function WalletProductSection({ sectionRef }) {
+  const { t, i18n } = useTranslation("common");
+  const title = t("home_v2_demo_title", "Une interface de compte multi-devises.");
+  const subtitle = t("home_v2_demo_subtitle", "Les essentiels, au quotidien.");
+  const { emphasis } = getWalletProductCopy(i18n.language);
+  const headingRef = useRef(null);
+  const gridRef = useRef(null);
+  const featuresRef = useRef(null);
+  const phoneRef = useRef(null);
+  const mobilePhoneRef = useRef(null);
+  const desktopNavigation = useRef(null);
+  const mobileNavigation = useRef(null);
+  const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
+
+  function renderTitle(text, offset = 0) {
+    const start = title.indexOf(emphasis);
+    if (start < 0) return text;
+    const from = Math.max(0, start - offset);
+    const to = Math.min(text.length, start + emphasis.length - offset);
+    if (from >= to) return text;
+    return <>{text.slice(0, from)}<span className="text-[color:var(--xcannes-emerald)]">{text.slice(from, to)}</span>{text.slice(to)}</>;
+  }
+
+  function openDemoPath(destination) {
+    const section = sectionRef.current;
+    const desktop = phoneRef.current?.getClientRects().length > 0;
+    const frame = desktop ? phoneRef.current : mobilePhoneRef.current;
+    const navigation = desktop ? desktopNavigation.current : mobileNavigation.current;
+    if (!section || !frame || !navigation || section.hasAttribute("data-wallet-covered")) return;
+
+    const box = frame.getBoundingClientRect();
+    const firstVisibleY = Math.max(8, box.top + 8);
+    const lastVisibleY = Math.min(window.innerHeight - 8, box.bottom - 8);
+    const centerX = box.left + box.width / 2;
+    const visible = box.top >= -8 && lastVisibleY > firstVisibleY &&
+      frame.contains(document.elementFromPoint(centerX, firstVisibleY)) &&
+      frame.contains(document.elementFromPoint(centerX, lastVisibleY));
+    if (!navigation.open(destination)) return;
+    if (visible) return;
+
+    let top = flowTop(section);
+    if (!desktop) {
+      const header = section.parentElement.previousElementSibling?.querySelector("header");
+      const inset = window.matchMedia("(min-width: 768px)").matches ? 0 : (header?.offsetHeight || 0);
+      const framePadding = parseFloat(getComputedStyle(frame.parentElement.parentElement).paddingTop);
+      top += headingRef.current.parentElement.offsetHeight + framePadding - inset;
+    }
+    window.scrollTo({
+      top,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -26,22 +97,27 @@ export default function WalletProductSection() {
   }, []);
 
   return (
-    <section id="demo" className="relative">
+    <section
+      id="demo"
+      ref={sectionRef}
+      data-product-layout={layout ? "" : undefined}
+      className={`sticky-layer sticky-layer--cover z-[3] ${immersiveStyles.walletLayer} ${immersiveStyles.product}`}
+    >
 
       {/* ===== Titre (commun mobile + desktop) ===== */}
-      <div className="pt-16 md:pt-24 px-4 sm:px-6">
-        <div className="relative max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-montserrat font-semibold mb-3 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-            {t(
-              "home_v2_demo_title",
-              "Une interface de compte, en multi‑devises."
-            )}
+      <div className={`${immersiveStyles.heading} px-4 sm:px-6`}>
+        <div ref={headingRef} className="relative max-w-7xl mx-auto text-center">
+          <h2 className="relative text-3xl sm:text-4xl font-montserrat font-semibold mb-3 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+            <span className={immersiveStyles.sourceText}>{renderTitle(title)}</span>
+            {layout?.title.map(({ text, start, style }, index) => (
+              <span key={index} aria-hidden="true" className={immersiveStyles.movingText} style={style}>{renderTitle(text, start)}</span>
+            ))}
           </h2>
-          <p className="text-lg sm:text-lg text-white/80 font-[400] max-w-3xl mx-auto italic">
-            {t(
-              "home_v2_demo_subtitle",
-              "Les essentiels, au quotidien."
-            )}
+          <p className="relative text-lg sm:text-lg text-white/80 font-[400] max-w-3xl mx-auto">
+            <span className={immersiveStyles.sourceText}>{subtitle}</span>
+            {layout?.subtitle.map(({ text, style, direct }, index) => (
+              <span key={index} aria-hidden="true" data-direct-motion={direct ? "" : undefined} className={immersiveStyles.movingText} style={style}>{text}</span>
+            ))}
           </p>
         </div>
       </div>
@@ -49,16 +125,20 @@ export default function WalletProductSection() {
       {/* ===== MOBILE : stacked sticky layout ===== */}
       <div className="lg:hidden">
         {/* Wallet demo – sticky, reste derrière */}
-        <div className="sticky top-0 z-[1] bg-xcannes-surface-demo">
+        <div className="sticky top-[min(0px,calc(100svh_-_548px))] z-[1] bg-xcannes-surface-demo">
           <div className="px-4 sm:px-6 pt-8 pb-4">
             <div className="relative max-w-7xl mx-auto flex justify-center">
-              <div className="w-full max-w-[440px]">
-                <div className="h-[680px] md:h-[720px]">
-                  <DemoWalletDashboard
-                    defaultWalletId="A"
-                    allowBackgroundScrollOnMobile
-                  />
-                </div>
+              <div ref={mobilePhoneRef} className="w-full max-w-[440px]">
+                <DemoSmartphoneFrame>
+                  <div className={demoFrameHeight}>
+                    <DemoWalletDashboard
+                      navigationRef={mobileNavigation}
+                      defaultWalletId="A"
+                      allowBackgroundScrollOnMobile
+                      mobilePresentation
+                    />
+                  </div>
+                </DemoSmartphoneFrame>
               </div>
             </div>
           </div>
@@ -71,28 +151,38 @@ export default function WalletProductSection() {
             className={`px-4 sm:px-6 pt-6 pb-16 mobile-cards-slide-in${mobileCardsVisible ? ' is-visible' : ''}`}
           >
             <div className="relative max-w-7xl mx-auto">
-              <WalletEssentialsCards variant="home" />
+              <WalletEssentialsCards variant="home" onOpenDemo={openDemoPath} />
             </div>
           </div>
         </div>
       </div>
 
-      {/* ===== DESKTOP : layout grid côte à côte (inchangé) ===== */}
-      <div className="hidden lg:block px-4 sm:px-6 pb-24">
+      {/* ===== DESKTOP : layout grid côte à côte ===== */}
+      <div className={`hidden lg:block px-4 sm:px-6 pb-24 ${immersiveStyles.desktop}`}>
         <div className="relative max-w-7xl mx-auto">
-          <div className="mt-12 grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-0 items-start">
-            <div className="flex flex-col gap-8 lg:pr-10 lg:border-r lg:border-white/10">
-              <WalletEssentialsCards variant="home" />
+          <div ref={gridRef} className={`${immersiveStyles.columns} grid lg:grid-cols-[1.05fr_0.95fr] lg:gap-0 items-start`}>
+            <div className={`relative flex flex-col gap-8 lg:pr-10 lg:border-r lg:border-white/10 ${immersiveStyles.featureColumn}`}>
+              <div ref={featuresRef} className={immersiveStyles.features}>
+                <WalletEssentialsCards
+                  variant="home"
+                  onOpenDemo={openDemoPath}
+                  onDiscover={() => phoneRef.current?.focus({ preventScroll: true })}
+                />
+              </div>
             </div>
 
             <div className="flex justify-center">
-              <div className="w-full max-w-[440px]">
-                <div className="h-[720px]">
-                  <DemoWalletDashboard
-                    defaultWalletId="A"
-                    allowBackgroundScrollOnMobile
-                  />
-                </div>
+              <div ref={phoneRef} tabIndex={-1} className={`w-full max-w-[440px] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 ${immersiveStyles.phone}`}>
+                <DemoSmartphoneFrame>
+                  <div className={demoFrameHeight}>
+                    <DemoWalletDashboard
+                      navigationRef={desktopNavigation}
+                      defaultWalletId="A"
+                      allowBackgroundScrollOnMobile
+                      mobilePresentation
+                    />
+                  </div>
+                </DemoSmartphoneFrame>
               </div>
             </div>
           </div>

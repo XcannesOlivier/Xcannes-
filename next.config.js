@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const { i18n } = require("./next-i18next.config");
+const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
 
 // CSP gérée dynamiquement par src/middleware.js (nonce par requête).
 // Seuls les headers non-CSP restent ici (statiques).
@@ -118,4 +119,7 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+module.exports = (phase) => ({
+  ...nextConfig,
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+});

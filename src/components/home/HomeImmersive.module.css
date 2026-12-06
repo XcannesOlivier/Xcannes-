@@ -1,0 +1,204 @@
+.headerShell {
+  display: contents;
+}
+
+.content > :global(.home-pillars-surface) {
+  background-color: rgb(11 15 16 / var(--home-pillars-backdrop-opacity, 0));
+}
+
+.content > :global(.home-pillars-surface)[data-pillars-fade-settled] {
+  background-image: none;
+}
+
+.walletLayer.walletLayer {
+  --wallet-stop: var(--home-header-height, 64px);
+  --wallet-viewport: calc(100svh - var(--wallet-viewport-inset, 0px));
+  min-height: calc(var(--wallet-viewport) - var(--wallet-stop));
+  top: min(var(--wallet-stop), calc(var(--wallet-viewport) - var(--wallet-layer-height, var(--wallet-viewport))));
+}
+
+.walletLayer[data-wallet-covered] {
+  visibility: hidden;
+}
+
+/* A fully covered wallet must not be counted as visible by the assistant. */
+.walletLayer[data-wallet-covered] :global(.demo-wallet-demo-scope) {
+  display: none;
+}
+
+.coverLayer {
+  --home-cover-fade: 30px;
+  --conclusion-title-gap: 24px;
+  --conclusion-stop: calc(var(--home-header-height, 64px) - var(--home-cover-fade));
+  position: sticky;
+  top: var(--conclusion-stop);
+  display: flex;
+  flex-direction: column;
+  min-height: var(--conclusion-min-height, 0px);
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 15, 16, 0.30) 0px,
+    rgba(11, 15, 16, 0.60) 10px,
+    rgba(11, 15, 16, 0.85) 20px,
+    #0b0f10 var(--home-cover-fade)
+  );
+}
+
+.coverLayer > section {
+  flex: 1;
+}
+
+.footerLayer {
+  box-shadow: 0 -16px 48px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coverLayer {
+    position: relative;
+    top: auto;
+  }
+
+  .footerLayer {
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .coverLayer {
+    --conclusion-title-gap: 32px;
+  }
+
+  .walletLayer.walletLayer {
+    --wallet-stop: 0px;
+  }
+
+  .headerShell {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .headerShell > header {
+    position: relative;
+    pointer-events: auto;
+  }
+
+  .headerShell[data-immersive-active] {
+    opacity: calc(1 - var(--home-immersive-progress));
+  }
+
+  /* The pinned layers can leave the wrapper exposed as the header lifts. */
+  .headerShell[data-immersive-active] + .content {
+    @apply bg-xcannes-surface-demo;
+  }
+
+  .headerShell[data-immersive-active] + .content > :global(.home-pillars-surface) {
+    box-shadow: none;
+  }
+
+  .headerShell[data-immersive-hidden] > header {
+    pointer-events: none;
+  }
+
+  .heading {
+    padding-top: clamp(16px, 2.35svh, 24px);
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .headerShell[data-immersive-active] {
+    transform: translateY(calc(-100% * var(--home-immersive-progress)));
+  }
+
+  /* Only used when releasing a focused control without scrolling. */
+  .headerShell[data-immersive-resuming] {
+    transition: transform 180ms ease-out, opacity 180ms ease-out;
+  }
+}
+
+@media (min-width: 1024px) {
+  .coverLayer {
+    --conclusion-title-gap: 40px;
+  }
+
+  .columns {
+    margin-top: clamp(36px, 4.8svh, 48px);
+  }
+}
+
+.movingText {
+  display: none;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .walletLayer[data-product-layout] {
+    height: var(--product-visible-height);
+  }
+
+  .product[data-product-layout] {
+    --product-progress: var(--home-product-progress, 0);
+    --title-travel-progress: min(1, var(--product-progress) / var(--title-fold-end));
+    --title-fold: clamp(0, (var(--product-progress) - var(--title-fold-start)) / (var(--title-fold-end) - var(--title-fold-start)), 1);
+    --title-align: clamp(0, (var(--product-progress) - var(--title-fold-end)) / (1 - var(--title-fold-end)), 1);
+    --title-align-remaining: calc(1 - var(--title-align));
+    --title-align-travel: calc(1 - var(--title-align-remaining) * var(--title-align-remaining) * var(--title-align-remaining));
+    --subtitle-remaining: calc(1 - var(--product-progress));
+    --subtitle-travel: calc(1 - var(--subtitle-remaining) * var(--subtitle-remaining) * var(--subtitle-remaining) * var(--subtitle-remaining) * var(--subtitle-remaining));
+    --heading-arc: calc(4 * var(--product-progress) * (1 - var(--product-progress)));
+  }
+
+  .product[data-product-layout] .sourceText {
+    opacity: 0;
+  }
+
+  .product[data-product-layout] .movingText {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    white-space: pre;
+    pointer-events: none;
+    --text-align-travel: var(--title-align-travel);
+    transform: translate3d(
+      clamp(var(--text-min-x), calc(var(--text-x) + var(--text-early-travel) * var(--title-travel-progress) + var(--text-dx) * var(--text-align-travel)), var(--text-max-x)),
+      calc(var(--text-y) + var(--text-dy) * var(--title-fold) - var(--heading-lift) * var(--heading-arc)),
+      0
+    );
+  }
+
+  .product[data-product-layout] .movingText[data-direct-motion] {
+    --text-align-travel: var(--subtitle-travel);
+  }
+
+  .product[data-product-layout] .desktop {
+    padding-bottom: max(6rem, calc(var(--product-reserve) + 2rem));
+  }
+
+  .product[data-product-layout] .features {
+    transform: translate3d(0, calc(var(--feature-drop) * var(--product-progress)), 0);
+  }
+
+  .product[data-product-layout] .phone {
+    --early: min(1, var(--product-progress) / var(--phone-clear-at));
+    --late: max(0, (var(--product-progress) - var(--phone-clear-at)) / (1 - var(--phone-clear-at)));
+    transform: translate3d(0, calc(-1 * (var(--phone-early-rise) * var(--early) +
+      (var(--phone-rise) - var(--phone-early-rise)) * var(--late))), 0);
+  }
+
+  .product[data-product-layout] .featureColumn {
+    border-color: transparent;
+  }
+
+  .product[data-product-layout] .featureColumn::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0 -1px 0 auto;
+    width: 1px;
+    background: rgb(255 255 255 / 0.1);
+    transform-origin: top;
+    transform: translate3d(0, calc(-1 * var(--divider-rise) * var(--product-progress)), 0)
+      scaleY(calc(1 + var(--divider-growth) * var(--product-progress)));
+  }
+}

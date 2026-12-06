@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "まだラインがありません。",
-  "demo_notice_desc": "すべて架空です：実際の取引やXRPLウォレット接続はありません。",
   "demo_notice_title": "デモモード",
   "demo_open_statement": "明細を開く",
   "demo_pay_cta": "支払う（デモ）",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "架空の通貨ラインを追加/削除します（オンチェーンではありません）。",
   "demo_trustlines_title": "通貨ライン（デモ）",
   "demo_view_statement": "明細を表示",
+  "demo_recipient_own_accounts": "自分の口座",
+  "demo_recipient_external_accounts": "外部口座",
   "demo_wallet_label": "ウォレット",
   "dex_seo_description": "RLUSD向けの分散型取引プラットフォーム。XRPL上でRLUSD/XRP、RLUSD/XRP、XRP/RLUSDのペアをリアルタイム取引。",
   "dex_seo_title": "DEX XCANNES - 即時暗号資産取引所",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "最適化された手数料、確認前に変換を表示。",
   "home_v2_hero_pillar_3_title": "低コスト",
   "home_v2_hero_subtitle": "簡単に支払い、受取り、変換 ⮕ 高速、安全、低コスト。",
+  "home_intro_slogan": "あなたのお金。国境を越えて。",
+  "home_hero_title_line_one": "あなたのお金。",
+  "home_hero_title_line_two": "国境を越えて。",
+  "home_hero_signup_message": "本人確認書類や銀行口座なしで、すぐにアカウントを作成できます。",
+  "home_hero_pillar_fronts": [
+    {"title": "ひとつの口座で、複数の通貨を。", "subtitle": "お金の管理をもっとシンプルに。"},
+    {"title": "あなたのお金は、あなたが管理。", "subtitle": "取引を承認できるのはご本人だけです。"},
+    {"title": "手数料を抑えて、もっと自由に。", "subtitle": "世界中に送金できます。"}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "あなたのお金を、あなたのペースで。", "description": "どこにいても、さまざまな通貨での送金・受け取り・両替が数秒で完了します。", "benefits": ["ひとつの口座で複数の通貨に対応", "海外への支払いも数秒で完了", "通貨を即時に両替", "24時間365日利用可能"], "signature": "あなたのお金を、もっと自由に。"},
+    {"title": "お金を管理するのは、あなた自身。", "description": "スマートフォンが、あなただけのセキュリティキーです。口座と取引はご自身で管理できます。", "benefits": ["Face IDまたはTouch IDによる認証", "スマートフォンで取引を承認", "QRコードで安全にログイン", "スマートフォン、タブレット、パソコンからアクセス"], "signature": "あなたのお金。承認するのはあなた。"},
+    {"title": "あなたのお金に、より良い選択を。", "description": "世界の反対側にいても、XCANNESアカウント間ならほとんど手数料をかけずに送金できます。", "benefits": ["XCANNESアカウント間の低コストな支払い", "対象の支払いにXCANNESの手数料なし", "確認のたびに事前に手数料を表示", "すべての取引が透明"], "signature": "あなたのお金が、もっと遠くまで届く。"}
+  ],
+  "home_hero_values": [
+    {"title": "誰もが使える金融サービス", "description": "開設時に本人確認書類が不要で、誰でも使えるアカウント。"},
+    {"title": "米ドルの安定性", "description": "米ドルを基準とした残高を、160以上の参考通貨で確認できます。"},
+    {"title": "お金をもっと自由に", "description": "どこにいても、送金・受取・資金管理ができます。"},
+    {"title": "お金を自分で管理", "description": "アクセスと取引承認の鍵は、あなたのスマートフォンです。"},
+    {"title": "さまざまな端末で利用可能", "description": "スマートフォン、タブレット、パソコンでアカウントにアクセスできます。"}
+  ],
+  "home_hero_install": {
+    "title": "スマートフォンが、アクセスの鍵。",
+    "download": "アカウントを作成するには、XCANNESアプリをダウンロードしてください。",
+    "web": "または、XCANNESウェブアプリを直接インストールできます。",
+    "scan": "スマートフォンで読み取ってください。",
+    "mobileTitle": "スマートフォンで",
+    "mobileBody": "Face IDまたはTouch IDで、アカウント作成、ログイン、取引の承認ができます。",
+    "desktopTitle": "パソコンやタブレットで",
+    "desktopBody": "送金、受取、両替、資金管理ができます。ログインと取引の承認はスマートフォンから行います。",
+    "smartphoneOnly": "アカウントはスマートフォンでのみ作成できます。",
+    "identityNotice": "提携先を通じた購入・売却には本人確認が必要です。"
+  },
   "home_v2_hero_title": "160+通貨であなたのお金。",
   "home_v2_hero_title_emphasis": "ボラティリティから保護。",
   "home_v2_infra_badge": "インフラ(オプション)",

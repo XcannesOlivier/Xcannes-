@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "暂无线路。",
-  "demo_notice_desc": "所有内容均为虚构：无真实交易，无 XRPL 钱包连接。",
   "demo_notice_title": "演示模式",
   "demo_open_statement": "打开账单",
   "demo_pay_cta": "支付（演示）",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "添加 / 移除虚构货币线路（非链上）。",
   "demo_trustlines_title": "货币线路（演示）",
   "demo_view_statement": "查看账单",
+  "demo_recipient_own_accounts": "我的账户",
+  "demo_recipient_external_accounts": "外部账户",
   "demo_wallet_label": "钱包A",
   "dex_seo_description": "RLUSD 去中心化交易平台。基于 XRPL 的实时交易，支持 RLUSD/XRP、RLUSD/XRP、XRP/RLUSD 交易对。",
   "dex_seo_title": "DEX XCANNES - 即时加密货币交易",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "费用优化，确认前显示兑换结果。",
   "home_v2_hero_pillar_3_title": "经济",
   "home_v2_hero_subtitle": "轻松支付、接收和转换 ⮕ 快速、安全、经济。",
+  "home_intro_slogan": "你的钱。无国界。",
+  "home_hero_title_line_one": "你的钱。",
+  "home_hero_title_line_two": "无国界。",
+  "home_hero_signup_message": "即刻创建账户，无需身份证明或银行账户。",
+  "home_hero_pillar_fronts": [
+    {"title": "一个账户，多种货币。", "subtitle": "轻松管理您的资金。"},
+    {"title": "您的资金，由您掌控。", "subtitle": "只有您可以授权自己的交易。"},
+    {"title": "更低费用，更多自由。", "subtitle": "向世界各地汇款。"}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "你的资金，按你的节奏。", "description": "无论身在何处，几秒内即可发送、接收和兑换不同货币。", "benefits": ["一个账户，多种货币", "国际付款几秒即可完成", "即时货币兑换", "全天候可用"], "signature": "你的资金，自由支配。"},
+    {"title": "只有您能掌控。", "description": "智能手机是您的个人安全密钥。让账户和交易始终由你掌控。", "benefits": ["使用 Face ID 或 Touch ID 验证身份", "在智能手机上确认交易", "扫描二维码安全登录", "可通过手机、平板和电脑访问"], "signature": "您的资金，由您授权。"},
+    {"title": "您的资金值得更好的选择。", "description": "即使远在世界另一端，也能在 XCANNES 账户间以近乎零成本转账。", "benefits": ["XCANNES 账户间低成本支付", "XCANNES 不对这些支付收取佣金", "每次确认前均显示费用", "每笔交易清晰透明"], "signature": "让您的资金走得更远。"}
+  ],
+  "home_hero_values": [
+    {"title": "人人可及的金融服务", "description": "账户向所有人开放，开户时无需提供身份证明。"},
+    {"title": "美元的稳定性", "description": "以美元为基础的余额，可用 160 多种参考货币查看。"},
+    {"title": "财务自由", "description": "无论身在何处，都能发送、接收和管理资金。"},
+    {"title": "掌控您的资金", "description": "智能手机是访问账户和确认交易的钥匙。"},
+    {"title": "跨设备使用", "description": "在智能手机、平板电脑和电脑上访问您的账户。"}
+  ],
+  "home_hero_install": {
+    "title": "你的智能手机，你的访问密钥。",
+    "download": "下载 XCANNES 应用以创建账户。",
+    "web": "也可以直接安装 XCANNES 网页应用。",
+    "scan": "请用智能手机扫描。",
+    "mobileTitle": "在智能手机上",
+    "mobileBody": "使用 Face ID 或 Touch ID 创建账户、登录并确认交易。",
+    "desktopTitle": "在电脑或平板电脑上",
+    "desktopBody": "发送、接收、兑换和管理资金。通过智能手机登录并确认交易。",
+    "smartphoneOnly": "只能在智能手机上创建账户。",
+    "identityNotice": "通过合作伙伴进行买卖需要验证身份。"
+  },
   "home_v2_hero_title": "您的资金在160+种货币中。",
   "home_v2_hero_title_emphasis": "防止波动。",
   "home_v2_infra_badge": "基础设施（可选）",

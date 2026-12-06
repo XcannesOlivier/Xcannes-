@@ -1,0 +1,190 @@
+{
+  "en": {
+    "own": "My accounts",
+    "external": "External accounts"
+  },
+  "fr": {
+    "own": "Mes comptes",
+    "external": "Comptes externes"
+  },
+  "es": {
+    "own": "Mis cuentas",
+    "external": "Cuentas externas"
+  },
+  "zh": {
+    "own": "我的账户",
+    "external": "外部账户"
+  },
+  "ko": {
+    "own": "내 계정",
+    "external": "외부 계정"
+  },
+  "ja": {
+    "own": "自分の口座",
+    "external": "外部口座"
+  },
+  "pt": {
+    "own": "Minhas contas",
+    "external": "Contas externas"
+  },
+  "hi": {
+    "own": "मेरे खाते",
+    "external": "बाहरी खाते"
+  },
+  "de": {
+    "own": "Meine Konten",
+    "external": "Externe Konten"
+  },
+  "nl": {
+    "own": "Mijn rekeningen",
+    "external": "Externe rekeningen"
+  },
+  "it": {
+    "own": "I miei conti",
+    "external": "Conti esterni"
+  },
+  "ar": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-AE": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-QA": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-KW": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-BH": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-OM": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-YE": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-EG": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-SD": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-LB": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-SY": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-MA": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-DZ": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-TN": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-LY": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-MR": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-JO": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-PS": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "ar-IQ": {
+    "own": "حساباتي",
+    "external": "الحسابات الخارجية"
+  },
+  "rm-CH": {
+    "own": "Mes contos",
+    "external": "Contos externs"
+  },
+  "lb": {
+    "own": "Meng Konten",
+    "external": "Extern Konten"
+  },
+  "da-DK": {
+    "own": "Mine konti",
+    "external": "Eksterne konti"
+  },
+  "sv-SE": {
+    "own": "Mina konton",
+    "external": "Externa konton"
+  },
+  "no-NO": {
+    "own": "Mine kontoer",
+    "external": "Eksterne kontoer"
+  },
+  "fi-FI": {
+    "own": "Omat tilit",
+    "external": "Ulkoiset tilit"
+  },
+  "is-IS": {
+    "own": "Reikningarnir mínir",
+    "external": "Ytri reikningar"
+  },
+  "pl-PL": {
+    "own": "Moje konta",
+    "external": "Konta zewnętrzne"
+  },
+  "ru-RU": {
+    "own": "Мои счета",
+    "external": "Внешние счета"
+  },
+  "el-GR": {
+    "own": "Λογαριασμοί μου",
+    "external": "Εξωτερικοί λογαριασμοί"
+  },
+  "tr-TR": {
+    "own": "Hesaplarım",
+    "external": "Harici hesaplar"
+  },
+  "th-TH": {
+    "own": "บัญชีของฉัน",
+    "external": "บัญชีภายนอก"
+  },
+  "vi-VN": {
+    "own": "Tài khoản của tôi",
+    "external": "Tài khoản bên ngoài"
+  },
+  "bn-BD": {
+    "own": "আমার অ্যাকাউন্ট",
+    "external": "বাহ্যিক অ্যাকাউন্ট"
+  },
+  "ur-PK": {
+    "own": "میرے اکاؤنٹس",
+    "external": "بیرونی اکاؤنٹس"
+  },
+  "sw-KE": {
+    "own": "Akaunti zangu",
+    "external": "Akaunti za nje"
+  },
+  "wuu": {
+    "own": "我个账户",
+    "external": "外部账户"
+  }
+}

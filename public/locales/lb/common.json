@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Nach keng Linnen.",
-  "demo_notice_desc": "Alles ass fiktiiv: keng reell Transaktiounen, keng XRPL-Wallet-Verbindung.",
   "demo_notice_title": "Demo-Modus",
   "demo_open_statement": "Extrait opmaachen",
   "demo_pay_cta": "Bezuelen (Demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Fiktiiv Währungslinnen dobäisetzen/läschen (net on-chain).",
   "demo_trustlines_title": "Währungslinnen (Demo)",
   "demo_view_statement": "Extrait kucken",
+  "demo_recipient_own_accounts": "Meng Konten",
+  "demo_recipient_external_accounts": "Extern Konten",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Dezentraliséiert Handelsplattform fir RLUSD. Echtzäit-Handel op XRPL mat de Pairen RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES – Direkt Krypto-Exchange",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Optiméiert Fraisen, Konversioun virun der Confirmatioun ugewisen.",
   "home_v2_hero_pillar_3_title": "Bëlleg",
   "home_v2_hero_subtitle": "Bezuelen, empfänken an ëmwandelen mat Liichtegkeet ⮕ séier, sécher, ekonomesch.",
+  "home_intro_slogan": "Äert Geld. Ouni Grenzen.",
+  "home_hero_title_line_one": "Äert Geld.",
+  "home_hero_title_line_two": "Ouni Grenzen.",
+  "home_hero_signup_message": "Maacht Äre Kont a puer Amenter op, ouni Identitéitsnoweis oder Bankkonto.",
+  "home_hero_pillar_fronts": [
+    {"title": "Ee Kont. Méi Wärungen.", "subtitle": "Verwalt Äert Geld ganz einfach."},
+    {"title": "Äert Geld. Dir hutt d’Kontroll.", "subtitle": "Nëmmen Dir kënnt Är Transaktioune bestätegen."},
+    {"title": "Manner Käschten. Méi Fräiheet.", "subtitle": "Schéckt Geld an déi ganz Welt."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Äert Geld, an Ärem Tempo.", "description": "Schéckt, kritt a wiesselt Wärungen a Sekonnen, egal wou Dir sidd.", "benefits": ["Méi Wärungen op engem Kont", "International Bezuelungen a Sekonnen", "Direkte Wärungswiessel", "Ronderëm d’Auer verfügbar, siwen Deeg an der Woch"], "signature": "Äert Geld, ouni Aschränkungen."},
+    {"title": "Dir eleng behält d’Kontroll.", "description": "Äre Smartphone ass Äre perséinleche Sécherheetsschlëssel. Behaalt d’Kontroll iwwer Äre Kont an Är Transaktiounen.", "benefits": ["Authentifikatioun mat Face ID oder Touch ID", "Transaktiounen um Smartphone bestätegen", "Sécher Umeldung per QR-Code", "Zougang um Smartphone, Tablet a Computer"], "signature": "Äert Geld. Är Autorisatioun."},
+    {"title": "Äert Geld verdéngt Besseres.", "description": "Schéckt Geld tëscht XCANNES-Konte mat bal kenge Käschten, och op déi aner Säit vun der Welt.", "benefits": ["Gënschteg Bezuelungen tëscht XCANNES-Konten", "Keng XCANNES-Kommissioun op dëse Bezuelungen", "D’Käschte gi virun all Bestätegung ugewisen", "Transparenz bei all Transaktioun"], "signature": "Äert Geld kënnt méi wäit."}
+  ],
+  "home_hero_values": [
+    {"title": "Finanziell Zougänglechkeet", "description": "E Kont fir jiddereen, ouni Identitéitsnoweis bei der Ouverture."},
+    {"title": "D’Stabilitéit vum Dollar", "description": "En Dollar-baséierte Saldo, deen an iwwer 160 Referenzwährungen ugewisen ka ginn."},
+    {"title": "Finanziell Fräiheet", "description": "Schéckt, empfänkt a verwalt Äert Geld, egal wou Dir sidd."},
+    {"title": "Kontroll iwwer Äert Geld", "description": "Äre Smartphone bleift de Schlëssel fir den Zougang an d’Bestätegung vun Ären Transaktiounen."},
+    {"title": "Notzung op verschiddenen Apparater", "description": "Benotzt Äre Kont um Smartphone, Tablet a Computer."}
+  ],
+  "home_hero_install": {
+    "title": "Äre Smartphone. Äre Schlëssel fir den Zougang.",
+    "download": "Luet d’XCANNES-App erof, fir Äre Kont opzemaachen.",
+    "web": "Oder installéiert d’XCANNES-Webapp direkt.",
+    "scan": "Scannt mam Smartphone.",
+    "mobileTitle": "Op Ärem Smartphone",
+    "mobileBody": "Maacht Äre Kont op, mellt Iech un a bestätegt Är Transaktioune mat Face ID oder Touch ID.",
+    "desktopTitle": "Op Ärem Computer oder Tablet",
+    "desktopBody": "Schéckt, empfänkt, tauscht a verwalt Äert Geld. Mellt Iech vun Ärem Smartphone un a bestätegt do Är Transaktiounen.",
+    "smartphoneOnly": "Dir kënnt de Kont nëmmen um Smartphone opmaachen.",
+    "identityNotice": "Fir Kaf a Verkaf iwwer eis Partner ass eng Identitéitspréiwing néideg."
+  },
   "home_v2_hero_title": "Däi Suen an 160+ Wärungen.",
   "home_v2_hero_title_emphasis": "Geschützt géint Volatilitéit.",
   "home_v2_infra_badge": "Infrastructure (optional)",

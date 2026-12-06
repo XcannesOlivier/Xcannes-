@@ -1,4 +1,6 @@
-const DEFAULT_RATES_USD_PER_UNIT = {
+// Fixed, fictional rates expressed as USD per unit.
+export const DEMO_RATES_USD_PER_UNIT = Object.freeze({
+  USD: 1,
   RLUSD: 1,
   EUR: 1.08,
   CAD: 0.74,
@@ -13,7 +15,32 @@ const DEFAULT_RATES_USD_PER_UNIT = {
   INR: 0.012,
   PHP: 0.018,
   XAF: 0.0017,
-};
+  AUD: 0.65,
+  NZD: 0.61,
+  CNY: 0.14,
+  HKD: 0.13,
+  SGD: 0.74,
+  KRW: 0.00075,
+  COP: 0.00024,
+  CLP: 0.0011,
+  PEN: 0.27,
+  NOK: 0.093,
+  SEK: 0.096,
+  DKK: 0.145,
+  PLN: 0.25,
+  CZK: 0.044,
+  HUF: 0.0027,
+  RON: 0.22,
+  TRY: 0.031,
+  ZAR: 0.055,
+  MAD: 0.1,
+  EGP: 0.021,
+  SAR: 0.267,
+  THB: 0.028,
+  MYR: 0.22,
+  IDR: 0.000063,
+  VND: 0.00004,
+});
 
 const DEMO_ALLOCATIONS_MODE = "usd_v2";
 
@@ -22,7 +49,7 @@ const DEMO_ALLOCATIONS_MODE = "usd_v2";
 const DEFAULT_DEMO_WALLETS = {
   A: {
     id: "A",
-    label: "Mr et Mme Dupont",
+    label: "Alex Morgan",
     labelLocked: false,
     address: "GtxxxxXcannes123xxxxxxxxxxx",
     allocations: {
@@ -44,7 +71,7 @@ const DEFAULT_DEMO_WALLETS = {
   },
   B: {
     id: "B",
-    label: "Compte secondaire",
+    label: "Mes voyages",
     labelLocked: false,
     address: "GtxxxxXcannes456xxxxxxxxxxx",
     allocations: {
@@ -58,17 +85,54 @@ const DEFAULT_DEMO_WALLETS = {
       XAF: 140,
     },
   },
+  C: {
+    id: "C",
+    label: "Mes économies",
+    labelLocked: false,
+    address: "rDEMO_SAVINGS_000000000003",
+    allocations: { RLUSD: 0 },
+  },
+  D: {
+    id: "D",
+    label: "Mon activité pro",
+    labelLocked: false,
+    address: "rDEMO_BUSINESS_000000000004",
+    allocations: { RLUSD: 0 },
+  },
+  E: {
+    id: "E",
+    label: "Mes projets",
+    labelLocked: false,
+    address: "rDEMO_PROJECTS_000000000005",
+    allocations: { RLUSD: 0 },
+  },
+};
+
+const LEGACY_DEFAULT_LABELS = {
+  A: new Set(["Mr et Mme Dupont", "Wallet A", "Compte démo", "Compte demo"]),
+  B: new Set(["Compte secondaire"]),
 };
 
 const DEMO_EVENT_SPREAD_BPS = 100;
 const DEMO_EVENTS_MONTHS = 12;
-const DEMO_COUNTERPARTIES = [
+export const DEMO_COUNTERPARTIES = [
   {
     label: "Merchant",
     address: "rDe_Receverpresentation_xxxxxxxxxxxxxxxxxxxxxx",
   },
   { label: "Payroll", address: "rDEMO_PAYROLL_xxxxxxxxxxxxxxxxxxxxxxx" },
   { label: "Friend", address: "rDEMO_FRIEND_xxxxxxxxxxxxxxxxxxxxxxxx" },
+];
+
+export const DEMO_EXTERNAL_RECIPIENTS = [
+  { label: "Sofia García", address: "rDEMO_EXTERNAL_000000000001" },
+  { label: "James Wilson", address: "rDEMO_EXTERNAL_000000000002" },
+  { label: "Carlos Mendoza", address: "rDEMO_EXTERNAL_000000000003" },
+  { label: "Emma Laurent", address: "rDEMO_EXTERNAL_000000000004" },
+  { label: "Oliver Smith", address: "rDEMO_EXTERNAL_000000000005" },
+  { label: "Marco Rossi", address: "rDEMO_EXTERNAL_000000000006" },
+  { label: "Yuki Tanaka", address: "rDEMO_EXTERNAL_000000000007" },
+  { label: "Lucas Silva", address: "rDEMO_EXTERNAL_000000000008" },
 ];
 
 function safeNumber(value) {
@@ -180,10 +244,9 @@ function buildConvertEvent({
   const fromUsdPerUnit = ratesUsdPerUnit?.[fromCurrency] ?? null;
   const toUsdPerUnit = ratesUsdPerUnit?.[toCurrency] ?? null;
   if (!fromUsdPerUnit || !toUsdPerUnit) return null;
-  const usdGross = amount * fromUsdPerUnit;
-  const feeUsd = (usdGross * spreadBps) / 10_000;
-  const usdNet = Math.max(0, usdGross - feeUsd);
-  const toAmount = usdNet / toUsdPerUnit;
+  const { usdGross, feeUsd, usdNet, toAmount } = getDemoConversionQuote(
+    amount, fromUsdPerUnit, toUsdPerUnit, spreadBps,
+  );
   return {
     id: newId(),
     ts,
@@ -377,15 +440,18 @@ function buildDemoEvents(wallets, ratesUsdPerUnit) {
   return events.sort((a, b) => b.ts - a.ts);
 }
 
-export function getDemoRatesUsdPerUnit(overrides = {}) {
-  return { ...DEFAULT_RATES_USD_PER_UNIT, ...(overrides || {}) };
+export function getDemoCounterpartyLabel(state, walletId, address) {
+  return state.wallets?.[walletId]?.label ||
+    DEMO_EXTERNAL_RECIPIENTS.find((party) => party.address === address)?.label ||
+    DEMO_COUNTERPARTIES.find((party) => party.address === address)?.label ||
+    "";
 }
 
 export function buildDefaultDemoState() {
   const wallets = clone(DEFAULT_DEMO_WALLETS);
   return {
     wallets,
-    events: buildDemoEvents(wallets, DEFAULT_RATES_USD_PER_UNIT),
+    events: buildDemoEvents(wallets, DEMO_RATES_USD_PER_UNIT),
     meta: { allocationsMode: DEMO_ALLOCATIONS_MODE },
   };
 }
@@ -417,34 +483,26 @@ export function migrateDemoState(state) {
       });
     }
 
-    // Wallet label rules (demo): default is "Mr et Mme Dupont", user can rename once then lock.
-    if (walletId === "A") {
-      const defaultLabel = "Mr et Mme Dupont";
-      const legacyDefaultLabels = new Set([
-        "Wallet A",
-        "Compte démo",
-        "Compte demo",
-      ]);
-      const normalizedLabel = String(target?.label || "").trim();
-      if (!normalizedLabel || legacyDefaultLabels.has(normalizedLabel)) {
-        target.label = defaultLabel;
-        target.labelLocked = false;
-      } else if (typeof target.labelLocked !== "boolean") {
-        target.labelLocked = normalizedLabel !== defaultLabel;
-      } else if (target.labelLocked && normalizedLabel === defaultLabel) {
-        target.labelLocked = false;
-      }
+    const defaultLabel = DEFAULT_DEMO_WALLETS[walletId].label;
+    const normalizedLabel = String(target.label || "").trim();
+    if (!normalizedLabel || LEGACY_DEFAULT_LABELS[walletId]?.has(normalizedLabel)) {
+      target.label = defaultLabel;
+      target.labelLocked = false;
+    } else if (walletId === "A" && normalizedLabel === defaultLabel) {
+      target.labelLocked = false;
+    } else if (typeof target.labelLocked !== "boolean") {
+      target.labelLocked = walletId === "A";
+    }
 
+    if (walletId === "A") {
       const normalizedAddress = String(target?.address || "").trim();
       if (
         !normalizedAddress ||
         normalizedAddress === "rDEMO_WALLET_A_xxxxxxxxxxxxxxxxxxxxxxxx" ||
         normalizedAddress.startsWith("rGt_Comptedepresentation_")
       ) {
-        target.address = base.wallets?.A?.address || target.address;
+        target.address = DEFAULT_DEMO_WALLETS.A.address;
       }
-    } else if (typeof target.labelLocked !== "boolean") {
-      target.labelLocked = false;
     }
 
     base.wallets[walletId] = target;
@@ -575,13 +633,20 @@ export function applyDemoSend({
   return { ok: true, event };
 }
 
+export function getDemoConversionQuote(amount, fromRate, toRate, spreadBps = DEMO_EVENT_SPREAD_BPS) {
+  const usdGross = amount * fromRate;
+  const feeUsd = (usdGross * spreadBps) / 10_000;
+  const usdNet = Math.max(0, usdGross - feeUsd);
+  return { usdGross, feeUsd, usdNet, toAmount: usdNet / toRate };
+}
+
 export function applyDemoConvert({
   state,
   walletId,
   fromCurrencyCode,
   toCurrencyCode,
   amountUnits,
-  spreadBps = 100,
+  spreadBps = DEMO_EVENT_SPREAD_BPS,
   ratesUsdPerUnit,
 }) {
   const amount = safeNumber(amountUnits);
@@ -603,10 +668,9 @@ export function applyDemoConvert({
     return { ok: false, error: "unsupported_currency" };
   }
 
-  const usdGross = amount * fromUsdPerUnit;
-  const feeUsd = (usdGross * spreadBps) / 10_000;
-  const usdNet = Math.max(0, usdGross - feeUsd);
-  const toAmount = usdNet / toUsdPerUnit;
+  const { usdGross, feeUsd, usdNet, toAmount } = getDemoConversionQuote(
+    amount, fromUsdPerUnit, toUsdPerUnit, spreadBps,
+  );
 
   const rlusdCurrent = safeNumber(wallet.allocations?.RLUSD) ?? 0;
   if (feeUsd > rlusdCurrent + 1e-9)
@@ -671,37 +735,52 @@ export function applyDemoBuySell({
   state,
   walletId,
   side, // "buy" | "sell"
-  amountUsd,
+  amountUnits,
+  currency,
+  ratesUsdPerUnit,
   memo,
 }) {
-  const amount = safeNumber(amountUsd);
+  const amount = safeNumber(amountUnits);
   if (!state || !state.wallets) return { ok: false, error: "invalid_state" };
   if (!amount || amount <= 0) return { ok: false, error: "invalid_amount" };
 
   const wallet = state.wallets[walletId];
   if (!wallet) return { ok: false, error: "invalid_wallet" };
 
-  ensureAllocation(wallet, "RLUSD");
-  const current = safeNumber(wallet.allocations.RLUSD) ?? 0;
-
-  if (side === "sell" && amount > current) {
-    return { ok: false, error: "insufficient_funds" };
+  const amountUsd = resolveDemoAmountUsd(currency, amount, ratesUsdPerUnit);
+  if (!Number.isFinite(amountUsd) || amountUsd <= 0) {
+    return { ok: false, error: "unsupported_currency" };
   }
 
-  wallet.allocations.RLUSD = Number(
-    (side === "sell" ? current - amount : current + amount).toFixed(6),
+  const totalUsd = resolveDemoAvailableUsd(wallet, "RLUSD");
+  const allocatedUsd = Object.entries(wallet.allocations || {}).reduce(
+    (sum, [code, value]) => code === "RLUSD" || code === "USD" ? sum : sum + (safeNumber(value) ?? 0),
+    0,
   );
+  const availableUsd = currency === "RLUSD"
+    ? totalUsd - allocatedUsd
+    : resolveDemoAvailableUsd(wallet, currency);
 
-  const event = {
-    id: newId(),
-    ts: Date.now(),
-    kind: side === "sell" ? "sell" : "buy",
-    wallet: walletId,
-    currency: "RLUSD",
+  if (side === "sell") {
+    if (amountUsd > Math.min(availableUsd, totalUsd) + 1e-9) {
+      return { ok: false, error: "insufficient_funds" };
+    }
+    applyDemoDebitAllocation(wallet, "RLUSD", amountUsd);
+    if (currency !== "RLUSD") applyDemoDebitAllocation(wallet, currency, amountUsd);
+  } else {
+    applyDemoCreditAllocation(wallet, "RLUSD", amountUsd);
+    if (currency !== "RLUSD") applyDemoCreditAllocation(wallet, currency, amountUsd);
+  }
+
+  const event = buildCashEvent({
+    walletId,
+    side,
+    currency,
     amount,
-    usdValue: amount,
-    memo: String(memo || "").slice(0, 80),
-  };
+    ratesUsdPerUnit,
+    memo,
+    ts: Date.now(),
+  });
   pushEvent(state, event);
 
   return { ok: true, event };

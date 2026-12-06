@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Diese Währung hinzufügen.",
   "demo_tt_wallet_address": "XRPL-Wallet-Adresse.",
   "demo_no_lines": "Noch keine Linien.",
-  "demo_notice_desc": "Alles ist fiktiv: keine echten Transaktionen, keine XRPL-Wallet-Verbindung.",
   "demo_notice_title": "Demo-Modus",
   "demo_open_statement": "Auszug öffnen",
   "demo_pay_cta": "Bezahlen (Demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Fiktive Währungslinien hinzufügen/entfernen (off-chain).",
   "demo_trustlines_title": "Währungslinien (Demo)",
   "demo_view_statement": "Auszug ansehen",
+  "demo_recipient_own_accounts": "Meine Konten",
+  "demo_recipient_external_accounts": "Externe Konten",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Dezentrale Handelsplattform für RLUSD. Echtzeit-Trading auf XRPL mit den Paaren RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES – Sofortiger Krypto-Handel",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Optimierte Gebühren, Umrechnung vor der Bestätigung angezeigt.",
   "home_v2_hero_pillar_3_title": "Günstig",
   "home_v2_hero_subtitle": "Zahlen, empfangen und umrechnen mit Leichtigkeit ⮕ schnell, sicher, wirtschaftlich.",
+  "home_intro_slogan": "Ihr Geld. Ohne Grenzen.",
+  "home_hero_title_line_one": "Ihr Geld.",
+  "home_hero_title_line_two": "Ohne Grenzen.",
+  "home_hero_signup_message": "Eröffnen Sie Ihr Konto in wenigen Augenblicken, ohne Identitätsnachweis oder Bankkonto.",
+  "home_hero_pillar_fronts": [
+    {"title": "Ein Konto. Mehrere Währungen.", "subtitle": "Verwalten Sie Ihr Geld ganz einfach."},
+    {"title": "Ihr Geld. Ihre Kontrolle.", "subtitle": "Nur Sie können Ihre Transaktionen freigeben."},
+    {"title": "Weniger Gebühren. Mehr Freiheit.", "subtitle": "Senden Sie Geld in alle Welt."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Ihr Geld, in Ihrem Tempo.", "description": "Senden, empfangen und wechseln Sie Währungen in wenigen Sekunden, wo immer Sie sind.", "benefits": ["Mehrere Währungen, ein Konto", "Internationale Zahlungen in wenigen Sekunden", "Sofortiger Währungswechsel", "Rund um die Uhr verfügbar"], "signature": "Ihr Geld, ohne Einschränkungen."},
+    {"title": "Nur Sie behalten die Kontrolle.", "description": "Ihr Smartphone ist Ihr persönlicher Sicherheitsschlüssel. Behalten Sie die Kontrolle über Ihr Konto und Ihre Transaktionen.", "benefits": ["Authentifizierung per Face ID oder Touch ID", "Transaktionen auf dem Smartphone bestätigen", "Sichere Anmeldung per QR-Code", "Zugriff per Smartphone, Tablet und Computer"], "signature": "Ihr Geld. Ihre Freigabe."},
+    {"title": "Ihr Geld verdient mehr.", "description": "Senden Sie Geld zwischen XCANNES-Konten zu nahezu null Gebühren, selbst ans andere Ende der Welt.", "benefits": ["Günstige Zahlungen zwischen XCANNES-Konten", "Keine XCANNES-Provision auf diese Zahlungen", "Gebühren werden vor jeder Bestätigung angezeigt", "Transparenz bei jeder Transaktion"], "signature": "Mit Ihrem Geld kommen Sie weiter."}
+  ],
+  "home_hero_values": [
+    {"title": "Zugang zu Finanzdienstleistungen", "description": "Ein Konto für alle, ohne Identitätsnachweis bei der Eröffnung."},
+    {"title": "Die Stabilität des Dollars", "description": "Ein Guthaben auf Dollarbasis, das in über 160 Referenzwährungen angezeigt werden kann."},
+    {"title": "Finanzielle Freiheit", "description": "Senden, empfangen und verwalten Sie Ihr Geld, wo immer Sie sind."},
+    {"title": "Kontrolle über Ihr Geld", "description": "Ihr Smartphone bleibt der Schlüssel zum Zugang und zur Bestätigung Ihrer Transaktionen."},
+    {"title": "Nutzung auf mehreren Geräten", "description": "Greifen Sie per Smartphone, Tablet und Computer auf Ihr Konto zu."}
+  ],
+  "home_hero_install": {
+    "title": "Ihr Smartphone. Ihr Zugangsschlüssel.",
+    "download": "Laden Sie die XCANNES-App herunter, um Ihr Konto zu erstellen.",
+    "web": "Oder installieren Sie die XCANNES-Web-App direkt.",
+    "scan": "Scannen Sie mit Ihrem Smartphone.",
+    "mobileTitle": "Auf Ihrem Smartphone",
+    "mobileBody": "Erstellen Sie Ihr Konto, melden Sie sich an und bestätigen Sie Transaktionen mit Face ID oder Touch ID.",
+    "desktopTitle": "Auf Ihrem Computer oder Tablet",
+    "desktopBody": "Senden, empfangen, wechseln und verwalten Sie Ihr Geld. Melden Sie sich über Ihr Smartphone an und bestätigen Sie dort Ihre Transaktionen.",
+    "smartphoneOnly": "Das Konto kann ausschließlich auf einem Smartphone erstellt werden.",
+    "identityNotice": "Kauf und Verkauf über unsere Partner erfordern eine Identitätsprüfung."
+  },
   "home_v2_hero_title": "Ihr Geld in 160+ Währungen.",
   "home_v2_hero_title_emphasis": "Geschützt vor Volatilität.",
   "home_v2_infra_badge": "Infrastruktur (optional)",

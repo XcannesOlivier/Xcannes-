@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Ingen linjer ennå.",
-  "demo_notice_desc": "Alt er fiktivt: ingen ekte transaksjoner, ingen XRPL-wallettilkobling.",
   "demo_notice_title": "Demomodus",
   "demo_open_statement": "Åpne kontoutdrag",
   "demo_pay_cta": "Betal (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Legg til/fjern fiktive valutalinjer (utenfor kjeden).",
   "demo_trustlines_title": "Valutalinjer (demo)",
   "demo_view_statement": "Vis kontoutdrag",
+  "demo_recipient_own_accounts": "Mine kontoer",
+  "demo_recipient_external_accounts": "Eksterne kontoer",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Desentralisert handelsplattform for RLUSD. Sanntidshandel på XRPL med parene RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Umiddelbar kryptobørs",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Optimaliserte gebyrer, konvertering vises før bekreftelse.",
   "home_v2_hero_pillar_3_title": "Rimelig",
   "home_v2_hero_subtitle": "Betal, motta og konverter med letthet ⮕ raskt, sikkert, rimelig.",
+  "home_intro_slogan": "Pengene dine. Uten grenser.",
+  "home_hero_title_line_one": "Pengene dine.",
+  "home_hero_title_line_two": "Uten grenser.",
+  "home_hero_signup_message": "Opprett kontoen din på et øyeblikk, uten legitimasjon eller bankkonto.",
+  "home_hero_pillar_fronts": [
+    {"title": "Én konto. Flere valutaer.", "subtitle": "Få enkelt oversikt over pengene dine."},
+    {"title": "Dine penger. Du har kontrollen.", "subtitle": "Bare du kan godkjenne transaksjonene dine."},
+    {"title": "Lavere gebyrer. Mer frihet.", "subtitle": "Send penger over hele verden."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Pengene dine, i ditt tempo.", "description": "Send, motta og veksle valuta på sekunder, uansett hvor du er.", "benefits": ["Flere valutaer på én konto", "Internasjonale betalinger på sekunder", "Umiddelbar valutaveksling", "Tilgjengelig døgnet rundt, hver dag"], "signature": "Pengene dine, uten begrensninger."},
+    {"title": "Bare du har kontrollen.", "description": "Smarttelefonen din er din personlige sikkerhetsnøkkel. Behold kontrollen over kontoen og transaksjonene dine.", "benefits": ["Autentisering med Face ID eller Touch ID", "Godkjenn transaksjoner på smarttelefonen", "Sikker innlogging med QR-kode", "Tilgang på smarttelefon, nettbrett og datamaskin"], "signature": "Dine penger. Din godkjenning."},
+    {"title": "Pengene dine fortjener bedre.", "description": "Send penger mellom XCANNES-kontoer med nesten ingen gebyrer, selv til den andre siden av verden.", "benefits": ["Betalinger til minimal kostnad mellom XCANNES-kontoer", "Ingen XCANNES-provisjon på disse betalingene", "Gebyrer vises før hver bekreftelse", "Åpenhet i hver transaksjon"], "signature": "Pengene dine rekker lenger."}
+  ],
+  "home_hero_values": [
+    {"title": "Finansiell tilgjengelighet", "description": "En konto for alle, uten legitimasjon ved opprettelse."},
+    {"title": "Dollarens stabilitet", "description": "En dollarbasert saldo som kan vises i over 160 referansevalutaer."},
+    {"title": "Økonomisk frihet", "description": "Send, motta og administrer pengene dine uansett hvor du er."},
+    {"title": "Kontroll over pengene dine", "description": "Smarttelefonen din er nøkkelen til tilgang og godkjenning av transaksjoner."},
+    {"title": "Bruk på flere enheter", "description": "Bruk kontoen din på smarttelefon, nettbrett og datamaskin."}
+  ],
+  "home_hero_install": {
+    "title": "Smarttelefonen din. Nøkkelen til kontoen din.",
+    "download": "Last ned XCANNES-appen for å opprette kontoen din.",
+    "web": "Eller installer XCANNES-nettappen direkte.",
+    "scan": "Skann med smarttelefonen din.",
+    "mobileTitle": "På smarttelefonen din",
+    "mobileBody": "Opprett kontoen din, logg inn og godkjenn transaksjonene dine med Face ID eller Touch ID.",
+    "desktopTitle": "På datamaskinen eller nettbrettet ditt",
+    "desktopBody": "Send, motta, veksle og administrer pengene dine. Logg inn og godkjenn transaksjoner fra smarttelefonen din.",
+    "smartphoneOnly": "Du kan bare opprette konto på en smarttelefon.",
+    "identityNotice": "Kjøp og salg gjennom våre partnere krever identitetsbekreftelse."
+  },
   "home_v2_hero_title": "Pengene dine i 160+ valutaer.",
   "home_v2_hero_title_emphasis": "Beskyttet mot volatilitet.",
   "home_v2_infra_badge": "Infrastruktur (valgfritt)",

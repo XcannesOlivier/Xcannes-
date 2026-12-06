@@ -1,0 +1,37 @@
+/* The original wallet uses the mobile transition at this size. */
+.modalMotion {
+  animation-duration: 500ms;
+}
+
+.text45 {
+  color: rgb(255 255 255 / 0.45) !important;
+}
+
+span.balancesHeader {
+  border: 1px solid rgb(255 255 255 / 0.2) !important;
+}
+
+.recipientSegment[aria-pressed] {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  height: 36px;
+  border: 1px solid transparent !important;
+  border-radius: 8px;
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 180ms, border-color 180ms, color 180ms;
+}
+
+.recipientSegment[aria-pressed="true"] {
+  border-color: rgb(16 185 129 / 0.25) !important;
+  background-color: rgb(16 185 129 / 0.15);
+  color: #6ee7b7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipientSegment[aria-pressed] {
+    transition: none;
+  }
+}

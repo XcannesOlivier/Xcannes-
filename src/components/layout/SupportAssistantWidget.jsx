@@ -1,21 +1,19 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import { useTranslation } from "next-i18next";
+import SupportAssistantLauncher from "./SupportAssistantLauncher";
+import styles from "./SupportAssistantLauncher.module.css";
 
 export default function SupportAssistantWidget({ mode = "support" }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const isTrading = mode === "trading";
   const [assistantContainer, setAssistantContainer] = useState(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [showPrompt, setShowPrompt] = useState(false);
+  const [overlapsDemo, setOverlapsDemo] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [assistantSize, setAssistantSize] = useState(40);
-  const assistantIconUrl = "/assets/assistant/assistant.svg";
-  const assistantHaloSize = useMemo(
-    () => assistantSize + 20,
-    [assistantSize]
-  );
+  const launcherRef = useRef(null);
+  const panelRef = useRef(null);
+  const panelId = useId();
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -29,20 +27,6 @@ export default function SupportAssistantWidget({ mode = "support" }) {
   }, []);
 
   useEffect(() => {
-    let timeoutId;
-    const intervalId = window.setInterval(() => {
-      if (assistantOpen) return;
-      setShowPrompt(true);
-      timeoutId = window.setTimeout(() => setShowPrompt(false), 2000);
-    }, 20000);
-
-    return () => {
-      window.clearInterval(intervalId);
-      if (timeoutId) window.clearTimeout(timeoutId);
-    };
-  }, [assistantOpen]);
-
-  useEffect(() => {
     if (!isTrading || typeof window === "undefined") return;
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -54,32 +38,62 @@ export default function SupportAssistantWidget({ mode = "support" }) {
   }, [isTrading]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const media = window.matchMedia("(min-width: 768px)");
-    const syncSize = () => setAssistantSize(media.matches ? 48 : 40);
-    syncSize();
-    if (media.addEventListener) {
-      media.addEventListener("change", syncSize);
-      return () => media.removeEventListener("change", syncSize);
-    }
-    media.addListener(syncSize);
-    return () => media.removeListener(syncSize);
-  }, []);
+    if (assistantOpen) panelRef.current?.focus({ preventScroll: true });
+  }, [assistantOpen]);
+
+  useEffect(() => {
+    if (!assistantContainer || isTrading || typeof IntersectionObserver === "undefined") return;
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+    let observer;
+
+    const observe = () => {
+      observer?.disconnect();
+      const launcher = launcherRef.current;
+      if (!touch.matches || !launcher) {
+        setOverlapsDemo(false);
+        return;
+      }
+
+      const button = launcher.getBoundingClientRect();
+      const hints = launcher.querySelectorAll(`.${styles.hint}`);
+      const left = Math.min(button.left, ...Array.from(hints, (hint) => hint.getBoundingClientRect().left));
+      const root = document.documentElement;
+      const insets = [button.top, root.clientWidth - button.right, root.clientHeight - button.bottom, left];
+      const visible = new Set();
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setOverlapsDemo(visible.size > 0);
+      }, { rootMargin: insets.map((inset) => `${-Math.max(0, Math.floor(inset))}px`).join(" ") });
+
+      document.querySelectorAll("#demo .demo-wallet-demo-scope").forEach((frame) => observer.observe(frame));
+    };
+
+    observe();
+    window.addEventListener("resize", observe);
+    touch.addEventListener("change", observe);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observe);
+      touch.removeEventListener("change", observe);
+    };
+  }, [assistantContainer, i18n.language, isTrading]);
 
   if (!assistantContainer) return null;
 
-  const wrapperClassName = isTrading
-    ? `fixed right-3 md:right-6 md:bottom-6 z-[9999] transition-all duration-300 ${
-        isScrolled ? "bottom-3" : "bottom-20"
-      }`
-    : "fixed right-3 bottom-3 md:right-6 md:bottom-6 z-[9999]";
+  const wrapperClassName = [
+    styles.anchor,
+    isTrading && "transition-all duration-300",
+    isTrading && !isScrolled && styles.tradingAtTop,
+  ].filter(Boolean).join(" ");
 
-  const openLabel = isTrading
-    ? t("ui_assistant_ia_48e9d9815a", "Assistant IA")
-    : t("home_support_open", "Ouvrir le support");
-  const openTitle = isTrading
-    ? t("ui_assistant_ia_f1719273f5", "Assistant IA")
-    : t("home_support_open", "Ouvrir le support");
+  const closeAssistant = () => {
+    setAssistantOpen(false);
+    launcherRef.current?.focus({ preventScroll: true });
+  };
+
   const panelVariant = isTrading ? "trading" : "support";
   const showBadge = false;
   const panelTitle = isTrading
@@ -117,10 +131,23 @@ export default function SupportAssistantWidget({ mode = "support" }) {
     : "text-[12.5px] font-medium text-white/60 leading-relaxed";
 
   return createPortal(
-    <div className={wrapperClassName}>
+    <div
+      className={wrapperClassName}
+      onKeyDown={(event) => {
+        if (assistantOpen && event.key === "Escape" && !event.defaultPrevented) {
+          event.preventDefault();
+          closeAssistant();
+        }
+      }}
+    >
       {assistantOpen && (
         <div
-          className="ai-assistant-panel mb-3 w-[96vw] h-[45vh] max-w-none md:max-w-lg md:h-auto flex flex-col"
+          id={panelId}
+          ref={panelRef}
+          tabIndex={-1}
+          role="region"
+          aria-label={panelTitle}
+          className={`${styles.panel} ai-assistant-panel mb-3 w-[96vw] h-[45vh] max-w-none md:max-w-lg md:h-auto flex flex-col outline-none`}
           data-variant={panelVariant}
         >
           <div className="flex items-center justify-between mb-3">
@@ -132,7 +159,7 @@ export default function SupportAssistantWidget({ mode = "support" }) {
             </div>
             <button
               type="button"
-              onClick={() => setAssistantOpen(false)}
+              onClick={closeAssistant}
               className="ai-close-btn"
               aria-label={closeLabel}
             >
@@ -187,57 +214,15 @@ export default function SupportAssistantWidget({ mode = "support" }) {
           </div>
         </div>
       )}
-      {!assistantOpen && (
-        <div className="relative flex items-center justify-end">
-          <button
-            type="button"
-            onClick={() => setAssistantOpen(true)}
-            className="assistant-bot-button transition-all text-white rounded-full flex items-center justify-center relative overflow-hidden"
-            aria-label={openLabel}
-            title={openTitle}
-          >
-            <Image
-              className="assistant-bot-icon"
-              width={assistantSize}
-              height={assistantSize}
-              src={assistantIconUrl}
-              alt=""
-              aria-hidden="true"
-              priority={false}
-            />
-          </button>
-	          <div
-	            className={[
-	              "absolute right-12 md:right-14 whitespace-nowrap rounded-full border border-black/10 bg-white/90 md:bg-white px-4 md:px-5 py-2 md:py-2.5 text-[12px] md:text-[13px] text-black/85 md:text-black/90 shadow-lg md:shadow-xl transition-all duration-200",
-	              showPrompt
-	                ? "opacity-90 md:opacity-100 translate-y-0"
-	                : "opacity-0 translate-y-1 pointer-events-none",
-	            ].join(" ")}
-	            aria-hidden={!showPrompt}
-	          >
-	            {t("home_support_prompt", "Une question ?")}
-	          </div>
-        </div>
-      )}
+      <SupportAssistantLauncher
+        ref={launcherRef}
+        open={assistantOpen}
+        yielded={overlapsDemo && !assistantOpen}
+        panelId={panelId}
+        onToggle={() => setAssistantOpen((previous) => !previous)}
+      />
       <style jsx global>{`
-        .assistant-bot-button {
-          background: transparent;
-          border: none;
-          padding: 6px;
-          border-radius: 9999px;
-        }
-
-        .assistant-bot-button:hover {
-          background: transparent;
-        }
-
-        .assistant-bot-icon {
-          display: block;
-          position: relative;
-          z-index: 1;
-        }
-
-	        .ai-assistant-panel {
+        .ai-assistant-panel {
           --assistant-panel-bg: #080c0a;
           --assistant-panel-border: rgba(255, 255, 255, 0.25);
           --assistant-panel-shadow:

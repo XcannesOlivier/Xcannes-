@@ -5,7 +5,7 @@
  * Every export here is a pure function or a plain constant — no React.
  */
 
-import xcannesApi from "@/lib/xcannesApi";
+import { buildDemoPayreq, encodeDemoPayreqQR } from "./demoXrplMemo";
 import {
   formatAmountWithSymbol,
   getCurrencySymbol,
@@ -13,8 +13,11 @@ import {
 
 // ─── Constants ──────────────────────────────────────────────────────────────
 
-export const DEMO_FAUX_PAYREQ_EXAMPLE =
-  '{"schema":"xcannes-demo-payreq-v1","to":"GtxxxxXcannes123xxxxxxxxxxx","ccy":"USD","amt":10}';
+export const DEMO_FAUX_PAYREQ_EXAMPLE = encodeDemoPayreqQR(buildDemoPayreq({
+  to: "GtxxxxXcannes123xxxxxxxxxxx",
+  currency: "USD",
+  amount: 10,
+}));
 
 export const DEMO_STATE_STORAGE_KEY = "xcannes_demo_wallet_state_v1";
 export const DEMO_SAVED_ADDRESSES_STORAGE_KEY =
@@ -50,6 +53,14 @@ export function getMinUnitsForCurrency(currencyCode) {
   return 0.01;
 }
 
+export function isDemoSendDestination(address) {
+  return /^(?:xrpl:)?r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(address) || /^[A-Za-z][A-Za-z0-9_]{10,}$/.test(address);
+}
+
+export function isSimulatedDemoAddress(address) {
+  return isDemoSendDestination(address) && /^(?:rDEMO_|rDe_|GtxxxxXcannes)/.test(address);
+}
+
 export function formatMoney(locale, amount, currency) {
   return formatAmountWithSymbol(locale, amount, currency, {
     minimumFractionDigits: 2,
@@ -79,32 +90,6 @@ export function formatDemoAddressShort(address) {
   if (!value) return "";
   if (value.length <= 18) return value;
   return `${value.slice(0, 8)}…${value.slice(-8)}`;
-}
-
-// ─── Ticker / rate resolution ───────────────────────────────────────────────
-
-// Crypto/XRPL assets that should never go through the Fawaz FX endpoint.
-const CRYPTO_CODES = new Set(["XRP", "BTC", "ETH", "SOL", "DOGE", "LTC", "ADA", "DOT", "AVAX", "MATIC"]);
-
-export async function resolveUsdPerUnit(code) {
-  const upper = String(code || "").toUpperCase();
-  if (!upper) return { rate: Number.NaN, source: null };
-  if (upper === "USD" || upper === "RLUSD") return { rate: 1, source: "FAWAZ" };
-
-  // Skip crypto assets — Fawaz only has forex/fiat pairs
-  if (CRYPTO_CODES.has(upper)) return { rate: Number.NaN, source: null };
-
-  try {
-    const fxData = await xcannesApi.getFxRate("USD", upper);
-    const rate = Number(fxData?.rate);
-
-    // API returns USD->QUOTE (QUOTE per USD), so USD per 1 QUOTE is 1/rate.
-    if (Number.isFinite(rate) && rate > 0)
-      return { rate: 1 / rate, source: "FAWAZ" };
-  } catch (_err) {
-    // ignore
-  }
-  return { rate: Number.NaN, source: null };
 }
 
 // ─── Demo state validation ──────────────────────────────────────────────────

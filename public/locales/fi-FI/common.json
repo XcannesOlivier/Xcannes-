@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Ei vielä linjoja.",
-  "demo_notice_desc": "Kaikki on fiktiivistä: ei oikeita tapahtumia, ei XRPL-walletyhteyttä.",
   "demo_notice_title": "Demotila",
   "demo_open_statement": "Avaa tiliote",
   "demo_pay_cta": "Maksa (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Lisää/poista fiktiivisiä valuuttalinjoja (ei lohkoketjussa).",
   "demo_trustlines_title": "Valuuttalinjat (demo)",
   "demo_view_statement": "Näytä tiliote",
+  "demo_recipient_own_accounts": "Omat tilit",
+  "demo_recipient_external_accounts": "Ulkoiset tilit",
   "demo_wallet_label": "Wallet",
   "dex_seo_description": "Hajautettu kaupankäyntialusta RLUSD:lle. Reaaliaikainen kaupankäynti XRPL:ssä pareilla RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Välitön kryptopörssi",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Optimoidut maksut, muunto näkyy ennen vahvistusta.",
   "home_v2_hero_pillar_3_title": "Edullinen",
   "home_v2_hero_subtitle": "Maksa, vastaanota ja muunna helposti ⮕ nopeasti, turvallisesti, edullisesti.",
+  "home_intro_slogan": "Rahasi. Ilman rajoja.",
+  "home_hero_title_line_one": "Rahasi.",
+  "home_hero_title_line_two": "Ilman rajoja.",
+  "home_hero_signup_message": "Luo tilisi hetkessä ilman henkilöllisyystodistusta tai pankkitiliä.",
+  "home_hero_pillar_fronts": [
+    {"title": "Yksi tili. Monta valuuttaa.", "subtitle": "Hallitse rahojasi helposti."},
+    {"title": "Rahasi ovat omassa hallinnassasi.", "subtitle": "Vain sinä voit hyväksyä tapahtumasi."},
+    {"title": "Pienemmät kulut. Enemmän vapautta.", "subtitle": "Lähetä rahaa ympäri maailmaa."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Rahasi, omaan tahtiisi.", "description": "Lähetä, vastaanota ja vaihda valuuttoja sekunneissa missä oletkin.", "benefits": ["Useita valuuttoja samalla tilillä", "Kansainväliset maksut sekunneissa", "Välitön valuutanvaihto", "Käytettävissä ympäri vuorokauden joka päivä"], "signature": "Rahasi, ilman rajoituksia."},
+    {"title": "Vain sinä pidät ohjat käsissäsi.", "description": "Älypuhelimesi on henkilökohtainen turva-avaimesi. Pidä tilisi ja maksutapahtumasi omassa hallinnassasi.", "benefits": ["Tunnistautuminen Face ID:llä tai Touch ID:llä", "Tapahtumien hyväksyntä älypuhelimella", "Turvallinen kirjautuminen QR-koodilla", "Käyttö älypuhelimella, tabletilla ja tietokoneella"], "signature": "Sinun rahasi. Sinun hyväksyntäsi."},
+    {"title": "Rahasi ansaitsevat parempaa.", "description": "Lähetä rahaa XCANNES-tilien välillä lähes ilman kuluja, vaikka toiselle puolelle maailmaa.", "benefits": ["Edulliset maksut XCANNES-tilien välillä", "XCANNES ei peri näistä maksuista provisiota", "Kulut näkyvät ennen jokaista vahvistusta", "Jokainen tapahtuma on läpinäkyvä"], "signature": "Rahasi riittävät pidemmälle."}
+  ],
+  "home_hero_values": [
+    {"title": "Rahoituspalvelut kaikille", "description": "Tili on kaikkien saatavilla ilman henkilöllisyystodistusta avaamisen yhteydessä."},
+    {"title": "Dollarin vakaus", "description": "Dollaripohjainen saldo, jonka voit nähdä yli 160 viitevaluutassa."},
+    {"title": "Taloudellinen vapaus", "description": "Lähetä, vastaanota ja hallitse rahojasi missä tahansa."},
+    {"title": "Rahasi omassa hallinnassasi", "description": "Älypuhelimesi on avain tilille ja tapahtumien hyväksymiseen."},
+    {"title": "Käyttö eri laitteilla", "description": "Käytä tiliäsi älypuhelimella, tabletilla ja tietokoneella."}
+  ],
+  "home_hero_install": {
+    "title": "Älypuhelimesi. Avaimesi tilille.",
+    "download": "Lataa XCANNES-sovellus luodaksesi tilin.",
+    "web": "Tai asenna XCANNES-verkkosovellus suoraan.",
+    "scan": "Skannaa älypuhelimellasi.",
+    "mobileTitle": "Älypuhelimellasi",
+    "mobileBody": "Luo tili, kirjaudu sisään ja hyväksy tapahtumat Face ID:llä tai Touch ID:llä.",
+    "desktopTitle": "Tietokoneellasi tai tabletillasi",
+    "desktopBody": "Lähetä, vastaanota, vaihda ja hallitse rahojasi. Kirjaudu sisään ja hyväksy tapahtumat älypuhelimellasi.",
+    "smartphoneOnly": "Tilin voi luoda vain älypuhelimella.",
+    "identityNotice": "Ostaminen ja myyminen kumppaneidemme kautta edellyttää henkilöllisyyden vahvistamista."
+  },
   "home_v2_hero_title": "Rahasi 160+ valuutassa.",
   "home_v2_hero_title_emphasis": "Suojattu volatiliteetilta.",
   "home_v2_infra_badge": "Infrastruktuuri (vapaaehtoinen)",

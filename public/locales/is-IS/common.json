@@ -126,7 +126,6 @@
   "demo_tt_trustline_quick_add": "Add this currency.",
   "demo_tt_wallet_address": "XRPL wallet address.",
   "demo_no_lines": "Engar línur enn.",
-  "demo_notice_desc": "Allt er skáldað: engar raunverulegar færslur, engin XRPL-walletatenging.",
   "demo_notice_title": "Prufuhamur",
   "demo_open_statement": "Opna yfirlit",
   "demo_pay_cta": "Greiða (demo)",
@@ -210,6 +209,8 @@
   "demo_trustlines_subtitle": "Bæta við/fjarlægja skáldaðar gjaldmiðlalínur (utan keðju).",
   "demo_trustlines_title": "Gjaldmiðlalínur (demo)",
   "demo_view_statement": "Skoða yfirlit",
+  "demo_recipient_own_accounts": "Reikningarnir mínir",
+  "demo_recipient_external_accounts": "Ytri reikningar",
   "demo_wallet_label": "Walleti",
   "dex_seo_description": "Dreifð viðskiptapallur fyrir RLUSD. Rauntímaviðskipti á XRPL með pörunum RLUSD/XRP, RLUSD/XRP, XRP/RLUSD.",
   "dex_seo_title": "DEX XCANNES - Samstundis dulritunarskipti",
@@ -320,6 +321,39 @@
   "home_v2_hero_pillar_3_desc": "Hagrædd gjöld, umbreyting sýnd áður en staðfest er.",
   "home_v2_hero_pillar_3_title": "Hagkvæmt",
   "home_v2_hero_subtitle": "Borgaðu, taktu á móti og umbreyttu með auðveldum hætti ⮕ hratt, öruggt, hagkvæmt.",
+  "home_intro_slogan": "Peningarnir þínir. Án landamæra.",
+  "home_hero_title_line_one": "Peningarnir þínir.",
+  "home_hero_title_line_two": "Án landamæra.",
+  "home_hero_signup_message": "Stofnaðu reikning á örfáum augnablikum án skilríkja eða bankareiknings.",
+  "home_hero_pillar_fronts": [
+    {"title": "Einn reikningur. Margir gjaldmiðlar.", "subtitle": "Hafðu auðveldlega yfirsýn yfir peningana þína."},
+    {"title": "Þínir peningar. Þú ræður.", "subtitle": "Aðeins þú getur samþykkt færslurnar þínar."},
+    {"title": "Lægri gjöld. Meira frelsi.", "subtitle": "Sendu peninga um allan heim."}
+  ],
+  "home_hero_pillar_backs": [
+    {"title": "Peningarnir þínir, á þínum hraða.", "description": "Sendu, taktu við og skiptu gjaldmiðlum á nokkrum sekúndum, hvar sem þú ert.", "benefits": ["Margir gjaldmiðlar á einum reikningi", "Alþjóðlegar greiðslur á nokkrum sekúndum", "Tafarlaus gjaldeyrisskipti", "Í boði allan sólarhringinn, alla daga"], "signature": "Peningarnir þínir, án takmarkana."},
+    {"title": "Þú ein ræður ferðinni.", "description": "Snjallsíminn þinn er þinn persónulegi öryggislykill. Hafðu áfram stjórn á reikningnum þínum og færslum.", "benefits": ["Auðkenning með Face ID eða Touch ID", "Staðfesting færslna í snjallsíma", "Örugg innskráning með QR-kóða", "Aðgangur í snjallsíma, spjaldtölvu og tölvu"], "signature": "Þínir peningar. Þitt samþykki."},
+    {"title": "Peningarnir þínir eiga betra skilið.", "description": "Sendu peninga milli XCANNES-reikninga með nánast engum gjöldum, jafnvel hinum megin á hnettinum.", "benefits": ["Ódýrar greiðslur milli XCANNES-reikninga", "Engin þóknun frá XCANNES fyrir þessar greiðslur", "Gjöld birtast fyrir hverja staðfestingu", "Gagnsæi í hverri færslu"], "signature": "Peningarnir þínir ná lengra."}
+  ],
+  "home_hero_values": [
+    {"title": "Aðgengi að fjármálaþjónustu", "description": "Reikningur fyrir alla án skilríkja við stofnun."},
+    {"title": "Stöðugleiki dollarsins", "description": "Staða í dollurum sem má skoða í yfir 160 viðmiðunargjaldmiðlum."},
+    {"title": "Fjárhagslegt frelsi", "description": "Sendu, taktu við og stýrðu peningunum þínum hvar sem þú ert."},
+    {"title": "Stjórn á eigin peningum", "description": "Snjallsíminn þinn er lykillinn að aðgangi og samþykki færslna."},
+    {"title": "Notkun á mörgum tækjum", "description": "Notaðu reikninginn þinn í snjallsíma, spjaldtölvu og tölvu."}
+  ],
+  "home_hero_install": {
+    "title": "Snjallsíminn þinn. Lykillinn þinn að aðgangi.",
+    "download": "Sæktu XCANNES-appið til að stofna reikning.",
+    "web": "Eða settu upp XCANNES-vefforritið beint.",
+    "scan": "Skannaðu með snjallsímanum þínum.",
+    "mobileTitle": "Í snjallsímanum þínum",
+    "mobileBody": "Stofnaðu reikning, skráðu þig inn og staðfestu færslur með Face ID eða Touch ID.",
+    "desktopTitle": "Í tölvunni eða spjaldtölvunni þinni",
+    "desktopBody": "Sendu, taktu við, skiptu og stýrðu peningunum þínum. Skráðu þig inn og staðfestu færslur úr snjallsímanum þínum.",
+    "smartphoneOnly": "Aðeins er hægt að stofna reikning í snjallsíma.",
+    "identityNotice": "Kaup og sala í gegnum samstarfsaðila okkar krefjast staðfestingar á auðkenni."
+  },
   "home_v2_hero_title": "Peningarnir þínir í 160+ gjaldmiðlum.",
   "home_v2_hero_title_emphasis": "Verndað gegn sveiflum.",
   "home_v2_infra_badge": "Textakostur:",

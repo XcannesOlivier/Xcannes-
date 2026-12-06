@@ -84,3 +84,22 @@ export async function normalizeQrImageFile(file, { maxDimension = 1600 } = {}) {
     type: "image/png",
   });
 }
+
+// Decode a locally selected file without using the camera or uploading the image.
+export async function decodeDemoQrImage(file, readerId) {
+  const normalized = await normalizeQrImageFile(file).catch(() => file);
+  const { Html5Qrcode } = await import("html5-qrcode");
+  const scanner = new Html5Qrcode(readerId);
+  try {
+    return String(await scanner.scanFile(normalized, true)).trim();
+  } catch (error) {
+    if (normalized === file) throw error;
+    return String(await scanner.scanFile(file, true)).trim();
+  } finally {
+    try {
+      await scanner.clear();
+    } catch {
+      // The reader may already be cleared.
+    }
+  }
+}
