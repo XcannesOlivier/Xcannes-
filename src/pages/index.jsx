@@ -331,11 +331,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
     return () => observer.disconnect();
   }, []);
 
-  const openValueModal = () => {
-    setValueModalClosing(false);
-    setValueModalOpen(true);
-  };
-
   const closeValueModal = () => {
     if (valueModalClosing) return;
     setValueModalClosing(true);
@@ -579,7 +574,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   onSpeedClick={openSpeedModal}
                   onSecurityClick={openSecurityModal}
                   onFeesClick={openFeesModal}
-                  onValueClick={openValueModal}
                 />
 
                 {/* Grille des trois cartes sur ordinateur */}

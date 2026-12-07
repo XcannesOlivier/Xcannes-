@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState, useRef } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import HomePillarFront from './HomePillarFront';
 import HomePillarBack from './HomePillarBack';
 import flipStyles from './HomePillarFlip.module.css';
 
-export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, onSpeedClick, onSecurityClick, onFeesClick, onValueClick }) {
+export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, onSpeedClick, onSecurityClick, onFeesClick }) {
   const { t } = useTranslation('common');
   const [flippedIndex, setFlippedIndex] = useState(null);
   const longPressTimer = useRef(null);
@@ -25,7 +24,6 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
       dragFree: false,
       duration: 40,
       breakpoints: {
-        '(min-width: 768px)': { slides: '[data-hero-pillar-slide]' },
         '(min-width: 1024px)': { active: false },
       },
     },
@@ -71,15 +69,6 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
       image: '/images/Transparence des frais en Suisse et Colombie.png',
       onClick: onFeesClick,
     },
-    {
-      title: t('home_v2_hero_pillar_4_title', 'Stabilité réglementée'),
-      image: '/images/Stabilité réglementée.png',
-      onClick: onValueClick,
-    },
-    {
-      title: t('home_v2_hero_pillar_5_title', 'Pour qui ?'),
-      image: '/images/Pour qui.png',
-    },
   ];
 
   return (
@@ -93,17 +82,16 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
             {heroCards.map((card, index) => (
               <div
                 key={index}
-                data-hero-pillar-slide={index < 3 ? '' : undefined}
-                className={`flex-[0_0_85%] min-w-0 px-2 md:flex-[0_0_55%] ${index >= 3 ? 'md:hidden' : ''}`}
+                className="flex-[0_0_85%] min-w-0 px-2 md:flex-[0_0_55%]"
               >
                 <div 
                   className="rounded-xl select-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
-                  data-home-pillar-card={index < 3 ? index : undefined}
-                  role={index < 3 ? 'button' : undefined}
-                  tabIndex={index < 3 ? (selectedIndex === index ? 0 : -1) : undefined}
-                  aria-label={index < 3 ? pillarFronts[index].title : undefined}
-                  aria-pressed={index < 3 ? flippedIndex === index : undefined}
-                  onClick={index < 3 ? () => {
+                  data-home-pillar-card={index}
+                  role="button"
+                  tabIndex={selectedIndex === index ? 0 : -1}
+                  aria-label={pillarFronts[index].title}
+                  aria-pressed={flippedIndex === index}
+                  onClick={() => {
                     if (!didLongPress.current) {
                       if (window.matchMedia('(min-width: 768px)').matches) {
                         card.onClick();
@@ -112,15 +100,15 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                       }
                     }
                     didLongPress.current = false;
-                  } : undefined}
-                  onKeyDown={index < 3 ? (event) => {
+                  }}
+                  onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault();
                       setFlippedIndex((current) => current === index ? null : index);
                     } else if (event.key === 'Escape') {
                       setFlippedIndex(null);
                     }
-                  } : undefined}
+                  }}
                   style={{ perspective: '1200px', WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
                   onContextMenu={(e) => e.preventDefault()}
                   onTouchStart={(e) => {
@@ -156,22 +144,10 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                   >
                     {/* RECTO */}
                     <div
-                      className={index < 3 ? flipStyles.frontFace : undefined}
+                      className={flipStyles.frontFace}
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      {index < 3 ? (
-                        <HomePillarFront image={card.image} imageAlt={card.title} content={pillarFronts[index]} mobile />
-                      ) : (
-                        <Image
-                          src={card.image}
-                          alt={card.title}
-                          width={600}
-                          height={800}
-                          className="w-full h-auto object-cover rounded-xl"
-                          loading="lazy"
-                          unoptimized
-                        />
-                      )}
+                      <HomePillarFront image={card.image} imageAlt={card.title} content={pillarFronts[index]} mobile />
                     </div>
                     {/* VERSO */}
                     <div
@@ -180,16 +156,9 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                         backfaceVisibility: 'hidden',
                         WebkitBackfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
-                        background: index < 3 ? undefined : 'linear-gradient(135deg, #0f1a1a 0%, #1a2e2e 50%, #0f1a1a 100%)',
                       }}
                     >
-                      {index < 3 ? (
-                        <HomePillarBack index={index} content={pillarBacks[index]} />
-                      ) : (
-                        <span className="text-[28px] font-montserrat font-light tracking-wide text-white/90">
-                          Bonjour
-                        </span>
-                      )}
+                      <HomePillarBack index={index} content={pillarBacks[index]} />
                     </div>
                   </div>
                 </div>
@@ -204,7 +173,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
             <button
               key={index}
               onClick={() => scrollTo(index)}
-              className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${index >= 3 ? 'md:hidden' : ''} ${
+              className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
                 index === selectedIndex
                   ? 'bg-white/50 scale-125'
                   : 'bg-white/20 hover:bg-white/40'
