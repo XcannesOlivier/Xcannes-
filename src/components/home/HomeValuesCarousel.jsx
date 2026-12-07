@@ -58,7 +58,7 @@ export default function HomeValuesCarousel({ values }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       style={{ background: "radial-gradient(ellipse at 0% 0%, rgb(0 84 61 / 0.26), transparent 65%), #0B1513" }}
-      className="flex min-h-[88px] items-center gap-2 rounded-md px-3 py-2 ring-1 ring-inset ring-white/[0.08] rtl:flex-row-reverse md:min-h-[140px] md:gap-4 md:px-4 lg:min-h-[120px] lg:px-6"
+      className="flex min-h-[88px] flex-col gap-1 rounded-md px-3 py-2 ring-1 ring-inset ring-white/[0.08] md:min-h-[140px] md:px-4 lg:min-h-[120px] lg:flex-row lg:items-center lg:gap-4 lg:px-6 lg:rtl:flex-row-reverse"
     >
       <div className="grid min-w-0 flex-1">
         {values.map(({ title, description }, index) => {
@@ -84,7 +84,7 @@ export default function HomeValuesCarousel({ values }) {
           );
         })}
       </div>
-      <div className="grid shrink-0 grid-cols-2 lg:flex">
+      <div className="flex shrink-0 justify-center">
         {values.map(({ title }, index) => (
           <button
             key={title}

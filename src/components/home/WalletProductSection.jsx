@@ -2,27 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
 import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
+import HomeScrollSeparator from "./HomeScrollSeparator";
 import WalletEssentialsCards from "@/components/home/WalletEssentialsCards";
 import immersiveStyles from "./HomeImmersive.module.css";
 import useWalletProductLayout from "./useWalletProductLayout";
 import { getWalletProductCopy } from "./walletProductCopy";
+import { getHomeLayerTop } from "./homeLayerPositions";
 
 // Keep room for one whole currency row on very short viewports.
 const demoFrameHeight =
   "h-[clamp(500px,calc(100svh_-_var(--home-header-height,64px)),800px)]";
-
-function flowTop(section) {
-  const container = section.parentElement;
-  let top = window.scrollY + container.getBoundingClientRect().top
-    + parseFloat(getComputedStyle(container).paddingTop);
-  for (const layer of container.children) {
-    const style = getComputedStyle(layer);
-    top += parseFloat(style.marginTop);
-    if (layer === section) return top;
-    top += layer.offsetHeight + parseFloat(style.marginBottom);
-  }
-  return top;
-}
 
 export default function WalletProductSection({ sectionRef }) {
   const { t, i18n } = useTranslation("common");
@@ -56,22 +45,22 @@ export default function WalletProductSection({ sectionRef }) {
     const navigation = desktop ? desktopNavigation.current : mobileNavigation.current;
     if (!section || !frame || !navigation || section.hasAttribute("data-wallet-covered")) return;
 
+    const header = section.parentElement.previousElementSibling?.querySelector("header");
+    const headerBottom = header?.parentElement.hasAttribute("inert") ? 0 : header?.getBoundingClientRect().bottom || 0;
     const box = frame.getBoundingClientRect();
-    const firstVisibleY = Math.max(8, box.top + 8);
+    const firstVisibleY = Math.max(headerBottom + 8, box.top + 8);
     const lastVisibleY = Math.min(window.innerHeight - 8, box.bottom - 8);
     const centerX = box.left + box.width / 2;
-    const visible = box.top >= -8 && lastVisibleY > firstVisibleY &&
+    const visible = box.top >= headerBottom - 8 && lastVisibleY > firstVisibleY &&
       frame.contains(document.elementFromPoint(centerX, firstVisibleY)) &&
       frame.contains(document.elementFromPoint(centerX, lastVisibleY));
     if (!navigation.open(destination)) return;
     if (visible) return;
 
-    let top = flowTop(section);
+    let top = Math.ceil(getHomeLayerTop(section));
     if (!desktop) {
-      const header = section.parentElement.previousElementSibling?.querySelector("header");
-      const inset = window.matchMedia("(min-width: 768px)").matches ? 0 : (header?.offsetHeight || 0);
       const framePadding = parseFloat(getComputedStyle(frame.parentElement.parentElement).paddingTop);
-      top += headingRef.current.parentElement.offsetHeight + framePadding - inset;
+      top += headingRef.current.parentElement.offsetTop + headingRef.current.parentElement.offsetHeight + framePadding;
     }
     window.scrollTo({
       top,
@@ -103,6 +92,7 @@ export default function WalletProductSection({ sectionRef }) {
       data-product-layout={layout ? "" : undefined}
       className={`sticky-layer sticky-layer--cover z-[3] ${immersiveStyles.walletLayer} ${immersiveStyles.product}`}
     >
+      <HomeScrollSeparator atViewportTop />
 
       {/* ===== Titre (commun mobile + desktop) ===== */}
       <div className={`${immersiveStyles.heading} px-4 sm:px-6`}>
@@ -125,7 +115,7 @@ export default function WalletProductSection({ sectionRef }) {
       {/* ===== MOBILE : stacked sticky layout ===== */}
       <div className="lg:hidden">
         {/* Wallet demo – sticky, reste derrière */}
-        <div className="sticky top-[min(0px,calc(100svh_-_548px))] z-[1] bg-xcannes-surface-demo">
+        <div className="sticky top-[min(var(--wallet-stop),calc(100svh_-_548px))] z-[1] bg-xcannes-surface-demo">
           <div className="px-4 sm:px-6 pt-8 pb-4">
             <div className="relative max-w-7xl mx-auto flex justify-center">
               <div ref={mobilePhoneRef} className="w-full max-w-[440px]">
@@ -145,13 +135,14 @@ export default function WalletProductSection({ sectionRef }) {
         </div>
 
         {/* Cartes explicatives – scrollent par-dessus le wallet demo */}
-        <div className="sticky-layer--cover relative z-[2] bg-xcannes-surface-demo overflow-x-hidden">
+        <div data-home-demo-cards className={`${immersiveStyles.demoCardsLayer} sticky-layer--cover relative z-[2] bg-xcannes-surface-demo overflow-x-clip max-md:mt-8`}>
+          <HomeScrollSeparator />
           <div
             ref={mobileCardsRef}
-            className={`px-4 sm:px-6 pt-6 pb-16 mobile-cards-slide-in${mobileCardsVisible ? ' is-visible' : ''}`}
+            className={`${immersiveStyles.demoCardsContent} px-4 sm:px-6 pt-6 pb-16 mobile-cards-slide-in${mobileCardsVisible ? ' is-visible' : ''}`}
           >
-            <div className="relative max-w-7xl mx-auto">
-              <WalletEssentialsCards variant="home" onOpenDemo={openDemoPath} />
+            <div className={`${immersiveStyles.demoCardsBody} relative max-w-7xl mx-auto md:max-w-lg`}>
+              <WalletEssentialsCards className={immersiveStyles.demoCardsList} variant="home" onOpenDemo={openDemoPath} />
             </div>
           </div>
         </div>

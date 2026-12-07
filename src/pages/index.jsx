@@ -16,7 +16,9 @@ import HomeValuesCarousel from "@/components/home/HomeValuesCarousel";
 import MobileHeroCarousel from "@/components/home/MobileHeroCarousel";
 import HomeConclusion from "@/components/home/HomeConclusion";
 import { getHomeConclusionCopy } from "@/components/home/homeConclusionCopy";
-import useHomeImmersiveHeader from "@/components/home/useHomeImmersiveHeader";
+import HomeScrollSeparator from "@/components/home/HomeScrollSeparator";
+import useHomeImmersiveScroll from "@/components/home/useHomeImmersiveScroll";
+import useHomeScrollStops from "@/components/home/useHomeScrollStops";
 import immersiveStyles from "@/components/home/HomeImmersive.module.css";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 
@@ -52,13 +54,16 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const pillarGridRef = useRef(null);
   const pillarsLayerRef = useRef(null);
   const headerShellRef = useRef(null);
+  const homeContentRef = useRef(null);
   const walletSectionRef = useRef(null);
   const coverLayerRef = useRef(null);
   const conclusionRunwayRef = useRef(null);
   const footerLayerRef = useRef(null);
-  const updateImmersiveHeader = useHomeImmersiveHeader(headerShellRef, pillarsLayerRef, walletSectionRef, coverLayerRef, conclusionRunwayRef, footerLayerRef);
+  const updateImmersiveScroll = useHomeImmersiveScroll(headerShellRef, pillarsLayerRef, walletSectionRef, coverLayerRef, conclusionRunwayRef, footerLayerRef);
+  useHomeScrollStops(homeContentRef, headerShellRef);
   const heroLayerRef = useRef(null);
   const heroContentRef = useRef(null);
+  const heroIntroRef = useRef(null);
   const [pillarGridVisible, setPillarGridVisible] = useState(false);
   const isHeroModalOpen =
     speedModalOpen || securityModalOpen || feesModalOpen || valueModalOpen;
@@ -76,17 +81,20 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   useEffect(() => {
     const layer = heroLayerRef.current;
     const content = heroContentRef.current;
-    if (!layer || !content) return;
+    const intro = heroIntroRef.current;
+    if (!layer || !content || !intro) return;
 
     const updateHeight = () => {
       const bottomPadding = Number.parseFloat(window.getComputedStyle(content).paddingBottom);
       const visibleContentHeight = Math.ceil(content.getBoundingClientRect().height - bottomPadding);
       layer.style.setProperty("--home-hero-content-height", `${visibleContentHeight}px`);
+      intro.style.setProperty("--home-hero-intro-height", `${intro.offsetHeight}px`);
     };
     updateHeight();
 
     const observer = new ResizeObserver(updateHeight);
     observer.observe(content);
+    observer.observe(intro);
     return () => observer.disconnect();
   }, []);
 
@@ -404,39 +412,41 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
 
       <div ref={headerShellRef} className={`${immersiveStyles.headerShell} page-fixed-layer`}>
-        <Header introDuration={HOME_INTRO_DURATION_MS} introSlogan={introSlogan} onPageScroll={updateImmersiveHeader} />
+        <Header introDuration={HOME_INTRO_DURATION_MS} introSlogan={introSlogan} onPageScroll={updateImmersiveScroll} />
       </div>
 
-      <div className={`pt-16 home-content-wrapper ${immersiveStyles.content}`}>
+      <div ref={homeContentRef} className={`pt-16 home-content-wrapper ${immersiveStyles.content}`}>
 
         {/* LAYER 1 : Hero – reste derrière la section suivante */}
         <div ref={heroLayerRef} className="sticky-layer sticky-layer--hero z-[1] bg-xcannes-surface-demo">
-        <main className="relative overflow-hidden">
+        <main className={`${immersiveStyles.heroMain} relative md:overflow-hidden`}>
           <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.025),transparent_55%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-xcannes-surface-demo md:h-36" />
 
-            <div ref={heroContentRef} className="relative z-10 max-w-[1600px] mx-auto px-6 pt-12 pb-24 md:pt-16 md:pb-32">
+            <div ref={heroContentRef} className="relative z-10 max-w-[1600px] mx-auto pb-24 md:px-6 md:pt-16 md:pb-32">
             <div className="mx-auto max-w-6xl text-center">
-                <div className={`font-montserrat transition-all duration-700 ${
-                  showHeroTitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 -translate-x-16 translate-y-8'
-                }`}>
-                  <h1 className="break-words text-[42px] md:text-[60px] lg:text-[80px] font-bold text-white leading-[1.05] tracking-tight">
-                    <span className="block">{heroTitleLineOne}</span>
-                    <span className="block text-[color:var(--xcannes-emerald)]">{heroTitleLineTwo}</span>
-                  </h1>
-                  <p className="mt-3 md:mt-4 text-[20px] md:text-[24px] lg:text-[30px] font-normal leading-tight text-white/90">
-                    {heroTitleEmphasis}
-                  </p>
-                </div>
+                <div ref={heroIntroRef} className={immersiveStyles.heroIntro}>
+                  <div className={`font-montserrat transition-all duration-700 ${
+                    showHeroTitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 -translate-x-16 translate-y-8'
+                  }`}>
+                    <h1 className="break-words text-[42px] md:text-[60px] lg:text-[80px] font-bold text-white leading-[1.05] tracking-tight">
+                      <span className="block">{heroTitleLineOne}</span>
+                      <span className="block text-[color:var(--xcannes-emerald)]">{heroTitleLineTwo}</span>
+                    </h1>
+                    <p className="mt-3 md:mt-4 text-[20px] md:text-[24px] lg:text-[30px] font-normal leading-tight text-white/90">
+                      {heroTitleEmphasis}
+                    </p>
+                  </div>
 
-                {/* Sous-titre sur mobile */}
-                <div className={`mt-6 text-[16px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
-                  showHeroSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}>
-                  <p dangerouslySetInnerHTML={{
-                    __html: heroSubtitle.replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
-                  }} />
-                  <p className="mt-3 text-center font-medium text-white">{heroSignupMessage}</p>
+                  {/* Sous-titre sur mobile */}
+                  <div className={`text-[16px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
+                    showHeroSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                  }`}>
+                    <p dangerouslySetInnerHTML={{
+                      __html: heroSubtitle.replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
+                    }} />
+                    <p className="mt-[clamp(0.75rem,2.5svh,1.5rem)] text-center font-medium text-white">{heroSignupMessage}</p>
+                  </div>
                 </div>
 
                 {/* Texte sur desktop uniquement */}
@@ -449,19 +459,20 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   <p className="mt-3 text-center font-medium text-white">{heroSignupMessage}</p>
                 </div>
 
-                <div aria-hidden="true" className="mx-auto my-4 h-px w-[70%] max-w-[1000px] bg-[linear-gradient(to_right,transparent,rgba(255,255,255,0.15),transparent)]" />
+                <div aria-hidden="true" className="mx-auto my-4 hidden h-px w-[70%] max-w-[1000px] bg-[linear-gradient(to_right,transparent,rgba(255,255,255,0.15),transparent)] md:block" />
 
                 <section
                   aria-labelledby="home-install-title"
-                  className={`mx-auto max-w-[1100px] transition-all duration-700 delay-300 md:delay-500 ${
-                    showHeroBadges ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 translate-y-8 md:translate-x-16 md:translate-y-0'
+                  className={`${immersiveStyles.heroInstall} mx-auto max-w-[1100px] md:transition-all md:duration-700 md:delay-500 ${
+                    showHeroBadges ? 'md:opacity-100 md:translate-x-0' : 'md:opacity-0 md:translate-x-16'
                   }`}
                 >
+                  <HomeScrollSeparator className={immersiveStyles.installSeparator} />
                   <h2 id="home-install-title" className="text-lg font-medium text-white md:text-xl lg:text-2xl">
                     {heroInstall.title}
                   </h2>
-                  <div className="mt-2 grid items-start gap-4 md:grid-cols-3 md:gap-5 lg:gap-8">
-                    <div className="min-w-0">
+                  <div className={`${immersiveStyles.heroInstallOptions} mt-2 grid items-start gap-4 md:grid-cols-3 md:gap-5 lg:gap-8`}>
+                    <div className={`${immersiveStyles.heroInstallDownload} min-w-0`}>
                       <p className="mb-2 text-[15px] leading-[19px] text-white/95">{heroInstall.download}</p>
                       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
                         <a
@@ -524,7 +535,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                       <p className="text-[13px] leading-4 text-white/85">{heroInstall.scan}</p>
                     </div>
 
-                    <div className="mx-auto grid min-w-0 max-w-sm gap-2 text-start md:mx-0">
+                    <div className={`${immersiveStyles.heroInstallDevices} mx-auto grid min-w-0 max-w-sm gap-2 text-start md:mx-0`}>
                       <div className="flex items-start gap-2.5">
                         <DevicePhoneMobileIcon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#00D084]" strokeWidth={1.5} />
                         <div className="min-w-0">
@@ -552,14 +563,15 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
         {/* LAYER 2 : Pillar cards – sticky, recouvrent le Hero */}
         <div ref={pillarsLayerRef} className="sticky-layer home-pillars-surface z-[2]">
-          <div className="relative z-10 max-w-[1600px] mx-auto px-6 md:pt-6 md:pb-8 overflow-visible">
+          <HomeScrollSeparator />
+          <div className="relative z-10 max-w-[1600px] mx-auto px-6 pb-10 md:pt-6 md:pb-8 overflow-visible">
             <div className="mx-auto max-w-6xl overflow-visible">
 
-                <div className="mb-2 md:hidden">
+                <div className="mb-2 md:mb-3 lg:hidden">
                   <HomeValuesCarousel values={heroValues} />
                 </div>
 
-                {/* Carrousel des cartes sur mobile uniquement */}
+                {/* Carrousel des cartes sur mobile et tablette */}
                 <MobileHeroCarousel 
                   show={showHeroCarousel}
                   pillarFronts={heroPillarFronts}
@@ -570,10 +582,10 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   onValueClick={openValueModal}
                 />
 
-                {/* 3 premières cartes + carrousel pour les 2 dernières */}
+                {/* Grille des trois cartes sur ordinateur */}
                 <div
                   ref={pillarGridRef}
-                  className="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-visible"
+                  className="hidden lg:grid grid-cols-3 gap-3 overflow-visible"
                 >
                   {(() => {
                     const allCards = [
@@ -770,6 +782,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
         <WalletProductSection sectionRef={walletSectionRef} />
 
         <div ref={coverLayerRef} className={`sticky-layer--cover z-[4] ${immersiveStyles.coverLayer}`}>
+          <HomeScrollSeparator />
           <HomeConclusion
             firstLine={heroTitleLineOne}
             controlDescription={heroPillarFronts[1].subtitle}
@@ -779,6 +792,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
         <div ref={conclusionRunwayRef} aria-hidden="true" />
         <div ref={footerLayerRef} className={`relative z-[5] ${immersiveStyles.footerLayer}`}>
+          <HomeScrollSeparator />
           <FooterPro showBrandLogo />
         </div>
 

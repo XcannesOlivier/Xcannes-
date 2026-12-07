@@ -1,5 +1,65 @@
+:global(html):has(.content) {
+  scroll-padding-top: 4rem;
+}
+
+.scrollSeparator {
+  position: relative;
+  height: 1.5rem;
+  width: min(70%, 62rem);
+  margin-inline: auto;
+}
+
+.scrollSeparatorMark {
+  /* Keep the tip on the stop line so the header covers the entire mark at the stop. */
+  position: absolute;
+  inset: auto 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: rgb(255 255 255 / 0.75);
+  pointer-events: none;
+}
+
+.scrollSeparatorMark::before,
+.scrollSeparatorMark::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.2));
+}
+
+.scrollSeparatorMark::after {
+  transform: scaleX(-1);
+}
+
+.installSeparator {
+  display: none;
+}
+
 .headerShell {
-  display: contents;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.headerShell > header {
+  position: relative;
+  pointer-events: auto;
+}
+
+.headerShell[data-demo-header-fading] {
+  opacity: calc(1 - var(--home-demo-header-fade));
+}
+
+.headerShell[data-demo-header-fading] + .content {
+  @apply bg-xcannes-surface-demo;
+}
+
+/* These separators can remain pinned beneath the header as it lifts into the demo. */
+.headerShell[data-demo-header-fading] + .content .installSeparator > .scrollSeparatorMark,
+.headerShell[data-demo-header-fading] + .content > :global(.home-pillars-surface) > .scrollSeparator > .scrollSeparatorMark {
+  visibility: hidden;
 }
 
 .content > :global(.home-pillars-surface) {
@@ -10,11 +70,133 @@
   background-image: none;
 }
 
+.heroIntro {
+  display: contents;
+}
+
+@media (width < 768px) {
+  .content {
+    --home-demo-gap: 8vh;
+    --home-demo-gap: 8dvh;
+  }
+
+  .content > :global(.home-pillars-surface) {
+    /* The cards and the gap before the demo fill the viewport beneath the header. */
+    min-height: calc(100vh - var(--home-header-height) - var(--home-demo-gap) + 0.5rem);
+    min-height: calc(100dvh - var(--home-header-height) - var(--home-demo-gap) + 0.5rem);
+  }
+
+  .content > :global(.home-pillars-surface) + .walletLayer {
+    margin-block-start: var(--home-demo-gap);
+  }
+
+  .heroMain {
+    overflow: clip;
+  }
+
+  .heroIntro,
+  .heroInstall {
+    min-height: calc(100vh - var(--home-header-height));
+    min-height: calc(100svh - var(--home-header-height));
+    padding-inline: 1.5rem;
+  }
+
+  .heroIntro {
+    display: grid;
+    align-content: space-evenly;
+    row-gap: clamp(1.5rem, 4svh, 2.25rem);
+    position: sticky;
+    top: min(var(--home-header-height), calc(100vh - var(--home-hero-intro-height, 0px)));
+    top: min(var(--home-header-height), calc(100svh - var(--home-hero-intro-height, 0px)));
+    padding-block: 1.5rem;
+  }
+
+  .heroInstall {
+    --home-install-padding: 1.5rem;
+    display: grid;
+    grid-template:
+      "." minmax(0, 1fr)
+      "title" auto
+      "download" auto
+      "." minmax(0, 1fr)
+      "devices" auto
+      "notice" auto
+      "." minmax(0, 1fr)
+      / minmax(0, 1fr);
+    position: relative;
+    z-index: 1;
+    padding-block: var(--home-install-padding);
+    background: #0b0f10;
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2);
+  }
+
+  .heroInstall > .installSeparator {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  .heroInstall > h2 {
+    grid-area: title;
+    scroll-margin-top: calc(var(--home-header-height) + var(--home-install-padding));
+  }
+
+  .heroInstallOptions {
+    display: contents;
+  }
+
+  .heroInstallDownload {
+    grid-area: download;
+    margin-block-start: 0.75rem;
+  }
+
+  .heroInstallDevices {
+    grid-area: devices;
+    margin-block-start: 1rem;
+  }
+
+  .heroInstall > p {
+    grid-area: notice;
+    margin-block-start: 1rem;
+    position: relative;
+    inset-block-start: 1rem;
+  }
+}
+
+@media (width < 1024px) {
+  .demoCardsLayer {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    /* Leave room for the following chevron, which is painted above its block. */
+    min-height: calc(100svh - var(--home-header-height) + 0.5rem);
+    min-height: calc(100dvh - var(--home-header-height) + 0.5rem);
+  }
+
+  .demoCardsContent,
+  .demoCardsBody,
+  .demoCardsList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demoCardsBody {
+    width: 100%;
+  }
+
+  .demoCardsList > :global(.grid) {
+    align-content: space-evenly;
+  }
+}
+
 .walletLayer.walletLayer {
-  --wallet-stop: var(--home-header-height, 64px);
+  --wallet-stop: calc(var(--home-header-height, 64px) * (1 - var(--home-demo-header-fade, 0)));
   --wallet-viewport: calc(100svh - var(--wallet-viewport-inset, 0px));
-  min-height: calc(var(--wallet-viewport) - var(--wallet-stop));
-  top: min(var(--wallet-stop), calc(var(--wallet-viewport) - var(--wallet-layer-height, var(--wallet-viewport))));
+  min-height: calc(var(--wallet-viewport) - var(--home-header-height, 64px));
+  scroll-margin-top: calc(-1 * var(--home-header-height, 64px));
+  top: min(
+    calc(var(--wallet-stop) - var(--wallet-cards-offset, 0px)),
+    calc(var(--wallet-viewport) - var(--wallet-layer-height, var(--wallet-viewport)))
+  );
 }
 
 .walletLayer[data-wallet-covered] {
@@ -49,7 +231,29 @@
 }
 
 .footerLayer {
+  display: flex;
+  flex-direction: column;
+  /* Leave room for rounding when the final separator reaches the header. */
+  min-height: calc(100svh - var(--home-header-height) + 1px);
+  min-height: calc(100dvh - var(--home-header-height) + 1px);
+  background: #0b0f10;
   box-shadow: 0 -16px 48px rgb(0 0 0 / 0.35);
+}
+
+.footerLayer > footer {
+  flex: 1;
+  border-top-width: 0;
+}
+
+@media (width < 768px) {
+  .footerLayer > footer div:has(> h3 > img) {
+    text-align: center;
+  }
+
+  .footerLayer > footer h3 > img {
+    left: 50%;
+    transform: translate(-50%, -50.14%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,42 +268,21 @@
 }
 
 @media (min-width: 768px) {
+  :global(html):has(.content) {
+    scroll-padding-top: 5rem;
+  }
+
+  .footerLayer {
+    min-height: 0;
+  }
+
+  .footerLayer > .scrollSeparator > .scrollSeparatorMark {
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+  }
+
   .coverLayer {
     --conclusion-title-gap: 32px;
-  }
-
-  .walletLayer.walletLayer {
-    --wallet-stop: 0px;
-  }
-
-  .headerShell {
-    display: block;
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 50;
-    pointer-events: none;
-  }
-
-  .headerShell > header {
-    position: relative;
-    pointer-events: auto;
-  }
-
-  .headerShell[data-immersive-active] {
-    opacity: calc(1 - var(--home-immersive-progress));
-  }
-
-  /* The pinned layers can leave the wrapper exposed as the header lifts. */
-  .headerShell[data-immersive-active] + .content {
-    @apply bg-xcannes-surface-demo;
-  }
-
-  .headerShell[data-immersive-active] + .content > :global(.home-pillars-surface) {
-    box-shadow: none;
-  }
-
-  .headerShell[data-immersive-hidden] > header {
-    pointer-events: none;
   }
 
   .heading {
@@ -107,14 +290,9 @@
   }
 }
 
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .headerShell[data-immersive-active] {
-    transform: translateY(calc(-100% * var(--home-immersive-progress)));
-  }
-
-  /* Only used when releasing a focused control without scrolling. */
-  .headerShell[data-immersive-resuming] {
-    transition: transform 180ms ease-out, opacity 180ms ease-out;
+@media (prefers-reduced-motion: no-preference) {
+  .headerShell[data-demo-header-fading] {
+    transform: translateY(calc(-100% * var(--home-demo-header-fade)));
   }
 }
 

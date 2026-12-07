@@ -24,6 +24,10 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
       skipSnaps: false,
       dragFree: false,
       duration: 40,
+      breakpoints: {
+        '(min-width: 768px)': { slides: '[data-hero-pillar-slide]' },
+        '(min-width: 1024px)': { active: false },
+      },
     },
     [autoplayRef.current]
   );
@@ -79,7 +83,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
   ];
 
   return (
-    <div className={`md:hidden transition-opacity duration-700 delay-300 ${
+    <div className={`lg:hidden transition-opacity duration-700 delay-300 ${
       show ? 'opacity-100' : 'opacity-0'
     }`}>
       <div className="relative">
@@ -89,7 +93,8 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
             {heroCards.map((card, index) => (
               <div
                 key={index}
-                className="flex-[0_0_85%] min-w-0 px-2"
+                data-hero-pillar-slide={index < 3 ? '' : undefined}
+                className={`flex-[0_0_85%] min-w-0 px-2 md:flex-[0_0_55%] ${index >= 3 ? 'md:hidden' : ''}`}
               >
                 <div 
                   className="rounded-xl select-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
@@ -100,7 +105,11 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                   aria-pressed={index < 3 ? flippedIndex === index : undefined}
                   onClick={index < 3 ? () => {
                     if (!didLongPress.current) {
-                      setFlippedIndex((current) => current === index ? null : index);
+                      if (window.matchMedia('(min-width: 768px)').matches) {
+                        card.onClick();
+                      } else {
+                        setFlippedIndex((current) => current === index ? null : index);
+                      }
                     }
                     didLongPress.current = false;
                   } : undefined}
@@ -195,7 +204,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
             <button
               key={index}
               onClick={() => scrollTo(index)}
-              className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${
+              className={`h-1.5 w-1.5 rounded-full transition-all duration-300 ${index >= 3 ? 'md:hidden' : ''} ${
                 index === selectedIndex
                   ? 'bg-white/50 scale-125'
                   : 'bg-white/20 hover:bg-white/40'

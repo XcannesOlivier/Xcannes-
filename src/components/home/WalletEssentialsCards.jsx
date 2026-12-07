@@ -4,7 +4,7 @@ import WalletExplanationModal from "./WalletExplanationModal";
 import styles from "./WalletEssentialsCards.module.css";
 import { getWalletProductCopy } from "./walletProductCopy";
 
-export default function WalletEssentialsCards({ variant = "home", onDiscover, onOpenDemo }) {
+export default function WalletEssentialsCards({ variant = "home", onDiscover, onOpenDemo, className = "" }) {
   const { t, i18n } = useTranslation("common");
   const { invitationTitle, invitationDescription } = getWalletProductCopy(i18n.language);
   const [activeActionKey, setActiveActionKey] = useState(null);
@@ -1617,7 +1617,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
     : "";
   const gridClassName = isCompact
     ? "grid grid-cols-1 grid-rows-7 gap-2 flex-1 min-h-0"
-    : "grid sm:grid-cols-2 lg:grid-cols-1 gap-2.5 md:gap-3";
+    : "grid sm:grid-cols-2 md:grid-cols-1 gap-2.5 md:gap-3";
   const cardPaddingClassName = isCompact ? "p-3" : "p-5";
   const baseLayoutClassName = isCompact
     ? "space-y-2"
@@ -1882,7 +1882,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
   };
 
   return (
-    <div className={rootClassName}>
+    <div className={`${rootClassName} ${className}`}>
       {isCompact && (
         <div className="px-0.5 text-center">
           <p className="text-[9px] uppercase tracking-[0.25em] text-white/50">

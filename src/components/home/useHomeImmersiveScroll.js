@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
+import { getHomeLayerTop } from "./homeLayerPositions";
 
 const clampProgress = (value) => Math.min(1, Math.max(0, value));
 const PILLARS_FADE_HEIGHT = 30;
@@ -11,10 +12,10 @@ function getEntranceProgress(section, pillars) {
 
   // Start at the same edge where the demo first covers the visible pillars.
   const coverEdge = Math.min(viewport, pillars.getBoundingClientRect().bottom);
-  return coverEdge > 0 ? clampProgress(1 - top / coverEdge) : 0;
+  return clampProgress((coverEdge - top) / Math.max(1, coverEdge));
 }
 
-export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef, coverRef, runwayRef, footerRef) {
+export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef, coverRef, runwayRef, footerRef) {
   const onScroll = useRef(null);
 
   useEffect(() => {
@@ -32,25 +33,31 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
     const conclusionAction = conclusionSteps?.[conclusionSteps.length - 1];
     const bodyViewport = conclusion?.querySelector("[data-conclusion-viewport]");
     const conclusionBody = bodyViewport?.querySelector("[data-conclusion-body]");
+    const demoCards = section.querySelector("[data-home-demo-cards]");
 
     const wideScreen = window.matchMedia("(min-width: 768px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const productMotion = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
     let frame = 0;
-    let resumeTimer = 0;
-    let progress = 0;
     let productProgress = 0;
     let pillarsBackdropOpacity = 0;
-    let busy = false;
     let covered = false;
     let sectionHeight;
+    let cardsOffset;
     let viewportInset;
     let fadeEnd;
+    let headerHeight;
+    let demoStart = 0;
+    let demoEnd = 0;
+    let headerFade = 0;
+    let walletFade = 0;
+    let headerFadeDistance = 1;
     let conclusionDepth = 0;
     let conclusionRevealEnd = 0;
     let conclusionStop;
     let conclusionHeight;
     let conclusionMinHeight;
+    let footerStopInset;
     let bodyStart = 0;
     let bodyHeight = 0;
     let bodyOverflow = 0;
@@ -59,24 +66,33 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
     let actionCenter = 0;
     let actionCovered = false;
 
-    function stopResume() {
-      if (!resumeTimer) return;
-      window.clearTimeout(resumeTimer);
-      resumeTimer = 0;
-      shell.removeAttribute("data-immersive-resuming");
-    }
+    function updateHeaderFade() {
+      const position = window.scrollY;
+      // The demo enters at the viewport edge. The next separator still meets the header.
+      const fade = clampProgress(Math.min(
+        1 + (position - demoStart) / headerFadeDistance,
+        (demoEnd - position) / headerFadeDistance
+      ));
+      if (walletFade !== fade) {
+        walletFade = fade;
+        section.style.setProperty("--home-demo-header-fade", String(fade));
+      }
 
-    function render(next) {
-      if (next === progress) return;
-      progress = next;
-      shell.style.setProperty("--home-immersive-progress", String(progress));
-      shell.toggleAttribute("data-immersive-active", progress > 0);
-      shell.toggleAttribute("data-immersive-hidden", progress === 1);
-      shell.toggleAttribute("inert", progress === 1);
+      const focused = document.activeElement;
+      const headerInUse = fade > 0 && ((header.contains(focused) && focused.matches(":focus-visible")) ||
+        [...header.querySelectorAll('button[aria-expanded="true"]')].some((button) => button.offsetWidth));
+      const nextFade = headerInUse ? 0 : fade;
+      if (nextFade === headerFade) return;
+
+      headerFade = nextFade;
+      shell.style.setProperty("--home-demo-header-fade", String(headerFade));
+      shell.toggleAttribute("data-demo-header-fading", headerFade > 0);
+      shell.toggleAttribute("inert", headerFade === 1);
     }
 
     function refresh() {
       frame = 0;
+      updateHeaderFade();
       const viewport = document.documentElement.clientHeight;
       const pillarsTop = pillars.getBoundingClientRect().top;
       const pillarsStop = parseFloat(getComputedStyle(pillars).top);
@@ -112,17 +128,14 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
           conclusionAction.toggleAttribute("inert", actionCovered);
         }
       }
-      const product = covering > 0 ? 1 : wideScreen.matches ? getEntranceProgress(section, pillars) : 0;
-      const headerFadeEnd = Math.max(fadeEnd, conclusionStop);
-      const headerCovering = clampProgress(depth / Math.max(1, viewport - headerFadeEnd));
-      const next = wideScreen.matches ? product * (1 - headerCovering) : 0;
-      render(busy ? 0 : next);
       if (backdropOpacity !== pillarsBackdropOpacity) {
         pillarsBackdropOpacity = backdropOpacity;
         pillars.style.setProperty("--home-pillars-backdrop-opacity", String(backdropOpacity));
         pillars.toggleAttribute("data-pillars-fade-settled", backdropOpacity === 1);
       }
-      const nextProduct = productMotion.matches ? product : 0;
+      const nextProduct = productMotion.matches
+        ? covering > 0 ? 1 : getEntranceProgress(section, pillars)
+        : 0;
       if (nextProduct !== productProgress) {
         productProgress = nextProduct;
         section.style.setProperty("--home-product-progress", String(nextProduct));
@@ -142,7 +155,7 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
       // When the fade is under the header, its opaque surface covers the entire wallet.
       const coverStyle = getComputedStyle(cover);
       const fade = parseFloat(coverStyle.getPropertyValue("--home-cover-fade")) || 0;
-      const headerHeight = header.offsetHeight;
+      headerHeight = header.offsetHeight;
       fadeEnd = Math.max(0, headerHeight - fade);
       const viewport = document.documentElement.clientHeight;
       const titleGap = parseFloat(coverStyle.getPropertyValue("--conclusion-title-gap")) || 0;
@@ -181,6 +194,18 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
         }
       }
       const footerHeight = footer.getBoundingClientRect().height;
+      const titleBottom = conclusionTitle?.getBoundingClientRect().bottom;
+      const titleAtStop = titleBottom === undefined ? headerHeight : stop + titleBottom - cover.getBoundingClientRect().top;
+      // Keep the conclusion headline above the footer, even when the footer needs more scrolling.
+      const nextFooterStop = wideScreen.matches
+        ? Math.max(viewport - footerHeight, Math.min(titleAtStop + 16, viewport - headerHeight))
+        : null;
+      if (footerStopInset !== nextFooterStop) {
+        footerStopInset = nextFooterStop;
+        if (nextFooterStop === null) footer.style.removeProperty("--home-scroll-stop-inset");
+        else footer.style.setProperty("--home-scroll-stop-inset", `${nextFooterStop}px`);
+      }
+
       // Leave a short overlap even when the two natural heights barely fill the screen.
       const minHeight = Math.max(0, viewport - Math.min(fadeEnd, stop) - footerHeight + Math.min(fade, footerHeight));
       if (conclusionMinHeight !== minHeight) {
@@ -194,11 +219,23 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
         viewportInset = inset;
         section.style.setProperty("--wallet-viewport-inset", `${inset}px`);
       }
-      const height = section.getBoundingClientRect().height;
-      if (sectionHeight !== height) {
-        sectionHeight = height;
-        section.style.setProperty("--wallet-layer-height", `${height}px`);
+      const sectionBounds = section.getBoundingClientRect();
+      if (sectionHeight !== sectionBounds.height) {
+        sectionHeight = sectionBounds.height;
+        section.style.setProperty("--wallet-layer-height", `${sectionHeight}px`);
       }
+      const offset = demoCards?.getClientRects().length
+        ? demoCards.getBoundingClientRect().top - sectionBounds.top
+        : 0;
+      if (cardsOffset !== offset) {
+        cardsOffset = offset;
+        section.style.setProperty("--wallet-cards-offset", `${cardsOffset}px`);
+      }
+      const demoTop = getHomeLayerTop(section);
+      demoStart = Math.ceil(demoTop);
+      demoEnd = Math.ceil((offset ? demoTop + offset : getHomeLayerTop(cover)) - headerHeight);
+      const pillarsStop = getHomeLayerTop(pillars) - headerHeight;
+      headerFadeDistance = Math.max(1, Math.min(viewport * 0.35, demoStart - pillarsStop, (demoEnd - demoStart) / 2));
       if (conclusionSteps?.length) {
         // Keep reveals ordered even when commitments share the same row.
         const stepTop = (step) => conclusionBody?.contains(step) ? bodyStart + step.offsetTop : step.offsetTop;
@@ -214,36 +251,8 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
       queueRefresh();
     }
 
-    function updateInteraction() {
-      const wasBusy = busy;
-      busy = wideScreen.matches && (header.contains(document.activeElement) ||
-        [...header.querySelectorAll('button[aria-expanded="true"]')].some((button) => button.offsetWidth));
-      if (wasBusy && !busy && wideScreen.matches) {
-        shell.setAttribute("data-immersive-resuming", "");
-        window.clearTimeout(resumeTimer);
-        resumeTimer = window.setTimeout(stopResume, 180);
-      }
-      queueRefresh();
-    }
-
-    function syncViewport() {
-      stopResume();
-      if (!wideScreen.matches) render(0);
-      measureLayout();
-      updateInteraction();
-    }
-
-    function updateAfterFocus() {
-      // Wait for focus to settle before deciding whether to resume.
-      queueMicrotask(updateInteraction);
-    }
-
-    onScroll.current = () => {
-      stopResume();
-      queueRefresh();
-    };
-
-    const menus = new MutationObserver(updateInteraction);
+    onScroll.current = queueRefresh;
+    const menus = new MutationObserver(queueRefresh);
     menus.observe(header, { subtree: true, attributes: true, attributeFilter: ["aria-expanded"] });
     const layout = new ResizeObserver(measureLayout);
     layout.observe(document.body);
@@ -254,24 +263,27 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
     layout.observe(footer);
     if (conclusion) layout.observe(conclusion);
     if (conclusionBody) layout.observe(conclusionBody);
-    shell.addEventListener("focusin", updateInteraction);
-    shell.addEventListener("focusout", updateAfterFocus);
-    window.addEventListener("resize", syncViewport);
-    window.addEventListener("pageshow", syncViewport);
-    wideScreen.addEventListener("change", syncViewport);
+    shell.addEventListener("focusin", queueRefresh);
+    shell.addEventListener("focusout", queueRefresh);
+    window.addEventListener("resize", measureLayout);
+    window.addEventListener("pageshow", measureLayout);
     productMotion.addEventListener("change", queueRefresh);
     reducedMotion.addEventListener("change", measureLayout);
-    syncViewport();
+    measureLayout();
 
     return () => {
       onScroll.current = null;
       window.cancelAnimationFrame(frame);
-      stopResume();
-      render(0);
+      menus.disconnect();
+      shell.style.removeProperty("--home-demo-header-fade");
+      shell.removeAttribute("data-demo-header-fading");
+      shell.removeAttribute("inert");
+      section.style.removeProperty("--home-demo-header-fade");
       pillars.style.removeProperty("--home-pillars-backdrop-opacity");
       pillars.removeAttribute("data-pillars-fade-settled");
       section.style.removeProperty("--home-product-progress");
       section.style.removeProperty("--wallet-layer-height");
+      section.style.removeProperty("--wallet-cards-offset");
       section.style.removeProperty("--wallet-viewport-inset");
       section.removeAttribute("data-wallet-covered");
       section.removeAttribute("inert");
@@ -283,15 +295,14 @@ export default function useHomeImmersiveHeader(shellRef, pillarsRef, sectionRef,
       conclusion?.removeAttribute("data-conclusion-overflow");
       conclusionAction?.removeAttribute("inert");
       runway.style.removeProperty("height");
+      footer.style.removeProperty("--home-scroll-stop-inset");
       cover.style.removeProperty("--conclusion-stop");
       cover.style.removeProperty("--conclusion-min-height");
-      menus.disconnect();
       layout.disconnect();
-      shell.removeEventListener("focusin", updateInteraction);
-      shell.removeEventListener("focusout", updateAfterFocus);
-      window.removeEventListener("resize", syncViewport);
-      window.removeEventListener("pageshow", syncViewport);
-      wideScreen.removeEventListener("change", syncViewport);
+      shell.removeEventListener("focusin", queueRefresh);
+      shell.removeEventListener("focusout", queueRefresh);
+      window.removeEventListener("resize", measureLayout);
+      window.removeEventListener("pageshow", measureLayout);
       productMotion.removeEventListener("change", queueRefresh);
       reducedMotion.removeEventListener("change", measureLayout);
     };
