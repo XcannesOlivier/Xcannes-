@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { homeLayerPositions } from "./homeLayerPositions";
 
+export const HOME_DEMO_FULLSCREEN_REACHED = "home-demo-fullscreen-reached";
+
 const GESTURE_IDLE_MS = 180;
 const STOP_TOLERANCE = 1;
 const SCROLL_KEYS = {
@@ -83,6 +85,13 @@ export default function useHomeScrollStops(contentRef, headerRef) {
       }
     }
 
+    function onDemoFullscreenReached() {
+      if (!gesture || gesture.reached) return;
+      // Hold the gesture that opened the demo, including any remaining momentum.
+      gesture.stop = window.scrollY;
+      stopAtSeparator();
+    }
+
     function onScroll() {
       if (!gesture || documentScrollLocked()) return;
       if (gesture.kind !== "touch" || !touch) resetWhenIdle();
@@ -158,6 +167,7 @@ export default function useHomeScrollStops(contentRef, headerRef) {
       if (!touch) reset();
     }
 
+    content.addEventListener(HOME_DEMO_FULLSCREEN_REACHED, onDemoFullscreenReached);
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", reset);
@@ -170,6 +180,7 @@ export default function useHomeScrollStops(contentRef, headerRef) {
 
     return () => {
       reset();
+      content.removeEventListener(HOME_DEMO_FULLSCREEN_REACHED, onDemoFullscreenReached);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", reset);

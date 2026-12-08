@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "المستلِم",
   "add": "إضافة",
   "add_custom_pair": "إضافة زوج EOD مخصص",
   "add_custom_pair_hint": "اختر العملة الأساسية وعملة التسعير لإضافة زوج مخصص لـ EOD فقط.",

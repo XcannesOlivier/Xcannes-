@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Người nhận",
   "add": "Thêm",
   "add_custom_pair": "Thêm cặp EOD tùy chỉnh",
   "add_custom_pair_hint": "Chọn tiền tệ cơ sở và tiền tệ báo giá để thêm cặp chỉ EOD.",

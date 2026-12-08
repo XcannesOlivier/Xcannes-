@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Destinatario",
   "add": "Aggiungi",
   "add_custom_pair": "Aggiungi coppia EOD personalizzata",
   "add_custom_pair_hint": "Seleziona le valute base e di quotazione per aggiungere una coppia solo EOD.",

@@ -3,28 +3,33 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "next-i18next";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 import { getWalletExplanationCopy } from "./walletExplanationCopy";
+import ConvertExplanationPanel from "./ConvertExplanationPanel";
+import FundsExplanationPanel from "./FundsExplanationPanel";
+import ManageExplanationPanel from "./ManageExplanationPanel";
+import ReceiveExplanationPanel from "./ReceiveExplanationPanel";
+import SendExplanationPanel from "./SendExplanationPanel";
 import styles from "./WalletExplanationModal.module.css";
 
-const DEMO_DESTINATIONS = {
-  pay_request: "payRequest",
-  simple_send: "sendRecipient",
-  receive: "receiveAddress",
-  request: "receiveRequest",
-  convert: "convert",
-  global: "globalStatement",
-  currency: "currencyStatement",
-  buy: "buy",
-  sell: "sell",
-  lines: "currencyPicker",
-  config: "settings",
+const DEMO_PATHS = {
+  simple_send: { destination: "sendRecipient", accent: "transfer" },
+  pay_request: { destination: "payRequest", accent: "amber" },
+  receive: { destination: "receiveAddress", accent: "green" },
+  request: { destination: "receiveRequest", accent: "amber" },
+  convert: { destination: "convert", accent: "transfer" },
+  global: { destination: "globalStatement" },
+  currency: { destination: "currencyStatement" },
+  buy: { destination: "buy", accent: "bank-buy" },
+  sell: { destination: "sell", accent: "bank-sell" },
+  lines: { destination: "currencyPicker", accent: "green" },
+  config: { destination: "settings" },
 };
 
 // The path continues inside the visible demo only after this dialog releases the page.
 const CLOSE_DURATION = 240;
 
-function Tab({ active, children, onClick, disabled }) {
+function Tab({ active, children, onClick }) {
   return (
-    <button type="button" aria-pressed={active} disabled={disabled} className={styles.tab} onClick={onClick}>
+    <button type="button" aria-pressed={active} className={styles.tab} onClick={onClick}>
       {children}
     </button>
   );
@@ -77,11 +82,14 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
   const closeRef = useRef(null);
   const closeTimer = useRef(null);
   const unlock = useRef(null);
-  const activeFlow = flows.find((flow) => flow.key === flowKey);
-  const destination = DEMO_DESTINATIONS[activeFlow?.key];
+  const { destination, accent } = DEMO_PATHS[flowKey] || {};
   const canTry = Boolean(title && onOpenDemo && destination);
-  const following = action.key === "convert" && flowKey !== "convert";
   const introText = intro || action.modalLayout?.intro;
+  const IllustratedPanel = action.key === "pay" ? SendExplanationPanel
+    : action.key === "receive_request" ? ReceiveExplanationPanel
+    : action.key === "convert" ? ConvertExplanationPanel
+    : action.key === "buy" ? FundsExplanationPanel
+    : action.key === "lines" ? ManageExplanationPanel : null;
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -118,6 +126,14 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
     }
   }
 
+  const closeButton = (
+    <button ref={closeRef} type="button" className={styles.close} onClick={() => close()} aria-label={t("ui_close_ed73c869c7", "Close")}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </svg>
+    </button>
+  );
+
   return createPortal(
     <>
       <div className={styles.scrim} data-closing={closing || undefined} aria-hidden="true" />
@@ -125,6 +141,7 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
         ref={dialogRef}
         dir={i18n.dir()}
         className={styles.dialog}
+        data-accent={accent}
         data-closing={closing || undefined}
         aria-labelledby={titleId}
         aria-describedby={introText ? introId : undefined}
@@ -137,33 +154,31 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
         }}
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}
       >
-        <div className={styles.panel}>
+        {IllustratedPanel ? (
+          <IllustratedPanel
+            className={styles.panel}
+            title={title || action.title}
+            titleId={titleId}
+            intro={introText}
+            introId={introId}
+            flows={flows}
+            flowKey={flowKey}
+            bodyRef={bodyRef}
+            closeButton={closeButton}
+            onChoose={choose}
+            onFollow={() => choose(lastFollowFlow.current)}
+            tryDemo={canTry ? tryDemo : undefined}
+            onTryDemo={() => close(destination)}
+          />
+        ) : <div className={styles.panel}>
           <header className={styles.header}>
             <h2 id={titleId}>{title || action.title}</h2>
-            <button ref={closeRef} type="button" className={styles.close} onClick={() => close()} aria-label={t("ui_close_ed73c869c7", "Close")}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                <path d="m6 6 12 12M6 18 18 6" />
-              </svg>
-            </button>
+            {closeButton}
           </header>
 
           <div className={styles.body} ref={bodyRef}>
             {introText && <p id={introId} className={styles.intro}>{introText}</p>}
-            {flows.length > 1 && (action.key === "convert" ? (
-              <>
-                <div className={styles.tabs}>
-                  <Tab active={!following} onClick={() => choose("convert")}>{flows[0].tabLabel}</Tab>
-                  <Tab active={following} onClick={() => choose(lastFollowFlow.current)}>{t("home_v2_essentials_follow_tab", "Activity")}</Tab>
-                </div>
-                <div className={styles.subtabs} aria-hidden={!following}>
-                  {flows.slice(1).map((flow) => (
-                    <Tab key={flow.key} active={flow.key === flowKey} disabled={!following} onClick={() => choose(flow.key)}>
-                      {flow.tabLabel}
-                    </Tab>
-                  ))}
-                </div>
-              </>
-            ) : (
+            {flows.length > 1 && (
               <div className={styles.tabs}>
                 {flows.map((flow) => (
                   <Tab key={flow.key} active={flow.key === flowKey} onClick={() => choose(flow.key)}>
@@ -171,7 +186,7 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
                   </Tab>
                 ))}
               </div>
-            ))}
+            )}
             {flows.length > 0 && (
               <div className={styles.paths}>
                 {flows.map((flow) => (
@@ -195,7 +210,7 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
               </button>
             </footer>
           )}
-        </div>
+        </div>}
       </dialog>
     </>,
     document.body,

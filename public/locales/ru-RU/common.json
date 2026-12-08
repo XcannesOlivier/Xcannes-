@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Получатель",
   "add": "Добавить",
   "add_custom_pair": "Добавить пользовательскую пару EOD",
   "add_custom_pair_hint": "Выберите базовую и котируемую валюты для добавления пары только EOD.",

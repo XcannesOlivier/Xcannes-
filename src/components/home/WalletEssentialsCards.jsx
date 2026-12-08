@@ -206,75 +206,6 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
         ),
         flows: [
           {
-            key: "pay_request",
-            tabLabel: t(
-              "home_v2_essentials_2_modal_flow_1_tab",
-              "Payer"
-            ),
-            title: t(
-              "home_v2_essentials_2_modal_flow_1_title",
-              "Parcours 1 · Payer"
-            ),
-            intro: t(
-              "home_v2_essentials_2_modal_flow_1_intro",
-              "Réglez facilement une demande de paiement déjà préparée par le destinataire."
-            ),
-            steps: [
-              {
-                title: t(
-                  "home_v2_essentials_2_modal_flow_1_step_1_title",
-                  "Recevoir la demande"
-                ),
-                desc: t(
-                  "home_v2_essentials_2_modal_flow_1_step_1_desc",
-                  "Le destinataire vous envoie une demande contenant le montant, la devise, son wallet."
-                ),
-                note: t(
-                  "home_v2_essentials_2_modal_flow_1_step_1_note",
-                  "Elle peut être reçue par message, e-mail, SMS, ou présentée en face à face via un QR code."
-                ),
-              },
-              {
-                title: t(
-                  "home_v2_essentials_2_modal_flow_1_step_2_title",
-                  "Charger la demande"
-                ),
-                desc: t(
-                  "home_v2_essentials_2_modal_flow_1_step_2_desc",
-                  "Depuis votre wallet, importez la demande en :"
-                ),
-                details: [
-                  t(
-                    "home_v2_essentials_2_modal_flow_1_step_2_detail_1",
-                    "Scannant le QR code"
-                  ),
-                  t(
-                    "home_v2_essentials_2_modal_flow_1_step_2_detail_2",
-                    "Chargeant une image du QR"
-                  ),
-                  t(
-                    "home_v2_essentials_2_modal_flow_1_step_2_detail_3",
-                    "Ou collant le code reçu"
-                  ),
-                ],
-              },
-              {
-                title: t(
-                  "home_v2_essentials_2_modal_flow_1_step_3_title",
-                  "Vérifier et confirmer"
-                ),
-                desc: t(
-                  "home_v2_essentials_2_modal_flow_1_step_3_desc",
-                  "Les informations s’affichent automatiquement. Vérifiez-les, puis confirmez la transaction."
-                ),
-                note: t(
-                  "home_v2_essentials_2_modal_flow_1_step_3_note",
-                  "Chaque paiement nécessite une validation explicite pour garantir sécurité et contrôle."
-                ),
-              },
-            ],
-          },
-          {
             key: "simple_send",
             tabLabel: t(
               "home_v2_essentials_2_modal_flow_2_tab",
@@ -282,7 +213,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
             ),
             title: t(
               "home_v2_essentials_2_modal_flow_2_title",
-              "Parcours 2 · Envoyer"
+              "Parcours 1 · Envoyer"
             ),
             intro: t(
               "home_v2_essentials_2_modal_flow_2_intro",
@@ -351,6 +282,75 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 desc: t(
                   "home_v2_essentials_2_modal_flow_2_step_4_desc",
                   "Chaque transaction nécessite une validation explicite afin de garantir sécurité et contrôle."
+                ),
+              },
+            ],
+          },
+          {
+            key: "pay_request",
+            tabLabel: t(
+              "home_v2_essentials_2_modal_flow_1_tab",
+              "Payer"
+            ),
+            title: t(
+              "home_v2_essentials_2_modal_flow_1_title",
+              "Parcours 2 · Payer"
+            ),
+            intro: t(
+              "home_v2_essentials_2_modal_flow_1_intro",
+              "Réglez facilement une demande de paiement déjà préparée par le destinataire."
+            ),
+            steps: [
+              {
+                title: t(
+                  "home_v2_essentials_2_modal_flow_1_step_1_title",
+                  "Recevoir la demande"
+                ),
+                desc: t(
+                  "home_v2_essentials_2_modal_flow_1_step_1_desc",
+                  "Le destinataire vous envoie une demande contenant le montant, la devise, son wallet."
+                ),
+                note: t(
+                  "home_v2_essentials_2_modal_flow_1_step_1_note",
+                  "Elle peut être reçue par message, e-mail, SMS, ou présentée en face à face via un QR code."
+                ),
+              },
+              {
+                title: t(
+                  "home_v2_essentials_2_modal_flow_1_step_2_title",
+                  "Charger la demande"
+                ),
+                desc: t(
+                  "home_v2_essentials_2_modal_flow_1_step_2_desc",
+                  "Depuis votre wallet, importez la demande en :"
+                ),
+                details: [
+                  t(
+                    "home_v2_essentials_2_modal_flow_1_step_2_detail_1",
+                    "Scannant le QR code"
+                  ),
+                  t(
+                    "home_v2_essentials_2_modal_flow_1_step_2_detail_2",
+                    "Chargeant une image du QR"
+                  ),
+                  t(
+                    "home_v2_essentials_2_modal_flow_1_step_2_detail_3",
+                    "Ou collant le code reçu"
+                  ),
+                ],
+              },
+              {
+                title: t(
+                  "home_v2_essentials_2_modal_flow_1_step_3_title",
+                  "Vérifier et confirmer"
+                ),
+                desc: t(
+                  "home_v2_essentials_2_modal_flow_1_step_3_desc",
+                  "Les informations s’affichent automatiquement. Vérifiez-les, puis confirmez la transaction."
+                ),
+                note: t(
+                  "home_v2_essentials_2_modal_flow_1_step_3_note",
+                  "Chaque paiement nécessite une validation explicite pour garantir sécurité et contrôle."
                 ),
               },
             ],

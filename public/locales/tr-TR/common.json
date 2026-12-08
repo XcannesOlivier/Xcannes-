@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Alıcı",
   "add": "Ekle",
   "add_custom_pair": "Özel Çift Ekle",
   "add_custom_pair_hint": "Para birimi kodlarını / ile ayırarak girin",

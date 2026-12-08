@@ -1,0 +1,269 @@
+dialog .panel[data-funds-flow] {
+  --funds-accent: var(--send-highlight);
+  --send-button-top: #009b58;
+  --send-button-bottom: #00502f;
+  inline-size: min(100%, 626px);
+  min-block-size: min(672px, calc(100dvh - var(--explanation-inset) * 2));
+  background:
+    radial-gradient(ellipse at 55% 19%, color-mix(in srgb, var(--funds-accent) 10%, transparent), transparent 42%),
+    var(--explanation-surface);
+}
+
+.panel::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto -12px -17px auto;
+  inline-size: 62%;
+  block-size: 120px;
+  rotate: 149deg;
+  background: radial-gradient(ellipse 57% 79% at 50% 100%, transparent 69%, color-mix(in srgb, var(--funds-accent) 26%, transparent) 73%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 5%, black 34%, black 64%, transparent 96%);
+  pointer-events: none;
+  content: "";
+}
+
+.panel .header {
+  padding-block: 14px 17px;
+  padding-inline: calc(var(--send-gutter) + 4px) 40px;
+  text-align: start;
+}
+
+.panel .header h2 { padding: 0; font-weight: 700; text-wrap: initial; }
+.panel .header h2 strong { font-weight: inherit; }
+.panel .header p { color: #f0f4f2; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin-block-end: 23px;
+}
+
+.tabs button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 46px;
+  padding: 5px 8px;
+  border: 1px solid #30463d;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #152822, #0c1a17);
+  color: #e8f1ed;
+  font-size: 13px;
+  text-align: start;
+  transition: background-color var(--send-transition), border-color var(--send-transition), box-shadow var(--send-transition);
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--funds-accent);
+  background-color: #0a3527;
+  box-shadow: inset 0 0 16px color-mix(in srgb, var(--funds-accent) 32%, transparent),
+    0 0 14px color-mix(in srgb, var(--funds-accent) 26%, transparent);
+  font-weight: 650;
+}
+
+.tabs svg { inline-size: 24px; flex: none; }
+.tabs button[aria-pressed="true"] svg { color: var(--funds-accent); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.example {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 15px 13px 11px;
+  border: 1px solid #213a33;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #091f19, #061612 72%);
+}
+
+.methods, .account, .bank {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 7px 8px 9px;
+  border: 1px solid #275341;
+  border-radius: 13px;
+  background: linear-gradient(150deg, #103328, #091d17);
+  text-align: center;
+}
+
+.methods p { margin-block-end: 8px; font-size: 12px; font-weight: 600; }
+.methods ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: start; }
+.methods li { display: grid; justify-items: center; gap: 4px; font-size: 8px; }
+.methods li > span {
+  display: grid;
+  inline-size: min(100%, 44px);
+  min-block-size: 35px;
+  place-items: center;
+  border: 1px solid #285044;
+  border-radius: 8px;
+  background: #0a241d;
+}
+.methods svg { inline-size: 23px; }
+.methods li:first-child svg { color: var(--funds-accent); }
+.methods .paymentBrand { font-size: 9px; font-weight: 650; padding: 2px; }
+
+.arrow { inline-size: 20px; color: var(--funds-accent); stroke-width: 2.5; }
+
+.provider {
+  display: grid;
+  justify-items: center;
+  inline-size: min(100%, 198px);
+  padding: 6px 8px 7px;
+  border: 1px solid #8863b1;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 0%, #423250, #1a171f 76%);
+  text-align: center;
+}
+.provider img {
+  inline-size: 114px;
+  block-size: 23px;
+  object-fit: contain;
+  filter: grayscale(1) invert(1) contrast(2.5);
+  mix-blend-mode: screen;
+}
+.provider p { margin-block-start: 3px; color: #eee4f2; font-size: 9px; }
+
+.account { border-color: #26624d; padding: 6px 9px 8px; }
+.account > img { inline-size: 105px; block-size: 17px; object-fit: cover; margin: 0 auto 4px; }
+.accountBody {
+  padding: 3px 7px 4px;
+  border: 1px solid #254f3f;
+  border-radius: 10px;
+  background: #0d271e;
+  text-align: start;
+}
+.accountBody span { display: inline-flex; align-items: center; gap: 6px; }
+.accountBody > span { font-size: 11px; }
+.accountBody svg { inline-size: 16px; }
+.accountBody > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-block-start: 3px;
+  padding-block-start: 3px;
+  border-block-start: 1px solid #244236;
+  font-size: 11px;
+}
+.accountBody bdi { color: var(--funds-accent); font-size: 15px; font-weight: 650; white-space: nowrap; }
+.bank svg { inline-size: 24px; flex: none; color: var(--funds-accent); }
+
+.guide { min-inline-size: 0; }
+.guide h3 { margin-block: 0 11px; color: white; font-size: 15px; font-weight: 650; }
+.steps { display: grid; }
+.steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 5px 11px;
+}
+.steps > li:not(:last-child)::before {
+  position: absolute;
+  inset: 35px auto -6px;
+  inset-inline-start: 18px;
+  inline-size: 1px;
+  background: var(--funds-accent);
+  content: "";
+}
+.steps > li:not(:last-child) > div { border-block-end: 1px solid #20332b; padding-block-end: 10px; }
+.number {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 37px;
+  block-size: 37px;
+  border-radius: 50%;
+  border: 1px solid var(--funds-accent);
+  background: #0a281f;
+  color: color-mix(in srgb, var(--funds-accent) 65%, white);
+  font-size: 14px;
+  font-weight: 650;
+}
+.steps h4 { color: white; font-size: 13px; line-height: 1.25; font-weight: 650; }
+.steps p { margin-block-start: 4px; color: #e1ebe6; font-size: 11px; line-height: 1.48; }
+
+.panel .footer { padding-block: 24px 28px; }
+.panel .footer > button { inline-size: min(100%, 310px); }
+.panel .footer p { display: block; max-inline-size: 460px; margin-inline: auto; font-size: 10px; line-height: 1.5; }
+.panel .footer p svg { display: inline-block; vertical-align: middle; margin-inline-end: 4px; }
+
+@media (max-width: 560px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .example { inline-size: 100%; }
+}
+
+@media (max-width: 520px) {
+  .tabs button { gap: 5px; font-size: 11px; }
+  .tabs svg { inline-size: 18px; }
+  .panel .footer { padding-block: 12px 13px; }
+}
+
+dialog .panel[data-funds-flow="sell"] {
+  --send-highlight: #c36dff;
+  --send-button-top: #9350c7;
+  --send-button-bottom: #452668;
+  background:
+    radial-gradient(ellipse at 91% 10%, rgb(117 72 160 / 0.10), transparent 46%),
+    var(--explanation-surface);
+}
+
+.panel[data-funds-flow="sell"] .tabs button {
+  border-color: #33323a;
+  background: linear-gradient(145deg, #1c1e20, #111316);
+}
+.panel[data-funds-flow="sell"] .tabs button[aria-pressed="true"] {
+  border-color: var(--funds-accent);
+  background: linear-gradient(145deg, #321c47, #1c1628);
+}
+.panel[data-funds-flow="sell"] .example {
+  border-color: #302838;
+  background: linear-gradient(145deg, #151419, #0c0e11 78%);
+}
+.panel[data-funds-flow="sell"] :is(.account, .bank) {
+  border-color: #493958;
+  background: linear-gradient(150deg, #23212a, #121319 80%);
+}
+.panel[data-funds-flow="sell"] .accountBody {
+  border-color: #38303e;
+  background: linear-gradient(150deg, #24252a, #141519);
+}
+.panel[data-funds-flow="sell"] .accountBody > div,
+.panel[data-funds-flow="sell"] .steps > li:not(:last-child) > div { border-block-color: #36303e; }
+.panel[data-funds-flow="sell"] .accountBody bdi { color: white; }
+
+.bank { display: grid; gap: 5px; padding: 6px 9px 7px; font-size: 12px; }
+.bank p { display: flex; justify-content: center; align-items: center; gap: 7px; }
+.bank p svg { inline-size: 23px; }
+.bank ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.bank li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #23242b, #151519);
+  color: #f0ecf3;
+  font-size: 9px;
+}
+.bank li > span { min-block-size: 22px; display: grid; place-items: center; }
+.bank li svg { inline-size: 22px; color: #e6d8f3; }
+.bank .paypal { color: #c5e5ff; font-size: 10px; font-style: italic; font-weight: 750; }
+.bank small { color: #ddd6e3; font-size: 9px; }
+
+.panel[data-funds-flow="sell"] .number {
+  background: linear-gradient(140deg, #352248, #21172e);
+  color: #f6ecff;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--funds-accent) 27%, transparent);
+}
+.panel[data-funds-flow="sell"] .footer > button {
+  inline-size: min(100%, 326px);
+  border-color: color-mix(in srgb, var(--funds-accent) 65%, transparent);
+}

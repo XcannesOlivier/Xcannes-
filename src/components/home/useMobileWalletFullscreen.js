@@ -1,18 +1,24 @@
-import { useEffect, useRef, useState } from "react";
-import { lockBodyScroll } from "@/utils/bodyScrollLock";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { HOME_DEMO_FULLSCREEN_REACHED } from "./useHomeScrollStops";
 
 const MOBILE_VIEWPORT = "(width < 768px)";
-const EXIT_SWIPE_DISTANCE = 56;
+const EXIT_SCROLL_DISTANCE = 8;
 
 function hasOpenDialog(screen) {
   return [...screen.querySelectorAll('[role="dialog"], [aria-modal="true"]')]
     .some((dialog) => dialog.getClientRects().length > 0);
 }
 
-export default function useMobileWalletFullscreen(slotRef, screenRef, closeButtonRef) {
+export default function useMobileWalletFullscreen(slotRef, screenRef) {
   const [fullscreen, setFullscreen] = useState(false);
+  const expanded = useRef(false);
   const openedAt = useRef(null);
   const touchStart = useRef(null);
+
+  const close = useCallback(() => {
+    expanded.current = false;
+    setFullscreen(false);
+  }, []);
 
   useEffect(() => {
     const slot = slotRef.current;
@@ -20,27 +26,26 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, closeButto
     if (!slot || !screen) return;
 
     const mobile = window.matchMedia(MOBILE_VIEWPORT);
-    if (fullscreen) {
-      const previousFocus = document.activeElement;
-      openedAt.current = window.scrollY;
-      const release = lockBodyScroll();
-      const closeOnDesktop = () => {
-        if (!mobile.matches) setFullscreen(false);
-      };
-      mobile.addEventListener("change", closeOnDesktop);
-      closeOnDesktop();
-      closeButtonRef.current?.focus({ preventScroll: true });
-      return () => {
-        release();
-        mobile.removeEventListener("change", closeOnDesktop);
-        previousFocus?.focus({ preventScroll: true });
-      };
+    let visibilityCheck;
+    let scrollCheck;
+
+    function checkExpandedScroll() {
+      const moved = Math.abs(window.scrollY - openedAt.current) >= EXIT_SCROLL_DISTANCE;
+      if (expanded.current && (!mobile.matches || (moved && document.documentElement.style.overflow !== "hidden" && !hasOpenDialog(screen)))) {
+        close();
+      }
+      if (!expanded.current) window.clearInterval(scrollCheck);
     }
 
-    let frame;
     function checkVisibility() {
-      frame = undefined;
+      visibilityCheck = undefined;
+      if (expanded.current) {
+        checkExpandedScroll();
+        return;
+      }
       if (!mobile.matches || document.documentElement.style.overflow === "hidden") return;
+
+      const position = window.scrollY;
 
       const { top, bottom, height, left, width } = slot.getBoundingClientRect();
       const viewport = window.innerHeight;
@@ -53,80 +58,89 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, closeButto
       const last = document.elementFromPoint(x, Math.min(viewport - 2, bottom - 4));
       const visible = height > 0 && fillsView && slot.contains(first) && slot.contains(last);
 
-      const position = window.scrollY;
-      // Restoring the page can briefly move the layout before its sticky sections settle.
+      // Wait until the embedded wallet leaves view before offering fullscreen again.
       if (!visible && openedAt.current !== null && Math.abs(position - openedAt.current) > 24) {
         openedAt.current = null;
       } else if (visible && openedAt.current === null && !hasOpenDialog(screen)) {
         openedAt.current = position;
+        expanded.current = true;
+        slot.dispatchEvent(new Event(HOME_DEMO_FULLSCREEN_REACHED, { bubbles: true }));
         setFullscreen(true);
+        // WebKit can move the page beneath a fixed surface without dispatching scroll.
+        window.clearInterval(scrollCheck);
+        scrollCheck = window.setInterval(checkExpandedScroll, 50);
       }
     }
 
     function scheduleCheck() {
-      frame ??= window.requestAnimationFrame(checkVisibility);
+      visibilityCheck ??= window.setTimeout(checkVisibility, 32);
     }
 
     const observer = new ResizeObserver(scheduleCheck);
     observer.observe(slot);
+    const visibility = new IntersectionObserver(scheduleCheck, { threshold: [0, 0.75, 0.95, 1] });
+    visibility.observe(slot);
     window.addEventListener("scroll", scheduleCheck, { passive: true });
     window.addEventListener("resize", scheduleCheck);
     mobile.addEventListener("change", scheduleCheck);
     scheduleCheck();
     return () => {
-      window.cancelAnimationFrame(frame);
+      window.clearTimeout(visibilityCheck);
+      window.clearInterval(scrollCheck);
       observer.disconnect();
+      visibility.disconnect();
       window.removeEventListener("scroll", scheduleCheck);
       window.removeEventListener("resize", scheduleCheck);
       mobile.removeEventListener("change", scheduleCheck);
     };
-  }, [fullscreen, slotRef, screenRef, closeButtonRef]);
-
-  function close() {
-    touchStart.current = null;
-    setFullscreen(false);
-  }
+  }, [close, slotRef, screenRef]);
 
   function onTouchStart(event) {
     touchStart.current = null;
     if (!fullscreen || event.touches.length !== 1 || hasOpenDialog(event.currentTarget)) return;
-    for (let element = event.target; element && element !== event.currentTarget; element = element.parentElement) {
-      // Pull down to close only at the top of the wallet's own scrollable content.
-      if (element.scrollTop > 1) return;
-    }
-    touchStart.current = event.touches[0];
+
+    const { clientX, clientY } = event.touches[0];
+    const list = event.target.closest("[data-demo-wallet-token-scroll]");
+    touchStart.current = {
+      clientX,
+      clientY,
+      position: window.scrollY,
+      canScrollUp: list?.scrollTop > 1,
+      canScrollDown: list ? list.scrollHeight - list.clientHeight - list.scrollTop > 1 : false,
+    };
   }
 
   function onTouchEnd(event) {
     const start = touchStart.current;
     touchStart.current = null;
-    if (!start || event.touches.length || hasOpenDialog(event.currentTarget)) return;
+    if (!fullscreen || !start || event.touches.length || hasOpenDialog(event.currentTarget)) return;
 
     const end = event.changedTouches[0];
-    const distance = end.clientY - start.clientY;
-    if (distance >= EXIT_SWIPE_DISTANCE && distance > Math.abs(end.clientX - start.clientX)) close();
+    const delta = start.clientY - end.clientY;
+    const listCanScroll = delta > 0 ? start.canScrollDown : start.canScrollUp;
+    if (listCanScroll || Math.abs(delta) < 12 || Math.abs(delta) <= Math.abs(start.clientX - end.clientX)) return;
+
+    // Some browsers keep a touch gesture on the fixed wallet even at the list's edge.
+    if (Math.abs(window.scrollY - start.position) < EXIT_SCROLL_DISTANCE) {
+      window.scrollTo({ top: start.position + delta, behavior: "instant" });
+    }
+    close();
   }
 
   function onKeyDown(event) {
-    if (!fullscreen || event.defaultPrevented || hasOpenDialog(event.currentTarget)) return;
-    if (event.key === "Escape") {
+    if (fullscreen && event.key === "Escape" && !event.defaultPrevented && !hasOpenDialog(event.currentTarget)) {
       event.preventDefault();
       close();
-    } else if (event.key === "Tab") {
-      const controls = [...event.currentTarget.querySelectorAll("button, a[href], input, select, textarea, [tabindex]")]
-        .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && element.getClientRects().length);
-      const edge = event.shiftKey ? controls[0] : controls.at(-1);
-      if (event.target === edge) {
-        event.preventDefault();
-        const destination = event.shiftKey ? controls.at(-1) : controls[0];
-        destination.focus();
-      }
     }
   }
 
   return {
     fullscreen,
-    close,
-    screenEvents: { onTouchStart, onTouchEnd, onTouchCancel: () => { touchStart.current = null; }, onKeyDown },
+    screenEvents: {
+      onKeyDown,
+      onTouchStart,
+      onTouchEnd,
+      onTouchCancel: () => { touchStart.current = null; },
+    },
   };
 }

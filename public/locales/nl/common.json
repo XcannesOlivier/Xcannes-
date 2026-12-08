@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Ontvanger",
   "add": "Toevoegen",
   "add_custom_pair": "Aangepast EOD-paar toevoegen",
   "add_custom_pair_hint": "Selecteer de basis- en quotemunt om een uitsluitend EOD-paar toe te voegen.",

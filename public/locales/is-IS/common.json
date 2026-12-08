@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Viðtakandi",
   "add": "Bæta við",
   "add_custom_pair": "Bæta við sérsniðnu EOD-pari",
   "add_custom_pair_hint": "Veldu grunn- og tilvitnunargjaldmiðil til að bæta við pari eingöngu fyrir EOD.",

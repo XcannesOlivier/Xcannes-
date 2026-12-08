@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "ผู้รับ",
   "add": "เพิ่ม",
   "add_custom_pair": "เพิ่มคู่ที่กำหนดเอง",
   "add_custom_pair_hint": "ป้อนรหัสสกุลเงินคั่นด้วย /",

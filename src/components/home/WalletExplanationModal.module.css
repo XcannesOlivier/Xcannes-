@@ -1,10 +1,36 @@
+@property --explanation-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --explanation-button-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #232829;
+}
+
+@property --explanation-button-bottom {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #232829;
+}
+
 .dialog,
 .scrim {
   --explanation-motion: 240ms;
 }
 
 .dialog {
-  --explanation-accent: #00d084;
+  --explanation-surface: #0b0f10;
+  --explanation-color-motion: 250ms;
+  --explanation-accent: #aebcb8;
+  --explanation-label: var(--explanation-accent);
+  --explanation-tint: color-mix(in srgb, var(--explanation-accent) 10%, transparent);
+  --explanation-border: color-mix(in srgb, var(--explanation-accent) 30%, transparent);
+  --explanation-glow: rgb(255 255 255 / 0.06);
+  --explanation-button-top: #232829;
+  --explanation-button-bottom: #232829;
   --explanation-inset: clamp(8px, 3vw, 28px);
   position: fixed;
   inset: 0;
@@ -19,6 +45,41 @@
   color: white;
   overflow: auto;
   overscroll-behavior: contain;
+  transition-property: --explanation-glow, --explanation-button-top, --explanation-button-bottom;
+  transition-duration: var(--explanation-color-motion);
+}
+
+/* Wallet demo accents, with CTA stops from DemoWalletFrame, DemoSendEntry and DemoCash. */
+.dialog:is([data-accent="green"], [data-accent="transfer"], [data-accent="bank-buy"]) {
+  --explanation-accent: #16a34a;
+  --explanation-label: color-mix(in srgb, var(--explanation-accent) 70%, white);
+  --explanation-glow: rgb(0 255 150 / 0.07);
+}
+
+.dialog[data-accent="transfer"] {
+  --explanation-button-top: #2cb967;
+  --explanation-button-bottom: #0e673a;
+}
+
+.dialog[data-accent="amber"] {
+  --explanation-accent: #f5a623;
+  --explanation-glow: rgb(245 166 35 / 0.07);
+  --explanation-button-top: #f5a623;
+  --explanation-button-bottom: #d98c0f;
+}
+
+.dialog[data-accent="bank-buy"] {
+  --explanation-glow: rgb(34 154 86 / 0.07);
+  --explanation-button-top: #229a56;
+  --explanation-button-bottom: #0e673a;
+}
+
+.dialog[data-accent="bank-sell"] {
+  --explanation-accent: #7c3aed;
+  --explanation-label: color-mix(in srgb, var(--explanation-accent) 64%, white);
+  --explanation-glow: rgb(124 58 237 / 0.07);
+  --explanation-button-top: #7c3aed;
+  --explanation-button-bottom: #5b21b6;
 }
 
 .dialog[open] {
@@ -57,7 +118,7 @@
   max-block-size: calc(100dvh - var(--explanation-inset) * 2);
   border: 1px solid rgb(255 255 255 / 0.10);
   border-radius: 22px;
-  background: radial-gradient(ellipse at 0% 0%, rgb(0 84 61 / 0.26), transparent 65%), #0b1513;
+  background: radial-gradient(ellipse at 0% 0%, var(--explanation-glow), transparent 65%), var(--explanation-surface);
   box-shadow: 0 24px 72px rgb(0 0 0 / 0.55);
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -92,10 +153,14 @@
   place-items: center;
   border-radius: 50%;
   color: #aebcb8;
-  transition: color 180ms ease;
+  transition: color var(--explanation-color-motion) ease, background-color var(--explanation-color-motion) ease;
 }
 
-.close:hover { color: white; }
+.close:focus-visible,
+.close:active {
+  color: var(--explanation-label);
+  background-color: var(--explanation-tint);
+}
 
 .body {
   overflow: auto;
@@ -130,15 +195,19 @@
   min-inline-size: 0;
   padding: 8px 10px;
   border-radius: 9px;
+  box-shadow: inset 0 0 0 1px transparent;
   color: #cdd7d4;
   font-weight: 550;
   line-height: 1.3;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--explanation-color-motion);
 }
 
-.tab[aria-pressed="true"] {
-  color: var(--explanation-accent);
-  background: rgb(0 208 132 / 0.10);
+.tab[aria-pressed="true"],
+.tab:enabled:active {
+  color: var(--explanation-label);
+  background-color: var(--explanation-tint);
+  box-shadow: inset 0 0 0 1px var(--explanation-border);
 }
 
 .paths {
@@ -177,7 +246,8 @@
   inset-block: 28px 0;
   inset-inline-start: 13px;
   inline-size: 1px;
-  background: rgb(0 208 132 / 0.20);
+  background-color: var(--explanation-border);
+  transition: background-color var(--explanation-color-motion) ease;
   content: "";
 }
 
@@ -187,11 +257,12 @@
   block-size: 28px;
   place-items: center;
   border-radius: 50%;
-  color: var(--explanation-accent);
-  background: rgb(0 208 132 / 0.10);
+  color: var(--explanation-label);
+  background-color: var(--explanation-tint);
   font-size: 12px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+  transition: color var(--explanation-color-motion) ease, background-color var(--explanation-color-motion) ease;
 }
 
 .stepCopy h4 {
@@ -209,7 +280,10 @@
   list-style: disc;
 }
 
-.bullets li::marker { color: var(--explanation-accent); }
+.bullets li::marker {
+  color: var(--explanation-label);
+  transition: color var(--explanation-color-motion) ease;
+}
 
 .note {
   margin-block-start: 7px;
@@ -232,28 +306,39 @@
   min-block-size: 44px;
   padding: 8px 16px;
   border-radius: 12px;
-  background: var(--explanation-accent);
-  color: #071510;
+  /* A uniform shade keeps the white label legible over either end of each demo gradient. */
+  background-image: linear-gradient(rgb(0 0 0 / 0.40), rgb(0 0 0 / 0.40)),
+    linear-gradient(180deg, var(--explanation-button-top), var(--explanation-button-bottom));
+  box-shadow: inset 0 0 0 1px var(--explanation-border), 0 4px 12px rgb(0 0 0 / 0.40);
+  color: white;
   text-align: center;
   font-size: 14px;
   font-weight: 650;
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition-property: box-shadow, transform;
+  transition-duration: var(--explanation-color-motion);
 }
 
 .cta span { flex: none; }
 .dialog[dir="rtl"] .cta span { transform: scaleX(-1); }
 
 @media (hover: hover) and (pointer: fine) {
-  .tab:hover { color: var(--explanation-accent); }
+  .tab:enabled:hover,
+  .close:hover { color: var(--explanation-label); }
 
-  .cta:hover {
-    background: #1bdb96;
-    transform: translateY(-1px);
-  }
+  .cta:hover { transform: translateY(-1px); }
+}
+
+.cta:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--explanation-label), 0 4px 12px var(--explanation-tint);
+}
+
+.cta:active {
+  box-shadow: inset 0 0 0 1px var(--explanation-label), inset 0 2px 8px rgb(0 0 0 / 0.40);
+  transform: none;
 }
 
 .dialog button:focus-visible {
-  outline: 2px solid var(--explanation-accent);
+  outline: 2px solid var(--explanation-label);
   outline-offset: 2px;
 }
 
@@ -276,8 +361,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dialog { --explanation-color-motion: 0ms; }
   .scrim,
   .panel { animation: none; }
-  .dialog button { transition: none; }
   .cta:hover { transform: none; }
 }

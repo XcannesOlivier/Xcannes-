@@ -31,6 +31,7 @@ export default function DemoWalletTokenList({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div
+        data-demo-wallet-token-scroll
         onScroll={onScroll}
         className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain rounded-2xl px-3 pb-[calc(50px+env(safe-area-inset-bottom,0px))] scroll-pb-[calc(50px+env(safe-area-inset-bottom,0px))]"
       >

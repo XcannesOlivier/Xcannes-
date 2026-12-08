@@ -562,7 +562,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           <div className="relative z-10 max-w-[1600px] mx-auto px-6 pb-10 md:pt-6 md:pb-8 overflow-visible">
             <div className="mx-auto max-w-6xl overflow-visible">
 
-                <div className="mb-2 md:mb-3 lg:hidden">
+                <div className="mb-4 md:mb-3 lg:hidden">
                   <HomeValuesCarousel values={heroValues} />
                 </div>
 
@@ -769,6 +769,9 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
             );
           })()}
         </div>
+              <p className="mt-4 hidden text-center text-xs italic text-white/70 lg:block">
+                {t("home_hero_pillar_grid_hint", "Click the card to learn more")}
+              </p>
             </div>
           </div>
         </div>

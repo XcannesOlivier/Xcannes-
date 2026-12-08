@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "प्राप्तकर्ता",
   "add": "जोड़ें",
   "add_custom_pair": "कस्टम EOD जोड़ी जोड़ें",
   "add_custom_pair_hint": "केवल EOD के लिए एक जोड़ी जोड़ने हेतु बेस और कोट करेंसी चुनें।",

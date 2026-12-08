@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Vastaanottaja",
   "add": "Lisää",
   "add_custom_pair": "Lisää mukautettu EOD-pari",
   "add_custom_pair_hint": "Valitse perus- ja noteerausvaluutta lisätäksesi vain EOD:tä varten tarkoitetun parin.",

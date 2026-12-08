@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "受取人",
   "add": "追加",
   "add_custom_pair": "カスタムEODペアを追加",
   "add_custom_pair_hint": "EOD専用ペアを追加するため、基軸通貨と相手通貨を選択してください。",

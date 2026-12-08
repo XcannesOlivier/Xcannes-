@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useTranslation } from "next-i18next";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
 import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
@@ -26,13 +25,12 @@ export default function WalletProductSection({ sectionRef }) {
   const phoneRef = useRef(null);
   const mobilePhoneRef = useRef(null);
   const mobileScreenRef = useRef(null);
-  const closeFullscreenRef = useRef(null);
   const desktopNavigation = useRef(null);
   const mobileNavigation = useRef(null);
   const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
-  const { fullscreen, close, screenEvents } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, closeFullscreenRef);
+  const { fullscreen, screenEvents } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef);
 
   function renderTitle(text, offset = 0) {
     const start = title.indexOf(emphasis);
@@ -129,26 +127,12 @@ export default function WalletProductSection({ sectionRef }) {
                   <div
                     ref={mobileScreenRef}
                     className={`${demoFrameHeight} ${immersiveStyles.mobileDemoScreen}`}
-                    role={fullscreen ? "dialog" : undefined}
-                    aria-modal={fullscreen || undefined}
-                    aria-label={fullscreen ? title : undefined}
                     {...screenEvents}
                   >
-                    {fullscreen && (
-                      <button
-                        ref={closeFullscreenRef}
-                        type="button"
-                        className={immersiveStyles.closeMobileDemo}
-                        aria-label={t("close", "Fermer")}
-                        onClick={close}
-                      >
-                        <ChevronDownIcon aria-hidden="true" className="size-5" />
-                      </button>
-                    )}
                     <DemoWalletDashboard
                       navigationRef={mobileNavigation}
                       defaultWalletId="A"
-                      allowBackgroundScrollOnMobile
+                      allowBackgroundScrollOnMobile={!fullscreen}
                       mobilePresentation
                     />
                   </div>

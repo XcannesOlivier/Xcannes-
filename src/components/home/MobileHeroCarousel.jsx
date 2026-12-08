@@ -12,6 +12,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
   const longPressTimer = useRef(null);
   const touchStartPos = useRef({ x: 0, y: 0 });
   const didLongPress = useRef(false);
+  const pointerType = useRef(null);
   const autoplayRef = useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false })
   );
@@ -91,9 +92,12 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                   tabIndex={selectedIndex === index ? 0 : -1}
                   aria-label={pillarFronts[index].title}
                   aria-pressed={flippedIndex === index}
+                  onPointerDown={(event) => { pointerType.current = event.pointerType; }}
                   onClick={() => {
+                    const isMouse = pointerType.current === 'mouse';
+                    pointerType.current = null;
                     if (!didLongPress.current) {
-                      if (window.matchMedia('(min-width: 768px)').matches) {
+                      if (isMouse && window.matchMedia('(min-width: 768px)').matches) {
                         card.onClick();
                       } else {
                         setFlippedIndex((current) => current === index ? null : index);
@@ -168,7 +172,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
         </div>
 
         {/* Indicateurs de pagination */}
-        <div className="mt-4 flex justify-center gap-2">
+        <div className="mt-6 flex justify-center gap-2 md:mt-4">
           {heroCards.map((_, index) => (
             <button
               key={index}
@@ -182,6 +186,9 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
             />
           ))}
         </div>
+        <p className="mt-3 text-center text-xs italic text-white/70">
+          {t('home_hero_pillar_carousel_hint', 'Swipe to explore · Tap to flip')}
+        </p>
       </div>
     </div>
   );

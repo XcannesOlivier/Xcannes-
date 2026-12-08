@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Modtager",
   "add": "Dodaj",
   "add_custom_pair": "Dodaj niestandardową parę EOD",
   "add_custom_pair_hint": "Wybierz waluty bazową i kwotowaną, aby dodać parę wyłącznie EOD.",

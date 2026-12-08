@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Destinatário",
   "add": "Adicionar",
   "add_custom_pair": "Adicionar par EOD personalizado",
   "add_custom_pair_hint": "Selecione as moedas base e de cotação para adicionar um par apenas EOD.",

@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "Mottaker",
   "add": "Legg til",
   "add_custom_pair": "Legg til tilpasset EOD-par",
   "add_custom_pair_hint": "Velg basis- og noteringsvaluta for å legge til et par kun for EOD.",

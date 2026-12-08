@@ -1,4 +1,5 @@
 {
+  "home_send_explanation_recipient": "收款人",
   "add": "加",
   "add_custom_pair": "添加自定义交易对",
   "add_custom_pair_hint": "输入用 / 分隔个货币代码",
