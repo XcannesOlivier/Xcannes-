@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "next-i18next";
+import { useModalDragToClose } from "@/components/wallet/hooks/useModalDragToClose";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 import { getWalletExplanationCopy } from "./walletExplanationCopy";
 import ConvertExplanationPanel from "./ConvertExplanationPanel";
@@ -26,6 +27,53 @@ const DEMO_PATHS = {
 
 // The path continues inside the visible demo only after this dialog releases the page.
 const CLOSE_DURATION = 240;
+const MOBILE = "(max-width: 520px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse)";
+
+function useMobileScrollFades(bodyRef, flowKey) {
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    const mobile = window.matchMedia(MOBILE);
+    let observer;
+
+    function update() {
+      const { scrollTop, scrollHeight, clientHeight } = body;
+      const remaining = Math.max(0, scrollHeight - clientHeight);
+      const top = Math.max(0, Math.min(scrollTop, remaining));
+      const bottom = remaining - top;
+      const fadeSize = 14;
+
+      body.toggleAttribute("data-scroll-fades", top > 1 || bottom > 1);
+      body.style.setProperty("--explanation-fade-top", top > 1 ? Math.max(0, 1 - top / fadeSize) : 1);
+      body.style.setProperty("--explanation-fade-bottom", bottom > 1 ? Math.max(0, 1 - bottom / fadeSize) : 1);
+    }
+
+    function disconnect() {
+      observer?.disconnect();
+      body.removeEventListener("scroll", update);
+      body.removeAttribute("data-scroll-fades");
+      body.style.removeProperty("--explanation-fade-top");
+      body.style.removeProperty("--explanation-fade-bottom");
+    }
+
+    function watchMobileBody() {
+      disconnect();
+      if (!mobile.matches) return;
+
+      body.addEventListener("scroll", update, { passive: true });
+      observer = new ResizeObserver(update);
+      observer.observe(body);
+      for (const child of body.children) observer.observe(child);
+      update();
+    }
+
+    watchMobileBody();
+    mobile.addEventListener("change", watchMobileBody);
+    return () => {
+      mobile.removeEventListener("change", watchMobileBody);
+      disconnect();
+    };
+  }, [bodyRef, flowKey]);
+}
 
 function Tab({ active, children, onClick }) {
   return (
@@ -82,6 +130,11 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
   const closeRef = useRef(null);
   const closeTimer = useRef(null);
   const unlock = useRef(null);
+  const handleStart = useRef(null);
+  const suppressHandleClick = useRef(false);
+  const swipe = useModalDragToClose({ open: true, onClose: () => close(undefined, true) });
+  const swipeClosing = swipe.closeRequestedRef.current;
+  const swipeOpacity = swipeClosing ? 0 : Math.max(0, 1 - swipe.translateY / 420);
   const { destination, accent } = DEMO_PATHS[flowKey] || {};
   const canTry = Boolean(title && onOpenDemo && destination);
   const introText = intro || action.modalLayout?.intro;
@@ -104,21 +157,23 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
+  useMobileScrollFades(bodyRef, flowKey);
+
   function choose(key) {
     setFlowKey(key);
     bodyRef.current?.scrollTo({ top: 0 });
     if (key === "global" || key === "currency") lastFollowFlow.current = key;
   }
 
-  function close(nextDestination) {
-    if (closing || closeTimer.current) return;
+  function close(nextDestination, fromSwipe = false) {
+    if (!dialogRef.current?.open || closing || closeTimer.current || (swipeClosing && !fromSwipe)) return;
     const finish = () => {
       dialogRef.current.close();
       unlock.current?.();
       onClose();
       if (nextDestination) onOpenDemo(nextDestination);
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (fromSwipe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finish();
     } else {
       setClosing(true);
@@ -126,23 +181,65 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
     }
   }
 
+  function startHandleDrag(event) {
+    if (!event.isPrimary) return;
+    suppressHandleClick.current = false;
+    if (closing || swipeClosing || !window.matchMedia(MOBILE).matches) return;
+    swipe.overlayRef.current = event.currentTarget;
+    if (swipe.maybeStartDrag(event, "handle")) {
+      handleStart.current = { pointerId: event.pointerId, y: event.clientY };
+    }
+  }
+
+  function moveHandleDrag(event) {
+    const start = handleStart.current;
+    if (start?.pointerId !== event.pointerId) return;
+    if (Math.abs(event.clientY - start.y) >= 8) suppressHandleClick.current = true;
+    swipe.handlePointerMove({ pointerId: event.pointerId, clientY: Math.max(event.clientY, start.y + 1) });
+  }
+
+  function endHandleDrag(event) {
+    const start = handleStart.current;
+    if (start?.pointerId !== event.pointerId) return;
+    handleStart.current = null;
+    if (event.type === "pointercancel") {
+      // A cancelled gesture must return, even if it had passed the close threshold.
+      suppressHandleClick.current = true;
+      swipe.handlePointerMove({ pointerId: event.pointerId, clientY: start.y + 1 });
+    }
+    swipe.handlePointerEnd(event);
+    if (swipe.closeRequestedRef.current && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      close(undefined, true);
+    }
+  }
+
   const closeButton = (
-    <button ref={closeRef} type="button" className={styles.close} onClick={() => close()} aria-label={t("ui_close_ed73c869c7", "Close")}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+    <button ref={closeRef} type="button" className={`${styles.close} ${styles.dismissButton}`}
+      onPointerDown={startHandleDrag} onPointerMove={moveHandleDrag} onPointerUp={endHandleDrag} onPointerCancel={endHandleDrag}
+      onClick={(event) => {
+        if (event.detail === 0 || !suppressHandleClick.current) close();
+        suppressHandleClick.current = false;
+      }} aria-label={t("ui_close_ed73c869c7", "Close")}>
+      <svg className={styles.dismissCross} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
         <path d="m6 6 12 12M6 18 18 6" />
       </svg>
+      <span className={styles.dismissHandle} aria-hidden="true" />
     </button>
   );
 
   return createPortal(
     <>
-      <div className={styles.scrim} data-closing={closing || undefined} aria-hidden="true" />
+      <div className={styles.scrim} data-closing={closing || undefined} data-swipe-dragging={swipe.dragging || undefined}
+        style={{ "--explanation-swipe-opacity": swipeOpacity }} aria-hidden="true" />
       <dialog
         ref={dialogRef}
         dir={i18n.dir()}
         className={styles.dialog}
         data-accent={accent}
         data-closing={closing || undefined}
+        data-swipe-dragging={swipe.dragging || undefined}
+        data-swipe-closing={swipeClosing || undefined}
+        style={{ "--explanation-swipe-offset": `${swipe.translateY}px`, "--explanation-swipe-opacity": swipeOpacity }}
         aria-labelledby={titleId}
         aria-describedby={introText ? introId : undefined}
         onCancel={(event) => { event.preventDefault(); close(); }}

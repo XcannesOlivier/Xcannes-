@@ -236,18 +236,6 @@ dialog .panel[data-receive-flow="request"] {
 @media (max-width: 520px) {
   dialog .panel[data-receive-flow] { --send-gutter: 14px; }
   .panel .heading h2 { font-size: 20px; }
-  .panel .choice {
-    grid-template-columns: 26px minmax(0, 1fr);
-    grid-row: span 3;
-    column-gap: 6px;
-    padding: 7px;
-    min-block-size: 0;
-  }
-  .panel .choice .choiceIcon {
-    grid-row: 1 / -1;
-    inline-size: 26px;
-    block-size: 26px;
-  }
   .guideTitle { margin-block: 8px 7px; }
   .timeline { gap: 6px; }
   .step { grid-template-columns: 22px minmax(0, 1fr); }

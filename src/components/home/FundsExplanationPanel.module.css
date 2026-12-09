@@ -4,7 +4,7 @@ dialog .panel[data-funds-flow] {
   --send-button-top: #009b58;
   --send-button-bottom: #00502f;
   inline-size: min(100%, 626px);
-  min-block-size: min(672px, calc(100dvh - var(--explanation-inset) * 2));
+  min-block-size: min(672px, var(--explanation-available-height));
 }
 
 .panel .header {
@@ -213,7 +213,7 @@ dialog .panel[data-funds-flow] {
 }
 
 @media (max-width: 520px) {
-  .tabs button { gap: 5px; font-size: 11px; }
+  .tabs button { gap: 5px; color: white; font-size: 12px; font-weight: 500; }
   .tabs svg { inline-size: 18px; }
   .panel .footer { padding-block: 12px 13px; }
 }

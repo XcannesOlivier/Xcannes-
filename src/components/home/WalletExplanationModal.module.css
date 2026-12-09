@@ -32,6 +32,7 @@
   --explanation-button-top: #232829;
   --explanation-button-bottom: #232829;
   --explanation-inset: clamp(8px, 3vw, 28px);
+  --explanation-available-height: calc(100dvh - var(--explanation-inset) * 2);
   position: fixed;
   inset: 0;
   inline-size: 100%;
@@ -115,7 +116,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   inline-size: min(100%, 640px);
-  max-block-size: calc(100dvh - var(--explanation-inset) * 2);
+  max-block-size: var(--explanation-available-height);
   border: 1px solid rgb(255 255 255 / 0.10);
   border-radius: 22px;
   background: radial-gradient(ellipse at 0% 0%, var(--explanation-glow), transparent 65%), var(--explanation-surface);
@@ -161,6 +162,8 @@
   color: var(--explanation-label);
   background-color: var(--explanation-tint);
 }
+
+.dismissHandle { display: none; }
 
 .body {
   overflow: auto;
@@ -351,6 +354,88 @@
 @keyframes panel-in { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
 @keyframes panel-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.975); } }
 
+@media (max-width: 520px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .dialog {
+    --explanation-inset-top: env(safe-area-inset-top, 0px);
+    --explanation-inset-bottom: env(safe-area-inset-bottom, 0px);
+    --explanation-available-height: calc(100dvh - var(--explanation-inset-top) - var(--explanation-inset-bottom));
+    block-size: 100dvh;
+    padding: var(--explanation-inset-top) max(var(--explanation-inset), env(safe-area-inset-right, 0px))
+      var(--explanation-inset-bottom) max(var(--explanation-inset), env(safe-area-inset-left, 0px));
+    translate: 0 var(--explanation-swipe-offset, 0px);
+    opacity: var(--explanation-swipe-opacity, 1);
+    transition: --explanation-glow var(--explanation-color-motion),
+      --explanation-button-top var(--explanation-color-motion), --explanation-button-bottom var(--explanation-color-motion),
+      translate 180ms ease-out, opacity 180ms ease-out;
+  }
+
+  .dialog[open] > .panel {
+    /* The middle grid row scrolls once the panel reaches the safe viewport height. */
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  .scrim {
+    background-color: rgb(0 0 0 / calc(0.70 * var(--explanation-swipe-opacity, 1)));
+    transition: background-color 180ms ease-out, backdrop-filter 180ms ease-out;
+  }
+
+  @supports not (-moz-appearance: none) {
+    .scrim {
+      --explanation-scrim-blur: blur(calc(4px * var(--explanation-swipe-opacity, 1)));
+      -webkit-backdrop-filter: var(--explanation-scrim-blur);
+      backdrop-filter: var(--explanation-scrim-blur);
+    }
+  }
+
+  .dialog[data-swipe-closing] { pointer-events: none; }
+  .dialog[data-swipe-dragging],
+  .scrim[data-swipe-dragging] { transition: none; }
+
+  dialog.dialog .panel > header:has(.dismissButton) {
+    position: relative;
+    padding-block-start: 39px;
+  }
+
+  .panel header > div:has(> .dismissButton) { position: static; }
+
+  .panel .dismissButton {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    margin-inline: auto;
+    display: grid;
+    justify-items: center;
+    align-items: start;
+    inline-size: 100px;
+    block-size: 37px;
+    padding-block-start: 12px;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .panel .dismissButton:is(:focus-visible, :active) { background-color: transparent; }
+  .dismissCross { display: none; }
+
+  .dismissHandle {
+    display: block;
+    inline-size: 48px;
+    block-size: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.20);
+    pointer-events: none;
+  }
+
+  .dialog [data-scroll-fades] {
+    --explanation-scroll-mask: linear-gradient(to bottom,
+      rgb(0 0 0 / var(--explanation-fade-top)), black 14px, black calc(100% - 14px),
+      rgb(0 0 0 / var(--explanation-fade-bottom)));
+    -webkit-mask-image: var(--explanation-scroll-mask);
+    mask-image: var(--explanation-scroll-mask);
+  }
+}
+
 @media (max-width: 480px) {
   .cta { inline-size: 100%; }
 }
@@ -365,4 +450,9 @@
   .scrim,
   .panel { animation: none; }
   .cta:hover { transform: none; }
+}
+
+@media (max-width: 520px) and (prefers-reduced-motion: reduce),
+  (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  .dialog, .scrim { transition: none; }
 }

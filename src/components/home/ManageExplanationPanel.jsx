@@ -165,7 +165,7 @@ export default function ManageExplanationPanel({
           <button className={illustrated.tryDemo} type="button" onClick={onTryDemo}>
             {tryDemo} <ArrowRightIcon aria-hidden="true" />
           </button>
-          {!managing && <p>{t("home_send_explanation.demo_notice")}</p>}
+          <p className={managing ? styles.mobileNotice : undefined}>{t("home_send_explanation.demo_notice")}</p>
         </footer>
       )}
     </div>

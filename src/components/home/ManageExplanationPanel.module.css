@@ -4,7 +4,7 @@ dialog .panel[data-manage-flow] {
   --send-button-top: #008452;
   --send-button-bottom: #005438;
   inline-size: min(100%, 640px);
-  min-block-size: min(680px, calc(100dvh - var(--explanation-inset) * 2));
+  min-block-size: min(680px, var(--explanation-available-height));
   background: radial-gradient(ellipse at 7% 98%, rgb(0 230 149 / 0.09), transparent 48%), var(--explanation-surface);
 }
 
@@ -230,6 +230,7 @@ dialog .panel[data-manage-flow="config"] {
 
 .panel .footer { padding-block: 13px 22px; text-align: end; }
 .panel .footer > button { inline-size: min(100%, 224px); min-block-size: 41px; font-size: 13px; }
+.panel .footer > .mobileNotice { display: none; }
 
 @media (max-width: 570px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
@@ -237,10 +238,12 @@ dialog .panel[data-manage-flow="config"] {
 
 @media (max-width: 520px) {
   .panel .header { padding-block-start: 19px; }
+  .tabs button { color: white; font-size: 13px; font-weight: 500; }
   .benefits { grid-template-columns: minmax(0, 1fr); gap: 5px; margin-block: 11px; }
   .benefits li { justify-content: start; }
   .benefits li + li { border-inline-start: 0; }
   .panel .footer { padding-block: 10px 14px; text-align: center; }
+  .panel .footer > .mobileNotice { display: flex; }
 }
 
 .settings h3 { margin-block-end: 9px; font-size: 17px; font-weight: 600; }

@@ -607,35 +607,55 @@ dialog .panel {
 .footer p svg { inline-size: 15px; flex: none; color: var(--send-highlight); }
 
 @media (max-width: 520px) {
-  dialog .panel { block-size: min(728px, calc(100dvh - var(--explanation-inset) * 2)); }
   .guide[aria-hidden="true"] { display: none; }
   .header { padding-block: 28px 12px; }
   .header h2 { padding-inline: 10px; }
   .footer { padding-block: 14px 16px; }
 
   .choices { gap: 8px; }
-  .choice {
-    grid-template-columns: minmax(0, 1fr);
-    grid-row: span 4;
-    row-gap: 3px;
-    padding-inline: 10px;
-  }
-  .choiceIcon { grid-row: 1; }
-  .choiceIcon { inline-size: 32px; block-size: 32px; }
-  .choiceIcon svg { inline-size: 19px; }
-  .choiceText strong { font-size: 12px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .step { min-block-size: 0; }
+
+  .panel:is([data-send-flow], [data-receive-flow], [data-convert-flow]) .choice {
+    grid-template-columns: 24px minmax(0, 1fr);
+    grid-row: span 2;
+    column-gap: 7px;
+    min-block-size: 0;
+    padding: 8px;
+  }
+
+  .choiceText { grid-row: span 2; }
+
+  .panel[data-receive-flow] { --explanation-choice-weight: 600; }
+
+  .panel .choice .choiceText strong {
+    color: white;
+    font-size: 13px;
+    font-weight: var(--explanation-choice-weight, 500);
+  }
+
+  .panel:is([data-send-flow], [data-receive-flow], [data-convert-flow]) .choiceIcon {
+    grid-row: 1 / -1;
+    align-self: start;
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .panel .choice .choiceIcon svg { inline-size: 16px; }
+
+  .panel .choice .choiceText > span:not(.choiceTags) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: #c3cdcd;
+    font-weight: 400;
+  }
+
+  .choiceTags { display: none; }
 }
 
 
 @media (max-width: 340px) {
   .choices { grid-template-columns: minmax(0, 1fr); }
-  .choice {
-    grid-template-columns: 32px minmax(0, 1fr);
-    grid-row: span 3;
-    column-gap: 10px;
-    min-block-size: 70px;
-  }
-  .choiceIcon { grid-row: 1 / -1; }
 }
