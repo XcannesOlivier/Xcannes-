@@ -1,4 +1,22 @@
 {
+  "home_manage_settings": {
+    "intro": "Manage your accounts, customize your experience and stay in control.",
+    "heading": "Your control center",
+    "accounts": "Your accounts",
+    "add_account": "Add an account",
+    "accounts_help": "Create a new account or import an existing one.",
+    "preferences": "Your preferences",
+    "currency": "Primary currency",
+    "currency_help": "Choose your primary currency.",
+    "network": "Network activity",
+    "network_help": "View XRPL network fees and activity.",
+    "support": "Security and support",
+    "fees": "Fees and how it works",
+    "faq": "Help & FAQ",
+    "security": "Security",
+    "stablecoin": "RLUSD stablecoin",
+    "support_help": "Find the information you need to manage and secure your account."
+  },
   "home_manage_explanation": {
     "aud": "Australian dollar",
     "example": "Add a currency to your account",
@@ -113,6 +131,9 @@
       "step_3_description": "Check the rate, the amount you will receive and any fees, then confirm the conversion."
     },
     "activity": {
+      "title": "Track your activity.",
+      "title_accent": "Stay in control.",
+      "intro": "Check your balances, find your transactions and access your statements by currency.",
       "label": "Track your activity",
       "description": "View your balances and statements.",
       "count_other": "{{count}} views",

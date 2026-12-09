@@ -1,25 +1,10 @@
 dialog .panel[data-funds-flow] {
   --funds-accent: var(--send-highlight);
+  --send-halo-x: 100%;
   --send-button-top: #009b58;
   --send-button-bottom: #00502f;
   inline-size: min(100%, 626px);
   min-block-size: min(672px, calc(100dvh - var(--explanation-inset) * 2));
-  background:
-    radial-gradient(ellipse at 55% 19%, color-mix(in srgb, var(--funds-accent) 10%, transparent), transparent 42%),
-    var(--explanation-surface);
-}
-
-.panel::after {
-  position: absolute;
-  z-index: -1;
-  inset: auto -12px -17px auto;
-  inline-size: 62%;
-  block-size: 120px;
-  rotate: 149deg;
-  background: radial-gradient(ellipse 57% 79% at 50% 100%, transparent 69%, color-mix(in srgb, var(--funds-accent) 26%, transparent) 73%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 5%, black 34%, black 64%, transparent 96%);
-  pointer-events: none;
-  content: "";
 }
 
 .panel .header {
@@ -28,8 +13,8 @@ dialog .panel[data-funds-flow] {
   text-align: start;
 }
 
-.panel .header h2 { padding: 0; font-weight: 700; text-wrap: initial; }
-.panel .header h2 strong { font-weight: inherit; }
+.panel .header h2 { padding: 0; font-weight: 300; text-wrap: initial; }
+.panel .header h2 strong { font-weight: 500; }
 .panel .header p { color: #f0f4f2; }
 
 .tabs {
@@ -51,6 +36,7 @@ dialog .panel[data-funds-flow] {
   background: linear-gradient(135deg, #152822, #0c1a17);
   color: #e8f1ed;
   font-size: 13px;
+  font-weight: 300;
   text-align: start;
   transition: background-color var(--send-transition), border-color var(--send-transition), box-shadow var(--send-transition);
 }
@@ -60,11 +46,22 @@ dialog .panel[data-funds-flow] {
   background-color: #0a3527;
   box-shadow: inset 0 0 16px color-mix(in srgb, var(--funds-accent) 32%, transparent),
     0 0 14px color-mix(in srgb, var(--funds-accent) 26%, transparent);
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .tabs svg { inline-size: 24px; flex: none; }
-.tabs button[aria-pressed="true"] svg { color: var(--funds-accent); }
+.tabs button[aria-pressed="true"] svg { color: white; }
+
+.panel[data-funds-flow="buy"] .tabs button[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 0.5px var(--funds-accent);
+}
+
+.panel[data-funds-flow="buy"] .tabs button[aria-pressed="false"] {
+  border-color: transparent;
+  background: #171b1c;
+  box-shadow: inset 0 0 0 0.20px #cfccc4;
+}
 
 .layout {
   display: grid;
@@ -106,7 +103,7 @@ dialog .panel[data-funds-flow] {
   background: #0a241d;
 }
 .methods svg { inline-size: 23px; }
-.methods li:first-child svg { color: var(--funds-accent); }
+:is(.methods, .bank) .cardIcon { color: white; stroke-width: 1; }
 .methods .paymentBrand { font-size: 9px; font-weight: 650; padding: 2px; }
 
 .arrow { inline-size: 20px; color: var(--funds-accent); stroke-width: 2.5; }
@@ -116,9 +113,10 @@ dialog .panel[data-funds-flow] {
   justify-items: center;
   inline-size: min(100%, 198px);
   padding: 6px 8px 7px;
-  border: 1px solid #8863b1;
+  border: 1px solid transparent;
   border-radius: 14px;
   background: radial-gradient(ellipse at 50% 0%, #423250, #1a171f 76%);
+  box-shadow: inset 0 0 0 0.35px #8863b1;
   text-align: center;
 }
 .provider img {
@@ -155,6 +153,13 @@ dialog .panel[data-funds-flow] {
 .accountBody bdi { color: var(--funds-accent); font-size: 15px; font-weight: 650; white-space: nowrap; }
 .bank svg { inline-size: 24px; flex: none; color: var(--funds-accent); }
 
+.panel[data-funds-flow="buy"] .example { background: var(--explanation-surface); }
+.panel[data-funds-flow="buy"] :is(.methods, .account) {
+  border-color: transparent;
+  background: #171b1c;
+}
+.panel[data-funds-flow="buy"] :is(.methods li > span, .accountBody) { background: var(--explanation-surface); }
+
 .guide { min-inline-size: 0; }
 .guide h3 { margin-block: 0 11px; color: white; font-size: 15px; font-weight: 650; }
 .steps { display: grid; }
@@ -187,7 +192,14 @@ dialog .panel[data-funds-flow] {
   font-size: 14px;
   font-weight: 650;
 }
-.steps h4 { color: white; font-size: 13px; line-height: 1.25; font-weight: 650; }
+.panel[data-funds-flow="buy"] .number {
+  border-color: transparent;
+  background: var(--explanation-surface);
+  box-shadow: inset 0 0 0 0.35px var(--funds-accent);
+  color: var(--funds-accent);
+}
+
+.steps h4 { color: white; font-size: 13px; line-height: 1.25; font-weight: 600; }
 .steps p { margin-block-start: 4px; color: #e1ebe6; font-size: 11px; line-height: 1.48; }
 
 .panel .footer { padding-block: 24px 28px; }
@@ -208,11 +220,10 @@ dialog .panel[data-funds-flow] {
 
 dialog .panel[data-funds-flow="sell"] {
   --send-highlight: #c36dff;
+  --send-halo-color: rgb(195 109 255 / 0.16);
+  --send-halo-x: 0%;
   --send-button-top: #9350c7;
   --send-button-bottom: #452668;
-  background:
-    radial-gradient(ellipse at 91% 10%, rgb(117 72 160 / 0.10), transparent 46%),
-    var(--explanation-surface);
 }
 
 .panel[data-funds-flow="sell"] .tabs button {
@@ -220,20 +231,21 @@ dialog .panel[data-funds-flow="sell"] {
   background: linear-gradient(145deg, #1c1e20, #111316);
 }
 .panel[data-funds-flow="sell"] .tabs button[aria-pressed="true"] {
-  border-color: var(--funds-accent);
+  border-color: transparent;
   background: linear-gradient(145deg, #321c47, #1c1628);
+  box-shadow: inset 0 0 0 0.5px var(--funds-accent);
 }
 .panel[data-funds-flow="sell"] .example {
   border-color: #302838;
-  background: linear-gradient(145deg, #151419, #0c0e11 78%);
+  background: var(--explanation-surface);
 }
 .panel[data-funds-flow="sell"] :is(.account, .bank) {
-  border-color: #493958;
-  background: linear-gradient(150deg, #23212a, #121319 80%);
+  border-color: transparent;
+  background: #171b1c;
 }
 .panel[data-funds-flow="sell"] .accountBody {
   border-color: #38303e;
-  background: linear-gradient(150deg, #24252a, #141519);
+  background: var(--explanation-surface);
 }
 .panel[data-funds-flow="sell"] .accountBody > div,
 .panel[data-funds-flow="sell"] .steps > li:not(:last-child) > div { border-block-color: #36303e; }
@@ -248,8 +260,9 @@ dialog .panel[data-funds-flow="sell"] {
   justify-items: center;
   gap: 2px;
   padding: 4px 2px;
+  border: 1px solid #38303e;
   border-radius: 8px;
-  background: linear-gradient(150deg, #23242b, #151519);
+  background: var(--explanation-surface);
   color: #f0ecf3;
   font-size: 9px;
 }
@@ -259,9 +272,10 @@ dialog .panel[data-funds-flow="sell"] {
 .bank small { color: #ddd6e3; font-size: 9px; }
 
 .panel[data-funds-flow="sell"] .number {
-  background: linear-gradient(140deg, #352248, #21172e);
+  border-color: transparent;
+  background: var(--explanation-surface);
   color: #f6ecff;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--funds-accent) 27%, transparent);
+  box-shadow: inset 0 0 0 0.35px var(--funds-accent);
 }
 .panel[data-funds-flow="sell"] .footer > button {
   inline-size: min(100%, 326px);

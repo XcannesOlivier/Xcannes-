@@ -1,11 +1,29 @@
 {
+  "home_manage_settings": {
+    "intro": "Gérez vos comptes, personnalisez votre environnement et gardez le contrôle.",
+    "heading": "Votre espace de contrôle",
+    "accounts": "Vos comptes",
+    "add_account": "Ajouter un compte",
+    "accounts_help": "Créez ou importez un compte existant.",
+    "preferences": "Vos préférences",
+    "currency": "Devise principale",
+    "currency_help": "Choisissez votre devise principale.",
+    "network": "Activité du réseau",
+    "network_help": "Consultez les frais et les opérations du réseau XRPL.",
+    "support": "Sécurité et assistance",
+    "fees": "Frais et fonctionnement",
+    "faq": "Aide & FAQ",
+    "security": "Sécurité",
+    "stablecoin": "Stablecoin RLUSD",
+    "support_help": "Retrouvez toutes les informations utiles pour gérer et sécuriser votre compte."
+  },
   "home_manage_explanation": {
     "aud": "Dollar australien",
     "example": "Ajoutez une devise à votre compte",
     "convert": "Convertir",
     "convert_desc": "Depuis une devise que vous possédez",
     "receive": "Recevoir",
-    "receive_desc": "Depuis un autre wallet XCANNES",
+    "receive_desc": "Depuis un autre compte XCANNES",
     "added": "Nouvelle devise ajoutée",
     "available": "Disponible dans votre compte",
     "intro": "Personnalisez votre compte, ajoutez vos devises et gérez vos paramètres.",
@@ -14,7 +32,7 @@
     "step_1_title": "Choisissez votre devise",
     "step_1_description": "Sélectionnez la devise locale que vous souhaitez ajouter à votre compte.",
     "step_2_title": "Effectuez une première transaction",
-    "step_2_description": "Convertissez des fonds vers cette devise ou recevez-la depuis un autre wallet.",
+    "step_2_description": "Convertissez des fonds vers cette devise ou recevez-la depuis un autre compte.",
     "step_3_title": "Utilisez votre nouvelle devise",
     "step_3_description": "Elle est automatiquement ajoutée à votre compte, prête pour vos paiements, réceptions et conversions.",
     "minimum": "Aucun solde minimum",
@@ -113,6 +131,9 @@
       "step_3_description": "Consultez l’aperçu (taux, montant reçu, frais éventuels), puis validez la conversion."
     },
     "activity": {
+      "title": "Suivez vos opérations.",
+      "title_accent": "Gardez le contrôle.",
+      "intro": "Consultez vos soldes, retrouvez vos transactions et accédez à vos relevés par devise.",
       "label": "Suivre vos opérations",
       "description": "Consultez vos soldes et vos relevés.",
       "count_other": "{{count}} modes",
@@ -132,7 +153,7 @@
       "step_2_title": "Partagez vos coordonnées",
       "step_2_description": "Transmettez votre adresse ou votre QR code par message, e-mail ou en face à face.",
       "step_3_title": "Recevez vos fonds",
-      "step_3_description": "Le paiement apparaît dans votre wallet dès réception. Retrouvez-le dans vos relevés."
+      "step_3_description": "Le paiement apparaît dans votre compte dès réception. Retrouvez-le dans vos relevés."
     },
     "request": {
       "label": "Demander un paiement",
@@ -621,11 +642,11 @@
   "home_v2_essentials_5_modal_flow_2_step_1_detail_2": "La devise",
   "home_v2_essentials_5_modal_flow_2_step_1_detail_3": "Un mémo ou libellé (optionnel)",
   "home_v2_essentials_5_modal_flow_2_step_2_title": "Générer le code",
-  "home_v2_essentials_5_modal_flow_2_step_2_desc": "Votre wallet génère automatiquement :",
+  "home_v2_essentials_5_modal_flow_2_step_2_desc": "Votre compte génère automatiquement :",
   "home_v2_essentials_5_modal_flow_2_step_2_detail_1": "Un QR code à scanner",
   "home_v2_essentials_5_modal_flow_2_step_2_detail_2": "Un code de demande à copier ou partager",
   "home_v2_essentials_5_modal_flow_2_step_3_title": "Partager et suivre",
-  "home_v2_essentials_5_modal_flow_2_step_3_desc": "Envoyez la demande au payeur par message, e-mail, SMS ou en face à face. Le règlement apparaît ensuite dans votre wallet, une fois la transaction validée par le payeur.",
+  "home_v2_essentials_5_modal_flow_2_step_3_desc": "Envoyez la demande au payeur par message, e-mail, SMS ou en face à face. Le règlement apparaît ensuite dans votre compte, une fois la transaction validée par le payeur.",
   "home_v2_essentials_5_modal_flow_2_step_3_note": "",
   "home_v2_essentials_6_modal_point_1": "Paramètres simples, guidés pas à pas.",
   "home_v2_essentials_6_modal_point_2": "Fonctionnement transparent, règles claires.",

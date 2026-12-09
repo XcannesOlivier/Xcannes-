@@ -74,7 +74,9 @@ export default function ReceiveExplanationPanel({
             return (
               <button key={key} type="button" className={`${illustrated.choice} ${styles.choice} ${choiceStyles.card} ${theme}`}
                 data-flow={key} aria-pressed={key === flowKey} onClick={() => onChoose(key)}>
-                <span className={choiceStyles.glassClip} aria-hidden="true"><span className={choiceStyles.glass} /></span>
+                {key === flowKey && (
+                  <span className={choiceStyles.glassClip} aria-hidden="true"><span className={choiceStyles.glass} /></span>
+                )}
                 <span className={`${illustrated.choiceIcon} ${styles.choiceIcon} ${choiceStyles.icon}`} aria-hidden="true"><Icon /></span>
                 <span className={illustrated.choiceText}>
                   <strong className={styles.choiceLabel}>{t(`${COPY}.${key}.label`)}<ChevronRightIcon className={choiceStyles.chevron} aria-hidden="true" /></strong>

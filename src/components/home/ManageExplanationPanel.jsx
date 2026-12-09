@@ -1,8 +1,10 @@
 import {
   ArrowDownIcon, ArrowDownTrayIcon, ArrowRightIcon, ArrowsRightLeftIcon,
   CircleStackIcon, Cog6ToothIcon, CheckCircleIcon, ChevronDownIcon,
-  InformationCircleIcon, PlusIcon,
+  InformationCircleIcon, PlusIcon, AdjustmentsHorizontalIcon, ChevronRightIcon,
+  ChatBubbleBottomCenterTextIcon, ShareIcon, ShieldCheckIcon, UserIcon,
 } from "@heroicons/react/24/outline";
+import Image from "next/image";
 import { useTranslation } from "next-i18next";
 import illustrated from "./SendExplanationPanel.module.css";
 import styles from "./ManageExplanationPanel.module.css";
@@ -48,6 +50,59 @@ function CurrencyExample({ t, locale }) {
   );
 }
 
+const SETTINGS = "home_manage_settings";
+const SUPPORT = [
+  ["fees", InformationCircleIcon], ["faq", ChatBubbleBottomCenterTextIcon],
+  ["security", ShieldCheckIcon], ["stablecoin", ShareIcon],
+];
+
+function XrplIcon() {
+  return <Image src="/symbols/xrp.png" alt="" width={24} height={24} unoptimized />;
+}
+
+function SettingsCard({ title, icon: Icon, framed = true, children }) {
+  return (
+    <article className={styles.settingsCard}>
+      <h4><span className={styles.settingsIcon} data-framed={framed}><Icon aria-hidden="true" /></span>{title}</h4>
+      {children}
+    </article>
+  );
+}
+
+function SettingsExample({ t, titleId }) {
+  return (
+    <section className={styles.settings} aria-labelledby={titleId}>
+      <h3 id={titleId}>{t(`${SETTINGS}.heading`)}</h3>
+      <div className={styles.settingsGrid}>
+        <SettingsCard title={t(`${SETTINGS}.accounts`)} icon={PlusIcon}>
+          <p className={styles.settingsRow}><UserIcon aria-hidden="true" />Alex Morgan</p>
+          <p className={styles.settingsRow}><PlusIcon aria-hidden="true" />{t(`${SETTINGS}.add_account`)}</p>
+          <p>{t(`${SETTINGS}.accounts_help`)}</p>
+        </SettingsCard>
+        <SettingsCard title={t(`${SETTINGS}.preferences`)} icon={AdjustmentsHorizontalIcon} framed={false}>
+          <p>{t(`${SETTINGS}.currency`)}</p>
+          <p className={`${styles.settingsRow} ${styles.settingsCurrency}`}>
+            <span aria-hidden="true">🇺🇸</span><strong>USD</strong><small>US Dollar</small><ChevronDownIcon aria-hidden="true" />
+          </p>
+          <p>{t(`${SETTINGS}.currency_help`)}</p>
+        </SettingsCard>
+        <SettingsCard title={t(`${SETTINGS}.network`)} icon={XrplIcon}>
+          <span className={styles.networkBadge}>XRPL</span>
+          <p>{t(`${SETTINGS}.network_help`)}</p>
+        </SettingsCard>
+        <SettingsCard title={t(`${SETTINGS}.support`)} icon={ShieldCheckIcon} framed={false}>
+          <ul className={styles.settingsSupport}>
+            {SUPPORT.map(([key, Icon]) => (
+              <li key={key}><Icon aria-hidden="true" />{t(`${SETTINGS}.${key}`)}<ChevronRightIcon aria-hidden="true" /></li>
+            ))}
+          </ul>
+          <p>{t(`${SETTINGS}.support_help`)}</p>
+        </SettingsCard>
+      </div>
+    </section>
+  );
+}
+
 export default function ManageExplanationPanel({
   className, title, titleId, intro, introId, flowKey, flows, bodyRef, closeButton,
   onChoose, tryDemo, onTryDemo,
@@ -61,37 +116,36 @@ export default function ManageExplanationPanel({
       <header className={`${illustrated.header} ${styles.header}`}>
         <div className={illustrated.close}>{closeButton}</div>
         <h2 id={titleId}>{title}</h2>
-        <p id={introId}>{t(`${COPY}.intro`, { defaultValue: intro })}</p>
+        <p id={introId}>{managing ? t(`${COPY}.intro`, { defaultValue: intro }) : t(`${SETTINGS}.intro`)}</p>
       </header>
       <div className={illustrated.body} ref={bodyRef}>
         <div className={styles.tabs}>
           <button type="button" aria-pressed={managing} onClick={() => onChoose("lines")}>
             <CircleStackIcon aria-hidden="true" /> {t(`${COPY}.label`)}
           </button>
-          <button type="button" aria-pressed={!managing} onClick={() => onChoose("config")}>
+          <button type="button" className={styles.configTab} aria-pressed={!managing} onClick={() => onChoose("config")}>
             <Cog6ToothIcon aria-hidden="true" /> {flows[1].tabLabel}
           </button>
         </div>
-        <div className={managing ? styles.layout : undefined}>
-          {managing && <CurrencyExample t={t} locale={i18n.language} />}
+        {managing ? <div className={styles.layout}>
+          <CurrencyExample t={t} locale={i18n.language} />
           <section className={styles.guide} aria-labelledby={`${titleId}-steps`}>
             <h3 id={`${titleId}-steps`}>
-              {managing ? t(`${COPY}.heading`, { count: flow.steps.length }) : flow.title}
+              {t(`${COPY}.heading`, { count: flow.steps.length })}
             </h3>
-            {!managing && flow.intro && <p>{flow.intro}</p>}
             <ol className={styles.steps}>
               {flow.steps.map((step, index) => (
                 <li key={index}>
                   <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div>
-                    {managing && <h4>{t(`${COPY}.step_${index + 1}_title`)}</h4>}
-                    <p>{managing ? t(`${COPY}.step_${index + 1}_description`) : step.desc}</p>
+                    <h4>{t(`${COPY}.step_${index + 1}_title`)}</h4>
+                    <p>{t(`${COPY}.step_${index + 1}_description`)}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </section>
-        </div>
+        </div> : <SettingsExample t={t} titleId={`${titleId}-settings`} />}
         {managing && (
           <>
             <ul className={styles.benefits}>
@@ -111,6 +165,7 @@ export default function ManageExplanationPanel({
           <button className={illustrated.tryDemo} type="button" onClick={onTryDemo}>
             {tryDemo} <ArrowRightIcon aria-hidden="true" />
           </button>
+          {!managing && <p>{t("home_send_explanation.demo_notice")}</p>}
         </footer>
       )}
     </div>

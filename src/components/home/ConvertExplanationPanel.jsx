@@ -143,7 +143,9 @@ export default function ConvertExplanationPanel({
   const flow = flows.find(({ key }) => key === flowKey);
   const activityFlows = flows.slice(1);
   const titleParts = title.match(/^(.+?[.!?。！？])\s*(.+)$/u);
-  const subtitle = t(`${COPY}.intro`, { lngs: languages, defaultValue: intro });
+  const subtitle = conversion
+    ? t(`${COPY}.intro`, { lngs: languages, defaultValue: intro })
+    : t(`${COPY}.activity.intro`);
 
   const stepCopy = conversion ? `${COPY}.convert` : currency ? STATEMENT : GLOBAL;
   const stepLanguages = global ? undefined : languages;
@@ -172,7 +174,11 @@ export default function ConvertExplanationPanel({
       <header className={`${illustrated.header} ${styles.header}`}>
         <div className={illustrated.close}>{closeButton}</div>
         <h2 id={titleId}>
-          {titleParts ? <>{titleParts[1]}{" "}<strong>{titleParts[2]}</strong></> : title}
+          {conversion ? (
+            titleParts ? <>{titleParts[1]}{" "}<strong>{titleParts[2]}</strong></> : title
+          ) : (
+            <>{t(`${COPY}.activity.title`)}{" "}<strong>{t(`${COPY}.activity.title_accent`)}</strong></>
+          )}
         </h2>
         {subtitle && <p id={introId}>{subtitle}</p>}
       </header>

@@ -14,7 +14,7 @@ function PaymentMethods({ t }) {
     <div className={styles.methods}>
       <p>{t(`${COPY}.method`)}</p>
       <ul>
-        <li><span><CreditCardIcon /></span>{t(`${COPY}.card`)}</li>
+        <li><span><CreditCardIcon className={styles.cardIcon} aria-hidden="true" /></span>{t(`${COPY}.card`)}</li>
         <li><span className={styles.paymentBrand}>Apple Pay</span></li>
         <li><span className={styles.paymentBrand}>Google Pay</span></li>
         <li><span><BuildingLibraryIcon /></span>{t(`${COPY}.transfer`)}</li>
@@ -41,7 +41,7 @@ function BankExample({ t }) {
       <p><BuildingLibraryIcon />{t(`${COPY}.bank`)}</p>
       <ul>
         <li><span><ArrowsRightLeftIcon /></span>{t(`${COPY}.transfer`)}</li>
-        <li><span><CreditCardIcon /></span>{t(`${COPY}.card`)}</li>
+        <li><span><CreditCardIcon className={styles.cardIcon} aria-hidden="true" /></span>{t(`${COPY}.card`)}</li>
         <li><span className={styles.paypal}>PayPal</span></li>
       </ul>
       <small>{t(`${COPY}.sell.options`)}</small>

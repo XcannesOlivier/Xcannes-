@@ -1,4 +1,22 @@
 {
+  "home_manage_settings": {
+    "intro": "Gestiona tus cuentas, personaliza tu experiencia y mantén el control.",
+    "heading": "Tu centro de control",
+    "accounts": "Tus cuentas",
+    "add_account": "Añadir una cuenta",
+    "accounts_help": "Crea una cuenta nueva o importa una existente.",
+    "preferences": "Tus preferencias",
+    "currency": "Divisa principal",
+    "currency_help": "Elige tu divisa principal.",
+    "network": "Actividad de la red",
+    "network_help": "Consulta las comisiones y las operaciones de la red XRPL.",
+    "support": "Seguridad y asistencia",
+    "fees": "Comisiones y funcionamiento",
+    "faq": "Ayuda y preguntas frecuentes",
+    "security": "Seguridad",
+    "stablecoin": "Stablecoin RLUSD",
+    "support_help": "Encuentra la información que necesitas para gestionar y proteger tu cuenta."
+  },
   "home_manage_explanation": {
     "aud": "Dólar australiano",
     "example": "Añade una divisa a tu cuenta",
@@ -113,6 +131,9 @@
       "step_3_description": "Revisa el tipo de cambio, el importe que recibirás y las posibles comisiones. Después, confirma la conversión."
     },
     "activity": {
+      "title": "Sigue tus operaciones.",
+      "title_accent": "Mantén el control.",
+      "intro": "Consulta tus saldos, encuentra tus transacciones y accede a tus extractos por divisa.",
       "label": "Sigue tus operaciones",
       "description": "Consulta tus saldos y extractos.",
       "count_other": "{{count}} vistas",

@@ -144,22 +144,25 @@ export default function SendExplanationPanel({
             const simple = key === "simple_send";
             const Icon = simple ? ArrowUpRightIcon : QrCodeIcon;
             const tone = simple ? "green" : "amber";
+            const active = key === flowKey;
+            const cardBorder = active ? `xcannes-irregular-${tone}-border xcannes-sendchoice-accent-${tone}` : "";
+            const iconBorder = active ? `xcannes-irregular-${tone}-border-icon` : "xcannes-fade-ring-y";
             return (
               <button
-                className={`${styles.choice} xcannes-irregular-${tone}-border xcannes-sendchoice-accent-${tone}`}
+                className={`${styles.choice} ${cardBorder}`}
                 type="button"
                 key={key}
                 data-flow={key}
-                aria-pressed={key === flowKey}
+                aria-pressed={active}
                 onClick={() => onChoose(key)}
               >
-                <span className={styles.choiceLighting} aria-hidden="true">
+                {active && <span className={styles.choiceLighting} aria-hidden="true">
                   <span className={`absolute z-10 ${sendChoice.borderFade} ${sendChoice[tone]}`} />
                   <span className={`${styles.choiceHalo} sc-halo-${tone}`} />
                   <span className={`${styles.choiceShimmer} sc-shimmer-${tone}`} />
                   <span className={styles.choiceShade} />
-                </span>
-                <span className={`${styles.choiceIcon} xcannes-irregular-${tone}-border-icon`} aria-hidden="true"><Icon /></span>
+                </span>}
+                <span className={`${styles.choiceIcon} ${iconBorder}`} aria-hidden="true"><Icon /></span>
                 <span className={styles.choiceText}>
                   <strong>{t(`${COPY}.${key}.label`)}</strong>
                   <span>{t(`${COPY}.${key}.description`)}</span>

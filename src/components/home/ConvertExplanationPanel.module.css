@@ -16,7 +16,14 @@ dialog .panel[data-convert-flow="convert"] {
   --send-button-bottom: #0e673a;
 }
 
-.panel .header { padding-block: 28px 16px; }
+.panel .header {
+  padding-block: 14px 17px;
+  padding-inline: calc(var(--send-gutter) + 4px) 40px;
+  text-align: start;
+}
+
+.panel .header h2 { padding: 0; text-wrap: initial; }
+
 .panel .header h2 strong,
 .panel .number { color: color-mix(in srgb, var(--send-highlight) 67%, white); }
 
@@ -42,7 +49,7 @@ dialog .panel[data-convert-flow="convert"] {
   background: linear-gradient(160deg, #1a1f22, #111518);
 }
 
-.panel .choice strong { font-weight: 600; }
+.panel .choice strong { font-weight: 500; }
 .panel .choice strong + span { font-size: 11px; }
 
 .content { margin-block-start: 16px; }
@@ -291,6 +298,5 @@ dialog .panel[data-convert-flow="convert"] {
 }
 
 @media (max-width: 520px) {
-  .panel .header { padding-block: 28px 12px; }
   .panel .footer { padding-block: 12px 15px; }
 }

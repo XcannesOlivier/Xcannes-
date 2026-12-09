@@ -5,7 +5,7 @@ dialog .panel[data-manage-flow] {
   --send-button-bottom: #005438;
   inline-size: min(100%, 640px);
   min-block-size: min(680px, calc(100dvh - var(--explanation-inset) * 2));
-  background: radial-gradient(ellipse at 7% 2%, rgb(0 230 149 / 0.09), transparent 48%), var(--explanation-surface);
+  background: radial-gradient(ellipse at 7% 98%, rgb(0 230 149 / 0.09), transparent 48%), var(--explanation-surface);
 }
 
 dialog .panel[data-manage-flow="config"] {
@@ -16,7 +16,7 @@ dialog .panel[data-manage-flow="config"] {
 }
 
 .panel .header { padding-block: 12px 14px; padding-inline: var(--send-gutter) 44px; text-align: start; }
-.panel .header h2 { padding: 0; font-size: clamp(21px, 4.5vw, 26px); font-weight: 700; text-wrap: initial; }
+.panel .header h2 { padding: 0; font-size: clamp(21px, 4.5vw, 26px); font-weight: 600; text-wrap: initial; }
 .panel .header p { color: #edf5f1; }
 
 .tabs {
@@ -44,10 +44,40 @@ dialog .panel[data-manage-flow="config"] {
   background: linear-gradient(145deg, color-mix(in srgb, var(--manage-accent) 18%, #0a211a), #0b201a);
   box-shadow: inset 0 0 14px color-mix(in srgb, var(--manage-accent) 22%, transparent),
     0 0 12px color-mix(in srgb, var(--manage-accent) 17%, transparent);
-  font-weight: 650;
+  font-weight: 600;
 }
 .tabs svg { inline-size: 20px; flex: none; }
 .tabs button[aria-pressed="true"] svg { color: var(--manage-accent); }
+
+.tabs button.configTab {
+  background: #171b1c;
+  box-shadow: none;
+}
+
+.tabs .configTab[aria-pressed="false"] { border-color: #303638; }
+
+.tabs .configTab[aria-pressed="true"] {
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse at 70% 0%, color-mix(in srgb, var(--manage-accent) 30%, transparent) -20%, transparent 54%),
+    linear-gradient(180deg, var(--send-button-top), var(--send-button-bottom));
+  box-shadow: inset 0 0 0 0.5px var(--manage-accent);
+}
+
+.panel[data-manage-flow="config"] .tabs button[aria-pressed="false"] {
+  border-color: transparent;
+  background: #171b1c;
+  box-shadow: inset 0 0 0 0.20px rgb(207 204 196 / 0.60);
+}
+
+.panel[data-manage-flow="lines"] .tabs button[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 0.5px var(--manage-accent),
+    inset 0 0 14px color-mix(in srgb, var(--manage-accent) 22%, transparent),
+    0 0 12px color-mix(in srgb, var(--manage-accent) 17%, transparent);
+}
+
+.panel[data-manage-flow="lines"] .tabs button[aria-pressed="true"] svg { color: white; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 15px; align-items: start; }
 .example {
@@ -55,7 +85,7 @@ dialog .panel[data-manage-flow="config"] {
   padding: 10px 12px 12px;
   border: 1px solid #36534a;
   border-radius: 13px;
-  background: linear-gradient(148deg, #09231b, #071a15);
+  background: var(--explanation-surface);
 }
 .example figcaption { margin-block-end: 9px; text-align: center; font-size: 14px; font-weight: 700; }
 .picker {
@@ -69,13 +99,13 @@ dialog .panel[data-manage-flow="config"] {
   padding: 5px 12px;
   border: 1px solid #355449;
   border-radius: 20px;
-  background: linear-gradient(145deg, #17372c, #10251f);
+  background: #171b1c;
   color: #f4fbf7;
   font-size: 12px;
   font-weight: 600;
 }
 .picker > span:first-child { font-size: 20px; line-height: 1; }
-.picker svg { inline-size: 17px; flex: none; color: var(--manage-accent); }
+.picker svg { inline-size: 17px; flex: none; color: white; }
 
 .split, .merge {
   position: relative;
@@ -112,7 +142,7 @@ dialog .panel[data-manage-flow="config"] {
   padding: 8px;
   border: 1px solid #245346;
   border-radius: 12px;
-  background: linear-gradient(148deg, #0b2b21, #071f17);
+  background: #171b1c;
 }
 .branch::before {
   position: absolute;
@@ -124,7 +154,7 @@ dialog .panel[data-manage-flow="config"] {
   border-width: 0 1px 1px 0;
   content: "";
 }
-.branch > svg { inline-size: 22px; margin-block-start: 1px; color: var(--manage-accent); }
+.branch > svg { inline-size: 22px; margin-block-start: 1px; color: white; }
 .branch strong { display: block; font-size: 12px; }
 .branch small { display: block; margin-block-start: 2px; color: #e3eee9; font-size: 9px; line-height: 1.4; }
 
@@ -134,7 +164,7 @@ dialog .panel[data-manage-flow="config"] {
   padding: 4px 6px;
   border: 1px solid #294940;
   border-radius: 9px;
-  background: linear-gradient(150deg, #1b3930, #10241d);
+  background: var(--explanation-surface);
 }
 .amounts p { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; }
 .amounts bdi { font-size: 11px; font-weight: 650; white-space: nowrap; }
@@ -146,11 +176,11 @@ dialog .panel[data-manage-flow="config"] {
   padding: 7px 5px;
   border: 1px solid #17694d;
   border-radius: 13px;
-  background: radial-gradient(ellipse at 50% 0%, #10402e, #08251a 82%);
+  background: #171b1c;
   text-align: center;
 }
 .result strong { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; }
-.result svg { inline-size: 21px; flex: none; color: var(--manage-accent); }
+.result svg { inline-size: 21px; flex: none; color: white; }
 .result p { margin-block-start: 4px; font-size: 11px; font-weight: 600; }
 .result small { display: block; font-size: 10px; }
 
@@ -162,11 +192,11 @@ dialog .panel[data-manage-flow="config"] {
   inset: 28px auto -5px;
   inset-inline-start: 16px;
   inline-size: 1px;
-  background: var(--manage-accent);
+  background: var(--manage-step-accent, var(--manage-accent));
   content: "";
 }
 .steps > li:not(:last-child) > div { border-block-end: 1px solid #264238; padding-block-end: 10px; }
-.steps h4 { margin-block-end: 3px; font-size: 13px; font-weight: 650; }
+.steps h4 { margin-block-end: 3px; font-size: 13px; font-weight: 600; }
 .number {
   z-index: 1;
   display: grid;
@@ -179,6 +209,14 @@ dialog .panel[data-manage-flow="config"] {
   box-shadow: 0 0 8px color-mix(in srgb, var(--manage-accent) 27%, transparent);
   font-size: 13px;
   font-weight: 650;
+}
+
+.panel[data-manage-flow="lines"] { --manage-step-accent: var(--send-button-top); }
+
+.panel[data-manage-flow="lines"] .number {
+  border-color: transparent;
+  background: var(--explanation-surface);
+  box-shadow: inset 0 0 0 0.35px var(--manage-step-accent);
 }
 
 .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block: 14px 16px; }
@@ -203,4 +241,83 @@ dialog .panel[data-manage-flow="config"] {
   .benefits li { justify-content: start; }
   .benefits li + li { border-inline-start: 0; }
   .panel .footer { padding-block: 10px 14px; text-align: center; }
+}
+
+.settings h3 { margin-block-end: 9px; font-size: 17px; font-weight: 600; }
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.settingsCard {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-inline-size: 0;
+  padding: 11px 15px;
+  border: 1px solid rgb(236 244 245 / 0.33);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 8% 0%, #1c2224, transparent 84%), #101618;
+  color: #e4e8e8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.settingsCard h4 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-block-end: 2px;
+  color: #f5f7f7;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.settingsIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 29px;
+  block-size: 29px;
+  flex: none;
+  border-radius: 9px;
+}
+
+.settingsIcon[data-framed="true"] {
+  box-shadow: inset 0 0 0 0.5px rgb(238 247 247 / 0.35);
+}
+
+.settingsIcon svg { inline-size: 21px; }
+
+.settingsRow, .networkBadge, .settingsSupport {
+  border: 1px solid rgb(238 247 247 / 0.17);
+  border-radius: 9px;
+  background: linear-gradient(145deg, #202628, #151b1d);
+}
+
+.settingsRow, .settingsSupport li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px;
+}
+
+.settingsRow svg, .settingsSupport svg { inline-size: 15px; flex: none; }
+.settingsCurrency > span { font-size: 19px; }
+.settingsCurrency strong { font-size: 14px; }
+.settingsCurrency small { color: #bcc6c7; }
+.settingsCurrency svg, .settingsSupport svg:last-child { margin-inline-start: auto; }
+.networkBadge { inline-size: fit-content; margin-block: 5px; padding: 4px 16px; }
+.settingsSupport { padding-inline: 6px; }
+.settingsSupport li + li { border-block-start: 1px solid rgb(238 247 247 / 0.17); }
+.settingsSupport li { padding-inline: 7px 3px; }
+
+.panel[data-manage-flow="config"] .footer { padding-block: 22px 28px; text-align: center; }
+.panel[data-manage-flow="config"] .footer > button { inline-size: min(100%, 330px); min-block-size: 44px; }
+.panel[data-manage-flow="config"] .footer > p { margin-block-start: 9px; }
+
+@media (max-width: 520px) {
+  .settingsGrid { grid-template-columns: minmax(0, 1fr); }
+  .panel[data-manage-flow="config"] .footer { padding-block: 12px 14px; }
 }

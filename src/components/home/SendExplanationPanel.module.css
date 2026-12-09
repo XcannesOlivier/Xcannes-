@@ -66,11 +66,12 @@ dialog .panel {
     --send-halo-y var(--send-transition), --send-halo-radius var(--send-transition);
 }
 
-.panel[data-send-flow] {
+.panel:is([data-send-flow], [data-funds-flow]) {
   --send-halo-y: 75%;
   --send-halo-radius: clamp(440px, 115vw, 500px);
-  --send-step-surface: var(--explanation-surface);
 }
+
+.panel[data-send-flow] { --send-step-surface: var(--explanation-surface); }
 
 .panel[data-send-flow="simple_send"] { --send-halo-x: 100%; }
 
@@ -89,6 +90,17 @@ dialog .panel {
 }
 
 .header { padding-block: 30px 16px; }
+
+.panel[data-send-flow] .header {
+  padding-block: 14px 17px;
+  padding-inline: calc(var(--send-gutter) + 4px) 40px;
+  text-align: start;
+}
+
+.panel[data-send-flow] .header h2 {
+  padding: 0;
+  text-wrap: initial;
+}
 
 .close {
   position: absolute;
@@ -134,6 +146,7 @@ dialog .panel {
   margin-block-start: 7px;
   color: #c5cecd;
   font-size: 12px;
+  font-weight: 300;
   line-height: 1.45;
 }
 
@@ -250,6 +263,7 @@ dialog .panel {
 }
 
 .panel[data-send-flow] .choice {
+  position: relative;
   --choice-light: 0 255 150;
   --choice-light-hotspot-opacity: 0.55;
   --choice-light-middle-opacity: 0.22;
@@ -272,6 +286,11 @@ dialog .panel {
   --choice-shimmer-center-opacity: 0.09;
   --choice-tag-border-opacity: 60%;
   --icon-accent: #f5a623;
+}
+
+.panel[data-send-flow] .choice[aria-pressed="false"] {
+  --icon-accent: #cfccc4;
+  box-shadow: inset 0 0 0 0.5px rgb(207 204 196 / 0.65);
 }
 
 .panel[data-send-flow="simple_send"] .choice[data-flow="pay_request"],
@@ -353,7 +372,8 @@ dialog .panel {
 }
 
 .panel[data-send-flow] .choiceText { color: rgb(255 255 255 / 0.50); }
-.panel[data-send-flow] .choiceText strong { color: white; }
+.panel[data-send-flow] .choiceText strong { color: white; font-weight: 300; }
+.panel[data-send-flow] .choiceText > span:not(.choiceTags) { font-weight: 300; }
 .panel[data-send-flow] .choiceTags { color: rgb(255 255 255 / 0.65); }
 .panel[data-send-flow] .choiceTags > :first-child {
   --choice-tag-border-width: 0.3px;
@@ -430,7 +450,7 @@ dialog .panel {
   border-radius: 50%;
   color: white;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
   text-align: center;
@@ -553,7 +573,7 @@ dialog .panel {
   box-shadow: 0 5px 15px rgb(0 0 0 / 0.35), 0 0 18px color-mix(in srgb, var(--send-highlight) 17%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.23);
   color: white;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   transition: box-shadow var(--send-transition);
 }
 
