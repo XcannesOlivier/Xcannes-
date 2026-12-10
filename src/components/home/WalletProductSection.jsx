@@ -10,10 +10,6 @@ import useMobileWalletFullscreen from "./useMobileWalletFullscreen";
 import { getWalletProductCopy } from "./walletProductCopy";
 import { getHomeLayerTop } from "./homeLayerPositions";
 
-// Keep room for one whole currency row on very short viewports.
-const demoFrameHeight =
-  "h-[clamp(500px,calc(100svh_-_var(--home-header-height,64px)),800px)]";
-
 export default function WalletProductSection({ sectionRef }) {
   const { t, i18n } = useTranslation("common");
   const title = t("home_v2_demo_title", "Une interface de compte multi-devises.");
@@ -30,7 +26,7 @@ export default function WalletProductSection({ sectionRef }) {
   const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
-  const { fullscreen, screenEvents } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef);
+  const fullscreen = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef);
 
   function renderTitle(text, offset = 0) {
     const start = title.indexOf(emphasis);
@@ -119,15 +115,14 @@ export default function WalletProductSection({ sectionRef }) {
       {/* ===== MOBILE : stacked sticky layout ===== */}
       <div className="lg:hidden">
         {/* Wallet demo – sticky, reste derrière */}
-        <div className="sticky top-[min(var(--wallet-stop),calc(100svh_-_548px))] z-[1] bg-xcannes-surface-demo">
-          <div className="px-4 sm:px-6 pt-8 pb-4">
+        <div className={`sticky z-[1] bg-xcannes-surface-demo ${immersiveStyles.mobileDemoStage}`}>
+          <div className="px-4 sm:px-6 pt-[var(--home-demo-padding)] pb-4">
             <div className="relative max-w-7xl mx-auto flex justify-center">
-              <div ref={mobilePhoneRef} className={`w-full max-w-[440px] ${fullscreen ? demoFrameHeight : ""}`}>
+              <div ref={mobilePhoneRef} className={`w-full max-w-[440px] ${immersiveStyles.mobileDemoSlot}`}>
                 <DemoSmartphoneFrame>
                   <div
                     ref={mobileScreenRef}
-                    className={`${demoFrameHeight} ${immersiveStyles.mobileDemoScreen}`}
-                    {...screenEvents}
+                    className={`${immersiveStyles.demoScreen} ${immersiveStyles.mobileDemoScreen}`}
                   >
                     <DemoWalletDashboard
                       navigationRef={mobileNavigation}
@@ -173,7 +168,7 @@ export default function WalletProductSection({ sectionRef }) {
             <div className="flex justify-center">
               <div ref={phoneRef} tabIndex={-1} className={`w-full max-w-[440px] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 ${immersiveStyles.phone}`}>
                 <DemoSmartphoneFrame>
-                  <div className={demoFrameHeight}>
+                  <div className={immersiveStyles.demoScreen}>
                     <DemoWalletDashboard
                       navigationRef={desktopNavigation}
                       defaultWalletId="A"

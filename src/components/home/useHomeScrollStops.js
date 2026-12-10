@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { homeLayerPositions } from "./homeLayerPositions";
 
-export const HOME_DEMO_FULLSCREEN_REACHED = "home-demo-fullscreen-reached";
-
 const GESTURE_IDLE_MS = 180;
 const STOP_TOLERANCE = 1;
 const SCROLL_KEYS = {
@@ -48,6 +46,7 @@ export default function useHomeScrollStops(contentRef, headerRef) {
     const header = headerRef.current?.querySelector("header");
     if (!content || !header) return;
 
+    const phone = window.matchMedia("(width < 768px)");
     let gesture;
     let touch;
     let idle;
@@ -85,13 +84,6 @@ export default function useHomeScrollStops(contentRef, headerRef) {
       }
     }
 
-    function onDemoFullscreenReached() {
-      if (!gesture || gesture.reached) return;
-      // Hold the gesture that opened the demo, including any remaining momentum.
-      gesture.stop = window.scrollY;
-      stopAtSeparator();
-    }
-
     function onScroll() {
       if (!gesture || documentScrollLocked()) return;
       if (gesture.kind !== "touch" || !touch) resetWhenIdle();
@@ -121,6 +113,8 @@ export default function useHomeScrollStops(contentRef, headerRef) {
     function onTouchStart(event) {
       if (event.touches.length !== 1 || documentScrollLocked()) return;
       reset();
+      // Writing scrollY during a native swipe fights touch momentum on phones.
+      if (phone.matches) return;
       const point = event.touches[0];
       touch = { x: point.clientX, y: point.clientY, scrollY: window.scrollY };
     }
@@ -167,7 +161,6 @@ export default function useHomeScrollStops(contentRef, headerRef) {
       if (!touch) reset();
     }
 
-    content.addEventListener(HOME_DEMO_FULLSCREEN_REACHED, onDemoFullscreenReached);
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", reset);
@@ -180,7 +173,6 @@ export default function useHomeScrollStops(contentRef, headerRef) {
 
     return () => {
       reset();
-      content.removeEventListener(HOME_DEMO_FULLSCREEN_REACHED, onDemoFullscreenReached);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", reset);

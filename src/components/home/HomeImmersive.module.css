@@ -74,16 +74,25 @@
   display: contents;
 }
 
+.mobileDemoStage {
+  --home-demo-padding: 2rem;
+  top: min(var(--wallet-stop), calc(100svh - 548px));
+}
+
+.demoScreen {
+  height: var(--home-demo-height);
+}
+
 @media (width < 768px) {
   .content {
     --home-demo-gap: 8vh;
-    --home-demo-gap: 8dvh;
+    --home-demo-gap: 8svh;
   }
 
   .content > :global(.home-pillars-surface) {
     /* The cards and the gap before the demo fill the viewport beneath the header. */
     min-height: calc(100vh - var(--home-header-height) - var(--home-demo-gap) + 0.5rem);
-    min-height: calc(100dvh - var(--home-header-height) - var(--home-demo-gap) + 0.5rem);
+    min-height: calc(100svh - var(--home-header-height) - var(--home-demo-gap) + 0.5rem);
   }
 
   .content > :global(.home-pillars-surface) + .walletLayer {
@@ -162,6 +171,22 @@
     inset-block-start: 1rem;
   }
 
+  .mobileDemoStage {
+    --home-mobile-demo-height: min(100svh, var(--home-demo-height));
+    /* Keep the entire screen in view when the stage sticks. */
+    top: min(var(--wallet-stop), calc(100svh - var(--home-mobile-demo-height) - var(--home-demo-padding)));
+  }
+
+  .mobileDemoSlot,
+  .mobileDemoScreen {
+    /* The fixed screen leaves its original space in the page. */
+    height: var(--home-mobile-demo-height);
+  }
+
+  .mobileDemoScreen [data-demo-wallet-token-scroll] {
+    overscroll-behavior-y: auto;
+  }
+
   .walletLayer[data-home-demo-fullscreen] {
     z-index: 10000;
   }
@@ -191,10 +216,6 @@
     border-radius: 0;
     box-shadow: none;
   }
-
-  .walletLayer[data-home-demo-fullscreen] .mobileDemoScreen [data-demo-wallet-token-scroll] {
-    overscroll-behavior-y: auto;
-  }
 }
 
 @media (width < 1024px) {
@@ -203,7 +224,6 @@
     grid-template-rows: auto 1fr;
     /* Leave room for the following chevron, which is painted above its block. */
     min-height: calc(100svh - var(--home-header-height) + 0.5rem);
-    min-height: calc(100dvh - var(--home-header-height) + 0.5rem);
   }
 
   .demoCardsContent,
@@ -222,7 +242,14 @@
   }
 }
 
+@media (768px <= width < 1024px) {
+  .demoCardsLayer {
+    min-height: calc(100dvh - var(--home-header-height) + 0.5rem);
+  }
+}
+
 .walletLayer.walletLayer {
+  --home-demo-height: clamp(500px, calc(100svh - var(--home-header-height, 64px)), 800px);
   --wallet-stop: calc(var(--home-header-height, 64px) * (1 - var(--home-demo-header-fade, 0)));
   --wallet-viewport: calc(100svh - var(--wallet-viewport-inset, 0px));
   min-height: calc(var(--wallet-viewport) - var(--home-header-height, 64px));
@@ -280,6 +307,10 @@
 }
 
 @media (width < 768px) {
+  .footerLayer {
+    min-height: calc(100svh - var(--home-header-height) + 1px);
+  }
+
   .footerLayer > footer div:has(> h3 > img) {
     text-align: center;
   }
