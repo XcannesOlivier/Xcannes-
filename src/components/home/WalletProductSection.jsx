@@ -26,6 +26,8 @@ export default function WalletProductSection({ sectionRef }) {
   const mobileNavigation = useRef(null);
   const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
+  const mobileCardsLayerRef = useRef(null);
+  const [cardsSeparatorVisible, setCardsSeparatorVisible] = useState(false);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
   const { fullscreen, navigateOut } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
 
@@ -82,6 +84,17 @@ export default function WalletProductSection({ sectionRef }) {
       { threshold: 0.05, rootMargin: "0px 0px -40px 0px" }
     );
     observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const layer = mobileCardsLayerRef.current;
+    if (!layer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setCardsSeparatorVisible(entry.intersectionRatio >= 0.25),
+      { threshold: 0.25 }
+    );
+    observer.observe(layer);
     return () => observer.disconnect();
   }, []);
 
@@ -159,8 +172,8 @@ export default function WalletProductSection({ sectionRef }) {
         </div>
 
         {/* Cartes explicatives – scrollent par-dessus le wallet demo */}
-        <div data-home-demo-cards className={`${immersiveStyles.demoCardsLayer} sticky-layer--cover relative z-[2] bg-xcannes-surface-demo overflow-x-clip`}>
-          <HomeScrollSeparator />
+        <div ref={mobileCardsLayerRef} data-home-demo-cards className={`${immersiveStyles.demoCardsLayer} sticky-layer--cover relative z-[2] bg-xcannes-surface-demo overflow-x-clip`}>
+          <HomeScrollSeparator className={cardsSeparatorVisible ? undefined : immersiveStyles.cardsSeparatorHidden} />
           <div
             ref={mobileCardsRef}
             className={`${immersiveStyles.demoCardsContent} px-4 sm:px-6 pt-6 pb-16 mobile-cards-slide-in${mobileCardsVisible ? ' is-visible' : ''}`}

@@ -88,6 +88,10 @@
 }
 
 @media (width < 768px) {
+  .cardsSeparatorHidden > .scrollSeparatorMark {
+    visibility: hidden;
+  }
+
   .content {
     --home-demo-gap: 8vh;
     --home-demo-gap: 8svh;

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { getHomeLayerTop } from "./homeLayerPositions";
 
 const MOBILE_VIEWPORT = "(width < 768px)";
-const SCROLL_IDLE_MS = 140;
+const VISIBILITY_SAMPLE_MS = 60;
+const STABLE_SCROLL_TOLERANCE = 1;
 const EXIT_SCROLL_DISTANCE = 8;
 const SWIPE_DISTANCE = 12;
 const VIEWPORT_EDGE_TOLERANCE = 2;
@@ -80,8 +81,16 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       });
     }
 
-    function checkVisibility() {
-      if (!mobile.matches || touching || openedAt !== null || !canChangeFullscreen()) return;
+    function checkVisibility(initialPosition) {
+      visibilityTimer = undefined;
+      if (!mobile.matches || touching || openedAt !== null) return;
+
+      const position = window.scrollY;
+      if (Math.abs(position - initialPosition) > STABLE_SCROLL_TOLERANCE) {
+        scheduleVisibilityCheck();
+        return;
+      }
+      if (!canChangeFullscreen()) return;
 
       if (!isFullyVisible(slot)) {
         waitingForReturn = false;
@@ -89,16 +98,19 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       }
       if (waitingForReturn) return;
 
-      openedAt = window.scrollY;
+      openedAt = position;
       setFullscreen(true);
     }
 
     function scheduleVisibilityCheck() {
+      if (!mobile.matches || touching || openedAt !== null || visibilityTimer !== undefined) return;
+      // Changes to browser chrome can emit viewport events even after the page stops moving.
+      visibilityTimer = window.setTimeout(checkVisibility, VISIBILITY_SAMPLE_MS, window.scrollY);
+    }
+
+    function cancelVisibilityCheck() {
       window.clearTimeout(visibilityTimer);
-      // Let the swipe and its momentum finish before replacing the embedded screen.
-      if (mobile.matches && !touching && openedAt === null) {
-        visibilityTimer = window.setTimeout(checkVisibility, SCROLL_IDLE_MS);
-      }
+      visibilityTimer = undefined;
     }
 
     function onScroll() {
@@ -126,6 +138,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
 
     function onViewportModeChange() {
       if (!mobile.matches) {
+        cancelVisibilityCheck();
         touching = false;
         swipe = undefined;
         if (openedAt !== null) close();
@@ -139,7 +152,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       if (!mobile.matches) return;
       touching = true;
       swipe = undefined;
-      window.clearTimeout(visibilityTimer);
+      cancelVisibilityCheck();
       const target = event.target;
       if (openedAt === null || event.touches.length !== 1 || !(target instanceof Element) || !screen.contains(target) ||
           target.closest('[role="menu"]') || !canChangeFullscreen()) return;
@@ -208,7 +221,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
 
     return () => {
       navigate.current = null;
-      window.clearTimeout(visibilityTimer);
+      cancelVisibilityCheck();
       window.clearInterval(scrollCheck);
       size.disconnect();
       visibility.disconnect();
