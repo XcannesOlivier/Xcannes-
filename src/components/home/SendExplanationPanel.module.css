@@ -653,6 +653,7 @@ dialog .panel {
   }
 
   .choiceTags { display: none; }
+  .panel[data-send-flow] .choice .choiceText > span:not(.choiceTags) { display: none; }
 }
 
 

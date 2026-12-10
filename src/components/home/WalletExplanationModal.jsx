@@ -148,12 +148,18 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
     const dialog = dialogRef.current;
     dialog.showModal();
     unlock.current = lockBodyScroll();
-    closeRef.current.focus({ preventScroll: true });
+    const title = window.matchMedia(MOBILE).matches ? document.getElementById(titleId) : null;
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    } else {
+      closeRef.current.focus({ preventScroll: true });
+    }
     return () => {
       if (dialog.open) dialog.close();
       unlock.current?.();
     };
-  }, []);
+  }, [titleId]);
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 

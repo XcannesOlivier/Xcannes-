@@ -108,7 +108,7 @@ function StepGuide({ flow, active, titleId, t, locale }) {
       <ol className={styles.steps}>
         {steps.map((step, index) => (
           <li className={`${styles.step} xcannes-fade-border-y`} key={index}>
-            <span className={`${styles.stepNumber} xcannes-fade-ring-y`} aria-hidden="true">{index + 1}</span>
+            <span className={`${styles.stepNumber} xcannes-fade-ring-y`} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div className={styles.stepCopy}>
               <h4>{t(`${COPY}.${key}.step_${index + 1}_title`, { lngs: titleLanguages, defaultValue: step.title })}</h4>
               <p>{t(`${COPY}.${key}.step_${index + 1}_description`, { defaultValue: step.desc })}</p>

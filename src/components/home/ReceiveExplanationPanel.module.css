@@ -98,12 +98,15 @@ dialog .panel[data-receive-flow="request"] {
 .step {
   position: relative;
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 
+.stepCard, .number { grid-area: 1 / 1; }
+
 .step:not(:last-child)::before {
   position: absolute;
+  z-index: 1;
   inset-block: 26px -25px;
   inset-inline-start: 27px;
   inline-size: 1px;
@@ -112,7 +115,7 @@ dialog .panel[data-receive-flow="request"] {
 }
 
 .number {
-  z-index: 1;
+  z-index: 2;
   display: grid;
   place-items: center;
   inline-size: 36px;
@@ -134,8 +137,8 @@ dialog .panel[data-receive-flow="request"] {
   align-items: center;
   gap: 10px;
   min-block-size: 73px;
-  padding: 8px 8px 8px 41px;
-  padding-inline: 41px 8px;
+  padding: 8px;
+  padding-inline-start: 69px;
   border-radius: 16px;
   background: #232829;
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.35);
@@ -235,10 +238,10 @@ dialog .panel[data-receive-flow="request"] {
 
 @media (max-width: 520px) {
   dialog .panel[data-receive-flow] { --send-gutter: 14px; }
+  .panel[data-receive-flow] .choice[aria-pressed] .choiceDescription { display: none; }
   .panel .heading h2 { font-size: 20px; }
   .guideTitle { margin-block: 8px 7px; }
   .timeline { gap: 6px; }
-  .step { grid-template-columns: 22px minmax(0, 1fr); }
   .step:not(:last-child)::before { inset-inline-start: 21px; }
   .number {
     inline-size: 28px;
@@ -250,7 +253,7 @@ dialog .panel[data-receive-flow="request"] {
     gap: 5px;
     min-block-size: 0;
     padding-block: 6px;
-    padding-inline-start: 24px;
+    padding-inline-start: 46px;
   }
   .footer { padding-block: 9px 11px; }
 }

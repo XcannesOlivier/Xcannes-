@@ -298,6 +298,7 @@ dialog .panel[data-convert-flow="convert"] {
 }
 
 @media (max-width: 520px) {
+  .panel[data-convert-flow] .choice[aria-pressed] strong + span { display: none; }
   .movementIcon { inline-size: 15px; block-size: 15px; }
   .movementChevron { inline-size: 10px; block-size: 10px; }
   .panel .footer { padding-block: 12px 15px; }
