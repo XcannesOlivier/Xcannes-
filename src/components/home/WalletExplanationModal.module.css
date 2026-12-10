@@ -397,6 +397,13 @@
     padding-block-start: 39px;
   }
 
+  .panel > header h2[tabindex="-1"]:focus { outline: none; }
+
+  .panel > :is(header, footer),
+  .dialog [data-swipe-scroll="static"] { touch-action: pan-x pinch-zoom; }
+
+  .dialog [data-swipe-scroll="top"] { touch-action: pan-x pan-down pinch-zoom; }
+
   .panel header > div:has(> .dismissButton) { position: static; }
 
   .panel .dismissButton {

@@ -28,6 +28,11 @@ const DEMO_PATHS = {
 // The path continues inside the visible demo only after this dialog releases the page.
 const CLOSE_DURATION = 240;
 const MOBILE = "(max-width: 520px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse)";
+const SCROLL_TOUCH_ACTION = "pan-x pan-down pinch-zoom";
+
+function touchPointerId(touch) {
+  return -1 - touch.identifier;
+}
 
 function useMobileScrollFades(bodyRef, flowKey) {
   useLayoutEffect(() => {
@@ -42,6 +47,7 @@ function useMobileScrollFades(bodyRef, flowKey) {
       const bottom = remaining - top;
       const fadeSize = 14;
 
+      body.dataset.swipeScroll = remaining <= 1 ? "static" : top === 0 ? "top" : "scrolling";
       body.toggleAttribute("data-scroll-fades", top > 1 || bottom > 1);
       body.style.setProperty("--explanation-fade-top", top > 1 ? Math.max(0, 1 - top / fadeSize) : 1);
       body.style.setProperty("--explanation-fade-bottom", bottom > 1 ? Math.max(0, 1 - bottom / fadeSize) : 1);
@@ -51,6 +57,7 @@ function useMobileScrollFades(bodyRef, flowKey) {
       observer?.disconnect();
       body.removeEventListener("scroll", update);
       body.removeAttribute("data-scroll-fades");
+      body.removeAttribute("data-swipe-scroll");
       body.style.removeProperty("--explanation-fade-top");
       body.style.removeProperty("--explanation-fade-bottom");
     }
@@ -130,9 +137,9 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
   const closeRef = useRef(null);
   const closeTimer = useRef(null);
   const unlock = useRef(null);
-  const handleStart = useRef(null);
-  const suppressHandleClick = useRef(false);
-  const swipe = useModalDragToClose({ open: true, onClose: () => close(undefined, true) });
+  const swipeStart = useRef(null);
+  const suppressSwipeClick = useRef(false);
+  const swipe = useModalDragToClose({ open: true, scrollContainerRef: bodyRef, onClose: () => close(undefined, true) });
   const swipeClosing = swipe.closeRequestedRef.current;
   const swipeOpacity = swipeClosing ? 0 : Math.max(0, 1 - swipe.translateY / 420);
   const { destination, accent } = DEMO_PATHS[flowKey] || {};
@@ -163,6 +170,22 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
+  useEffect(() => {
+    if (CSS.supports("touch-action", SCROLL_TOUCH_ACTION)) return;
+    const dialog = dialogRef.current;
+
+    function preventDownwardScroll(event) {
+      const start = swipeStart.current;
+      if (!start?.touchFallback || event.touches.length !== 1 || bodyRef.current.scrollTop > 0) return;
+      const touch = event.touches[0];
+      const downward = touch.clientY - start.y > Math.abs(touch.clientX - start.x);
+      if ((downward || suppressSwipeClick.current) && event.cancelable) event.preventDefault();
+    }
+
+    dialog.addEventListener("touchmove", preventDownwardScroll, { passive: false });
+    return () => dialog.removeEventListener("touchmove", preventDownwardScroll);
+  }, []);
+
   useMobileScrollFades(bodyRef, flowKey);
 
   function choose(key) {
@@ -187,30 +210,32 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
     }
   }
 
-  function startHandleDrag(event) {
+  function startSwipe(event, touchFallback = false) {
     if (!event.isPrimary) return;
-    suppressHandleClick.current = false;
-    if (closing || swipeClosing || !window.matchMedia(MOBILE).matches) return;
+    suppressSwipeClick.current = false;
+    if (closing || swipeClosing || event.target === event.currentTarget || !window.matchMedia(MOBILE).matches) return;
     swipe.overlayRef.current = event.currentTarget;
-    if (swipe.maybeStartDrag(event, "handle")) {
-      handleStart.current = { pointerId: event.pointerId, y: event.clientY };
+    const source = bodyRef.current.contains(event.target) ? "list" : "fixed";
+    if (source === "list" && event.pointerType === "touch" && !touchFallback && !CSS.supports("touch-action", SCROLL_TOUCH_ACTION)) return;
+    if (swipe.maybeStartDrag(event, source)) {
+      swipeStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, touchFallback };
     }
   }
 
-  function moveHandleDrag(event) {
-    const start = handleStart.current;
+  function moveSwipe(event) {
+    const start = swipeStart.current;
     if (start?.pointerId !== event.pointerId) return;
-    if (Math.abs(event.clientY - start.y) >= 8) suppressHandleClick.current = true;
+    if (Math.abs(event.clientY - start.y) >= 8) suppressSwipeClick.current = true;
     swipe.handlePointerMove({ pointerId: event.pointerId, clientY: Math.max(event.clientY, start.y + 1) });
   }
 
-  function endHandleDrag(event) {
-    const start = handleStart.current;
+  function endSwipe(event) {
+    const start = swipeStart.current;
     if (start?.pointerId !== event.pointerId) return;
-    handleStart.current = null;
+    swipeStart.current = null;
     if (event.type === "pointercancel") {
       // A cancelled gesture must return, even if it had passed the close threshold.
-      suppressHandleClick.current = true;
+      suppressSwipeClick.current = true;
       swipe.handlePointerMove({ pointerId: event.pointerId, clientY: start.y + 1 });
     }
     swipe.handlePointerEnd(event);
@@ -219,13 +244,36 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
     }
   }
 
+  function startTouchSwipe(event) {
+    if (CSS.supports("touch-action", SCROLL_TOUCH_ACTION)) return;
+    if (event.touches.length !== 1) {
+      if (swipeStart.current?.touchFallback) endSwipe({ pointerId: swipeStart.current.pointerId, type: "pointercancel" });
+      return;
+    }
+    if (!bodyRef.current.contains(event.target)) return;
+    const touch = event.touches[0];
+    startSwipe({
+      isPrimary: true, pointerType: "touch", pointerId: touchPointerId(touch),
+      clientX: touch.clientX, clientY: touch.clientY, target: event.target, currentTarget: event.currentTarget,
+    }, true);
+  }
+
+  function moveTouchSwipe(event) {
+    if (!swipeStart.current?.touchFallback || !event.defaultPrevented || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    moveSwipe({ pointerId: touchPointerId(touch), clientY: touch.clientY });
+  }
+
+  function endTouchSwipe(event) {
+    if (!swipeStart.current?.touchFallback) return;
+    for (const touch of Array.from(event.changedTouches)) {
+      endSwipe({ pointerId: touchPointerId(touch), type: event.type === "touchcancel" ? "pointercancel" : "pointerup" });
+    }
+  }
+
   const closeButton = (
     <button ref={closeRef} type="button" className={`${styles.close} ${styles.dismissButton}`}
-      onPointerDown={startHandleDrag} onPointerMove={moveHandleDrag} onPointerUp={endHandleDrag} onPointerCancel={endHandleDrag}
-      onClick={(event) => {
-        if (event.detail === 0 || !suppressHandleClick.current) close();
-        suppressHandleClick.current = false;
-      }} aria-label={t("ui_close_ed73c869c7", "Close")}>
+      onClick={() => close()} aria-label={t("ui_close_ed73c869c7", "Close")}>
       <svg className={styles.dismissCross} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
         <path d="m6 6 12 12M6 18 18 6" />
       </svg>
@@ -248,6 +296,20 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
         style={{ "--explanation-swipe-offset": `${swipe.translateY}px`, "--explanation-swipe-opacity": swipeOpacity }}
         aria-labelledby={titleId}
         aria-describedby={introText ? introId : undefined}
+        onPointerDown={startSwipe}
+        onPointerMove={moveSwipe}
+        onPointerUp={endSwipe}
+        onPointerCancel={endSwipe}
+        onTouchStart={startTouchSwipe}
+        onTouchMove={moveTouchSwipe}
+        onTouchEnd={endTouchSwipe}
+        onTouchCancel={endTouchSwipe}
+        onClickCapture={(event) => {
+          if (event.detail === 0 || !suppressSwipeClick.current) return;
+          suppressSwipeClick.current = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
         onCancel={(event) => { event.preventDefault(); close(); }}
         onKeyDown={(event) => {
           if (event.key !== "Escape") return;

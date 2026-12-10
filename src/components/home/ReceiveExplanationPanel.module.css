@@ -238,7 +238,12 @@ dialog .panel[data-receive-flow="request"] {
 
 @media (max-width: 520px) {
   dialog .panel[data-receive-flow] { --send-gutter: 14px; }
+  .panel[data-receive-flow="receive"] .payment .amount { margin-inline-start: 9px; }
   .panel[data-receive-flow] .choice[aria-pressed] .choiceDescription { display: none; }
+  .panel[data-receive-flow] .choice[aria-pressed] { grid-template-columns: 28px minmax(0, 1fr); }
+  .panel[data-receive-flow] .choice .choiceIcon { inline-size: 28px; block-size: 28px; }
+  .panel[data-receive-flow] .choice .choiceIcon svg { inline-size: 28px; }
+  .choiceLabel svg { display: none; }
   .panel .heading h2 { font-size: 20px; }
   .guideTitle { margin-block: 8px 7px; }
   .timeline { gap: 6px; }
