@@ -474,6 +474,8 @@
   "home_v2_demo_action_send_title": "ENVOYER",
   "home_v2_demo_badge": "Démo du wallet (interface de compte)",
   "home_v2_demo_cta_primary": "Ouvrir le wallet",
+  "home_v2_demo_previous_section": "Revenir au bloc précédent",
+  "home_v2_demo_next_section": "Passer au bloc suivant",
   "home_v2_demo_preview_title": "Démo interactive",
   "home_v2_demo_slogan": "Votre argent ? Stable. Partout. Toujours.",
   "home_v2_demo_subtitle": "Les essentiels, au quotidien.",

@@ -83,6 +83,10 @@
   height: var(--home-demo-height);
 }
 
+.demoFullscreenExit {
+  display: none;
+}
+
 @media (width < 768px) {
   .content {
     --home-demo-gap: 8vh;
@@ -187,6 +191,11 @@
     overscroll-behavior-y: auto;
   }
 
+  .demoCardsLayer {
+    /* Keep the embedded wallet fully exposed for longer before the cards cover it. */
+    margin-block-start: clamp(3rem, 12svh, 6rem);
+  }
+
   .walletLayer[data-home-demo-fullscreen] {
     z-index: 10000;
   }
@@ -198,9 +207,24 @@
     flex-direction: column;
     height: 100vh;
     height: 100dvh;
-    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
     overflow: clip;
     background: #0b0f10;
+  }
+
+  .walletLayer[data-home-demo-fullscreen] .demoFullscreenExit {
+    display: grid;
+    min-block-size: 44px;
+    flex: none;
+    place-items: center;
+    color: rgb(255 255 255 / 0.75);
+    touch-action: pan-x pinch-zoom;
+  }
+
+  .demoFullscreenExit:is(:active, :focus-visible) {
+    color: white;
+    outline: 1px solid currentColor;
+    outline-offset: -3px;
   }
 
   .walletLayer[data-home-demo-fullscreen] .mobileDemoScreen > :global(.demo-wallet-demo-scope) {

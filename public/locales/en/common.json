@@ -478,6 +478,8 @@
   "home_v2_demo_action_send_title": "SEND",
   "home_v2_demo_badge": "Wallet demo (account interface)",
   "home_v2_demo_cta_primary": "Open the wallet",
+  "home_v2_demo_previous_section": "Go to the previous section",
+  "home_v2_demo_next_section": "Go to the next section",
   "home_v2_demo_preview_title": "Interactive demo",
   "home_v2_demo_slogan": "Your money? Stable. Everywhere. Always.",
   "home_v2_demo_subtitle": "The essentials, every day.",

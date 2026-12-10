@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
 import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
 import HomeScrollSeparator from "./HomeScrollSeparator";
@@ -26,7 +27,7 @@ export default function WalletProductSection({ sectionRef }) {
   const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
-  const fullscreen = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef);
+  const { fullscreen, navigateOut } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
 
   function renderTitle(text, offset = 0) {
     const start = title.indexOf(emphasis);
@@ -124,12 +125,32 @@ export default function WalletProductSection({ sectionRef }) {
                     ref={mobileScreenRef}
                     className={`${immersiveStyles.demoScreen} ${immersiveStyles.mobileDemoScreen}`}
                   >
+                    {fullscreen && (
+                      <button
+                        type="button"
+                        className={immersiveStyles.demoFullscreenExit}
+                        aria-label={t("home_v2_demo_previous_section")}
+                        onClick={() => navigateOut(-1)}
+                      >
+                        <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
+                      </button>
+                    )}
                     <DemoWalletDashboard
                       navigationRef={mobileNavigation}
                       defaultWalletId="A"
                       allowBackgroundScrollOnMobile={!fullscreen}
                       mobilePresentation
                     />
+                    {fullscreen && (
+                      <button
+                        type="button"
+                        className={immersiveStyles.demoFullscreenExit}
+                        aria-label={t("home_v2_demo_next_section")}
+                        onClick={() => navigateOut(1)}
+                      >
+                        <ChevronDownIcon aria-hidden="true" className="h-5 w-5" />
+                      </button>
+                    )}
                   </div>
                 </DemoSmartphoneFrame>
               </div>
@@ -138,7 +159,7 @@ export default function WalletProductSection({ sectionRef }) {
         </div>
 
         {/* Cartes explicatives – scrollent par-dessus le wallet demo */}
-        <div data-home-demo-cards className={`${immersiveStyles.demoCardsLayer} sticky-layer--cover relative z-[2] bg-xcannes-surface-demo overflow-x-clip max-md:mt-8`}>
+        <div data-home-demo-cards className={`${immersiveStyles.demoCardsLayer} sticky-layer--cover relative z-[2] bg-xcannes-surface-demo overflow-x-clip`}>
           <HomeScrollSeparator />
           <div
             ref={mobileCardsRef}

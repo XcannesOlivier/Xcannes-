@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getHomeLayerTop } from "./homeLayerPositions";
 
 const MOBILE_VIEWPORT = "(width < 768px)";
 const SCROLL_IDLE_MS = 140;
 const EXIT_SCROLL_DISTANCE = 8;
 const SWIPE_DISTANCE = 12;
+const VIEWPORT_EDGE_TOLERANCE = 2;
 
 function hasOpenDialog(screen) {
   return [...screen.querySelectorAll('[role="dialog"], [aria-modal="true"]')]
@@ -20,7 +22,8 @@ function isFullyVisible(slot) {
   const viewportTop = viewport?.offsetTop ?? 0;
   const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
   const { top, bottom, left, width, height } = slot.getBoundingClientRect();
-  if (height <= 0 || top < viewportTop - 1 || bottom > viewportBottom + 1) return false;
+  if (height <= 0 || top < viewportTop - VIEWPORT_EDGE_TOLERANCE ||
+      bottom > viewportBottom + VIEWPORT_EDGE_TOLERANCE) return false;
 
   // Sticky sections can cover the wallet even when its bounds fit in the viewport.
   const x = left + width / 2;
@@ -29,13 +32,15 @@ function isFullyVisible(slot) {
   return slot.contains(first) && slot.contains(last);
 }
 
-export default function useMobileWalletFullscreen(slotRef, screenRef) {
+export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef) {
   const [fullscreen, setFullscreen] = useState(false);
+  const navigate = useRef(null);
 
   useEffect(() => {
     const slot = slotRef.current;
     const screen = screenRef.current;
-    if (!slot || !screen) return;
+    const section = sectionRef.current;
+    if (!slot || !screen || !section) return;
 
     const mobile = window.matchMedia(MOBILE_VIEWPORT);
     const viewport = window.visualViewport;
@@ -43,7 +48,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
     let scrollCheck;
     let slotIntersects = false;
     let openedAt = null;
-    let openedDuringVisit = false;
+    let waitingForReturn = false;
     let touching = false;
     let swipe;
 
@@ -53,20 +58,37 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
 
     function close() {
       openedAt = null;
+      waitingForReturn = true;
       setFullscreen(false);
       scheduleVisibilityCheck();
+    }
+
+    function navigateOut(direction) {
+      if (openedAt === null || !mobile.matches || !canChangeFullscreen()) return;
+
+      const header = section.parentElement.previousElementSibling?.querySelector("header");
+      const headerHeight = header?.offsetHeight ?? 0;
+      const cards = section.querySelector("[data-home-demo-cards]");
+      const target = direction < 0
+        ? getHomeLayerTop(section.previousElementSibling)
+        : getHomeLayerTop(section) + cards.getBoundingClientRect().top - section.getBoundingClientRect().top;
+
+      close();
+      window.scrollTo({
+        top: Math.ceil(target - headerHeight),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
     }
 
     function checkVisibility() {
       if (!mobile.matches || touching || openedAt !== null || !canChangeFullscreen()) return;
 
       if (!isFullyVisible(slot)) {
-        openedDuringVisit = false;
+        waitingForReturn = false;
         return;
       }
-      if (openedDuringVisit) return;
+      if (waitingForReturn) return;
 
-      openedDuringVisit = true;
       openedAt = window.scrollY;
       setFullscreen(true);
     }
@@ -80,11 +102,13 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
     }
 
     function onScroll() {
-      if (openedAt === null) {
-        scheduleVisibilityCheck();
-      } else if (Math.abs(window.scrollY - openedAt) >= EXIT_SCROLL_DISTANCE && canChangeFullscreen()) {
+      if (openedAt !== null) {
+        if (Math.abs(window.scrollY - openedAt) < EXIT_SCROLL_DISTANCE || !canChangeFullscreen()) return;
         close();
       }
+      // Record the wallet leaving view during the gesture so a quick return can open it again.
+      if (waitingForReturn && !isFullyVisible(slot)) waitingForReturn = false;
+      scheduleVisibilityCheck();
     }
 
     function watchSlotScroll() {
@@ -104,8 +128,8 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
       if (!mobile.matches) {
         touching = false;
         swipe = undefined;
-        openedDuringVisit = false;
         if (openedAt !== null) close();
+        waitingForReturn = false;
       }
       watchSlotScroll();
       scheduleVisibilityCheck();
@@ -169,6 +193,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
       onScroll();
     }, { threshold: [0, 1] });
     visibility.observe(slot);
+    navigate.current = navigateOut;
     const touchOptions = { passive: true, capture: true };
     window.addEventListener("touchstart", onTouchStart, touchOptions);
     window.addEventListener("touchend", onTouchEnd, touchOptions);
@@ -182,6 +207,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
     scheduleVisibilityCheck();
 
     return () => {
+      navigate.current = null;
       window.clearTimeout(visibilityTimer);
       window.clearInterval(scrollCheck);
       size.disconnect();
@@ -196,7 +222,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef) {
       viewport?.removeEventListener("scroll", scheduleVisibilityCheck);
       mobile.removeEventListener("change", onViewportModeChange);
     };
-  }, [slotRef, screenRef]);
+  }, [slotRef, screenRef, sectionRef]);
 
-  return fullscreen;
+  return { fullscreen, navigateOut: (direction) => navigate.current?.(direction) };
 }
