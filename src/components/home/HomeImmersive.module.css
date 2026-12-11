@@ -120,12 +120,40 @@
 
   .heroIntro {
     display: grid;
-    align-content: space-evenly;
-    row-gap: clamp(1.5rem, 4svh, 2.25rem);
+    height: calc(100vh - var(--home-header-height));
+    height: calc(100svh - var(--home-header-height));
+    min-height: min-content;
+    grid-template:
+      "." minmax(0, 1fr)
+      "heading" auto
+      "map" minmax(3rem, calc(50vw - 0.5rem))
+      "subtitle" auto
+      "." minmax(0, 1fr)
+      / minmax(0, 1fr);
     position: sticky;
     top: min(var(--home-header-height), calc(100vh - var(--home-hero-intro-height, 0px)));
     top: min(var(--home-header-height), calc(100svh - var(--home-hero-intro-height, 0px)));
-    padding-block: 1.5rem;
+    padding-block: clamp(0.75rem, calc(8svh - 2.25rem), 1.5rem);
+  }
+
+  .heroHeading {
+    grid-area: heading;
+  }
+
+  .heroMobileSubtitle {
+    grid-area: subtitle;
+  }
+
+  .heroMap {
+    /* Le SVG s’ajuste à la hauteur disponible sans dimensionner la grille. */
+    grid-area: map;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: size;
+    pointer-events: none;
   }
 
   .heroInstall {

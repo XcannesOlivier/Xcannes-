@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
 import { QRCodeSVG } from "qrcode.react";
 import Header from "@/components/layout/Header";
@@ -23,6 +24,7 @@ import immersiveStyles from "@/components/home/HomeImmersive.module.css";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 
 const HOME_INTRO_DURATION_MS = 2000;
+const AnimatedWorldMap = dynamic(() => import("@/components/home/AnimatedWorldMap"), { ssr: false });
 
 export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, heroInstall, heroValues, heroPillarFronts, heroPillarBacks, conclusionCopy }) {
   const { t } = useTranslation("common");
@@ -421,7 +423,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
             <div ref={heroContentRef} className="relative z-10 max-w-[1600px] mx-auto pb-24 md:px-6 md:pt-16 md:pb-32">
             <div className="mx-auto max-w-6xl text-center">
                 <div ref={heroIntroRef} className={immersiveStyles.heroIntro}>
-                  <div className={`font-montserrat transition-all duration-700 ${
+                  <div className={`${immersiveStyles.heroHeading} font-montserrat transition-all duration-700 ${
                     showHeroTitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 -translate-x-16 translate-y-8'
                   }`}>
                     <h1 className="break-words text-[42px] md:text-[60px] lg:text-[80px] font-bold text-white leading-[1.05] tracking-tight">
@@ -433,8 +435,14 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                     </p>
                   </div>
 
+                  {isMobile && (
+                    <div className={`${immersiveStyles.heroMap} md:hidden`}>
+                      <AnimatedWorldMap />
+                    </div>
+                  )}
+
                   {/* Sous-titre sur mobile */}
-                  <div className={`text-[16px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
+                  <div className={`${immersiveStyles.heroMobileSubtitle} text-[16px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
                     showHeroSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                   }`}>
                     <p dangerouslySetInnerHTML={{
