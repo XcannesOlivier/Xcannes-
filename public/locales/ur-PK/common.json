@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "یا",
+    "statements": "اکاؤنٹ کی تفصیل",
+    "labels": {
+      "simple_send": "آسانی سے رقم بھیجیں",
+      "pay_request": "ادائیگی کی درخواست پوری کریں",
+      "receive": "اپنا پتہ شیئر کریں",
+      "request": "ادائیگی کی درخواست کریں",
+      "convert": "کرنسیاں تبدیل کریں",
+      "global": "مجموعی جائزہ",
+      "currency": "کرنسی کے لحاظ سے",
+      "buy": "رقم شامل کریں",
+      "sell": "رقم نکالیں",
+      "lines": "اپنی کرنسیاں منظم کریں",
+      "config": "ترتیبات"
+    },
+    "headings": {
+      "currency": "ہر کرنسی پر نظر رکھیں۔\nکنٹرول برقرار رکھیں۔",
+      "global": "اپنے لین دین پر نظر رکھیں۔\nمکمل صورت حال دیکھیں۔",
+      "pay_request": "ادائیگی کی درخواست پوری کریں\nچند لمحوں میں۔",
+      "request": "ادائیگی کی درخواست کریں\nآسانی سے۔"
+    },
+    "descriptions": {
+      "simple_send": "وصول کنندہ کو براہ راست رقم بھیجیں۔",
+      "pay_request": "کوڈ یا لنک کے ذریعے ادائیگی کی درخواست پوری کریں۔",
+      "receive": "رقم وصول کرنے کے لیے اپنا پتہ یا QR کوڈ شیئر کریں۔",
+      "request": "درخواست بنائیں اور ادائیگی کرنے والے شخص کو بھیجیں۔",
+      "currency": "ہر کرنسی کا بیلنس اور لین دین کی تاریخ دیکھیں۔",
+      "buy": "ہمارے شراکت دار MoonPay کے ذریعے اپنے اکاؤنٹ میں رقم شامل کریں۔",
+      "sell": "ہمارے شراکت دار MoonPay کے ذریعے اپنے بینک اکاؤنٹ میں رقم نکالیں۔",
+      "lines": "مقامی کرنسی شامل کریں اور اسے اپنے اکاؤنٹ میں دیکھیں۔",
+      "config": "اپنے اکاؤنٹس، ترجیحات اور سیکیورٹی کی ترتیبات منظم کریں۔",
+      "global": "اپنا مجموعی بیلنس اور تمام لین دین دیکھیں۔"
+    },
+    "statementBalances": "مجموعی اسٹیٹمنٹ میں اپنی مختلف کرنسیوں کے بیلنس دیکھیں۔"
+  },
   "home_send_explanation_recipient": "وصول کنندہ",
   "add": "شامل کریں",
   "add_custom_pair": "کسٹم جوڑا شامل کریں",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "XCANNES کو دریافت کریں",
+  "home_hero_native_apps_coming_soon": "جلد دستیاب ہوگا",
   "home_v2_hero_pillar_1_link": "مزید جانیں",
+  "home_hero_pillar_flip_back": "واپس جائیں",
   "home_v2_hero_speed_modal_title": "یہ تیز کیوں ہے",
   "home_v2_hero_speed_modal_subtitle": "XCANNES چند سیکنڈ میں لین دین مکمل کرنے کے لیے XRP Ledger (XRP) نیٹ ورک استعمال کرتا ہے۔",
   "home_v2_hero_speed_modal_note": "نادر نیٹ ورک رش میں وقت کچھ زیادہ ہو سکتا ہے۔",

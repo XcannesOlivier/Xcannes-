@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { ArrowPathIcon } from "@heroicons/react/24/outline";
+import HomePillarFlipBadge from "./HomePillarFlipBadge";
 
-export default function HomePillarFront({ image, imageAlt, content, mobile = false }) {
+export default function HomePillarFront({ image, imageAlt, content, flipLabel, mobile = false }) {
   const titleLines = content.title.match(/^(.+?[.。।۔])\s*(\S.*)$/u);
 
   return (
@@ -21,7 +21,7 @@ export default function HomePillarFront({ image, imageAlt, content, mobile = fal
         </h3>
         <p>{content.subtitle}</p>
       </div>
-      <ArrowPathIcon aria-hidden="true" className="home-pillar-flip-indicator" />
+      <HomePillarFlipBadge label={flipLabel} />
     </div>
   );
 }

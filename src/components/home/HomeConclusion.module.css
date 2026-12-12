@@ -116,22 +116,15 @@
 }
 
 .button {
+  composes: primary from "./HomePrimaryButton.module.css";
   display: inline-flex;
   justify-content: center;
   align-items: center;
   min-height: 48px;
   max-width: 100%;
   padding: 0.7rem 1.5rem;
-  border-radius: 0.75rem;
-  background: #00d084;
-  color: #07241a;
   font-size: 1rem;
   font-weight: 650;
-  transition: background-color 180ms ease;
-}
-
-.button:hover {
-  background: #18d894;
 }
 
 .button:focus-visible {
@@ -176,11 +169,5 @@
   .section[data-conclusion-ready] [data-conclusion-step]:focus-within {
     opacity: 1;
     transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button {
-    transition: none;
   }
 }

@@ -4,26 +4,13 @@ import { useTranslation } from "next-i18next";
 import { useModalDragToClose } from "@/components/wallet/hooks/useModalDragToClose";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 import { getWalletExplanationCopy } from "./walletExplanationCopy";
+import { DEMO_PATHS } from "./walletExplanationJourneys";
 import ConvertExplanationPanel from "./ConvertExplanationPanel";
 import FundsExplanationPanel from "./FundsExplanationPanel";
 import ManageExplanationPanel from "./ManageExplanationPanel";
 import ReceiveExplanationPanel from "./ReceiveExplanationPanel";
 import SendExplanationPanel from "./SendExplanationPanel";
 import styles from "./WalletExplanationModal.module.css";
-
-const DEMO_PATHS = {
-  simple_send: { destination: "sendRecipient", accent: "transfer" },
-  pay_request: { destination: "payRequest", accent: "amber" },
-  receive: { destination: "receiveAddress", accent: "green" },
-  request: { destination: "receiveRequest", accent: "amber" },
-  convert: { destination: "convert", accent: "transfer" },
-  global: { destination: "globalStatement" },
-  currency: { destination: "currencyStatement" },
-  buy: { destination: "buy", accent: "bank-buy" },
-  sell: { destination: "sell", accent: "bank-sell" },
-  lines: { destination: "currencyPicker", accent: "green" },
-  config: { destination: "settings" },
-};
 
 // The path continues inside the visible demo only after this dialog releases the page.
 const CLOSE_DURATION = 240;
@@ -82,14 +69,6 @@ function useMobileScrollFades(bodyRef, flowKey) {
   }, [bodyRef, flowKey]);
 }
 
-function Tab({ active, children, onClick }) {
-  return (
-    <button type="button" aria-pressed={active} className={styles.tab} onClick={onClick}>
-      {children}
-    </button>
-  );
-}
-
 function Bullets({ items }) {
   return (
     <ul className={styles.bullets}>
@@ -123,15 +102,18 @@ function Path({ flow }) {
   );
 }
 
-export default function WalletExplanationModal({ action, onClose, onOpenDemo }) {
+export default function WalletExplanationModal({ action, flow, journeys, trigger, onClose, onOpenDemo }) {
   const { t, i18n } = useTranslation("common");
-  const { title, intro, tryDemo } = getWalletExplanationCopy(i18n.language, action.key);
+  const { title: defaultTitle, intro, tryDemo } = getWalletExplanationCopy(i18n.language, action.key);
   const titleId = useId();
   const introId = useId();
-  const flows = action.modalLayout?.flows || [];
-  const [flowKey, setFlowKey] = useState(flows[0]?.key);
+  const flowKey = flow?.key;
+  const titles = journeys?.headings;
+  let title = titles?.[flowKey] || journeys?.labels[flowKey] || defaultTitle || action.title;
+  if (defaultTitle && ["simple_send", "receive", "convert"].includes(flowKey)) {
+    title = titles?.[flowKey] || defaultTitle.replace(/([.!?。！？])\s*(?=.+)/u, "$1\n");
+  }
   const [closing, setClosing] = useState(false);
-  const lastFollowFlow = useRef("global");
   const dialogRef = useRef(null);
   const bodyRef = useRef(null);
   const closeRef = useRef(null);
@@ -144,17 +126,17 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
   const swipeOpacity = swipeClosing ? 0 : Math.max(0, 1 - swipe.translateY / 420);
   const { destination, accent } = DEMO_PATHS[flowKey] || {};
   const canTry = Boolean(title && onOpenDemo && destination);
-  const introText = intro || action.modalLayout?.intro;
+  const introText = journeys?.descriptions[flowKey] || intro || action.modalLayout?.intro;
   const IllustratedPanel = action.key === "pay" ? SendExplanationPanel
     : action.key === "receive_request" ? ReceiveExplanationPanel
-    : action.key === "convert" ? ConvertExplanationPanel
+    : (action.key === "convert" || action.key === "statements") ? ConvertExplanationPanel
     : action.key === "buy" ? FundsExplanationPanel
     : action.key === "lines" ? ManageExplanationPanel : null;
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    dialog.showModal();
     unlock.current = lockBodyScroll();
+    dialog.showModal();
     const title = window.matchMedia(MOBILE).matches ? document.getElementById(titleId) : null;
     if (title) {
       title.tabIndex = -1;
@@ -188,12 +170,6 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
 
   useMobileScrollFades(bodyRef, flowKey);
 
-  function choose(key) {
-    setFlowKey(key);
-    bodyRef.current?.scrollTo({ top: 0 });
-    if (key === "global" || key === "currency") lastFollowFlow.current = key;
-  }
-
   function close(nextDestination, fromSwipe = false) {
     if (!dialogRef.current?.open || closing || closeTimer.current || (swipeClosing && !fromSwipe)) return;
     const finish = () => {
@@ -201,6 +177,7 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
       unlock.current?.();
       onClose();
       if (nextDestination) onOpenDemo(nextDestination);
+      else trigger?.focus({ preventScroll: true });
     };
     if (fromSwipe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finish();
@@ -322,45 +299,26 @@ export default function WalletExplanationModal({ action, onClose, onOpenDemo }) 
         {IllustratedPanel ? (
           <IllustratedPanel
             className={styles.panel}
-            title={title || action.title}
+            title={title}
             titleId={titleId}
             intro={introText}
             introId={introId}
-            flows={flows}
-            flowKey={flowKey}
+            flow={flow}
+            statementBalances={journeys?.statementBalances}
             bodyRef={bodyRef}
             closeButton={closeButton}
-            onChoose={choose}
-            onFollow={() => choose(lastFollowFlow.current)}
             tryDemo={canTry ? tryDemo : undefined}
             onTryDemo={() => close(destination)}
           />
         ) : <div className={styles.panel}>
           <header className={styles.header}>
-            <h2 id={titleId}>{title || action.title}</h2>
+            <h2 id={titleId}>{title}</h2>
             {closeButton}
           </header>
 
           <div className={styles.body} ref={bodyRef}>
             {introText && <p id={introId} className={styles.intro}>{introText}</p>}
-            {flows.length > 1 && (
-              <div className={styles.tabs}>
-                {flows.map((flow) => (
-                  <Tab key={flow.key} active={flow.key === flowKey} onClick={() => choose(flow.key)}>
-                    {flow.tabLabel || flow.title}
-                  </Tab>
-                ))}
-              </div>
-            )}
-            {flows.length > 0 && (
-              <div className={styles.paths}>
-                {flows.map((flow) => (
-                  <section key={flow.key} data-current={flow.key === flowKey} aria-hidden={flow.key !== flowKey}>
-                    <Path flow={flow} />
-                  </section>
-                ))}
-              </div>
-            )}
+            {flow && <Path flow={flow} />}
             {action.modalLayout?.note?.trim() && <p className={styles.note}>{action.modalLayout.note}</p>}
             {action.modalSections?.map((section) => (
               <section key={section.title}><h3>{section.title}</h3><Bullets items={section.items} /></section>

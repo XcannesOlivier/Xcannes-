@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "tai",
+    "statements": "Tiliotteet",
+    "labels": {
+      "simple_send": "Lähetä rahaa helposti",
+      "pay_request": "Maksa maksupyyntö",
+      "receive": "Jaa osoitteesi",
+      "request": "Pyydä maksua",
+      "convert": "Vaihda valuuttaa",
+      "global": "Yleiskatsaus",
+      "currency": "Valuutoittain",
+      "buy": "Lisää varoja",
+      "sell": "Nosta varoja",
+      "lines": "Hallitse valuuttojasi",
+      "config": "Asetukset"
+    },
+    "headings": {
+      "currency": "Seuraa jokaista valuuttaa.\nPidä tilanne hallinnassa.",
+      "global": "Seuraa tapahtumiasi.\nNäe kokonaiskuva.",
+      "pay_request": "Maksa maksupyyntö\nMuutamassa hetkessä.",
+      "request": "Pyydä maksua\nHelposti."
+    },
+    "descriptions": {
+      "simple_send": "Lähetä varoja suoraan vastaanottajalle.",
+      "pay_request": "Maksa pyyntö sen koodilla tai linkillä.",
+      "receive": "Jaa osoitteesi tai QR-koodisi saadaksesi varoja.",
+      "request": "Luo maksupyyntö ja jaa se maksajalle.",
+      "currency": "Tarkista kunkin valuutan saldo ja tapahtumahistoria.",
+      "buy": "Lisää varoja tilillesi kumppanimme MoonPayn kautta.",
+      "sell": "Nosta varoja pankkitilillesi kumppanimme MoonPayn kautta.",
+      "lines": "Lisää paikallinen valuutta tilillesi.",
+      "config": "Hallitse tilejä, asetuksia ja suojausta.",
+      "global": "Näet kokonaissaldosi ja kaikki tapahtumasi."
+    },
+    "statementBalances": "Tarkista eri valuuttojesi saldot yleiseltä tiliotteelta."
+  },
   "home_send_explanation_recipient": "Vastaanottaja",
   "add": "Lisää",
   "add_custom_pair": "Lisää mukautettu EOD-pari",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Tutustu XCANNESiin",
+  "home_hero_native_apps_coming_soon": "Saatavilla pian",
   "home_v2_hero_pillar_1_link": "Lue lisää",
+  "home_hero_pillar_flip_back": "Takaisin",
   "home_v2_hero_speed_modal_title": "Miksi se on nopea",
   "home_v2_hero_speed_modal_subtitle": "XCANNES käyttää XRP Ledgeriä (XRP) viimeistelläkseen transaktiot sekunneissa.",
   "home_v2_hero_speed_modal_note": "Harvinaisessa verkkoruuhkassa viive voi olla hieman pidempi.",

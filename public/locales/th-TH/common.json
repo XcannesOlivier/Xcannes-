@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "หรือ",
+    "statements": "รายการเดินบัญชี",
+    "labels": {
+      "simple_send": "ส่งเงินได้ง่าย",
+      "pay_request": "ชำระคำขอ",
+      "receive": "แชร์ที่อยู่ของคุณ",
+      "request": "ขอรับเงิน",
+      "convert": "แลกเปลี่ยนสกุลเงิน",
+      "global": "ภาพรวมทั้งหมด",
+      "currency": "แยกตามสกุลเงิน",
+      "buy": "เติมเงิน",
+      "sell": "ถอนเงิน",
+      "lines": "จัดการสกุลเงินของคุณ",
+      "config": "การตั้งค่า"
+    },
+    "headings": {
+      "currency": "ติดตามแต่ละสกุลเงิน\nควบคุมได้ด้วยตัวเอง",
+      "global": "ติดตามธุรกรรมของคุณ\nดูภาพรวมทั้งหมด",
+      "pay_request": "ชำระคำขอ\nในไม่กี่อึดใจ",
+      "request": "ขอรับเงิน\nได้อย่างง่ายดาย"
+    },
+    "descriptions": {
+      "simple_send": "ส่งเงินถึงผู้รับโดยตรง",
+      "pay_request": "ชำระตามคำขอด้วยรหัสหรือลิงก์",
+      "receive": "แชร์ที่อยู่หรือรหัส QR เพื่อรับเงิน",
+      "request": "สร้างคำขอและส่งให้ผู้ที่จะชำระเงินให้คุณ",
+      "currency": "ดูยอดเงินและประวัติธุรกรรมของแต่ละสกุลเงิน",
+      "buy": "เติมเงินเข้าบัญชีผ่าน MoonPay ซึ่งเป็นพันธมิตรของเรา",
+      "sell": "ถอนเงินไปยังบัญชีธนาคารผ่าน MoonPay ซึ่งเป็นพันธมิตรของเรา",
+      "lines": "เพิ่มสกุลเงินท้องถิ่นและดูได้ในบัญชีของคุณ",
+      "config": "จัดการบัญชี ค่ากำหนด และการตั้งค่าความปลอดภัย",
+      "global": "ดูยอดเงินรวมและธุรกรรมทั้งหมดของคุณ"
+    },
+    "statementBalances": "ดูยอดคงเหลือแต่ละสกุลเงินในรายการเดินบัญชีรวม"
+  },
   "home_send_explanation_recipient": "ผู้รับ",
   "add": "เพิ่ม",
   "add_custom_pair": "เพิ่มคู่ที่กำหนดเอง",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "ทำความรู้จัก XCANNES",
+  "home_hero_native_apps_coming_soon": "พร้อมให้บริการเร็ว ๆ นี้",
   "home_v2_hero_pillar_1_link": "ดูเพิ่มเติม",
+  "home_hero_pillar_flip_back": "ย้อนกลับ",
   "home_v2_hero_speed_modal_title": "ทำไมถึงเร็ว",
   "home_v2_hero_speed_modal_subtitle": "XCANNES ใช้เครือข่าย XRP Ledger (XRP) เพื่อปิดธุรกรรมภายในไม่กี่วินาที.",
   "home_v2_hero_speed_modal_note": "ในกรณีเครือข่ายหนาแน่น อาจช้าลงเล็กน้อย.",

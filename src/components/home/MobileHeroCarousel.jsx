@@ -6,7 +6,7 @@ import HomePillarFront from './HomePillarFront';
 import HomePillarBack from './HomePillarBack';
 import flipStyles from './HomePillarFlip.module.css';
 
-export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, onSpeedClick, onSecurityClick, onFeesClick }) {
+export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, pillarFlipLabels, onSpeedClick, onSecurityClick, onFeesClick }) {
   const { t } = useTranslation('common');
   const [flippedIndex, setFlippedIndex] = useState(null);
   const longPressTimer = useRef(null);
@@ -93,11 +93,12 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                   aria-label={pillarFronts[index].title}
                   aria-pressed={flippedIndex === index}
                   onPointerDown={(event) => { pointerType.current = event.pointerType; }}
-                  onClick={() => {
+                  onClick={(event) => {
                     const isMouse = pointerType.current === 'mouse';
+                    const flipBadge = event.target.closest('[data-pillar-flip]');
                     pointerType.current = null;
                     if (!didLongPress.current) {
-                      if (isMouse && window.matchMedia('(min-width: 768px)').matches) {
+                      if (!flipBadge && isMouse && window.matchMedia('(min-width: 768px)').matches) {
                         card.onClick();
                       } else {
                         setFlippedIndex((current) => current === index ? null : index);
@@ -151,7 +152,13 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                       className={flipStyles.frontFace}
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      <HomePillarFront image={card.image} imageAlt={card.title} content={pillarFronts[index]} mobile />
+                      <HomePillarFront
+                        image={card.image}
+                        imageAlt={card.title}
+                        content={pillarFronts[index]}
+                        flipLabel={pillarFlipLabels.front}
+                        mobile
+                      />
                     </div>
                     {/* VERSO */}
                     <div
@@ -162,7 +169,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, on
                         transform: 'rotateY(180deg)',
                       }}
                     >
-                      <HomePillarBack index={index} content={pillarBacks[index]} />
+                      <HomePillarBack content={pillarBacks[index]} flipLabel={pillarFlipLabels.back} />
                     </div>
                   </div>
                 </div>

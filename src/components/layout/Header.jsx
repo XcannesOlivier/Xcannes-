@@ -5,6 +5,7 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { useWallet } from "@/context/WalletContext";
+import primaryButtonStyles from "@/components/home/HomePrimaryButton.module.css";
 
 const LOGO_SRC = "/symbols/logoxcannestransaparent.png";
 const HOME_INTRO_SESSION_KEY = "xcannes_logo_intro_played";
@@ -317,6 +318,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
         document.body
       )}
       <header
+        data-mobile-menu-open={menuOpen ? "" : undefined}
         className={`w-full h-16 md:h-20 ${
           fixed ? "fixed top-0 left-0 z-50" : "relative z-20"
         } px-6 flex items-center justify-between font-montserrat transition-all duration-500 border-b ${headerBgClass} text-white`}
@@ -406,7 +408,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
       </div>
 
       <div
-        className={`fixed top-16 left-0 right-0 bottom-0 md:hidden bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed top-16 left-0 right-0 bottom-0 md:hidden bg-black/[.65] backdrop-blur-sm transition-opacity duration-300 ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMenuOpen(false)}
@@ -414,10 +416,10 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
       />
 
       <div
-        className={`absolute top-16 left-0 w-full bg-black/95 backdrop-blur-md text-white flex flex-col items-center gap-6 md:hidden border-b border-white/10 overflow-hidden transition-all duration-500 ease-out z-50 ${
+        className={`absolute top-16 left-0 w-full bg-[#0b0f10] text-white flex flex-col items-center gap-4 md:hidden border-b border-white/10 overflow-y-auto overscroll-contain transition-all duration-500 ease-out z-50 ${
           menuOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto max-h-[420px] py-8"
-            : "opacity-0 -translate-y-2 pointer-events-none max-h-0 py-0"
+            ? "opacity-100 translate-y-0 pointer-events-auto max-h-[calc(100dvh-4rem)] py-6"
+            : "invisible opacity-0 -translate-y-2 pointer-events-none max-h-0 py-0"
         }`}
         aria-hidden={!menuOpen}
       >
@@ -444,17 +446,25 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
 	            </Link>
 	          }
 
-	          <button
-	            type="button"
-	            onClick={() => {
-	              setMenuOpen(false);
-	              handleWalletAction();
-	            }}
-	            className={`header-nav-link w-full justify-between px-8 rounded-md ${walletActionToneClass} disabled:opacity-60 disabled:cursor-not-allowed`}
-	            disabled={isConnecting}>
+          <div className="w-full px-8">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                handleWalletAction();
+              }}
+              className={`w-full min-h-11 px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60 disabled:cursor-not-allowed ${
+                isConnected
+                  ? "rounded-md border border-white/25 text-white transition-colors hover:bg-white/10"
+                  : isHome
+                    ? `${primaryButtonStyles.primary} font-semibold`
+                    : "rounded-md bg-[#00D084] font-semibold text-[#071511] transition-colors hover:bg-[#36DDA1]"
+              }`}
+              disabled={isConnecting}>
 
-	            <span className="header-nav-label">{walletActionLabel}</span>
-	          </button>
+              <span className="header-nav-label">{walletActionLabel}</span>
+            </button>
+          </div>
 
           <div className="pt-2 w-full flex justify-start px-8">
             <HeaderLanguageStrip />

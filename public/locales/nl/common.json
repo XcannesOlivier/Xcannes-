@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "of",
+    "statements": "Rekeningafschriften",
+    "labels": {
+      "simple_send": "Eenvoudig geld sturen",
+      "pay_request": "Een betaalverzoek betalen",
+      "receive": "Je adres delen",
+      "request": "Een betaling aanvragen",
+      "convert": "Valuta wisselen",
+      "global": "Totaaloverzicht",
+      "currency": "Per valuta",
+      "buy": "Geld toevoegen",
+      "sell": "Geld opnemen",
+      "lines": "Je valuta beheren",
+      "config": "Instellingen"
+    },
+    "headings": {
+      "currency": "Volg elke valuta.\nHoud de controle.",
+      "global": "Volg je transacties.\nBehoud het overzicht.",
+      "pay_request": "Een betaalverzoek betalen\nIn een paar momenten.",
+      "request": "Een betaling aanvragen\nHeel eenvoudig."
+    },
+    "descriptions": {
+      "simple_send": "Stuur geld rechtstreeks naar de ontvanger.",
+      "pay_request": "Betaal een verzoek via de code of link.",
+      "receive": "Deel je adres of QR-code om geld te ontvangen.",
+      "request": "Maak een verzoek en deel het met degene die je betaalt.",
+      "currency": "Bekijk je saldo en transactiegeschiedenis per valuta.",
+      "buy": "Voeg geld toe aan je rekening via onze partner MoonPay.",
+      "sell": "Neem geld op naar je bankrekening via onze partner MoonPay.",
+      "lines": "Voeg een lokale valuta toe aan je rekening.",
+      "config": "Beheer je rekeningen, voorkeuren en beveiligingsinstellingen.",
+      "global": "Bekijk je totale saldo en al je transacties."
+    },
+    "statementBalances": "Bekijk de saldi van je valuta in het totaaloverzicht."
+  },
   "home_send_explanation_recipient": "Ontvanger",
   "add": "Toevoegen",
   "add_custom_pair": "Aangepast EOD-paar toevoegen",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Ontdek XCANNES",
+  "home_hero_native_apps_coming_soon": "Binnenkort beschikbaar",
   "home_v2_hero_pillar_1_link": "Meer info",
+  "home_hero_pillar_flip_back": "Terug",
   "home_v2_hero_speed_modal_title": "Waarom het snel is",
   "home_v2_hero_speed_modal_subtitle": "XCANNES gebruikt het XRP Ledger (XRP) om transacties in seconden af te ronden.",
   "home_v2_hero_speed_modal_note": "Bij zeldzame netwerkcongestie kan het iets langer duren.",

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+import { ChartBarIcon } from "@heroicons/react/24/outline";
+import { DEMO_PATHS } from "./walletExplanationJourneys";
 import WalletExplanationModal from "./WalletExplanationModal";
 import styles from "./WalletEssentialsCards.module.css";
 import { getWalletProductCopy } from "./walletProductCopy";
 
-export default function WalletEssentialsCards({ variant = "home", onDiscover, onOpenDemo, className = "" }) {
+export default function WalletEssentialsCards({ variant = "home", onDiscover, onOpenDemo, journeys, className = "" }) {
   const { t, i18n } = useTranslation("common");
   const { invitationTitle, invitationDescription } = getWalletProductCopy(i18n.language);
-  const [activeActionKey, setActiveActionKey] = useState(null);
+  const [selection, setSelection] = useState(null);
+  const activeActionKey = selection?.actionKey;
   const isCompact = variant === "compare";
   
   // États pour l'animation au scroll des cartes (desktop uniquement)
@@ -17,11 +20,8 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
   const actions = [
     {
       key: "statements",
-      title: t("home_v2_essentials_1_title", "Suivre"),
-      desc: t(
-        "home_v2_essentials_1_desc",
-        "Suivez les mouvements, par devise ou globalement."
-      ),
+      title: journeys?.statements || t("home_demo_journeys.statements"),
+      icon: <ChartBarIcon className="h-4 w-4" aria-hidden="true" />,
       modalLayout: {
         intro: t(
           "home_v2_essentials_1_modal_intro",
@@ -171,26 +171,6 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
         ),
       },
       orderClassName: "hidden",
-      iconClassName:
-        "text-white/70 bg-white/[0.04] group-hover:bg-white/[0.07]",
-      borderHoverClassName: "group-hover:border-white/15",
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-3-2V5a2 2 0 0 1 2-2Z"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9 7h6M9 11h6M9 15h4"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-        </svg>
-      ),
     },
     {
       key: "pay",
@@ -996,147 +976,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
               "Selon la paire, la conversion utilise le marché XRPL (XRP/RLUSD) ou une réallocation interne en RLUSD."
             ),
           },
-          {
-            key: "global",
-            tabLabel: t(
-              "home_v2_essentials_1_modal_flow_1_tab",
-              "Vue globale"
-            ),
-            title: t(
-              "home_v2_essentials_1_modal_flow_1_title",
-              "Parcours 1 · Relevé global"
-            ),
-            intro: t(
-              "home_v2_essentials_1_modal_flow_1_intro",
-              "Une vue d’ensemble des soldes et de toutes vos devises."
-            ),
-            steps: [
-              {
-                title: t(
-                  "home_v2_essentials_1_modal_flow_1_step_1_title",
-                  "Ouvrir le relevé"
-                ),
-                desc: t(
-                  "home_v2_essentials_1_modal_flow_1_step_1_desc",
-                  "Depuis votre wallet, cliquez sur Relevés pour accéder à la vue globale."
-                ),
-              },
-              {
-                title: t(
-                  "home_v2_essentials_1_modal_flow_1_step_2_title",
-                  "Voir les balances"
-                ),
-                desc: t(
-                  "home_v2_essentials_1_modal_flow_1_step_2_desc",
-                  "Le solde total et chaque devise apparaissent au même endroit."
-                ),
-                details: [
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_2_detail_1",
-                    "Solde total"
-                  ),
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_2_detail_2",
-                    "Balances par devise"
-                  ),
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_2_detail_3",
-                    "Accès rapide aux lignes"
-                  ),
-                ],
-              },
-              {
-                title: t(
-                  "home_v2_essentials_1_modal_flow_1_step_3_title",
-                  "Exporter ou partager"
-                ),
-                desc: t(
-                  "home_v2_essentials_1_modal_flow_1_step_3_desc",
-                  "Téléchargez un PDF/CSV ou partagez le hash du relevé."
-                ),
-                details: [
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_3_detail_1",
-                    "Export PDF / CSV"
-                  ),
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_3_detail_2",
-                    "Hash du document"
-                  ),
-                ],
-              },
-            ],
-          },
-          {
-            key: "currency",
-            tabLabel: t(
-              "home_v2_essentials_1_modal_flow_2_tab",
-              "Par devise"
-            ),
-            title: t(
-              "home_v2_essentials_1_modal_flow_2_title",
-              "Parcours 2 · Relevé par devise"
-            ),
-            intro: t(
-              "home_v2_essentials_1_modal_flow_2_intro",
-              "Suivez les débits, crédits et conversions d’une devise."
-            ),
-            steps: [
-              {
-                title: t(
-                  "home_v2_essentials_1_modal_flow_2_step_1_title",
-                  "Choisir la devise"
-                ),
-                desc: t(
-                  "home_v2_essentials_1_modal_flow_2_step_1_desc",
-                  "Sélectionnez la ligne de compte depuis vos balances."
-                ),
-              },
-              {
-                title: t(
-                  "home_v2_essentials_1_modal_flow_2_step_2_title",
-                  "Filtrer les opérations"
-                ),
-                desc: t(
-                  "home_v2_essentials_1_modal_flow_2_step_2_desc",
-                  "Affinez l’affichage par type d’opération."
-                ),
-                details: [
-                  t(
-                    "home_v2_essentials_1_modal_flow_2_step_2_detail_1",
-                    "Tous"
-                  ),
-                  t(
-                    "home_v2_essentials_1_modal_flow_2_step_2_detail_2",
-                    "Crédits"
-                  ),
-                  t(
-                    "home_v2_essentials_1_modal_flow_2_step_2_detail_3",
-                    "Débits"
-                  ),
-                  t(
-                    "home_v2_essentials_1_modal_flow_2_step_2_detail_4",
-                    "Conversions"
-                  ),
-                ],
-              },
-              {
-                title: t(
-                  "home_v2_essentials_1_modal_flow_2_step_3_title",
-                  "Lire la chronologie"
-                ),
-                desc: t(
-                  "home_v2_essentials_1_modal_flow_2_step_3_desc",
-                  "Le solde et les opérations s’affichent par mois, avec un solde après chaque mouvement."
-                ),
-              },
-            ],
-          },
         ],
-        note: t(
-          "home_v2_essentials_1_modal_note",
-          "Les relevés sont reconstruits depuis l’historique XRPL et reflètent la période et le filtre actifs."
-        ),
       },
       orderClassName: "order-3 lg:order-5",
       iconClassName:
@@ -1577,6 +1417,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
   const activeAction = actions.find(
     (action) => action.key === activeActionKey
   );
+  const activeFlow = activeAction?.modalLayout?.flows.find(({ key }) => key === selection.flowKey);
   // Intersection Observer pour l'animation au scroll des cartes (desktop uniquement)
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1645,11 +1486,42 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
     return keys.map((key) => byKey.get(key)).filter(Boolean);
   };
   const operationActions = showInstitutionalNav
-    ? getActionsByKeys(["pay", "receive_request", "convert", "buy"])
+    ? getActionsByKeys(["pay", "receive_request", "convert", "statements", "buy"])
     : [];
   const configurationActions = showInstitutionalNav
     ? getActionsByKeys(["lines"])
     : [];
+
+  const renderOperation = (action) => (
+    <div key={action.key} className={styles.operation} data-demo-category={action.key}>
+      <div className={titleRowClassName}>
+        <span className={`inline-flex items-center shrink-0 leading-none ${styles.icon}`} aria-hidden="true">
+          {action.icon}
+        </span>
+        <div className={`${titleClassName} ${styles.label}`}>{action.title}</div>
+      </div>
+      <p className={styles.journeys}>
+        {action.modalLayout.flows.map((flow, flowIndex) => (
+          <span key={flow.key} className={styles.journey}>
+            {flowIndex > 0 && <span className={styles.separator} aria-hidden="true" />}
+            <button
+              type="button"
+              data-journey={flow.key}
+              data-accent={DEMO_PATHS[flow.key].accent}
+              aria-haspopup="dialog"
+              onClick={(event) => setSelection({
+                actionKey: action.key,
+                flowKey: flow.key,
+                trigger: event.currentTarget,
+              })}
+            >
+              {journeys.labels[flow.key]}
+            </button>
+          </span>
+        ))}
+      </p>
+    </div>
+  );
 
   const renderActionCard = (action, options = {}) => {
     const { wrapperClassNameOverride = "", keySuffix = "", cardIndex } = options;
@@ -1870,7 +1742,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
       >
         <button
           type="button"
-          onClick={() => setActiveActionKey(action.key)}
+          onClick={() => setSelection({ actionKey: action.key, flowKey: action.modalLayout?.flows[0]?.key })}
           className={cardClasses}
           aria-haspopup="dialog"
           aria-expanded={activeActionKey === action.key}
@@ -1912,15 +1784,11 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
             <p className="col-span-full px-5 pl-6 text-[13px] sm:text-[12px] font-semibold uppercase tracking-[0.22em] text-white/80">
               {t("home_v2_demo_nav_operations_label", "OPÉRATIONS")}
             </p>
-            {operationActions.map((action, index) =>
-              renderActionCard(action, { wrapperClassNameOverride: "order-none", cardIndex: index })
-            )}
+            {operationActions.map(renderOperation)}
             <p className="col-span-full mt-2 px-5 pl-6 text-[13px] sm:text-[12px] font-semibold uppercase tracking-[0.22em] text-white/80">
               {t("home_v2_demo_nav_configuration_label", "CONFIGURATION")}
             </p>
-            {configurationActions.map((action, index) =>
-              renderActionCard(action, { wrapperClassNameOverride: "order-none", cardIndex: operationActions.length + index })
-            )}
+            {configurationActions.map(renderOperation)}
           </>
         ) : (
           listActions.map((action, index) => renderActionCard(action, { cardIndex: index }))
@@ -1935,9 +1803,12 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
 
       {(activeAction?.modalLayout || activeAction?.modalPoints?.length || activeAction?.modalSections?.length) && (
         <WalletExplanationModal
-          key={activeAction.key}
+          key={activeFlow?.key || activeAction.key}
           action={activeAction}
-          onClose={() => setActiveActionKey(null)}
+          flow={activeFlow}
+          journeys={journeys}
+          trigger={selection.trigger}
+          onClose={() => setSelection(null)}
           onOpenDemo={onOpenDemo}
         />
       )}

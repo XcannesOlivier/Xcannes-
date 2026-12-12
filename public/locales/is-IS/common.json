@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "eða",
+    "statements": "Yfirlit",
+    "labels": {
+      "simple_send": "Sendu peninga á einfaldan hátt",
+      "pay_request": "Borgaðu greiðslubeiðni",
+      "receive": "Deildu heimilisfanginu þínu",
+      "request": "Óskaðu eftir greiðslu",
+      "convert": "Skiptu um gjaldmiðil",
+      "global": "Heildaryfirlit",
+      "currency": "Eftir gjaldmiðli",
+      "buy": "Bættu við fé",
+      "sell": "Taktu út fé",
+      "lines": "Stjórnaðu gjaldmiðlunum þínum",
+      "config": "Stillingar"
+    },
+    "headings": {
+      "currency": "Fylgstu með hverjum gjaldmiðli.\nHaltu yfirsýn.",
+      "global": "Fylgstu með færslunum þínum.\nSjáðu heildarmyndina.",
+      "pay_request": "Borgaðu greiðslubeiðni\nÁ örskotsstundu.",
+      "request": "Óskaðu eftir greiðslu\nÁ einfaldan hátt."
+    },
+    "descriptions": {
+      "simple_send": "Sendu fé beint til viðtakanda.",
+      "pay_request": "Greiddu beiðni með kóða hennar eða tengli.",
+      "receive": "Deildu heimilisfangi eða QR-kóða til að taka á móti fé.",
+      "request": "Búðu til beiðni og deildu henni með greiðanda.",
+      "currency": "Skoðaðu stöðu og færslusögu fyrir hvern gjaldmiðil.",
+      "buy": "Bættu fé við reikninginn í gegnum samstarfsaðila okkar MoonPay.",
+      "sell": "Taktu fé út á bankareikninginn í gegnum samstarfsaðila okkar MoonPay.",
+      "lines": "Bættu staðbundnum gjaldmiðli við reikninginn þinn.",
+      "config": "Hafðu umsjón með reikningum, kjörstillingum og öryggisstillingum.",
+      "global": "Skoðaðu heildarstöðuna þína og allar færslur."
+    },
+    "statementBalances": "Sjáðu stöðu gjaldmiðlanna þinna í heildaryfirlitinu."
+  },
   "home_send_explanation_recipient": "Viðtakandi",
   "add": "Bæta við",
   "add_custom_pair": "Bæta við sérsniðnu EOD-pari",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Kynntu þér XCANNES",
+  "home_hero_native_apps_coming_soon": "Væntanlegt",
   "home_v2_hero_pillar_1_link": "Lesa meira",
+  "home_hero_pillar_flip_back": "Til baka",
   "home_v2_hero_speed_modal_title": "Af hverju þetta er hratt",
   "home_v2_hero_speed_modal_subtitle": "XCANNES notar XRP Ledger (XRP) til að ljúka færslum á sekúndum.",
   "home_v2_hero_speed_modal_note": "Við sjaldgæfa netþrengsli getur það tekið aðeins lengri tíma.",

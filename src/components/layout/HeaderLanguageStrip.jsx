@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { getAllLanguages, mainLanguages } from "./LanguageSwitcher";
+
+function LanguageMenuIcon() {
+  return (
+    <Image src="/assets/language-globe.svg" alt="" width={18} height={18} unoptimized />
+  );
+}
 
 function formatLocaleInitials(locale) {
   const base = String(locale || "").split("-")[0] || "";
@@ -182,8 +189,8 @@ export default function HeaderLanguageStrip({ className = "", compact = false })
     // Mode normal mobile : avec label "Langue" et menu complet
     return (
       <div ref={stripRef} className={`flex flex-col items-start gap-2 ${className}`}>
-        <div className="flex items-center gap-3">
-          <span className="text-lg uppercase tracking-[0.2em] text-white/50">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-sm uppercase tracking-[0.16em] text-white/60">
             {t("langswitcher_label", "Langue")}
           </span>
           <div className="flex items-center gap-2">
@@ -211,9 +218,10 @@ export default function HeaderLanguageStrip({ className = "", compact = false })
                 setMenuOpen((open) => !open);
               }}
               aria-label={t("langswitcher_open_menu", "Afficher toutes les langues")}
-              className="text-lg font-medium text-white/70 hover:text-white hover:underline underline-offset-4 transition-colors"
+              aria-expanded={menuOpen}
+              className="inline-flex h-10 w-9 items-center justify-center rounded-md text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
-              +
+              <LanguageMenuIcon />
             </button>
           </div>
         </div>
@@ -295,7 +303,7 @@ export default function HeaderLanguageStrip({ className = "", compact = false })
             expanded ? "opacity-100 translate-x-0 text-white/80" : "opacity-0 translate-x-1 text-white/80"
           }`}
         >
-          +
+          <LanguageMenuIcon />
         </button>
       </div>
 

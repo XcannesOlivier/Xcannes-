@@ -79,7 +79,7 @@ const SupportAssistantLauncher = forwardRef(function SupportAssistantLauncher(
       <span className={`${styles.hint} ${styles.compactHint}`} dir={i18n.dir()} aria-hidden="true">
         <span className={styles.bubble}>{short}</span>
       </span>
-      <span className={styles.circle} aria-hidden="true">
+      <span className={styles.mark} aria-hidden="true">
         <Image
           className={styles.logo}
           src="/assets/assistant/xcannes-header-x.png"

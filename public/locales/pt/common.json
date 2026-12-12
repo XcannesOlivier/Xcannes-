@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "ou",
+    "statements": "Extratos",
+    "labels": {
+      "simple_send": "Enviar dinheiro com facilidade",
+      "pay_request": "Pagar uma solicitação",
+      "receive": "Compartilhar seu endereço",
+      "request": "Solicitar um pagamento",
+      "convert": "Converter suas moedas",
+      "global": "Visão geral",
+      "currency": "Por moeda",
+      "buy": "Adicionar fundos",
+      "sell": "Retirar fundos",
+      "lines": "Gerenciar suas moedas",
+      "config": "Configurações"
+    },
+    "headings": {
+      "currency": "Acompanhe cada moeda.\nMantenha o controle.",
+      "global": "Acompanhe suas transações.\nTenha uma visão completa.",
+      "pay_request": "Pagar uma solicitação\nEm poucos instantes.",
+      "request": "Solicitar um pagamento\nCom simplicidade."
+    },
+    "descriptions": {
+      "simple_send": "Envie fundos diretamente ao destinatário.",
+      "pay_request": "Pague uma solicitação usando o código ou o link.",
+      "receive": "Compartilhe seu endereço ou código QR para receber fundos.",
+      "request": "Crie uma solicitação e compartilhe-a com quem vai pagar.",
+      "currency": "Consulte seu saldo e o histórico de transações de cada moeda.",
+      "buy": "Adicione fundos à conta por meio da nossa parceira MoonPay.",
+      "sell": "Retire fundos para sua conta bancária por meio da nossa parceira MoonPay.",
+      "lines": "Adicione uma moeda local e encontre-a na sua conta.",
+      "config": "Gerencie suas contas, preferências e configurações de segurança.",
+      "global": "Consulte seu saldo total e encontre todas as suas transações."
+    },
+    "statementBalances": "Consulte os saldos das suas moedas no extrato global."
+  },
   "home_send_explanation_recipient": "Destinatário",
   "add": "Adicionar",
   "add_custom_pair": "Adicionar par EOD personalizado",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Descobrir XCANNES",
+  "home_hero_native_apps_coming_soon": "Disponível em breve",
   "home_v2_hero_pillar_1_link": "Saiba mais",
+  "home_hero_pillar_flip_back": "Voltar",
   "home_v2_hero_speed_modal_title": "Por que é rápido",
   "home_v2_hero_speed_modal_subtitle": "A XCANNES usa a rede XRP Ledger (XRP) para finalizar transações em segundos.",
   "home_v2_hero_speed_modal_note": "Em raros casos de congestionamento da rede, o tempo pode ser um pouco maior.",

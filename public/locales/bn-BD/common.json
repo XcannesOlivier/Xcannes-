@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "অথবা",
+    "statements": "হিসাবের বিবরণী",
+    "labels": {
+      "simple_send": "সহজে টাকা পাঠান",
+      "pay_request": "পেমেন্ট অনুরোধ মেটান",
+      "receive": "আপনার ঠিকানা শেয়ার করুন",
+      "request": "পেমেন্টের অনুরোধ করুন",
+      "convert": "মুদ্রা রূপান্তর করুন",
+      "global": "সামগ্রিক বিবরণ",
+      "currency": "মুদ্রা অনুযায়ী",
+      "buy": "তহবিল যোগ করুন",
+      "sell": "তহবিল তুলুন",
+      "lines": "আপনার মুদ্রা পরিচালনা করুন",
+      "config": "সেটিংস"
+    },
+    "headings": {
+      "currency": "প্রতিটি মুদ্রা অনুসরণ করুন।\nনিয়ন্ত্রণ রাখুন।",
+      "global": "আপনার লেনদেন অনুসরণ করুন।\nসামগ্রিক চিত্র দেখুন।",
+      "pay_request": "পেমেন্ট অনুরোধ মেটান\nকয়েক মুহূর্তেই।",
+      "request": "পেমেন্টের অনুরোধ করুন\nখুব সহজে।"
+    },
+    "descriptions": {
+      "simple_send": "প্রাপকের কাছে সরাসরি তহবিল পাঠান।",
+      "pay_request": "কোড বা লিঙ্ক দিয়ে অনুরোধের পেমেন্ট করুন।",
+      "receive": "তহবিল পেতে ঠিকানা বা QR কোড শেয়ার করুন।",
+      "request": "অনুরোধ তৈরি করে যিনি আপনাকে পেমেন্ট করবেন তাঁকে পাঠান।",
+      "currency": "প্রতিটি মুদ্রার ব্যালেন্স ও লেনদেনের ইতিহাস দেখুন।",
+      "buy": "আমাদের অংশীদার MoonPay-এর মাধ্যমে অ্যাকাউন্টে টাকা যোগ করুন।",
+      "sell": "আমাদের অংশীদার MoonPay-এর মাধ্যমে ব্যাংক অ্যাকাউন্টে টাকা তুলুন।",
+      "lines": "স্থানীয় মুদ্রা যোগ করে অ্যাকাউন্টে দেখুন।",
+      "config": "আপনার অ্যাকাউন্ট, পছন্দ ও নিরাপত্তা সেটিংস পরিচালনা করুন।",
+      "global": "আপনার মোট ব্যালেন্স ও সব লেনদেন দেখুন।"
+    },
+    "statementBalances": "সামগ্রিক বিবরণীতে বিভিন্ন মুদ্রার ব্যালেন্স দেখুন।"
+  },
   "home_send_explanation_recipient": "প্রাপক",
   "add": "যোগ করুন",
   "add_custom_pair": "কাস্টম EOD জোড়া যোগ করুন",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "XCANNES ঘুরে দেখুন",
+  "home_hero_native_apps_coming_soon": "শীঘ্রই উপলভ্য হবে",
   "home_v2_hero_pillar_1_link": "আরও জানুন",
+  "home_hero_pillar_flip_back": "ফিরে যান",
   "home_v2_hero_speed_modal_title": "কেন দ্রুত",
   "home_v2_hero_speed_modal_subtitle": "XCANNES সেকেন্ডের মধ্যে লেনদেন শেষ করতে XRP Ledger (XRP) নেটওয়ার্ক ব্যবহার করে।",
   "home_v2_hero_speed_modal_note": "দুর্লভ নেটওয়ার্ক ভিড়ে সময় একটু বেশি হতে পারে।",

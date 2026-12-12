@@ -83,11 +83,11 @@
   height: var(--home-demo-height);
 }
 
-.demoFullscreenExit {
-  display: none;
-}
-
 @media (width < 768px) {
+  .headerShell[data-demo-header-fading]:has(> header[data-mobile-menu-open]) {
+    opacity: 1;
+  }
+
   .cardsSeparatorHidden > .scrollSeparatorMark {
     visibility: hidden;
   }
@@ -124,7 +124,7 @@
     height: calc(100svh - var(--home-header-height));
     min-height: min-content;
     grid-template:
-      "." minmax(0, 1fr)
+      "." minmax(0, 0.5fr)
       "heading" auto
       "map" minmax(3rem, calc(50vw - 0.5rem))
       "subtitle" auto
@@ -134,6 +134,10 @@
     top: min(var(--home-header-height), calc(100vh - var(--home-hero-intro-height, 0px)));
     top: min(var(--home-header-height), calc(100svh - var(--home-hero-intro-height, 0px)));
     padding-block: clamp(0.75rem, calc(8svh - 2.25rem), 1.5rem);
+
+    @media (height <= 600px) {
+      padding-block-start: 0.5625rem;
+    }
   }
 
   .heroHeading {
@@ -142,6 +146,26 @@
 
   .heroMobileSubtitle {
     grid-area: subtitle;
+  }
+
+  @media (height <= 600px) {
+    .heroHeading h1 {
+      font-size: clamp(30px, 10vw, 36px);
+    }
+
+    .heroHeading > p {
+      font-size: 18px;
+    }
+
+    .heroMobileSubtitle {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .heroMobileSubtitle > p + p,
+    .heroMobileSubtitle > a {
+      margin-top: 0.5rem;
+    }
   }
 
   .heroMap {
@@ -244,21 +268,6 @@
     background: #0b0f10;
   }
 
-  .walletLayer[data-home-demo-fullscreen] .demoFullscreenExit {
-    display: grid;
-    min-block-size: 44px;
-    flex: none;
-    place-items: center;
-    color: rgb(255 255 255 / 0.75);
-    touch-action: pan-x pinch-zoom;
-  }
-
-  .demoFullscreenExit:is(:active, :focus-visible) {
-    color: white;
-    outline: 1px solid currentColor;
-    outline-offset: -3px;
-  }
-
   .walletLayer[data-home-demo-fullscreen] .mobileDemoScreen > :global(.demo-wallet-demo-scope) {
     flex: 1;
     height: auto;
@@ -295,6 +304,14 @@
 
   .demoCardsList > :global(.grid) {
     align-content: space-evenly;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demoCardsContent:global(.mobile-cards-slide-in) > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

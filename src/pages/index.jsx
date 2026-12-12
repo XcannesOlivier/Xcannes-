@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
 import { QRCodeSVG } from "qrcode.react";
@@ -10,12 +9,14 @@ import SEOHead from "@/components/layout/SEOHead";
 import SupportAssistantWidget from "@/components/layout/SupportAssistantWidget";
 import { useTranslation } from "next-i18next";
 import WalletProductSection from "@/components/home/WalletProductSection";
+import { getWalletProductCopy } from "@/components/home/walletProductCopy";
 import HomePillarFront from "@/components/home/HomePillarFront";
 import HomePillarBack from "@/components/home/HomePillarBack";
 import flipStyles from "@/components/home/HomePillarFlip.module.css";
 import HomeValuesCarousel from "@/components/home/HomeValuesCarousel";
 import MobileHeroCarousel from "@/components/home/MobileHeroCarousel";
 import HomeConclusion from "@/components/home/HomeConclusion";
+import primaryButtonStyles from "@/components/home/HomePrimaryButton.module.css";
 import { getHomeConclusionCopy } from "@/components/home/homeConclusionCopy";
 import HomeScrollSeparator from "@/components/home/HomeScrollSeparator";
 import useHomeImmersiveScroll from "@/components/home/useHomeImmersiveScroll";
@@ -26,14 +27,10 @@ import { lockBodyScroll } from "@/utils/bodyScrollLock";
 const HOME_INTRO_DURATION_MS = 2000;
 const AnimatedWorldMap = dynamic(() => import("@/components/home/AnimatedWorldMap"), { ssr: false });
 
-export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, heroInstall, heroValues, heroPillarFronts, heroPillarBacks, conclusionCopy }) {
+export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, conclusionCopy }) {
   const { t } = useTranslation("common");
   const [keyboardFlippedCard, setKeyboardFlippedCard] = useState(null);
-  const appStoreBadgeSrc =
-    "https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/fr-fr?size=250x83";
-  const googlePlayBadgeSrc =
-    "https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png";
-
+  const [frontFacingCard, setFrontFacingCard] = useState(null);
   const [speedModalRoot, setSpeedModalRoot] = useState(null);
   const [speedModalOpen, setSpeedModalOpen] = useState(false);
   const [speedModalClosing, setSpeedModalClosing] = useState(false);
@@ -51,6 +48,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const [valueModalClosing, setValueModalClosing] = useState(false);
   const valueModalCloseTimerRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [walletAppUrl, setWalletAppUrl] = useState("/wallet-app/");
   const [visibleCards, setVisibleCards] = useState(new Set());
   const cardRefs = useRef([]);
   const pillarGridRef = useRef(null);
@@ -58,6 +56,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const headerShellRef = useRef(null);
   const homeContentRef = useRef(null);
   const walletSectionRef = useRef(null);
+  const openWalletDemoRef = useRef(null);
   const coverLayerRef = useRef(null);
   const conclusionRunwayRef = useRef(null);
   const footerLayerRef = useRef(null);
@@ -136,6 +135,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   };
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setWalletAppUrl(`${window.location.origin}/wallet-app/`);
     const mediaQuery = window.matchMedia("(max-width: 767px)");
     const handleChange = () => setIsMobile(mediaQuery.matches);
     handleChange();
@@ -400,6 +400,19 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
     }, getModalCloseDelay());
   };
 
+  const discoverWalletLink = (
+    <a
+      href="#demo"
+      className={`${primaryButtonStyles.primary} mt-3 inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-5`}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        if (openWalletDemoRef.current?.open()) event.preventDefault();
+      }}
+    >
+      {discoverWalletLabel}
+    </a>
+  );
+
   return (
     <>
       <SEOHead
@@ -433,6 +446,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                     <p className="mt-3 md:mt-4 text-[20px] md:text-[24px] lg:text-[30px] font-normal leading-tight text-white/90">
                       {heroTitleEmphasis}
                     </p>
+                    <div className="hidden md:block">{discoverWalletLink}</div>
                   </div>
 
                   {isMobile && (
@@ -449,6 +463,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                       __html: heroSubtitle.replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
                     }} />
                     <p className="mt-[clamp(0.75rem,2.5svh,1.5rem)] text-center font-medium text-white">{heroSignupMessage}</p>
+                    {discoverWalletLink}
                   </div>
                 </div>
 
@@ -476,43 +491,16 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   </h2>
                   <div className={`${immersiveStyles.heroInstallOptions} mt-2 grid items-start gap-4 md:grid-cols-3 md:gap-5 lg:gap-8`}>
                     <div className={`${immersiveStyles.heroInstallDownload} min-w-0`}>
-                      <p className="mb-2 text-[15px] leading-[19px] text-white/95">{heroInstall.download}</p>
-                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                        <a
-                          href="#"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex"
-                          aria-label={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
-                        >
-                          <Image
-                            src={appStoreBadgeSrc}
-                            alt={t("home_v2_hero_app_store_aria", "Télécharger XCANNES sur l'App Store")}
-                            className="h-12 w-auto"
-                            width={250}
-                            height={83}
-                            loading="lazy"
-                            unoptimized
-                          />
-                        </a>
-                        <a
-                          href="#"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex"
-                          aria-label={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
-                        >
-                          <Image
-                            src={googlePlayBadgeSrc}
-                            alt={t("home_v2_hero_google_play_aria", "Télécharger XCANNES sur Google Play")}
-                            className="h-[60px] w-auto"
-                            width={646}
-                            height={250}
-                            loading="lazy"
-                            unoptimized
-                          />
-                        </a>
-                      </div>
+                      <p className="mb-2 text-[15px] font-medium leading-[19px] text-white/95">
+                        {nativeAppsAvailability}
+                      </p>
+                      <ul className="flex flex-wrap justify-center gap-2 text-sm text-white/75">
+                        {["App Store", "Google Play"].map((store) => (
+                          <li key={store} className="rounded-md border border-white/15 px-3 py-2">
+                            {store}
+                          </li>
+                        ))}
+                      </ul>
                       {/* Lien PWA install — mobile uniquement */}
                       <a
                         href="/wallet-app/"
@@ -529,7 +517,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                       <p className="text-[15px] leading-[19px] text-white/95">{heroInstall.web}</p>
                       <div className="inline-block rounded-xl bg-white p-2">
                         <QRCodeSVG
-                          value={typeof window !== "undefined" ? `${window.location.origin}/wallet-app/` : "/wallet-app/"}
+                          value={walletAppUrl}
                           size={120}
                           level="M"
                           includeMargin={false}
@@ -579,6 +567,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   show={showHeroCarousel}
                   pillarFronts={heroPillarFronts}
                   pillarBacks={heroPillarBacks}
+                  pillarFlipLabels={pillarFlipLabels}
                   onSpeedClick={openSpeedModal}
                   onSecurityClick={openSecurityModal}
                   onFeesClick={openFeesModal}
@@ -661,7 +650,19 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                       aria-label={item.image ? heroPillarFronts[index].title : undefined}
                       aria-pressed={item.image ? keyboardFlippedCard === index : undefined}
                       onBlur={item.image ? () => setKeyboardFlippedCard(null) : undefined}
-                      onClick={isClickable ? item.link.onClick : undefined}
+                      onClick={isClickable ? (event) => {
+                        if (item.image) {
+                          const badge = event.target.closest("[data-pillar-flip]");
+                          const touch = event.nativeEvent.pointerType === "touch" || window.matchMedia("(hover: none)").matches;
+                          if (badge || touch) {
+                            const showFront = badge ? badge.dataset.pillarFlip === "back" : keyboardFlippedCard === index;
+                            setFrontFacingCard(showFront ? index : null);
+                            setKeyboardFlippedCard(showFront ? null : index);
+                            return;
+                          }
+                        }
+                        item.link.onClick();
+                      } : undefined}
                       onKeyDown={
                         isClickable
                           ? (event) => {
@@ -702,15 +703,22 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 	                      }}>
 
                     {item.image ? (
-                      <div className="flip-card rounded-md" data-home-pillar-card={index} data-keyboard-flipped={keyboardFlippedCard === index} style={{ perspective: '1200px' }}>
+                      <div
+                        className="flip-card rounded-md"
+                        data-home-pillar-card={index}
+                        data-keyboard-flipped={keyboardFlippedCard === index}
+                        data-flip-front={frontFacingCard === index ? "" : undefined}
+                        onPointerLeave={() => setFrontFacingCard((card) => card === index ? null : card)}
+                        style={{ perspective: '1200px' }}
+                      >
                         <div className="flip-card-inner">
                           {/* RECTO */}
                           <div className={`flip-card-front ${flipStyles.frontFace}`}>
-                            <HomePillarFront image={item.image} imageAlt={item.title} content={heroPillarFronts[index]} />
+                            <HomePillarFront image={item.image} imageAlt={item.title} content={heroPillarFronts[index]} flipLabel={pillarFlipLabels.front} />
                           </div>
                           {/* VERSO */}
                           <div className="flip-card-back home-pillar-back">
-                            <HomePillarBack index={index} content={heroPillarBacks[index]} />
+                            <HomePillarBack content={heroPillarBacks[index]} flipLabel={pillarFlipLabels.back} />
                           </div>
                         </div>
                       </div>
@@ -784,7 +792,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           </div>
         </div>
 
-        <WalletProductSection sectionRef={walletSectionRef} />
+        <WalletProductSection sectionRef={walletSectionRef} openDemoRef={openWalletDemoRef} heading={demoHeading} journeys={demoJourneys} />
 
         <div ref={coverLayerRef} className={`sticky-layer--cover z-[4] ${immersiveStyles.coverLayer}`}>
           <HomeScrollSeparator />
@@ -1310,10 +1318,21 @@ export async function getServerSideProps({ locale }) {
       heroTitleEmphasis: messages.home_v2_hero_title_emphasis || "Send, receive, and manage your money worldwide.",
       heroSubtitle: messages.home_v2_hero_subtitle || "A dollar-based account, accessible in more than 160 reference currencies.",
       heroSignupMessage: messages.home_hero_signup_message,
+      discoverWalletLabel: messages.home_hero_discover_xcannes || "Discover XCANNES",
       heroInstall: messages.home_hero_install,
+      nativeAppsAvailability: messages.home_hero_native_apps_coming_soon || "Coming soon",
+      demoJourneys: messages.home_demo_journeys,
+      demoHeading: {
+        title: messages.home_v2_demo_title,
+        emphasis: getWalletProductCopy(activeLocale).emphasis,
+      },
       heroValues: messages.home_hero_values,
       heroPillarFronts: messages.home_hero_pillar_fronts,
       heroPillarBacks: messages.home_hero_pillar_backs,
+      pillarFlipLabels: {
+        front: messages.home_v2_hero_pillar_1_link || "Learn more",
+        back: messages.home_hero_pillar_flip_back || "Back",
+      },
       conclusionCopy: getHomeConclusionCopy(activeLocale),
     }
   };

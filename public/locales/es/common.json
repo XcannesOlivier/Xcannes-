@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "o",
+    "statements": "Extractos",
+    "labels": {
+      "simple_send": "Enviar dinero fácilmente",
+      "pay_request": "Pagar una solicitud",
+      "receive": "Compartir tu dirección",
+      "request": "Solicitar un pago",
+      "convert": "Convertir tus divisas",
+      "global": "Vista global",
+      "currency": "Por divisa",
+      "buy": "Añadir fondos",
+      "sell": "Retirar fondos",
+      "lines": "Gestionar tus divisas",
+      "config": "Ajustes"
+    },
+    "headings": {
+      "currency": "Sigue cada divisa.\nMantén el control.",
+      "global": "Sigue tus operaciones.\nMantén una visión de conjunto.",
+      "pay_request": "Pagar una solicitud\nEn unos instantes.",
+      "request": "Solicitar un pago\nAsí de fácil."
+    },
+    "descriptions": {
+      "simple_send": "Envía fondos directamente a tu destinatario.",
+      "pay_request": "Paga una solicitud con su código o enlace.",
+      "receive": "Comparte tu dirección o código QR para recibir fondos.",
+      "request": "Crea una solicitud y compártela con quien te va a pagar.",
+      "currency": "Consulta tu saldo y el historial de operaciones de cada divisa.",
+      "buy": "Añade fondos a tu cuenta a través de nuestro socio MoonPay.",
+      "sell": "Retira fondos a tu cuenta bancaria a través de nuestro socio MoonPay.",
+      "lines": "Añade una divisa local y consúltala en tu cuenta.",
+      "config": "Gestiona tus cuentas, preferencias y ajustes de seguridad.",
+      "global": "Consulta tu saldo total y encuentra todas tus transacciones."
+    },
+    "statementBalances": "Consulta los saldos de tus divisas en el extracto global."
+  },
   "home_manage_settings": {
     "intro": "Gestiona tus cuentas, personaliza tu experiencia y mantén el control.",
     "heading": "Tu centro de control",
@@ -1343,7 +1379,10 @@
   "dex_title": "RLUSD hoy",
   "trading_buy": "Comprar",
   "trading_sell": "Vender",
+  "home_hero_discover_xcannes": "Descubrir XCANNES",
+  "home_hero_native_apps_coming_soon": "Disponible próximamente",
   "home_v2_hero_pillar_1_link": "Saber más",
+  "home_hero_pillar_flip_back": "Volver",
   "home_v2_hero_speed_modal_title": "Por qué es rápido",
   "home_v2_hero_speed_modal_subtitle": "XCANNES usa la red XRP Ledger (XRP) para finalizar transacciones en segundos.",
   "home_v2_hero_speed_modal_note": "En raros casos de congestión de red, el tiempo puede ser ligeramente mayor.",

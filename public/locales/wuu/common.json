@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "或者",
+    "statements": "对账单",
+    "labels": {
+      "simple_send": "轻松转账",
+      "pay_request": "支付付款请求",
+      "receive": "分享侬个地址",
+      "request": "发起收款请求",
+      "convert": "兑换货币",
+      "global": "总览",
+      "currency": "按币种",
+      "buy": "加钞票",
+      "sell": "提取钞票",
+      "lines": "管理侬个币种",
+      "config": "设置"
+    },
+    "headings": {
+      "currency": "跟踪各个币种。\n侬自家来掌控。",
+      "global": "跟踪侬个交易。\n看清整体情况。",
+      "pay_request": "支付付款请求\n一歇歇就好。",
+      "request": "发起收款请求\n轻轻松松。"
+    },
+    "descriptions": {
+      "simple_send": "直接拨收款人转账。",
+      "pay_request": "用代码或者链接支付请求。",
+      "receive": "分享侬个地址或者二维码来收钞票。",
+      "request": "创建收款请求，再分享拨要付款个人。",
+      "currency": "查看各个币种个余额搭仔交易记录。",
+      "buy": "通过阿拉个合作伙伴 MoonPay 拨账户加钞票。",
+      "sell": "通过阿拉个合作伙伴 MoonPay 提现到银行账户。",
+      "lines": "加一种本地货币，再来账户里向查看。",
+      "config": "管理侬个账户、偏好搭仔安全设置。",
+      "global": "查看侬个总余额搭仔全部交易。"
+    },
+    "statementBalances": "来总对账单里向查看侬各个币种个余额。"
+  },
   "home_send_explanation_recipient": "收款人",
   "add": "加",
   "add_custom_pair": "添加自定义交易对",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "了解 XCANNES",
+  "home_hero_native_apps_coming_soon": "即将上线",
   "home_v2_hero_pillar_1_link": "了解更多",
+  "home_hero_pillar_flip_back": "转回",
   "home_v2_hero_speed_modal_title": "为什么这么快",
   "home_v2_hero_speed_modal_subtitle": "XCANNES 使用 XRP Ledger（XRP）网络在数秒内完成交易。",
   "home_v2_hero_speed_modal_note": "在少数网络拥堵时，时间可能略有延长。",

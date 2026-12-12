@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getHomeLayerTop } from "./homeLayerPositions";
 
 const MOBILE_VIEWPORT = "(width < 768px)";
@@ -36,6 +36,8 @@ function isFullyVisible(slot) {
 export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef) {
   const [fullscreen, setFullscreen] = useState(false);
   const navigate = useRef(null);
+  const open = useRef(null);
+  const openFullscreen = useCallback(() => open.current?.() ?? false, []);
 
   useEffect(() => {
     const slot = slotRef.current;
@@ -62,6 +64,21 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       waitingForReturn = true;
       setFullscreen(false);
       scheduleVisibilityCheck();
+    }
+
+    function openFromHero() {
+      if (!mobile.matches || !canChangeFullscreen()) return false;
+      const top = getHomeLayerTop(section);
+      if (!Number.isFinite(top)) return false;
+
+      cancelVisibilityCheck();
+      const slotOffset = slot.getBoundingClientRect().top - section.getBoundingClientRect().top;
+      window.scrollTo({ top: Math.ceil(top + slotOffset), behavior: "instant" });
+      openedAt = window.scrollY;
+      waitingForReturn = false;
+      setFullscreen(true);
+      screen.focus({ preventScroll: true });
+      return true;
     }
 
     function navigateOut(direction) {
@@ -207,6 +224,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     }, { threshold: [0, 1] });
     visibility.observe(slot);
     navigate.current = navigateOut;
+    open.current = openFromHero;
     const touchOptions = { passive: true, capture: true };
     window.addEventListener("touchstart", onTouchStart, touchOptions);
     window.addEventListener("touchend", onTouchEnd, touchOptions);
@@ -221,6 +239,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
 
     return () => {
       navigate.current = null;
+      open.current = null;
       cancelVisibilityCheck();
       window.clearInterval(scrollCheck);
       size.disconnect();
@@ -237,5 +256,5 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     };
   }, [slotRef, screenRef, sectionRef]);
 
-  return { fullscreen, navigateOut: (direction) => navigate.current?.(direction) };
+  return { fullscreen, openFullscreen, navigateOut: (direction) => navigate.current?.(direction) };
 }

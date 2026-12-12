@@ -1,0 +1,28 @@
+.primary {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2cb967, #0e673a);
+  box-shadow:
+    0 22px 42px rgb(0 0 0 / 0.78),
+    0 10px 22px rgb(0 0 0 / 0.55),
+    0 4px 10px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -16px 26px rgb(0 0 0 / 0.55),
+    inset 0 12px 22px rgb(255 255 255 / 0.18);
+  color: white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primary {
+    transition: transform 200ms ease-out;
+  }
+
+  .primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .primary:hover:not(:active, :disabled) {
+    transform: scale(1.01);
+  }
+}

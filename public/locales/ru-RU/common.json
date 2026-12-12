@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "или",
+    "statements": "Выписки",
+    "labels": {
+      "simple_send": "Легко отправить деньги",
+      "pay_request": "Оплатить запрос",
+      "receive": "Поделиться адресом",
+      "request": "Запросить платёж",
+      "convert": "Обменять валюту",
+      "global": "Общий обзор",
+      "currency": "По валюте",
+      "buy": "Пополнить счёт",
+      "sell": "Вывести средства",
+      "lines": "Управлять валютами",
+      "config": "Настройки"
+    },
+    "headings": {
+      "currency": "Следите за каждой валютой.\nСохраняйте контроль.",
+      "global": "Следите за операциями.\nВидите картину целиком.",
+      "pay_request": "Оплатить запрос\nЗа несколько мгновений.",
+      "request": "Запросить платёж\nЭто просто."
+    },
+    "descriptions": {
+      "simple_send": "Отправьте средства напрямую получателю.",
+      "pay_request": "Оплатите запрос по коду или ссылке.",
+      "receive": "Поделитесь адресом или QR-кодом, чтобы получить средства.",
+      "request": "Создайте запрос и отправьте его тому, кто должен вам заплатить.",
+      "currency": "Проверьте баланс и историю операций по каждой валюте.",
+      "buy": "Пополните счёт через нашего партнёра MoonPay.",
+      "sell": "Выведите средства на банковский счёт через нашего партнёра MoonPay.",
+      "lines": "Добавьте местную валюту и просматривайте её в своём счёте.",
+      "config": "Управляйте счетами, предпочтениями и настройками безопасности.",
+      "global": "Проверьте общий баланс и просмотрите все свои операции."
+    },
+    "statementBalances": "Посмотрите остатки по разным валютам в общей выписке."
+  },
   "home_send_explanation_recipient": "Получатель",
   "add": "Добавить",
   "add_custom_pair": "Добавить пользовательскую пару EOD",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Откройте для себя XCANNES",
+  "home_hero_native_apps_coming_soon": "Скоро будет доступно",
   "home_v2_hero_pillar_1_link": "Подробнее",
+  "home_hero_pillar_flip_back": "Назад",
   "home_v2_hero_speed_modal_title": "Почему это быстро",
   "home_v2_hero_speed_modal_subtitle": "XCANNES использует сеть XRP Ledger (XRP) для завершения транзакций за секунды.",
   "home_v2_hero_speed_modal_note": "При редкой перегрузке сети задержка может быть немного больше.",

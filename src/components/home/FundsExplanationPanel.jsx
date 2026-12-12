@@ -3,6 +3,7 @@ import {
   ShieldCheckIcon, UserIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
+import ExplanationTitle from "./ExplanationTitle";
 import { useTranslation } from "next-i18next";
 import illustrated from "./SendExplanationPanel.module.css";
 import styles from "./FundsExplanationPanel.module.css";
@@ -68,31 +69,21 @@ function FundsExample({ buying, t, locale }) {
 }
 
 export default function FundsExplanationPanel({
-  className, titleId, introId, flows, flowKey, bodyRef, closeButton, onChoose, tryDemo, onTryDemo,
+  className, title, titleId, intro, introId, flow, bodyRef, closeButton, tryDemo, onTryDemo,
 }) {
+  const flowKey = flow.key;
   const { t, i18n } = useTranslation("common");
   const buying = flowKey === "buy";
-  const flow = flows.find(({ key }) => key === flowKey);
   const copy = `${COPY}.${flowKey}`;
 
   return (
     <div className={`${className} ${illustrated.panel} ${styles.panel}`} data-funds-flow={flowKey}>
       <header className={`${illustrated.header} ${styles.header}`}>
         <div className={illustrated.close}>{closeButton}</div>
-        <h2 id={titleId}>
-          {t(`${COPY}.title`)}{" "}<strong>{t(`${copy}.headline`)}</strong>
-        </h2>
-        <p id={introId}>{t(`${copy}.intro`)}</p>
+        <ExplanationTitle id={titleId} title={title} />
+        <p id={introId}>{intro}</p>
       </header>
       <div className={illustrated.body} ref={bodyRef}>
-        <div className={styles.tabs}>
-          <button type="button" aria-pressed={buying} onClick={() => onChoose("buy")}>
-            <CreditCardIcon aria-hidden="true" /> {t(`${COPY}.buy.label`)}
-          </button>
-          <button type="button" aria-pressed={!buying} onClick={() => onChoose("sell")}>
-            <BuildingLibraryIcon aria-hidden="true" /> {t(`${COPY}.sell.label`)}
-          </button>
-        </div>
         <div className={styles.layout}>
           <FundsExample buying={buying} t={t} locale={i18n.language} />
           <section className={styles.guide} aria-labelledby={`${titleId}-steps`}>
@@ -110,13 +101,14 @@ export default function FundsExplanationPanel({
             </ol>
           </section>
         </div>
+        <p className={styles.providerNotice}>{t(`${copy}.notice`)}</p>
       </div>
       {tryDemo && (
         <footer className={`${illustrated.footer} ${styles.footer}`}>
           <button className={illustrated.tryDemo} type="button" onClick={onTryDemo}>
             {tryDemo} <ArrowRightIcon aria-hidden="true" />
           </button>
-          <p><ShieldCheckIcon aria-hidden="true" /> <span>{t(`${copy}.notice`)}</span></p>
+          <p><ShieldCheckIcon aria-hidden="true" /> {t("home_send_explanation.demo_notice")}</p>
         </footer>
       )}
     </div>

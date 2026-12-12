@@ -1,15 +1,13 @@
 import {
   ArrowRightIcon,
-  ArrowUpRightIcon,
   CheckIcon,
   ClipboardDocumentCheckIcon,
   DocumentArrowDownIcon,
-  QrCodeIcon,
   ShieldCheckIcon,
   UserIcon,
 } from "@heroicons/react/24/outline";
+import ExplanationTitle from "./ExplanationTitle";
 import { useTranslation } from "next-i18next";
-import sendChoice from "../demo-wallet/modals/DemoSendChoice.module.css";
 import styles from "./SendExplanationPanel.module.css";
 
 const COPY = "home_send_explanation";
@@ -87,7 +85,7 @@ function getExamples({ locale, payment, requestLabel, scanLabel, recipientLabel,
   ];
 }
 
-function StepGuide({ flow, active, titleId, t, locale }) {
+function StepGuide({ flow, titleId, t, locale }) {
   const { key, steps } = flow;
   const titleLanguages = [locale, locale.split("-")[0]];
   const examples = getExamples({
@@ -103,7 +101,7 @@ function StepGuide({ flow, active, titleId, t, locale }) {
   });
 
   return (
-    <section className={styles.guide} aria-hidden={!active} aria-labelledby={titleId}>
+    <section className={styles.guide} aria-labelledby={titleId}>
       <h3 id={titleId}>{t(`${COPY}.${key}.heading`, { count: steps.length })}</h3>
       <ol className={styles.steps}>
         {steps.map((step, index) => (
@@ -122,72 +120,22 @@ function StepGuide({ flow, active, titleId, t, locale }) {
 }
 
 export default function SendExplanationPanel({
-  className, title, titleId, intro, introId, flows, flowKey, bodyRef,
-  closeButton, onChoose, tryDemo, onTryDemo,
+  className, title, titleId, intro, introId, flow, bodyRef,
+  closeButton, tryDemo, onTryDemo,
 }) {
+  const flowKey = flow.key;
   const { t, i18n } = useTranslation("common");
-  const titleParts = title.match(/^(.+?[.!?。！？])\s*(.+)$/u);
 
   return (
     <div className={`${className} ${styles.panel}`} data-send-flow={flowKey}>
       <header className={styles.header}>
         <div className={styles.close}>{closeButton}</div>
-        <h2 id={titleId}>
-          {titleParts ? <>{titleParts[1]}{" "}<strong>{titleParts[2]}</strong></> : title}
-        </h2>
+        <ExplanationTitle id={titleId} title={title} />
         {intro && <p id={introId}>{intro}</p>}
       </header>
 
       <div className={styles.body} ref={bodyRef}>
-        <div className={styles.choices}>
-          {flows.map(({ key, steps }) => {
-            const simple = key === "simple_send";
-            const Icon = simple ? ArrowUpRightIcon : QrCodeIcon;
-            const tone = simple ? "green" : "amber";
-            const active = key === flowKey;
-            const cardBorder = active ? `xcannes-irregular-${tone}-border xcannes-sendchoice-accent-${tone}` : "";
-            const iconBorder = active ? `xcannes-irregular-${tone}-border-icon` : "xcannes-fade-ring-y";
-            return (
-              <button
-                className={`${styles.choice} ${cardBorder}`}
-                type="button"
-                key={key}
-                data-flow={key}
-                aria-pressed={active}
-                onClick={() => onChoose(key)}
-              >
-                {active && <span className={styles.choiceLighting} aria-hidden="true">
-                  <span className={`absolute z-10 ${sendChoice.borderFade} ${sendChoice[tone]}`} />
-                  <span className={`${styles.choiceHalo} sc-halo-${tone}`} />
-                  <span className={`${styles.choiceShimmer} sc-shimmer-${tone}`} />
-                  <span className={styles.choiceShade} />
-                </span>}
-                <span className={`${styles.choiceIcon} ${iconBorder}`} aria-hidden="true"><Icon /></span>
-                <span className={styles.choiceText}>
-                  <strong>{t(`${COPY}.${key}.label`)}</strong>
-                  <span>{t(`${COPY}.${key}.description`)}</span>
-                  <span className={styles.choiceTags}>
-                    <span>{t(`${COPY}.count`, { count: steps.length })}</span>
-                    <span>{t(`${COPY}.${key}.tag`)}</span>
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className={styles.guides}>
-          {flows.map((flow) => (
-            <StepGuide
-              key={flow.key}
-              flow={flow}
-              active={flow.key === flowKey}
-              titleId={`${titleId}-${flow.key}-steps`}
-              t={t}
-              locale={i18n.language}
-            />
-          ))}
-        </div>
+        <StepGuide flow={flow} titleId={`${titleId}-steps`} t={t} locale={i18n.language} />
       </div>
 
       {tryDemo && (

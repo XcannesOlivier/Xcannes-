@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "eller",
+    "statements": "Kontoudtog",
+    "labels": {
+      "simple_send": "Send penge nemt",
+      "pay_request": "Betal en anmodning",
+      "receive": "Del din adresse",
+      "request": "Anmod om betaling",
+      "convert": "Veksl valuta",
+      "global": "Samlet overblik",
+      "currency": "Pr. valuta",
+      "buy": "Tilføj penge",
+      "sell": "Hæv penge",
+      "lines": "Administrer dine valutaer",
+      "config": "Indstillinger"
+    },
+    "headings": {
+      "currency": "Følg hver valuta.\nBehold kontrollen.",
+      "global": "Følg dine transaktioner.\nFå det fulde overblik.",
+      "pay_request": "Betal en anmodning\nPå et øjeblik.",
+      "request": "Anmod om betaling\nNemt og enkelt."
+    },
+    "descriptions": {
+      "simple_send": "Send penge direkte til modtageren.",
+      "pay_request": "Betal en anmodning med dens kode eller link.",
+      "receive": "Del din adresse eller QR-kode for at modtage penge.",
+      "request": "Opret en anmodning, og del den med betaleren.",
+      "currency": "Se saldo og transaktionshistorik for hver valuta.",
+      "buy": "Tilføj penge til din konto via vores partner MoonPay.",
+      "sell": "Overfør penge til din bankkonto via vores partner MoonPay.",
+      "lines": "Tilføj en lokal valuta, og se den på din konto.",
+      "config": "Administrer dine konti, præferencer og sikkerhedsindstillinger.",
+      "global": "Se din samlede saldo og alle dine transaktioner."
+    },
+    "statementBalances": "Se saldoen for dine valutaer i det samlede kontoudtog."
+  },
   "home_send_explanation_recipient": "Modtager",
   "add": "Dodaj",
   "add_custom_pair": "Dodaj niestandardową parę EOD",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Oplev XCANNES",
+  "home_hero_native_apps_coming_soon": "Tilgængelig snart",
   "home_v2_hero_pillar_1_link": "Læs mere",
+  "home_hero_pillar_flip_back": "Wstecz",
   "home_v2_hero_speed_modal_title": "Hvorfor det er hurtigt",
   "home_v2_hero_speed_modal_subtitle": "XCANNES bruger XRP Ledger (XRP) til at afslutte transaktioner på få sekunder.",
   "home_v2_hero_speed_modal_note": "Ved sjælden netværksbelastning kan det tage lidt længere.",

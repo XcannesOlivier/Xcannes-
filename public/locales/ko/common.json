@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "또는",
+    "statements": "거래 명세서",
+    "labels": {
+      "simple_send": "간편하게 송금",
+      "pay_request": "결제 요청에 응답",
+      "receive": "주소 공유",
+      "request": "결제 요청",
+      "convert": "통화 환전",
+      "global": "전체 내역",
+      "currency": "통화별",
+      "buy": "자금 추가",
+      "sell": "자금 인출",
+      "lines": "통화 관리",
+      "config": "설정"
+    },
+    "headings": {
+      "currency": "통화별 내역을 살펴보세요.\n거래를 직접 관리하세요.",
+      "global": "거래 내역을 확인하세요.\n전체 현황을 한눈에 확인하세요.",
+      "pay_request": "결제 요청에 응답\n몇 초면 됩니다.",
+      "request": "결제 요청\n간편하게."
+    },
+    "descriptions": {
+      "simple_send": "받는 사람에게 직접 자금을 보내세요.",
+      "pay_request": "코드나 링크로 결제 요청에 응답하세요.",
+      "receive": "주소나 QR 코드를 공유해 자금을 받으세요.",
+      "request": "결제 요청을 만들어 결제할 사람에게 공유하세요.",
+      "currency": "통화별 잔액과 거래 내역을 확인하세요.",
+      "buy": "파트너인 MoonPay를 통해 계정에 자금을 추가하세요.",
+      "sell": "파트너인 MoonPay를 통해 은행 계좌로 자금을 인출하세요.",
+      "lines": "현지 통화를 추가하고 계정에서 확인하세요.",
+      "config": "계좌, 환경설정 및 보안 설정을 관리하세요.",
+      "global": "총잔액과 모든 거래를 확인하세요."
+    },
+    "statementBalances": "전체 명세서에서 각 통화의 잔액을 확인하세요."
+  },
   "home_send_explanation_recipient": "수취인",
   "add": "추가",
   "add_custom_pair": "사용자 지정 EOD 페어 추가",
@@ -1010,7 +1046,10 @@
   "dex_title": "오늘의 RLUSD",
   "trading_buy": "구매",
   "trading_sell": "판매",
+  "home_hero_discover_xcannes": "XCANNES 둘러보기",
+  "home_hero_native_apps_coming_soon": "곧 출시 예정",
   "home_v2_hero_pillar_1_link": "자세히 보기",
+  "home_hero_pillar_flip_back": "뒤로",
   "home_v2_hero_speed_modal_title": "왜 빠른가요",
   "home_v2_hero_speed_modal_subtitle": "XCANNES는 XRP Ledger(XRP)를 사용해 거래를 수초 내에 완료합니다.",
   "home_v2_hero_speed_modal_note": "드물게 네트워크 혼잡 시 시간이 조금 더 걸릴 수 있습니다.",

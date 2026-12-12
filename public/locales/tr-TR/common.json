@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "veya",
+    "statements": "Hesap ekstreleri",
+    "labels": {
+      "simple_send": "Kolayca para gönderin",
+      "pay_request": "Ödeme isteğini karşılayın",
+      "receive": "Adresinizi paylaşın",
+      "request": "Ödeme isteyin",
+      "convert": "Para birimlerini dönüştürün",
+      "global": "Genel görünüm",
+      "currency": "Para birimine göre",
+      "buy": "Para ekleyin",
+      "sell": "Para çekin",
+      "lines": "Para birimlerinizi yönetin",
+      "config": "Ayarlar"
+    },
+    "headings": {
+      "currency": "Her para birimini takip edin.\nKontrolü elinizde tutun.",
+      "global": "İşlemlerinizi takip edin.\nBütünü görün.",
+      "pay_request": "Ödeme isteğini karşılayın\nBirkaç saniyede.",
+      "request": "Ödeme isteyin\nKolayca."
+    },
+    "descriptions": {
+      "simple_send": "Parayı doğrudan alıcıya gönderin.",
+      "pay_request": "Ödeme isteğini kodu veya bağlantısıyla karşılayın.",
+      "receive": "Para almak için adresinizi veya QR kodunuzu paylaşın.",
+      "request": "Bir istek oluşturup size ödeme yapacak kişiyle paylaşın.",
+      "currency": "Her para birimi için bakiyenizi ve işlem geçmişinizi görüntüleyin.",
+      "buy": "İş ortağımız MoonPay aracılığıyla hesabınıza para ekleyin.",
+      "sell": "İş ortağımız MoonPay aracılığıyla banka hesabınıza para çekin.",
+      "lines": "Hesabınıza yerel bir para birimi ekleyin ve hesabınızda görüntüleyin.",
+      "config": "Hesaplarınızı, tercihlerinizi ve güvenlik ayarlarınızı yönetin.",
+      "global": "Toplam bakiyenizi ve tüm işlemlerinizi görüntüleyin."
+    },
+    "statementBalances": "Her para biriminin bakiyesini genel hesap ekstrenizde görün."
+  },
   "home_send_explanation_recipient": "Alıcı",
   "add": "Ekle",
   "add_custom_pair": "Özel Çift Ekle",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "XCANNES’i keşfet",
+  "home_hero_native_apps_coming_soon": "Yakında kullanıma sunulacak",
   "home_v2_hero_pillar_1_link": "Daha fazla bilgi",
+  "home_hero_pillar_flip_back": "Geri dön",
   "home_v2_hero_speed_modal_title": "Neden hızlı",
   "home_v2_hero_speed_modal_subtitle": "XCANNES, işlemleri saniyeler içinde sonuçlandırmak için XRP Ledger (XRP) ağını kullanır.",
   "home_v2_hero_speed_modal_note": "Nadir ağ yoğunluğunda süre biraz daha uzun olabilir.",

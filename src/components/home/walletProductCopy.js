@@ -41,7 +41,7 @@ const copy = {
     "Tutustu tulevaan tiliisi rauhassa ilman oikeita rahansiirtoja.",
   ],
   fr: [
-    "multi-devises.",
+    "Un seul compte.",
     "Découvrez XCANNES en action.",
     "Explorez librement votre futur compte, sans transaction réelle.",
   ],

@@ -1,7 +1,8 @@
 import {
-  ArrowDownIcon, ArrowsRightLeftIcon, ArrowRightIcon, ArrowUpIcon, ChartBarIcon,
+  ArrowDownIcon, ArrowsRightLeftIcon, ArrowRightIcon, ArrowUpIcon,
   ChevronRightIcon, PrinterIcon, ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
+import ExplanationTitle from "./ExplanationTitle";
 import { useTranslation } from "next-i18next";
 import illustrated from "./SendExplanationPanel.module.css";
 import styles from "./ConvertExplanationPanel.module.css";
@@ -112,41 +113,25 @@ function StatementExample({ t, locale }) {
           </li>
         ))}
       </ul>
+      <div className={styles.exportPreview}>
+        <PrinterIcon aria-hidden="true" />
+        <strong>{t(`${GLOBAL}.print_pdf`)}</strong>
+      </div>
     </figure>
   );
 }
 
-function Choice({ active, accent, title, description, count, tag, Icon, onClick }) {
-  return (
-    <button type="button" className={`${illustrated.choice} ${styles.choice}`} data-style={accent}
-      aria-pressed={active} onClick={onClick}>
-      <span className={`${illustrated.choiceIcon} ${styles.choiceIcon}`} aria-hidden="true"><Icon /></span>
-      <span className={illustrated.choiceText}>
-        <strong>{title}</strong>
-        <span>{description}</span>
-        <span className={illustrated.choiceTags}><span>{count}</span><span>{tag}</span></span>
-      </span>
-    </button>
-  );
-}
-
 export default function ConvertExplanationPanel({
-  className, title, titleId, intro, introId, flows, flowKey, bodyRef, closeButton,
-  onChoose, onFollow, tryDemo, onTryDemo,
+  className, title, titleId, intro, introId, flow, bodyRef, closeButton,
+  tryDemo, onTryDemo, statementBalances,
 }) {
+  const flowKey = flow.key;
   const { t, i18n } = useTranslation("common");
   const locale = i18n.language;
   const languages = [locale, locale.split("-")[0]];
   const conversion = flowKey === "convert";
   const currency = flowKey === "currency";
   const global = flowKey === "global";
-  const flow = flows.find(({ key }) => key === flowKey);
-  const activityFlows = flows.slice(1);
-  const titleParts = title.match(/^(.+?[.!?。！？])\s*(.+)$/u);
-  const subtitle = conversion
-    ? t(`${COPY}.intro`, { lngs: languages, defaultValue: intro })
-    : t(`${COPY}.activity.intro`);
-
   const stepCopy = conversion ? `${COPY}.convert` : currency ? STATEMENT : GLOBAL;
   const stepLanguages = global ? undefined : languages;
   const guide = (
@@ -159,8 +144,17 @@ export default function ConvertExplanationPanel({
           <li key={index}>
             <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <h4>{t(`${stepCopy}.step_${index + 1}_title`, { lngs: stepLanguages, defaultValue: step.title })}</h4>
-              <p>{t(`${stepCopy}.step_${index + 1}_description`, { lngs: stepLanguages, defaultValue: step.desc })}</p>
+              {global && index === 1 ? (
+                <>
+                  <h4>{t(`${GLOBAL}.balances`)}</h4>
+                  <p>{statementBalances}</p>
+                </>
+              ) : (
+                <>
+                  <h4>{t(`${stepCopy}.step_${index + 1}_title`, { lngs: stepLanguages, defaultValue: step.title })}</h4>
+                  <p>{t(`${stepCopy}.step_${index + 1}_description`, { lngs: stepLanguages, defaultValue: step.desc })}</p>
+                </>
+              )}
               {step.note && <p>{step.note}</p>}
             </div>
           </li>
@@ -173,41 +167,15 @@ export default function ConvertExplanationPanel({
     <div className={`${className} ${illustrated.panel} ${styles.panel}`} data-convert-flow={flowKey}>
       <header className={`${illustrated.header} ${styles.header}`}>
         <div className={illustrated.close}>{closeButton}</div>
-        <h2 id={titleId}>
-          {conversion ? (
-            titleParts ? <>{titleParts[1]}{" "}<strong>{titleParts[2]}</strong></> : title
-          ) : (
-            <>{t(`${COPY}.activity.title`)}{" "}<strong>{t(`${COPY}.activity.title_accent`)}</strong></>
-          )}
-        </h2>
-        {subtitle && <p id={introId}>{subtitle}</p>}
+        <ExplanationTitle id={titleId} title={title} />
+        {intro && <p id={introId}>{intro}</p>}
       </header>
 
       <div className={illustrated.body} ref={bodyRef}>
-        <div className={illustrated.choices}>
-          <Choice active={conversion} accent="green" Icon={ArrowsRightLeftIcon}
-            title={t(`${COPY}.convert.label`)} description={t(`${COPY}.convert.description`)}
-            count={t("home_send_explanation.count", { count: flows[0].steps.length })}
-            tag={t(`${COPY}.convert.tag`)} onClick={() => onChoose("convert")} />
-          <Choice active={!conversion} accent="neutral" Icon={ChartBarIcon}
-            title={t(`${COPY}.activity.label`)} description={t(`${COPY}.activity.description`)}
-            count={t(`${COPY}.activity.count`, { count: activityFlows.length })}
-            tag={t(`${COPY}.activity.tag`)} onClick={onFollow} />
-        </div>
-
-        <div className={styles.content}>
-          <div className={styles.modes} hidden={conversion}>
-            {activityFlows.map(({ key, tabLabel }) => (
-              <button type="button" key={key} aria-pressed={key === flowKey} onClick={() => onChoose(key)}>
-                {tabLabel}
-              </button>
-            ))}
-          </div>
-          <div className={styles.layout}>
-            {conversion ? <ConversionExample t={t} locale={locale} />
-              : global ? <GlobalStatementExample t={t} locale={locale} /> : <StatementExample t={t} locale={locale} />}
-            {guide}
-          </div>
+        <div className={styles.layout}>
+          {conversion ? <ConversionExample t={t} locale={locale} />
+            : global ? <GlobalStatementExample t={t} locale={locale} /> : <StatementExample t={t} locale={locale} />}
+          {guide}
         </div>
       </div>
 

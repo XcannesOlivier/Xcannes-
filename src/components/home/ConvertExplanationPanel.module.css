@@ -5,7 +5,8 @@ dialog .panel[data-convert-flow] {
   --send-highlight: #bdc7c8;
   --send-button-top: #232829;
   --send-button-bottom: #15191b;
-  inline-size: min(100%, 624px);
+  --send-gutter: clamp(16px, 4vw, 30px);
+  inline-size: min(100%, 680px);
   background: var(--explanation-surface);
   box-shadow: 0 24px 72px rgb(0 0 0 / 0.55), inset 0 -26px 46px rgb(0 0 0 / 0.55);
 }
@@ -17,12 +18,13 @@ dialog .panel[data-convert-flow="convert"] {
 }
 
 .panel .header {
-  padding-block: 14px 17px;
-  padding-inline: calc(var(--send-gutter) + 4px) 40px;
+  padding-block: 24px 22px;
+  padding-inline: var(--send-gutter) 52px;
   text-align: start;
 }
 
 .panel .header h2 { padding: 0; text-wrap: initial; }
+.panel .header p { max-inline-size: 60ch; }
 
 .panel .header h2 strong,
 .panel .number { color: color-mix(in srgb, var(--send-highlight) 67%, white); }
@@ -56,9 +58,9 @@ dialog .panel[data-convert-flow="convert"] {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
 }
 
 .example, .statement {
@@ -139,9 +141,9 @@ dialog .panel[data-convert-flow="convert"] {
 .quote dd { color: white; }
 .quote .total { border-block-start: 1px solid var(--convert-border); margin-block-start: 4px; padding-block-start: 5px; }
 
-.guide { min-inline-size: 0; padding-inline-start: 14px; border-inline-start: 1px solid var(--convert-border); }
+.guide { min-inline-size: 0; padding-inline-start: 18px; border-inline-start: 1px solid var(--convert-border); }
 .guide h3 { margin-block-end: 14px; font-size: 14px; font-weight: 600; }
-.guide p { color: var(--convert-muted); font-size: 11px; line-height: 1.45; }
+.guide p { color: var(--convert-muted); font-size: 12px; line-height: 1.5; }
 
 .steps { display: grid; }
 .steps > li {
@@ -159,7 +161,8 @@ dialog .panel[data-convert-flow="convert"] {
   background: var(--convert-border);
   content: "";
 }
-.steps h4 { margin-block-end: 3px; font-size: 12px; font-weight: 600; }
+.steps > li:last-child { padding-block-end: 0; }
+.steps h4 { margin-block-end: 3px; font-size: 13px; font-weight: 600; }
 .number {
   z-index: 1;
   display: grid;
@@ -276,7 +279,7 @@ dialog .panel[data-convert-flow="convert"] {
 .exportPreview svg { inline-size: 17px; flex: none; }
 .exportPreview strong { color: #f0f3f4; }
 
-.panel .footer { padding-block: 19px 24px; }
+.panel .footer { padding-block: 24px; }
 .panel .footer > button {
   inline-size: min(100%, 314px);
   border-color: var(--convert-border);
@@ -288,16 +291,27 @@ dialog .panel[data-convert-flow="convert"] {
   box-shadow: 0 5px 15px rgb(0 0 0 / 0.58), inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 
-@media (min-width: 521px) {
-  dialog .panel[data-convert-flow] { block-size: 690px; }
-}
-
-@media (max-width: 560px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .guide { padding-inline: 0; border: 0; }
+@media (max-width: 600px) {
+  .panel { --convert-stacked-width: 420px; }
+  .panel .header {
+    padding-inline-start: max(var(--send-gutter), (100% - var(--convert-stacked-width)) / 2);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: var(--convert-stacked-width);
+    margin-inline: auto;
+    gap: 18px;
+  }
+  .guide {
+    padding-inline-start: 0;
+    padding-block-start: 16px;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--convert-border);
+  }
 }
 
 @media (max-width: 520px) {
+  .panel .header { padding-inline-end: var(--send-gutter); }
   .panel[data-convert-flow] .choice[aria-pressed] strong + span { display: none; }
   .movementIcon { inline-size: 15px; block-size: 15px; }
   .movementChevron { inline-size: 10px; block-size: 10px; }

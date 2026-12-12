@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "または",
+    "statements": "取引明細",
+    "labels": {
+      "simple_send": "かんたんに送金",
+      "pay_request": "支払いリクエストに応じる",
+      "receive": "アドレスを共有",
+      "request": "支払いをリクエスト",
+      "convert": "通貨を両替",
+      "global": "全体の明細",
+      "currency": "通貨別",
+      "buy": "資金を追加",
+      "sell": "資金を引き出す",
+      "lines": "通貨を管理",
+      "config": "設定"
+    },
+    "headings": {
+      "currency": "通貨ごとに確認。\n取引をしっかり管理。",
+      "global": "取引履歴を確認しましょう。\n全体像を把握しましょう。",
+      "pay_request": "支払いリクエストに応じる\nすぐに手続きできます。",
+      "request": "支払いをリクエスト\nかんたんに。"
+    },
+    "descriptions": {
+      "simple_send": "受取人に直接送金できます。",
+      "pay_request": "コードまたはリンクから支払いリクエストに応じます。",
+      "receive": "アドレスやQRコードを共有して資金を受け取ります。",
+      "request": "支払いリクエストを作成し、支払う相手に送ります。",
+      "currency": "通貨ごとの残高と取引履歴を確認できます。",
+      "buy": "提携先のMoonPayを通じて口座に資金を追加します。",
+      "sell": "提携先のMoonPayを通じて銀行口座に資金を引き出します。",
+      "lines": "現地通貨を追加して口座で確認できます。",
+      "config": "口座、各種設定、セキュリティを管理します。",
+      "global": "総残高とすべての取引を確認できます。"
+    },
+    "statementBalances": "全体の明細で各通貨の残高を確認します。"
+  },
   "home_send_explanation_recipient": "受取人",
   "add": "追加",
   "add_custom_pair": "カスタムEODペアを追加",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "XCANNESを体験する",
+  "home_hero_native_apps_coming_soon": "近日公開予定",
   "home_v2_hero_pillar_1_link": "詳細を見る",
+  "home_hero_pillar_flip_back": "戻る",
   "home_v2_hero_speed_modal_title": "なぜ速いのか",
   "home_v2_hero_speed_modal_subtitle": "XCANNESはXRP Ledger（XRP）を使い、数秒で取引を完了します。",
   "home_v2_hero_speed_modal_note": "まれにネットワーク混雑で少し遅れる場合があります。",

@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "oder",
+    "statements": "Kontoauszüge",
+    "labels": {
+      "simple_send": "Einfach Geld senden",
+      "pay_request": "Eine Anfrage begleichen",
+      "receive": "Ihre Adresse teilen",
+      "request": "Eine Zahlung anfordern",
+      "convert": "Währungen wechseln",
+      "global": "Gesamtübersicht",
+      "currency": "Nach Währung",
+      "buy": "Geld einzahlen",
+      "sell": "Geld abheben",
+      "lines": "Ihre Währungen verwalten",
+      "config": "Einstellungen"
+    },
+    "headings": {
+      "currency": "Verfolgen Sie jede Währung.\nBehalten Sie die Kontrolle.",
+      "global": "Verfolgen Sie Ihre Umsätze.\nBehalten Sie den Überblick.",
+      "pay_request": "Eine Anfrage begleichen\nIn wenigen Augenblicken.",
+      "request": "Eine Zahlung anfordern\nGanz einfach."
+    },
+    "descriptions": {
+      "simple_send": "Senden Sie Geld direkt an den Empfänger.",
+      "pay_request": "Begleichen Sie eine Zahlungsanforderung über ihren Code oder Link.",
+      "receive": "Teilen Sie Ihre Adresse oder Ihren QR-Code, um Geld zu empfangen.",
+      "request": "Erstellen Sie eine Zahlungsanforderung und teilen Sie sie mit der zahlenden Person.",
+      "currency": "Sehen Sie Ihren Saldo und den Transaktionsverlauf für jede Währung ein.",
+      "buy": "Zahlen Sie Geld über unseren Partner MoonPay auf Ihr Konto ein.",
+      "sell": "Überweisen Sie Geld über unseren Partner MoonPay auf Ihr Bankkonto.",
+      "lines": "Fügen Sie Ihrem Konto eine lokale Währung hinzu.",
+      "config": "Verwalten Sie Ihre Konten, Einstellungen und Sicherheit.",
+      "global": "Rufen Sie Ihren Gesamtsaldo und alle Transaktionen ab."
+    },
+    "statementBalances": "Sehen Sie die Salden Ihrer Währungen im Gesamtauszug ein."
+  },
   "home_send_explanation_recipient": "Empfänger",
   "add": "Hinzufügen",
   "add_custom_pair": "Benutzerdefiniertes EOD-Paar hinzufügen",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Schlechtester Preis",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL-Assets benötigen RLUSD als Zwischenwährung.",
   "wallet_connect_cta": "Wallet verbinden",
+  "home_hero_discover_xcannes": "XCANNES entdecken",
+  "home_hero_native_apps_coming_soon": "Demnächst verfügbar",
   "home_v2_hero_pillar_1_link": "Mehr erfahren",
+  "home_hero_pillar_flip_back": "Zurück",
   "home_v2_hero_speed_modal_title": "Warum es schnell ist",
   "home_v2_hero_speed_modal_subtitle": "XCANNES nutzt das XRP Ledger (XRP), um Transaktionen in Sekunden abzuschließen.",
   "home_v2_hero_speed_modal_note": "Bei seltener Netzüberlastung kann es etwas länger dauern.",

@@ -26,7 +26,7 @@
 }
 
 .anchor > .panel {
-  max-inline-size: min(32rem, 100%);
+  max-inline-size: min(47rem, 100%);
   min-width: 0;
   pointer-events: auto;
 }
@@ -39,7 +39,9 @@
   width: var(--assistant-button-size);
   height: var(--assistant-button-size);
   margin-left: auto;
-  border-radius: 50%;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: white;
   pointer-events: auto;
   cursor: pointer;
@@ -50,36 +52,12 @@
   outline-offset: 4px;
 }
 
-.circle {
-  position: relative;
+.mark {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
-  isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 66%),
-    #0b0f10;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52);
-  transition: transform 220ms ease, border-color 220ms ease;
-}
-
-.circle::before {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 16px rgba(0, 208, 132, 0.18);
-  content: "";
-  pointer-events: none;
-  animation: halo 4s ease-in-out infinite;
-  transition: box-shadow 220ms ease;
-}
-
-@keyframes halo {
-  0%, 100% { opacity: 0.48; }
-  50% { opacity: 0.86; }
+  transition: transform 220ms ease;
 }
 
 .logo,
@@ -165,13 +143,8 @@
   pointer-events: none;
 }
 
-.launcher:focus-visible .circle {
+.launcher:focus-visible .mark {
   transform: scale(1.08);
-  border-color: rgba(255, 255, 255, 0.23);
-}
-
-.launcher:focus-visible .circle::before {
-  box-shadow: 0 0 20px rgba(0, 208, 132, 0.26);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -182,13 +155,8 @@
     transition-delay: 0s;
   }
 
-  .launcher:hover .circle {
+  .launcher:hover .mark {
     transform: scale(1.08);
-    border-color: rgba(255, 255, 255, 0.23);
-  }
-
-  .launcher:hover .circle::before {
-    box-shadow: 0 0 20px rgba(0, 208, 132, 0.26);
   }
 }
 
@@ -207,20 +175,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .circle,
+  .mark,
   .logo,
   .close,
   .hint {
     transition: none;
   }
 
-  .circle::before {
-    animation: none;
-    transition: none;
-    opacity: 0.65;
-  }
-
-  .launcher:is(:hover, :focus-visible) .circle {
+  .launcher:is(:hover, :focus-visible) .mark {
     transform: none;
   }
 }

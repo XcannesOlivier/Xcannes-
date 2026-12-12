@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "oder",
+    "statements": "Kontosauszich",
+    "labels": {
+      "simple_send": "Schéck einfach Suen",
+      "pay_request": "Bezuel eng Ufro",
+      "receive": "Deel deng Adress",
+      "request": "Fro eng Bezuelung un",
+      "convert": "Wiessel deng Währungen",
+      "global": "Gesamtiwwerbléck",
+      "currency": "No Währung",
+      "buy": "Setz Suen an",
+      "sell": "Hief Suen of",
+      "lines": "Verwalt deng Währungen",
+      "config": "Astellungen"
+    },
+    "headings": {
+      "currency": "Verfolleg all Währung.\nBehal d’Kontroll.",
+      "global": "Verfolleg deng Transaktiounen.\nBehal den Iwwerbléck.",
+      "pay_request": "Bezuel eng Ufro\nAn e puer Momenter.",
+      "request": "Fro eng Bezuelung un\nGanz einfach."
+    },
+    "descriptions": {
+      "simple_send": "Schéck Suen direkt un den Empfänger.",
+      "pay_request": "Bezuel eng Ufro mat hirem Code oder Link.",
+      "receive": "Deel deng Adress oder däi QR-Code fir Suen ze kréien.",
+      "request": "Maach eng Ufro a schéck se un déi Persoun, déi dech bezilt.",
+      "currency": "Kuck däi Saldo an däin Transaktiounsverlaf fir all Währung no.",
+      "buy": "Setz Suen iwwer eise Partner MoonPay op däi Kont an.",
+      "sell": "Hief Suen iwwer eise Partner MoonPay op däi Bankkonto of.",
+      "lines": "Foeg eng lokal Währung derbäi a kuck se op dengem Kont no.",
+      "config": "Verwalt deng Konten, Virléiften a Sécherheetsastellungen.",
+      "global": "Kuck däi Gesamtsaldo an all deng Transaktiounen no."
+    },
+    "statementBalances": "Kuck d’Salde vun den eenzele Währungen am Gesamtauszug no."
+  },
   "home_send_explanation_recipient": "Empfänger",
   "add": "Dobäisetzen",
   "add_custom_pair": "Personaliséiert EOD-Paar dobäisetzen",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "XCANNES entdecken",
+  "home_hero_native_apps_coming_soon": "Geschwënn verfügbar",
   "home_v2_hero_pillar_1_link": "Méi gewuer ginn",
+  "home_hero_pillar_flip_back": "Zréck",
   "home_v2_hero_speed_modal_title": "Firwat et séier ass",
   "home_v2_hero_speed_modal_subtitle": "XCANNES benotzt d'XRP Ledger (XRP), fir Transaktiounen a Sekonnen ofzeschléissen.",
   "home_v2_hero_speed_modal_note": "Bei seltener Netzwierksbelastung kann et e bëssen méi laang daueren.",

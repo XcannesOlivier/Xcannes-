@@ -229,8 +229,8 @@ dialog .panel[data-manage-flow="config"] {
 .control svg { inline-size: 20px; flex: none; color: #bdc9c3; }
 
 .panel .footer { padding-block: 13px 22px; text-align: end; }
+.panel .footer > p { justify-content: flex-end; }
 .panel .footer > button { inline-size: min(100%, 224px); min-block-size: 41px; font-size: 13px; }
-.panel .footer > .mobileNotice { display: none; }
 
 @media (max-width: 570px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
@@ -243,7 +243,7 @@ dialog .panel[data-manage-flow="config"] {
   .benefits li { justify-content: start; }
   .benefits li + li { border-inline-start: 0; }
   .panel .footer { padding-block: 10px 14px; text-align: center; }
-  .panel .footer > .mobileNotice { display: flex; }
+  .panel .footer > p { justify-content: center; }
 }
 
 .settings h3 { margin-block-end: 9px; font-size: 17px; font-weight: 600; }
@@ -318,7 +318,7 @@ dialog .panel[data-manage-flow="config"] {
 
 .panel[data-manage-flow="config"] .footer { padding-block: 22px 28px; text-align: center; }
 .panel[data-manage-flow="config"] .footer > button { inline-size: min(100%, 330px); min-block-size: 44px; }
-.panel[data-manage-flow="config"] .footer > p { margin-block-start: 9px; }
+.panel[data-manage-flow="config"] .footer > p { margin-block-start: 9px; justify-content: center; }
 
 @media (max-width: 520px) {
   .settingsGrid { grid-template-columns: minmax(0, 1fr); }

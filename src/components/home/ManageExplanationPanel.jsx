@@ -1,10 +1,11 @@
 import {
   ArrowDownIcon, ArrowDownTrayIcon, ArrowRightIcon, ArrowsRightLeftIcon,
-  CircleStackIcon, Cog6ToothIcon, CheckCircleIcon, ChevronDownIcon,
+  CheckCircleIcon, ChevronDownIcon,
   InformationCircleIcon, PlusIcon, AdjustmentsHorizontalIcon, ChevronRightIcon,
   ChatBubbleBottomCenterTextIcon, ShareIcon, ShieldCheckIcon, UserIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
+import ExplanationTitle from "./ExplanationTitle";
 import { useTranslation } from "next-i18next";
 import illustrated from "./SendExplanationPanel.module.css";
 import styles from "./ManageExplanationPanel.module.css";
@@ -104,29 +105,21 @@ function SettingsExample({ t, titleId }) {
 }
 
 export default function ManageExplanationPanel({
-  className, title, titleId, intro, introId, flowKey, flows, bodyRef, closeButton,
-  onChoose, tryDemo, onTryDemo,
+  className, title, titleId, intro, introId, flow, bodyRef, closeButton,
+  tryDemo, onTryDemo,
 }) {
+  const flowKey = flow.key;
   const { t, i18n } = useTranslation("common");
   const managing = flowKey === "lines";
-  const flow = flows.find(({ key }) => key === flowKey);
 
   return (
     <div className={`${className} ${illustrated.panel} ${styles.panel}`} data-manage-flow={flowKey}>
       <header className={`${illustrated.header} ${styles.header}`}>
         <div className={illustrated.close}>{closeButton}</div>
-        <h2 id={titleId}>{title}</h2>
-        <p id={introId}>{managing ? t(`${COPY}.intro`, { defaultValue: intro }) : t(`${SETTINGS}.intro`)}</p>
+        <ExplanationTitle id={titleId} title={title} />
+        <p id={introId}>{intro}</p>
       </header>
       <div className={illustrated.body} ref={bodyRef}>
-        <div className={styles.tabs}>
-          <button type="button" aria-pressed={managing} onClick={() => onChoose("lines")}>
-            <CircleStackIcon aria-hidden="true" /> {t(`${COPY}.label`)}
-          </button>
-          <button type="button" className={styles.configTab} aria-pressed={!managing} onClick={() => onChoose("config")}>
-            <Cog6ToothIcon aria-hidden="true" /> {flows[1].tabLabel}
-          </button>
-        </div>
         {managing ? <div className={styles.layout}>
           <CurrencyExample t={t} locale={i18n.language} />
           <section className={styles.guide} aria-labelledby={`${titleId}-steps`}>
@@ -165,7 +158,7 @@ export default function ManageExplanationPanel({
           <button className={illustrated.tryDemo} type="button" onClick={onTryDemo}>
             {tryDemo} <ArrowRightIcon aria-hidden="true" />
           </button>
-          <p className={managing ? styles.mobileNotice : undefined}>{t("home_send_explanation.demo_notice")}</p>
+          <p>{t("home_send_explanation.demo_notice")}</p>
         </footer>
       )}
     </div>

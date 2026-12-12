@@ -77,3 +77,101 @@
     transform: none;
   }
 }
+
+.operation {
+  padding: 8px 20px;
+  padding-inline-start: 24px;
+  min-width: 0;
+}
+
+.operation .icon {
+  color: rgb(0 208 132 / 0.75);
+}
+
+.journeys {
+  --journey-separator-spacing: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(2 * var(--journey-separator-spacing) + 1px);
+  margin-block-start: 3px;
+  overflow: clip;
+  color: #d1d6dd;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.journey {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.journeys button {
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-decoration-line: none;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.journeys button:is(:focus-visible, :active) {
+  color: var(--journey-accent, #e2e8f0);
+}
+
+.journeys button:focus-visible {
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+}
+
+.journeys button:is([data-accent="green"], [data-accent="transfer"], [data-accent="bank-buy"]):not([data-journey="lines"]) {
+  --journey-accent: #00d084;
+}
+
+.journeys button[data-accent="amber"] {
+  --journey-accent: #f5a623;
+}
+
+.journeys button[data-accent="bank-sell"] {
+  --journey-accent: #aa86f6;
+}
+
+.separator {
+  /* When a link starts a new line, its divider falls outside the clipped row. */
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + var(--journey-separator-spacing));
+  inline-size: 1px;
+  block-size: 12px;
+  background: rgb(209 214 221 / 0.3);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .journeys button:hover {
+    color: var(--journey-accent, #e2e8f0);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journeys button {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .operation {
+    padding-block: 11px;
+  }
+}

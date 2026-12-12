@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
 import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
 import HomeScrollSeparator from "./HomeScrollSeparator";
@@ -8,14 +7,12 @@ import WalletEssentialsCards from "@/components/home/WalletEssentialsCards";
 import immersiveStyles from "./HomeImmersive.module.css";
 import useWalletProductLayout from "./useWalletProductLayout";
 import useMobileWalletFullscreen from "./useMobileWalletFullscreen";
-import { getWalletProductCopy } from "./walletProductCopy";
 import { getHomeLayerTop } from "./homeLayerPositions";
 
-export default function WalletProductSection({ sectionRef }) {
-  const { t, i18n } = useTranslation("common");
-  const title = t("home_v2_demo_title", "Une interface de compte multi-devises.");
+export default function WalletProductSection({ sectionRef, openDemoRef, heading, journeys }) {
+  const { t } = useTranslation("common");
+  const { title, emphasis } = heading;
   const subtitle = t("home_v2_demo_subtitle", "Les essentiels, au quotidien.");
-  const { emphasis } = getWalletProductCopy(i18n.language);
   const headingRef = useRef(null);
   const gridRef = useRef(null);
   const featuresRef = useRef(null);
@@ -29,7 +26,45 @@ export default function WalletProductSection({ sectionRef }) {
   const mobileCardsLayerRef = useRef(null);
   const [cardsSeparatorVisible, setCardsSeparatorVisible] = useState(false);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
-  const { fullscreen, navigateOut } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  const { fullscreen, openFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+
+  useImperativeHandle(openDemoRef, () => ({
+    open() {
+      if (openFullscreen()) return true;
+      const section = sectionRef.current;
+      if (!section) return false;
+      const top = getHomeLayerTop(section);
+      if (!Number.isFinite(top)) return false;
+      const desktopFrame = phoneRef.current;
+      const desktop = Boolean(desktopFrame?.getClientRects().length);
+      const frame = desktop ? desktopFrame : mobilePhoneRef.current;
+      if (!frame) return false;
+
+      const header = section.parentElement.previousElementSibling?.querySelector("header");
+      const sectionTop = section.getBoundingClientRect().top;
+      const frameBox = frame.getBoundingClientRect();
+      const animatedDesktop = desktop && section.hasAttribute("data-product-layout");
+      // Measure the desktop frame at the end of its entrance, independent of its current transform.
+      const frameTop = animatedDesktop
+        ? frame.parentElement.getBoundingClientRect().top - parseFloat(section.style.getPropertyValue("--phone-rise"))
+        : frameBox.top;
+      const viewportHeight = document.documentElement.clientHeight;
+      const topInset = Math.min(header?.offsetHeight ?? 0, Math.max(0, viewportHeight - frameBox.height));
+      const demoPosition = Math.ceil(top + frameTop - sectionTop - topInset);
+      const cards = mobileCardsLayerRef.current;
+      const nextLayerTop = desktop
+        ? getHomeLayerTop(section.nextElementSibling)
+        : top + cards.getBoundingClientRect().top - sectionTop;
+      // Keep the next layer below the viewport at the end of the shortcut.
+      const beforeCover = Math.floor(nextLayerTop - viewportHeight);
+      window.scrollTo({
+        top: Math.min(animatedDesktop ? Math.max(Math.ceil(top), demoPosition) : demoPosition, beforeCover),
+        behavior: "instant",
+      });
+      (desktop ? frame : section).focus({ preventScroll: true });
+      return true;
+    },
+  }), [openFullscreen, sectionRef]);
 
   function renderTitle(text, offset = 0) {
     const start = title.indexOf(emphasis);
@@ -102,6 +137,7 @@ export default function WalletProductSection({ sectionRef }) {
     <section
       id="demo"
       ref={sectionRef}
+      tabIndex={-1}
       data-product-layout={layout ? "" : undefined}
       data-home-demo-fullscreen={fullscreen ? "" : undefined}
       className={`sticky-layer sticky-layer--cover z-[3] ${immersiveStyles.walletLayer} ${immersiveStyles.product}`}
@@ -111,7 +147,7 @@ export default function WalletProductSection({ sectionRef }) {
       {/* ===== Titre (commun mobile + desktop) ===== */}
       <div className={`${immersiveStyles.heading} px-4 sm:px-6`}>
         <div ref={headingRef} className="relative max-w-7xl mx-auto text-center">
-          <h2 className="relative text-3xl sm:text-4xl font-montserrat font-semibold mb-3 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+          <h2 className="relative whitespace-pre-line text-3xl sm:text-4xl font-montserrat font-semibold mb-3 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
             <span className={immersiveStyles.sourceText}>{renderTitle(title)}</span>
             {layout?.title.map(({ text, start, style }, index) => (
               <span key={index} aria-hidden="true" className={immersiveStyles.movingText} style={style}>{renderTitle(text, start)}</span>
@@ -136,34 +172,15 @@ export default function WalletProductSection({ sectionRef }) {
                 <DemoSmartphoneFrame>
                   <div
                     ref={mobileScreenRef}
+                    tabIndex={-1}
                     className={`${immersiveStyles.demoScreen} ${immersiveStyles.mobileDemoScreen}`}
                   >
-                    {fullscreen && (
-                      <button
-                        type="button"
-                        className={immersiveStyles.demoFullscreenExit}
-                        aria-label={t("home_v2_demo_previous_section")}
-                        onClick={() => navigateOut(-1)}
-                      >
-                        <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
-                      </button>
-                    )}
                     <DemoWalletDashboard
                       navigationRef={mobileNavigation}
                       defaultWalletId="A"
                       allowBackgroundScrollOnMobile={!fullscreen}
                       mobilePresentation
                     />
-                    {fullscreen && (
-                      <button
-                        type="button"
-                        className={immersiveStyles.demoFullscreenExit}
-                        aria-label={t("home_v2_demo_next_section")}
-                        onClick={() => navigateOut(1)}
-                      >
-                        <ChevronDownIcon aria-hidden="true" className="h-5 w-5" />
-                      </button>
-                    )}
                   </div>
                 </DemoSmartphoneFrame>
               </div>
@@ -179,7 +196,7 @@ export default function WalletProductSection({ sectionRef }) {
             className={`${immersiveStyles.demoCardsContent} px-4 sm:px-6 pt-6 pb-16 mobile-cards-slide-in${mobileCardsVisible ? ' is-visible' : ''}`}
           >
             <div className={`${immersiveStyles.demoCardsBody} relative max-w-7xl mx-auto md:max-w-lg`}>
-              <WalletEssentialsCards className={immersiveStyles.demoCardsList} variant="home" onOpenDemo={openDemoPath} />
+              <WalletEssentialsCards className={immersiveStyles.demoCardsList} variant="home" journeys={journeys} onOpenDemo={openDemoPath} />
             </div>
           </div>
         </div>
@@ -193,6 +210,7 @@ export default function WalletProductSection({ sectionRef }) {
               <div ref={featuresRef} className={immersiveStyles.features}>
                 <WalletEssentialsCards
                   variant="home"
+                  journeys={journeys}
                   onOpenDemo={openDemoPath}
                   onDiscover={() => phoneRef.current?.focus({ preventScroll: true })}
                 />

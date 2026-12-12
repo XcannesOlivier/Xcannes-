@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "u",
+    "statements": "Extracts da quint",
+    "labels": {
+      "simple_send": "Trametter daners a moda simpla",
+      "pay_request": "Pajar ina dumonda da pajament",
+      "receive": "Cundivider tia adressa",
+      "request": "Dumandar in pajament",
+      "convert": "Convertir tias valutas",
+      "global": "Survista generala",
+      "currency": "Per valuta",
+      "buy": "Agiuntar daners",
+      "sell": "Retrair daners",
+      "lines": "Administrar tias valutas",
+      "config": "Parameter"
+    },
+    "headings": {
+      "currency": "Suonda mintga valuta.\nTegnia la controlla.",
+      "global": "Suonda tias transacziuns.\nTegnia la survista.",
+      "pay_request": "Pajar ina dumonda da pajament\nEn paucs muments.",
+      "request": "Dumandar in pajament\nA moda simpla."
+    },
+    "descriptions": {
+      "simple_send": "Trametta daners directamain al destinatur.",
+      "pay_request": "Paja ina dumonda cun ses code u ses link.",
+      "receive": "Cundivida tia adressa u tes code QR per retschaiver daners.",
+      "request": "Creescha ina dumonda e trametta ella a la persuna che paja.",
+      "currency": "Consultescha tes saldo e la cronologia da transacziuns per mintga valuta.",
+      "buy": "Agiuntescha daners a tes quint sur noss partenari MoonPay.",
+      "sell": "Retira daners sin tes conto bancar sur noss partenari MoonPay.",
+      "lines": "Agiuntescha ina valuta locala a tes quint.",
+      "config": "Administrescha tes quints, tias preferenzas e tes parameters da segirezza.",
+      "global": "Consultescha tes saldo total e tut tias transacziuns."
+    },
+    "statementBalances": "Consultescha ils saldos da tias valutas en l’extract general."
+  },
   "home_send_explanation_recipient": "Destinatari",
   "add": "Agiuntar",
   "add_custom_pair": "Agiuntar para persunalisada",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Scuvrir XCANNES",
+  "home_hero_native_apps_coming_soon": "Bainprest disponibel",
   "home_v2_hero_pillar_1_link": "Dapli",
+  "home_hero_pillar_flip_back": "Enavos",
   "home_v2_hero_speed_modal_title": "Pertge è svelt",
   "home_v2_hero_speed_modal_subtitle": "XCANNES utilisescha il XRP Ledger (XRP) per concluder transaziuns en paucs secunds.",
   "home_v2_hero_speed_modal_note": "En cas rars da congestiun da rait, il temp po esser in pau pli lung.",

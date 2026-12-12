@@ -973,6 +973,7 @@ body {
   min-height: 100%;
   gap: clamp(8px, 3cqh, 16px);
   padding: clamp(10px, 4cqh, 24px) clamp(10px, 6cqw, 26px);
+  padding-block-start: max(42px, 4cqh);
   overflow-wrap: anywhere;
 }
 
@@ -1066,20 +1067,37 @@ body {
 
 .home-pillar-flip-indicator {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   z-index: 1;
-  width: 19px;
-  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.58);
   color: #fff;
-  opacity: 0.5;
-  transition: opacity 180ms ease;
-  pointer-events: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
-[data-home-pillar-card]:is(:hover, :focus-visible) .home-pillar-flip-indicator,
-[role="button"]:focus-visible .home-pillar-flip-indicator {
-  opacity: 1;
+.home-pillar-flip-indicator svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.home-pillar-flip-indicator:dir(rtl) {
+  flex-direction: row-reverse;
+}
+
+.home-pillar-flip-indicator:active {
+  background: rgb(0 0 0 / 0.84);
 }
 
 .flip-card[data-keyboard-flipped="true"] .flip-card-inner {
@@ -1095,10 +1113,11 @@ body {
   transform-style: preserve-3d;
 }
 
-/* Desktop : flip immédiat au hover */
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
-  transition-delay: 0s;
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover:not([data-flip-front]) .flip-card-inner {
+    transform: rotateY(180deg);
+    transition-delay: 0s;
+  }
 }
 
 .flip-card-front,

@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "au",
+    "statements": "Taarifa za akaunti",
+    "labels": {
+      "simple_send": "Tuma pesa kwa urahisi",
+      "pay_request": "Lipa ombi la malipo",
+      "receive": "Shiriki anwani yako",
+      "request": "Omba malipo",
+      "convert": "Badilisha sarafu zako",
+      "global": "Muhtasari wa jumla",
+      "currency": "Kwa sarafu",
+      "buy": "Ongeza pesa",
+      "sell": "Toa pesa",
+      "lines": "Dhibiti sarafu zako",
+      "config": "Mipangilio"
+    },
+    "headings": {
+      "currency": "Fuatilia kila sarafu.\nEndelea kudhibiti.",
+      "global": "Fuatilia miamala yako.\nOna picha nzima.",
+      "pay_request": "Lipa ombi la malipo\nBaada ya muda mfupi.",
+      "request": "Omba malipo\nKwa urahisi."
+    },
+    "descriptions": {
+      "simple_send": "Tuma pesa moja kwa moja kwa mpokeaji.",
+      "pay_request": "Lipa ombi ukitumia msimbo au kiungo chake.",
+      "receive": "Shiriki anwani yako au msimbo wa QR ili kupokea pesa.",
+      "request": "Unda ombi na umtumie mtu anayekulipa.",
+      "currency": "Angalia salio na historia ya miamala ya kila sarafu.",
+      "buy": "Ongeza pesa kwenye akaunti kupitia mshirika wetu MoonPay.",
+      "sell": "Toa pesa hadi kwenye akaunti ya benki kupitia mshirika wetu MoonPay.",
+      "lines": "Ongeza sarafu ya ndani na uione kwenye akaunti yako.",
+      "config": "Dhibiti akaunti, mapendeleo na mipangilio ya usalama.",
+      "global": "Angalia salio lako la jumla na miamala yako yote."
+    },
+    "statementBalances": "Tazama salio la kila sarafu kwenye taarifa ya jumla."
+  },
   "home_send_explanation_recipient": "Mpokeaji",
   "add": "Ongeza",
   "add_custom_pair": "Ongeza Jozi Maalum",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Gundua XCANNES",
+  "home_hero_native_apps_coming_soon": "Itapatikana hivi karibuni",
   "home_v2_hero_pillar_1_link": "Jifunze zaidi",
+  "home_hero_pillar_flip_back": "Rudi nyuma",
   "home_v2_hero_speed_modal_title": "Kwa nini ni haraka",
   "home_v2_hero_speed_modal_subtitle": "XCANNES hutumia mtandao wa XRP Ledger (XRP) kukamilisha miamala kwa sekunde chache.",
   "home_v2_hero_speed_modal_note": "Katika msongamano wa nadra wa mtandao, muda unaweza kuwa mrefu kidogo.",

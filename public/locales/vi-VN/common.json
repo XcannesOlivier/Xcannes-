@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "hoặc",
+    "statements": "Sao kê",
+    "labels": {
+      "simple_send": "Gửi tiền dễ dàng",
+      "pay_request": "Thanh toán yêu cầu",
+      "receive": "Chia sẻ địa chỉ của bạn",
+      "request": "Yêu cầu thanh toán",
+      "convert": "Chuyển đổi tiền tệ",
+      "global": "Tổng quan",
+      "currency": "Theo loại tiền",
+      "buy": "Nạp tiền",
+      "sell": "Rút tiền",
+      "lines": "Quản lý các loại tiền",
+      "config": "Cài đặt"
+    },
+    "headings": {
+      "currency": "Theo dõi từng loại tiền.\nLuôn chủ động kiểm soát.",
+      "global": "Theo dõi các giao dịch.\nNắm được toàn cảnh.",
+      "pay_request": "Thanh toán yêu cầu\nChỉ trong chốc lát.",
+      "request": "Yêu cầu thanh toán\nThật đơn giản."
+    },
+    "descriptions": {
+      "simple_send": "Gửi tiền trực tiếp cho người nhận.",
+      "pay_request": "Thanh toán yêu cầu bằng mã hoặc liên kết.",
+      "receive": "Chia sẻ địa chỉ hoặc mã QR để nhận tiền.",
+      "request": "Tạo yêu cầu và chia sẻ với người sẽ thanh toán cho bạn.",
+      "currency": "Xem số dư và lịch sử giao dịch của từng loại tiền.",
+      "buy": "Nạp tiền vào tài khoản qua đối tác MoonPay của chúng tôi.",
+      "sell": "Rút tiền về tài khoản ngân hàng qua đối tác MoonPay của chúng tôi.",
+      "lines": "Thêm một loại tiền địa phương và xem trong tài khoản.",
+      "config": "Quản lý tài khoản, tùy chọn và cài đặt bảo mật.",
+      "global": "Xem tổng số dư và tất cả giao dịch của bạn."
+    },
+    "statementBalances": "Xem số dư của từng loại tiền trong sao kê tổng quan."
+  },
   "home_send_explanation_recipient": "Người nhận",
   "add": "Thêm",
   "add_custom_pair": "Thêm cặp EOD tùy chỉnh",
@@ -1004,7 +1040,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "Worst price",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "XRPL assets require RLUSD as an intermediary.",
   "wallet_connect_cta": "Connect wallet",
+  "home_hero_discover_xcannes": "Khám phá XCANNES",
+  "home_hero_native_apps_coming_soon": "Sắp ra mắt",
   "home_v2_hero_pillar_1_link": "Tìm hiểu thêm",
+  "home_hero_pillar_flip_back": "Quay lại",
   "home_v2_hero_speed_modal_title": "Vì sao nhanh",
   "home_v2_hero_speed_modal_subtitle": "XCANNES dùng mạng XRP Ledger (XRP) để hoàn tất giao dịch trong vài giây.",
   "home_v2_hero_speed_modal_note": "Khi mạng hiếm khi quá tải, thời gian có thể lâu hơn một chút.",

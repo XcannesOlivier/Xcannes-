@@ -1,4 +1,40 @@
 {
+  "home_demo_journeys": {
+    "or": "أو",
+    "statements": "كشوف الحساب",
+    "labels": {
+      "simple_send": "أرسل الأموال بسهولة",
+      "pay_request": "سدّد طلب دفع",
+      "receive": "شارك عنوانك",
+      "request": "اطلب دفعة",
+      "convert": "حوّل عملاتك",
+      "global": "نظرة عامة",
+      "currency": "حسب العملة",
+      "buy": "أضف أموالًا",
+      "sell": "اسحب أموالًا",
+      "lines": "أدِر عملاتك",
+      "config": "الإعدادات"
+    },
+    "headings": {
+      "currency": "تابع كل عملة.\nأبقِ زمام الأمور بيدك.",
+      "global": "تابع معاملاتك.\nاطّلع على الصورة الكاملة.",
+      "pay_request": "سدّد طلب دفع\nفي بضع لحظات.",
+      "request": "اطلب دفعة\nبكل سهولة."
+    },
+    "descriptions": {
+      "simple_send": "أرسل الأموال مباشرةً إلى المستلِم.",
+      "pay_request": "سدّد الطلب باستخدام رمزه أو رابطه.",
+      "receive": "شارك عنوانك أو رمز QR لتلقّي الأموال.",
+      "request": "أنشئ طلبًا وشاركه مع الشخص الذي سيدفع لك.",
+      "currency": "اطّلع على رصيدك وسجل معاملاتك لكل عملة.",
+      "buy": "أضف أموالًا إلى حسابك عبر شريكنا MoonPay.",
+      "sell": "اسحب الأموال إلى حسابك المصرفي عبر شريكنا MoonPay.",
+      "lines": "أضف عملة محلية واعرضها في حسابك.",
+      "config": "أدِر حساباتك وتفضيلاتك وإعدادات الأمان.",
+      "global": "اطّلع على رصيدك الإجمالي وجميع معاملاتك."
+    },
+    "statementBalances": "راجع أرصدة عملاتك المختلفة في كشف الحساب الإجمالي."
+  },
   "home_manage_settings": {
     "intro": "أدر حساباتك وخصص تجربتك وتحكم بها.",
     "heading": "مركز التحكم",
@@ -1199,7 +1235,10 @@
   "ui_worst_price_1pct_55c4e5d2ff": "أسوأ سعر",
   "ui_xrpl_bridge_required_1a2b3c4d5e": "تتطلب أصول XRPL عملة RLUSD كوسيط.",
   "wallet_connect_cta": "ربط المحفظة",
+  "home_hero_discover_xcannes": "اكتشف XCANNES",
+  "home_hero_native_apps_coming_soon": "متاح قريبًا",
   "home_v2_hero_pillar_1_link": "اعرف المزيد",
+  "home_hero_pillar_flip_back": "رجوع",
   "home_v2_hero_speed_modal_title": "لماذا هي سريعة",
   "home_v2_hero_speed_modal_subtitle": "تستخدم XCANNES شبكة XRP Ledger (XRP) لإنهاء المعاملات خلال ثوانٍ.",
   "home_v2_hero_speed_modal_note": "في حالات نادرة من ازدحام الشبكة قد يكون التأخير أطول قليلًا.",
