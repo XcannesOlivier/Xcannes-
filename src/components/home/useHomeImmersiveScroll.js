@@ -15,7 +15,7 @@ function getEntranceProgress(section, pillars) {
   return clampProgress((coverEdge - top) / Math.max(1, coverEdge));
 }
 
-export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef, coverRef, runwayRef, footerRef) {
+export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef, coverRef, footerRef) {
   const onScroll = useRef(null);
 
   useEffect(() => {
@@ -24,19 +24,16 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
     const pillars = pillarsRef.current;
     const section = sectionRef.current;
     const cover = coverRef.current;
-    const runway = runwayRef.current;
     const footer = footerRef.current;
-    if (!header || !pillars || !section || !cover || !runway || !footer) return;
+    if (!header || !pillars || !section || !cover || !footer) return;
     const conclusion = cover.querySelector("[data-home-conclusion]");
     const conclusionTitle = conclusion?.querySelector("#home-conclusion-title");
     const conclusionSteps = conclusion?.querySelectorAll("[data-conclusion-step]");
     const conclusionAction = conclusionSteps?.[conclusionSteps.length - 1];
-    const bodyViewport = conclusion?.querySelector("[data-conclusion-viewport]");
-    const conclusionBody = bodyViewport?.querySelector("[data-conclusion-body]");
+    const conclusionBody = conclusion?.querySelector("[data-conclusion-body]");
     const demoCards = section.querySelector("[data-home-demo-cards]");
 
     const wideScreen = window.matchMedia("(min-width: 768px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const productMotion = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
     let frame = 0;
     let productProgress = 0;
@@ -58,11 +55,6 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
     let conclusionHeight;
     let conclusionMinHeight;
     let footerStopInset;
-    let bodyStart = 0;
-    let bodyHeight = 0;
-    let bodyOverflow = 0;
-    let bodyScroll = 0;
-    let bottomPaddingLimit;
     let actionCenter = 0;
     let actionCovered = false;
 
@@ -99,18 +91,10 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
       // Keep the entrance fade, then back it with a solid surface as the pillars pin.
       const backdropOpacity = clampProgress(1 - (pillarsTop - pillarsStop) / PILLARS_FADE_HEIGHT);
       const coverTop = cover.getBoundingClientRect().top;
-      let flowTop = coverTop;
-      let footerTop;
-      if (coverTop < viewport && (bodyOverflow > 0 || (conclusionStop > fadeEnd && coverTop > fadeEnd))) {
-        // The footer marks the end of the fourth block's natural scroll distance.
-        footerTop = footer.getBoundingClientRect().top;
-        flowTop = Math.min(coverTop, footerTop - conclusionHeight - bodyOverflow);
-      }
-      const nextBodyScroll = Math.min(bodyOverflow, Math.max(0, conclusionStop - flowTop));
-      if (conclusion && nextBodyScroll !== bodyScroll) {
-        bodyScroll = nextBodyScroll;
-        conclusion.style.setProperty("--conclusion-body-scroll", `${bodyScroll}px`);
-      }
+      const footerTop = footer.getBoundingClientRect().top;
+      const flowTop = conclusionStop > fadeEnd && coverTop > fadeEnd
+        ? Math.min(coverTop, footerTop - conclusionHeight)
+        : coverTop;
       const depth = viewport - flowTop;
       const covering = clampProgress(depth / Math.max(1, viewport - fadeEnd));
       const revealDepth = Math.min(conclusionRevealEnd, Math.max(0, depth));
@@ -118,11 +102,8 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
         conclusionDepth = revealDepth;
         conclusion.style.setProperty("--conclusion-depth", String(revealDepth));
       }
-      if (conclusionAction && (bodyOverflow > 0 || covering === 1 || actionCovered)) {
-        const visibleCenter = actionCenter - bodyScroll;
-        const clipped = bodyOverflow > 0 && visibleCenter > bodyStart + bodyHeight;
-        const nextActionCovered = clipped ||
-          (footerTop ?? footer.getBoundingClientRect().top) <= coverTop + visibleCenter;
+      if (conclusionAction && (covering === 1 || actionCovered)) {
+        const nextActionCovered = footerTop <= coverTop + actionCenter;
         if (nextActionCovered !== actionCovered) {
           actionCovered = nextActionCovered;
           conclusionAction.toggleAttribute("inert", actionCovered);
@@ -159,43 +140,28 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
       fadeEnd = Math.max(0, headerHeight - fade);
       const viewport = document.documentElement.clientHeight;
       const titleGap = parseFloat(coverStyle.getPropertyValue("--conclusion-title-gap")) || 0;
-      const stop = conclusionTitle
-        ? headerHeight + titleGap - (conclusionTitle.getBoundingClientRect().top - cover.getBoundingClientRect().top)
+      const coverTop = cover.getBoundingClientRect().top;
+      const titleBounds = conclusionTitle?.getBoundingClientRect();
+      const preferredStop = titleBounds
+        ? headerHeight + titleGap - (titleBounds.top - coverTop)
         : fadeEnd;
+      const footerHeight = footer.getBoundingClientRect().height;
+
+      // Leave a short overlap even when the two natural heights barely fill the screen.
+      const minHeight = Math.max(0, viewport - Math.min(fadeEnd, preferredStop) - footerHeight + Math.min(fade, footerHeight));
+      if (conclusionMinHeight !== minHeight) {
+        conclusionMinHeight = minHeight;
+        cover.style.setProperty("--conclusion-min-height", `${minHeight}px`);
+      }
+      conclusionHeight = cover.getBoundingClientRect().height;
+
+      // A tall conclusion scrolls as one block until its bottom is in view.
+      const stop = Math.min(preferredStop, viewport - conclusionHeight);
       if (conclusionStop !== stop) {
         conclusionStop = stop;
         cover.style.setProperty("--conclusion-stop", `${stop}px`);
       }
-      if (conclusion && bodyViewport && conclusionBody) {
-        bodyStart = bodyViewport.getBoundingClientRect().top - cover.getBoundingClientRect().top;
-        // On very short windows, trade decorative bottom padding for usable content space.
-        const paddingLimit = reducedMotion.matches
-          ? viewport
-          : Math.max(0, viewport - stop - bodyStart - (conclusionAction?.offsetHeight || 0) - 32);
-        if (bottomPaddingLimit !== paddingLimit) {
-          bottomPaddingLimit = paddingLimit;
-          conclusion.style.setProperty("--conclusion-bottom-padding-limit", `${paddingLimit}px`);
-        }
-        const paddingBottom = parseFloat(getComputedStyle(conclusion).paddingBottom) || 0;
-        const naturalBodyHeight = conclusionBody.getBoundingClientRect().height;
-        // Keep one pixel clear of the scroll container's rounded bottom limit.
-        const availableBodyHeight = Math.max(1, Math.floor(viewport - stop - bodyStart - paddingBottom - 1));
-        const overflow = naturalBodyHeight - availableBodyHeight;
-        // Leave room for the button's 2px focus outline and its 4px offset before the footer enters.
-        const nextOverflow = !reducedMotion.matches && overflow > 0 ? overflow + 6 : 0;
-        if (bodyHeight !== availableBodyHeight) {
-          bodyHeight = availableBodyHeight;
-          conclusion.style.setProperty("--conclusion-body-height", `${bodyHeight}px`);
-        }
-        if (bodyOverflow !== nextOverflow) {
-          bodyOverflow = nextOverflow;
-          conclusion.toggleAttribute("data-conclusion-overflow", bodyOverflow > 0);
-          runway.style.height = `${bodyOverflow}px`;
-        }
-      }
-      const footerHeight = footer.getBoundingClientRect().height;
-      const titleBottom = conclusionTitle?.getBoundingClientRect().bottom;
-      const titleAtStop = titleBottom === undefined ? headerHeight : stop + titleBottom - cover.getBoundingClientRect().top;
+      const titleAtStop = titleBounds ? stop + titleBounds.bottom - coverTop : headerHeight;
       // Keep the conclusion headline above the footer, even when the footer needs more scrolling.
       const nextFooterStop = wideScreen.matches
         ? Math.max(viewport - footerHeight, Math.min(titleAtStop + 16, viewport - headerHeight))
@@ -206,14 +172,6 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
         else footer.style.setProperty("--home-scroll-stop-inset", `${nextFooterStop}px`);
       }
 
-      // Leave a short overlap even when the two natural heights barely fill the screen.
-      const minHeight = Math.max(0, viewport - Math.min(fadeEnd, stop) - footerHeight + Math.min(fade, footerHeight));
-      if (conclusionMinHeight !== minHeight) {
-        conclusionMinHeight = minHeight;
-        cover.style.setProperty("--conclusion-min-height", `${minHeight}px`);
-      }
-      const coverHeight = cover.getBoundingClientRect().height;
-      conclusionHeight = coverHeight;
       const inset = Math.max(0, window.innerHeight - viewport);
       if (viewportInset !== inset) {
         viewportInset = inset;
@@ -238,13 +196,14 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
       headerFadeDistance = Math.max(1, Math.min(viewport * 0.35, demoStart - pillarsStop, (demoEnd - demoStart) / 2));
       if (conclusionSteps?.length) {
         // Keep reveals ordered even when commitments share the same row.
+        const bodyStart = conclusionBody ? conclusionBody.getBoundingClientRect().top - cover.getBoundingClientRect().top : 0;
         const stepTop = (step) => conclusionBody?.contains(step) ? bodyStart + step.offsetTop : step.offsetTop;
         let start = 0;
         for (const step of conclusionSteps) {
           start = Math.max(start + 24, stepTop(step) - 28);
           step.style.setProperty("--reveal-start", String(start));
         }
-        conclusionRevealEnd = conclusion.offsetHeight + bodyOverflow;
+        conclusionRevealEnd = conclusion.offsetHeight;
         actionCenter = stepTop(conclusionAction) + conclusionAction.offsetHeight / 2;
         conclusion.setAttribute("data-conclusion-ready", "");
       }
@@ -268,7 +227,6 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
     window.addEventListener("resize", measureLayout);
     window.addEventListener("pageshow", measureLayout);
     productMotion.addEventListener("change", queueRefresh);
-    reducedMotion.addEventListener("change", measureLayout);
     measureLayout();
 
     return () => {
@@ -289,12 +247,7 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
       section.removeAttribute("inert");
       conclusion?.removeAttribute("data-conclusion-ready");
       conclusion?.style.removeProperty("--conclusion-depth");
-      conclusion?.style.removeProperty("--conclusion-body-height");
-      conclusion?.style.removeProperty("--conclusion-body-scroll");
-      conclusion?.style.removeProperty("--conclusion-bottom-padding-limit");
-      conclusion?.removeAttribute("data-conclusion-overflow");
       conclusionAction?.removeAttribute("inert");
-      runway.style.removeProperty("height");
       footer.style.removeProperty("--home-scroll-stop-inset");
       cover.style.removeProperty("--conclusion-stop");
       cover.style.removeProperty("--conclusion-min-height");
@@ -304,9 +257,8 @@ export default function useHomeImmersiveScroll(shellRef, pillarsRef, sectionRef,
       window.removeEventListener("resize", measureLayout);
       window.removeEventListener("pageshow", measureLayout);
       productMotion.removeEventListener("change", queueRefresh);
-      reducedMotion.removeEventListener("change", measureLayout);
     };
-  }, [shellRef, pillarsRef, sectionRef, coverRef, runwayRef, footerRef]);
+  }, [shellRef, pillarsRef, sectionRef, coverRef, footerRef]);
 
   return useCallback(() => onScroll.current?.(), []);
 }

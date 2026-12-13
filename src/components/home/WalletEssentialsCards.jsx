@@ -1515,7 +1515,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 trigger: event.currentTarget,
               })}
             >
-              {journeys.labels[flow.key]}
+              <span className={styles.journeyLabel}>{journeys.labels[flow.key]}</span>
             </button>
           </span>
         ))}

@@ -1,27 +1,28 @@
 import { CheckIcon } from "@heroicons/react/24/outline";
 import HomePillarFlipBadge from "./HomePillarFlipBadge";
+import styles from "./HomePillarFlip.module.css";
 
 export default function HomePillarBack({ content, flipLabel }) {
   return (
     <>
       <HomePillarFlipBadge back label={flipLabel} />
-      <div className="home-pillar-copy">
-        <div className="home-pillar-copy-inner font-montserrat text-white">
-          <div className="home-pillar-copy-body">
-            <h3 className="text-balance text-center font-semibold">{content.title}</h3>
-            <p className="home-pillar-copy-description mx-auto max-w-[34ch] text-center text-[#D1D5DB]">
+      <div className={`home-pillar-copy ${styles.backCopy}`}>
+        <div className={`home-pillar-copy-inner font-montserrat ${styles.backInner}`}>
+          <div className={`home-pillar-copy-body ${styles.backBody}`}>
+            <h3 className="text-balance text-center font-semibold text-white">{content.title}</h3>
+            <p className="home-pillar-copy-description mx-auto max-w-[34ch] text-center">
               {content.description}
             </p>
-            <ul className="home-pillar-copy-benefits mx-auto w-fit max-w-full text-start text-[#D1D5DB]">
+            <ul className="home-pillar-copy-benefits mx-auto w-fit max-w-full text-start">
               {content.benefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-2">
-                  <CheckIcon aria-hidden="true" strokeWidth={1.8} className="h-[1em] w-[1em] shrink-0 translate-y-[0.12em] text-[#00D084]" />
+                  <CheckIcon aria-hidden="true" strokeWidth={2.7} className={`h-[1.1em] w-[1.1em] shrink-0 translate-y-[0.12em] ${styles.backCheck}`} />
                   <span>{benefit}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="home-pillar-copy-signature text-center font-semibold text-[#00D084]">
+          <p className={`home-pillar-copy-signature text-center font-semibold ${styles.backSignature}`}>
             {content.signature}
           </p>
         </div>

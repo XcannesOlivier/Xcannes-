@@ -162,7 +162,7 @@ export default function MobileHeroCarousel({ show, pillarFronts, pillarBacks, pi
                     </div>
                     {/* VERSO */}
                     <div
-                      className="home-pillar-back absolute inset-0 flex items-center justify-center rounded-xl"
+                      className={`home-pillar-back absolute inset-0 flex items-center justify-center rounded-xl ${flipStyles.backFace}`}
                       style={{
                         backfaceVisibility: 'hidden',
                         WebkitBackfaceVisibility: 'hidden',

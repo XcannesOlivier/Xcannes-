@@ -122,15 +122,7 @@
   line-height: 1.3;
 }
 
-.compactHint .bubble {
-  padding: 6px 9px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.launcher[aria-expanded="false"]:not([data-yielded="true"]):is([data-intro="true"], :focus-visible) .fullHint {
+.launcher[aria-expanded="false"]:not([data-yielded="true"]):is([data-hint-visible="true"], :focus-visible) .hint {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -147,8 +139,8 @@
   transform: scale(1.08);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .launcher[aria-expanded="false"]:not([data-yielded="true"]):hover .fullHint {
+@media (any-hover: hover) {
+  .launcher[aria-expanded="false"]:not([data-yielded="true"]):hover .hint {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -163,13 +155,6 @@
 @media (hover: none), (pointer: coarse) {
   .launcher {
     --assistant-button-size: 48px;
-  }
-
-  .launcher[aria-expanded="false"]:not([data-intro="true"], [data-yielded="true"], :focus-visible) .compactHint {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition-delay: 0s;
   }
 
 }

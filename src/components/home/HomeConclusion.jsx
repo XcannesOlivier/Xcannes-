@@ -35,31 +35,28 @@ export default function HomeConclusion({ firstLine, controlDescription, copy }) 
         </h2>
       </div>
 
-      <div data-conclusion-viewport className={styles.bodyViewport}>
-        <div data-conclusion-body className={styles.body}>
-          <p className={styles.subtitle} data-conclusion-step>
-            <span>{copy.account}</span>
-            <span>{copy.currencies}</span>
-            <span>{copy.manage}</span>
-          </p>
+      <div data-conclusion-body className={styles.body}>
+        <p className={styles.subtitle} data-conclusion-step>
+          <span>{copy.currencies}</span>
+          <span>{copy.manage}</span>
+        </p>
 
-          <ul className={styles.commitments}>
-            {commitments.map(({ title, description, Icon }) => (
-              <li key={title} data-conclusion-step>
-                <Icon className={styles.icon} strokeWidth={1.45} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
+        <ul className={styles.commitments}>
+          {commitments.map(({ title, description, Icon }) => (
+            <li key={title} data-conclusion-step>
+              <Icon className={styles.icon} strokeWidth={1.45} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
 
-          <p className={styles.invitation} data-conclusion-step>{copy.invitation}</p>
-          <div className={styles.action} data-conclusion-step>
-            <a href="/wallet-app/" className={`${styles.button} ${styles.mobileLink}`}>{copy.createAccount}</a>
-            <a href="#home-install-title" onClick={openInstallationOptions} className={`${styles.button} ${styles.desktopLink}`}>
-              {copy.createAccount}
-            </a>
-          </div>
+        <p className={styles.invitation} data-conclusion-step>{copy.invitation}</p>
+        <div className={styles.action} data-conclusion-step>
+          <a href="/wallet-app/" className={`${styles.button} ${styles.mobileLink}`}>{copy.createAccount}</a>
+          <a href="#home-install-title" onClick={openInstallationOptions} className={`${styles.button} ${styles.desktopLink}`}>
+            {copy.createAccount}
+          </a>
         </div>
       </div>
     </section>

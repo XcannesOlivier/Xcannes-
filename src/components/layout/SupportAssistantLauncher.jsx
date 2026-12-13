@@ -4,50 +4,30 @@ import { useTranslation } from "next-i18next";
 import { getSupportAssistantLabels } from "./supportAssistantLabels";
 import styles from "./SupportAssistantLauncher.module.css";
 
-const INTRO_SESSION_KEY = "xcannes_assistant_intro_seen";
-let introSeen = false;
-
-function hasSeenIntro() {
-  try {
-    return introSeen || window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
-  } catch {
-    return introSeen;
-  }
-}
-
-function rememberIntro() {
-  introSeen = true;
-  try {
-    window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-  } catch {
-    // The in-page state still works when browser storage is unavailable.
-  }
-}
+const HINT_INTERVAL_MS = 10000;
+const HINT_DURATION_MS = 2000;
 
 const SupportAssistantLauncher = forwardRef(function SupportAssistantLauncher(
   { open, onToggle, panelId, yielded },
   ref,
 ) {
   const { t, i18n } = useTranslation("common");
-  const [showIntro, setShowIntro] = useState(false);
-  const { title, prompt, open: openLabel, short } = getSupportAssistantLabels(i18n.language, t);
+  const [showHint, setShowHint] = useState(false);
+  const { title, prompt, open: openLabel } = getSupportAssistantLabels(i18n.language);
 
   useEffect(() => {
-    if (yielded) {
-      setShowIntro(false);
+    if (open || yielded) {
+      setShowHint(false);
       return;
     }
-    if (open || hasSeenIntro()) return;
     let hideTimer;
-    const showTimer = window.setTimeout(() => {
-      if (hasSeenIntro()) return;
-      rememberIntro();
-      setShowIntro(true);
-      hideTimer = window.setTimeout(() => setShowIntro(false), 8000);
-    }, 5000);
+    const interval = window.setInterval(() => {
+      setShowHint(true);
+      hideTimer = window.setTimeout(() => setShowHint(false), HINT_DURATION_MS);
+    }, HINT_INTERVAL_MS);
 
     return () => {
-      window.clearTimeout(showTimer);
+      window.clearInterval(interval);
       window.clearTimeout(hideTimer);
     };
   }, [open, yielded]);
@@ -62,22 +42,15 @@ const SupportAssistantLauncher = forwardRef(function SupportAssistantLauncher(
       aria-controls={open ? panelId : undefined}
       aria-hidden={yielded || undefined}
       tabIndex={yielded ? -1 : undefined}
-      data-intro={showIntro || undefined}
+      data-hint-visible={showHint || undefined}
       data-yielded={yielded || undefined}
-      onClick={() => {
-        rememberIntro();
-        setShowIntro(false);
-        onToggle();
-      }}
+      onClick={onToggle}
     >
-      <span className={`${styles.hint} ${styles.fullHint}`} dir={i18n.dir()} aria-hidden="true">
+      <span className={styles.hint} dir={i18n.dir()} aria-hidden="true">
         <span className={styles.bubble}>
           <span className={styles.title}>{title}</span>
           <span className={styles.prompt}>{prompt}</span>
         </span>
-      </span>
-      <span className={`${styles.hint} ${styles.compactHint}`} dir={i18n.dir()} aria-hidden="true">
-        <span className={styles.bubble}>{short}</span>
       </span>
       <span className={styles.mark} aria-hidden="true">
         <Image

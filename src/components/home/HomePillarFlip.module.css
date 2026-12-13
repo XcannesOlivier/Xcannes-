@@ -2,3 +2,27 @@
   /* Give the recto its own 3D plane so Firefox culls its positioned overlays with it. */
   transform: rotateY(0deg);
 }
+
+.backFace {
+  outline: 1px solid #178a6d;
+  outline-offset: -1px;
+}
+
+.backCopy .backInner {
+  padding-block-start: clamp(3.25rem, 18cqh, 7rem);
+}
+
+.backCopy .backBody {
+  margin-block: 0;
+  color: #e1e7e9;
+}
+
+.backCheck {
+  color: #00e696;
+}
+
+.backCopy .backSignature {
+  margin-block-start: auto;
+  border-color: rgb(88 240 181 / 0.28);
+  color: #58f0b5;
+}

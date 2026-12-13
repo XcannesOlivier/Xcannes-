@@ -2,25 +2,12 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslation } from "next-i18next";
 import {
-  ArrowsRightLeftIcon,
-  ChartBarIcon,
-  Cog6ToothIcon,
   MinusIcon,
   PaperAirplaneIcon,
   PaperClipIcon,
-  SparklesIcon,
-  WalletIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import styles from "./SupportAssistantPanel.module.css";
-
-const topics = [
-  { key: "home_support_topic_account", fallback: "Account", Icon: WalletIcon },
-  { key: "home_support_topic_payments", fallback: "Payments", Icon: ArrowsRightLeftIcon },
-  { key: "demo_stmt_tab_conversions", fallback: "Conversions", Icon: ArrowsRightLeftIcon },
-  { key: "home_demo_journeys.statements", fallback: "Statements", Icon: ChartBarIcon },
-  { key: "home_demo_journeys.labels.config", fallback: "Settings", Icon: Cog6ToothIcon },
-];
 
 export default function SupportAssistantPanel({
   id, panelRef, open, onDismiss, swipe, anchorClassName, title, closeLabel,
@@ -30,9 +17,7 @@ export default function SupportAssistantPanel({
   const [draft, setDraft] = useState("");
   const [attachment, setAttachment] = useState("");
   const [showUnavailable, setShowUnavailable] = useState(false);
-  const inputRef = useRef(null);
   const attachmentRef = useRef(null);
-  const shortcutDraft = useRef("");
   const swipeStart = useRef(null);
   const swipeClosing = open && swipe.closeRequestedRef.current;
   const swipeOpacity = swipeClosing ? 0 : Math.max(0, 1 - swipe.translateY / 420);
@@ -55,21 +40,11 @@ export default function SupportAssistantPanel({
     swipe.handlePointerEnd(event);
   }
 
-  function selectTopic(label) {
-    const nextDraft = t("home_support_topic_prefix", "{{topic}}: ", { topic: label });
-    if (!draft.trim() || draft === shortcutDraft.current) {
-      shortcutDraft.current = nextDraft;
-      setDraft(nextDraft);
-    }
-    inputRef.current?.focus();
-  }
-
   function closePanel() {
     if (swipeClosing) return;
     setDraft("");
     setAttachment("");
     setShowUnavailable(false);
-    shortcutDraft.current = "";
     onDismiss();
   }
 
@@ -100,11 +75,6 @@ export default function SupportAssistantPanel({
         <div className={styles.identity}>
           <Image src="/assets/assistant/xcannes-header-x.png" alt="" width={39} height={30} unoptimized />
           <h2>{title}</h2>
-          <span className={styles.dot} aria-hidden="true" />
-          <span className={styles.badge}>
-            <SparklesIcon aria-hidden="true" />
-            {t("home_support_agent_badge", "AI agent")}
-          </span>
         </div>
         <div className={styles.controls}>
           <button type="button" onClick={onDismiss} aria-label={t("home_support_minimize", "Minimize chat")}>
@@ -123,17 +93,6 @@ export default function SupportAssistantPanel({
             <h3>{messageTitle}</h3>
             <p>{messageBody}</p>
           </div>
-        </div>
-        <div className={styles.topics}>
-          {topics.map(({ key, fallback, Icon }) => {
-            const label = t(key, fallback);
-            return (
-              <button key={key} type="button" onClick={() => selectTopic(label)}>
-                <Icon aria-hidden="true" />
-                <span>{label}</span>
-              </button>
-            );
-          })}
         </div>
       </div>
 
@@ -155,7 +114,6 @@ export default function SupportAssistantPanel({
         <div className={styles.compose}>
           <div className={styles.field}>
             <input
-              ref={inputRef}
               type="text"
               aria-label={placeholder}
               placeholder={placeholder}

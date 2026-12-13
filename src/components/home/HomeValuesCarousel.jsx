@@ -12,18 +12,18 @@ import styles from "./HomeValuesCarousel.module.css";
 function MultipleDevicesIcon({ className, strokeWidth }) {
   return (
     <span aria-hidden="true" className={`relative ${className}`}>
-      <ComputerDesktopIcon className="absolute start-0 top-0 h-4/5 w-4/5" strokeWidth={strokeWidth} />
-      <DevicePhoneMobileIcon className="absolute bottom-0 end-0 h-3/5 w-3/5" strokeWidth={strokeWidth} />
+      <ComputerDesktopIcon className="absolute end-0 top-0 h-4/5 w-4/5" strokeWidth={strokeWidth} />
+      <DevicePhoneMobileIcon className="absolute bottom-0 start-0 h-3/5 w-3/5 bg-[#051414]" strokeWidth={strokeWidth} />
     </span>
   );
 }
 
 const valueVisuals = [
-  { Icon: UserCircleIcon },
-  { Icon: CurrencyDollarIcon },
+  { Icon: UserCircleIcon, artwork: "accessibility" },
+  { Icon: CurrencyDollarIcon, artwork: "stability" },
   { Icon: GlobeAltIcon, artwork: "freedom" },
-  { Icon: ShieldCheckIcon },
-  { Icon: MultipleDevicesIcon },
+  { Icon: ShieldCheckIcon, artwork: "control" },
+  { Icon: MultipleDevicesIcon, artwork: "multiplatform" },
 ];
 
 export default function HomeValuesCarousel({ values }) {
@@ -65,26 +65,26 @@ export default function HomeValuesCarousel({ values }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       data-artwork={valueVisuals[activeIndex]?.artwork}
-      className={`${styles.carousel} flex min-h-[88px] flex-col gap-1 rounded-md px-3 py-2 ring-1 ring-inset ring-white/[0.08] md:min-h-[140px] md:px-4 lg:min-h-[120px] lg:flex-row lg:items-center lg:gap-4 lg:px-6 lg:rtl:flex-row-reverse`}
+      className={`${styles.carousel} flex flex-col gap-1 rounded-md px-3 py-2 ring-1 ring-inset ring-white/[0.08] md:px-4 lg:flex-row lg:items-center lg:gap-4 lg:px-6 lg:rtl:flex-row-reverse`}
     >
-      <span className={styles.freedomArtwork} aria-hidden="true" />
+      <span className={styles.artwork} aria-hidden="true" />
       <div className="grid min-w-0 flex-1">
         {values.map(({ title, description }, index) => {
-          const { Icon } = valueVisuals[index];
+          const { Icon, artwork } = valueVisuals[index];
           const active = index === activeIndex;
 
           return (
             <div
               key={title}
               aria-hidden={!active}
-              className={`col-start-1 row-start-1 flex min-w-0 items-center gap-3 transition-opacity duration-[400ms] ease-in-out motion-reduce:transition-none md:gap-4 ${
+              className={`${artwork ? styles.illustratedSlide : ""} col-start-1 row-start-1 flex min-w-0 items-center gap-3 transition-opacity duration-[400ms] ease-in-out motion-reduce:transition-none md:gap-4 ${
                 active ? "opacity-100" : "pointer-events-none select-none opacity-0"
               }`}
             >
-              <span className="relative grid shrink-0 place-items-center text-[#00D084] before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:bg-[#00D084]/10 before:blur-md">
+              <span className={`${styles.valueIcon} relative grid shrink-0 place-items-center text-[#00D084] before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:bg-[#00D084]/10 before:blur-md`}>
                 <Icon aria-hidden="true" strokeWidth={1.5} className="relative h-[26px] w-[26px] md:h-[30px] md:w-[30px]" />
               </span>
-              <div className="min-w-0 break-words text-start">
+              <div className={`${styles.copy} min-w-0 break-words text-start`}>
                 <h3 className="text-base font-semibold leading-tight text-white md:text-[22px]">{title}</h3>
                 <p className="mt-1 text-sm leading-tight text-[#d1d5db] md:text-base">{description}</p>
               </div>
@@ -92,7 +92,7 @@ export default function HomeValuesCarousel({ values }) {
           );
         })}
       </div>
-      <div className="flex shrink-0 justify-center">
+      <div className={`${styles.pagination} flex shrink-0 justify-center`}>
         {values.map(({ title }, index) => (
           <button
             key={title}

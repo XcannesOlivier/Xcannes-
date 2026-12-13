@@ -144,6 +144,13 @@
   --journey-accent: #aa86f6;
 }
 
+.journeyLabel {
+  display: inline-block;
+  max-inline-size: 100%;
+  text-decoration: inherit;
+  text-underline-offset: inherit;
+}
+
 .separator {
   /* When a link starts a new line, its divider falls outside the clipped row. */
   position: absolute;
@@ -156,11 +163,45 @@
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .journeys:has([data-journey-highlight]) {
+    /* Leave a few pixels for the scaled text while keeping wrapped dividers clipped. */
+    overflow-clip-margin: 4px;
+  }
+
+  .journeys button[data-journey-highlight]:not(:focus-visible, :active) .journeyLabel {
+    animation: journeyHighlight 2400ms ease-in-out;
+    pointer-events: none;
+    text-decoration-line: underline;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 3.5px;
+  }
+}
+
+@keyframes journeyHighlight {
+  0%, 100% {
+    color: inherit;
+    transform: scale(1);
+    text-decoration-color: transparent;
+  }
+
+  25%, 75% {
+    color: #fff;
+    transform: scale(1.03);
+    text-decoration-color: rgb(255 255 255 / 0.35);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .journeys button:hover {
     color: var(--journey-accent, #e2e8f0);
     text-decoration-line: underline;
     text-decoration-color: currentColor;
+  }
+
+  .journeys button[data-journey-highlight]:hover .journeyLabel {
+    animation: none;
+    text-underline-offset: inherit;
   }
 }
 

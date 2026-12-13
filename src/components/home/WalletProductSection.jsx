@@ -5,6 +5,7 @@ import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
 import HomeScrollSeparator from "./HomeScrollSeparator";
 import WalletEssentialsCards from "@/components/home/WalletEssentialsCards";
 import immersiveStyles from "./HomeImmersive.module.css";
+import useJourneyLinkHighlight from "./useJourneyLinkHighlight";
 import useWalletProductLayout from "./useWalletProductLayout";
 import useMobileWalletFullscreen from "./useMobileWalletFullscreen";
 import { getHomeLayerTop } from "./homeLayerPositions";
@@ -27,6 +28,7 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
   const [cardsSeparatorVisible, setCardsSeparatorVisible] = useState(false);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
   const { fullscreen, openFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  useJourneyLinkHighlight(sectionRef);
 
   useImperativeHandle(openDemoRef, () => ({
     open() {

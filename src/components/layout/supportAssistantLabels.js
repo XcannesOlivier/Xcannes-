@@ -1,20 +1,20 @@
 // Regional Arabic locales use the same copy for this launcher.
 const copy = {
-  ar: ["مساعد XCANNES بالذكاء الاصطناعي", "اطرح سؤالك.", "افتح مساعد XCANNES بالذكاء الاصطناعي", "مساعد الذكاء الاصطناعي"],
+  ar: ["مساعد XCANNES بالذكاء الاصطناعي", "اطرح سؤالك.", "افتح مساعد XCANNES بالذكاء الاصطناعي"],
   bn: ["XCANNES এআই সহকারী", "আপনার প্রশ্ন করুন।", "XCANNES এআই সহকারী খুলুন"],
-  da: ["XCANNES’ AI-assistent", "Stil dit spørgsmål.", "Åbn XCANNES’ AI-assistent", "AI-assistent"],
+  da: ["XCANNES’ AI-assistent", "Stil dit spørgsmål.", "Åbn XCANNES’ AI-assistent"],
   de: ["XCANNES KI-Assistent", "Stellen Sie Ihre Frage.", "XCANNES KI-Assistenten öffnen"],
-  el: ["Βοηθός ΤΝ της XCANNES", "Κάντε την ερώτησή σας.", "Άνοιγμα του βοηθού ΤΝ της XCANNES", "Βοηθός ΤΝ"],
+  el: ["Βοηθός ΤΝ της XCANNES", "Κάντε την ερώτησή σας.", "Άνοιγμα του βοηθού ΤΝ της XCANNES"],
   en: ["XCANNES AI Assistant", "Ask your question.", "Open the XCANNES AI assistant"],
   es: ["Asistente de IA de XCANNES", "Haz tu pregunta.", "Abrir el asistente de IA de XCANNES"],
-  fi: ["XCANNESin tekoälyavustaja", "Esitä kysymyksesi.", "Avaa XCANNESin tekoälyavustaja", "Tekoälyavustaja"],
+  fi: ["XCANNESin tekoälyavustaja", "Esitä kysymyksesi.", "Avaa XCANNESin tekoälyavustaja"],
   fr: ["Assistant IA XCANNES", "Posez votre question.", "Ouvrir l’assistant IA XCANNES"],
   hi: ["XCANNES एआई सहायक", "अपना सवाल पूछें।", "XCANNES एआई सहायक खोलें"],
   is: ["Gervigreindaraðstoð XCANNES", "Spurðu spurningarinnar.", "Opna gervigreindaraðstoð XCANNES"],
   it: ["Assistente IA XCANNES", "Fai la tua domanda.", "Apri l’assistente IA XCANNES"],
-  ja: ["XCANNES AIアシスタント", "ご質問をどうぞ。", "XCANNES AIアシスタントを開く", "AIアシスタント"],
+  ja: ["XCANNES AIアシスタント", "ご質問をどうぞ。", "XCANNES AIアシスタントを開く"],
   ko: ["XCANNES AI 도우미", "질문해 주세요.", "XCANNES AI 도우미 열기"],
-  lb: ["XCANNES KI-Assistent", "Stellt Är Fro.", "XCANNES KI-Assistent opmaachen", "KI-Assistent"],
+  lb: ["XCANNES KI-Assistent", "Stellt Är Fro.", "XCANNES KI-Assistent opmaachen"],
   nl: ["XCANNES AI-assistent", "Stel je vraag.", "Open de XCANNES AI-assistent"],
   no: ["XCANNES KI-assistent", "Still spørsmålet ditt.", "Åpne XCANNES KI-assistenten"],
   pl: ["Asystent AI XCANNES", "Zadaj pytanie.", "Otwórz asystenta AI XCANNES"],
@@ -25,19 +25,18 @@ const copy = {
   sw: ["Msaidizi wa AI wa XCANNES", "Uliza swali lako.", "Fungua msaidizi wa AI wa XCANNES"],
   th: ["ผู้ช่วย AI ของ XCANNES", "ถามคำถามของคุณ", "เปิดผู้ช่วย AI ของ XCANNES"],
   tr: ["XCANNES Yapay Zekâ Asistanı", "Sorunuzu sorun.", "XCANNES Yapay Zekâ Asistanını aç"],
-  ur: ["XCANNES کا اے آئی معاون", "اپنا سوال پوچھیں۔", "XCANNES کا اے آئی معاون کھولیں", "اے آئی معاون"],
+  ur: ["XCANNES کا اے آئی معاون", "اپنا سوال پوچھیں۔", "XCANNES کا اے آئی معاون کھولیں"],
   vi: ["Trợ lý AI XCANNES", "Hãy đặt câu hỏi của bạn.", "Mở trợ lý AI XCANNES"],
   wuu: ["XCANNES 人工智能助手", "有啥问题，就问好哉。", "打开 XCANNES 人工智能助手"],
   zh: ["XCANNES AI 助手", "请提出您的问题。", "打开 XCANNES AI 助手"],
 };
 
-export function getSupportAssistantLabels(locale, t) {
+export function getSupportAssistantLabels(locale) {
   const language = locale?.toLowerCase().split("-")[0];
-  const [title, prompt, open, short] = copy[language] || copy.en;
+  const [title, prompt, open] = copy[language] || copy.en;
   return {
     title,
     prompt,
     open,
-    short: short || t("ui_assistant_ia_48e9d9815a", "AI assistant"),
   };
 }

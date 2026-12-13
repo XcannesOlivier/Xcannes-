@@ -57,9 +57,8 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const walletSectionRef = useRef(null);
   const openWalletDemoRef = useRef(null);
   const coverLayerRef = useRef(null);
-  const conclusionRunwayRef = useRef(null);
   const footerLayerRef = useRef(null);
-  const updateImmersiveScroll = useHomeImmersiveScroll(headerShellRef, pillarsLayerRef, walletSectionRef, coverLayerRef, conclusionRunwayRef, footerLayerRef);
+  const updateImmersiveScroll = useHomeImmersiveScroll(headerShellRef, pillarsLayerRef, walletSectionRef, coverLayerRef, footerLayerRef);
   useHomeScrollStops(homeContentRef, headerShellRef);
   const heroLayerRef = useRef(null);
   const heroContentRef = useRef(null);
@@ -629,7 +628,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                             <HomePillarFront image={item.image} imageAlt={item.title} content={heroPillarFronts[index]} flipLabel={pillarFlipLabels.front} />
                           </div>
                           {/* VERSO */}
-                          <div className="flip-card-back home-pillar-back">
+                          <div className={`flip-card-back home-pillar-back ${flipStyles.backFace}`}>
                             <HomePillarBack content={heroPillarBacks[index]} flipLabel={pillarFlipLabels.back} />
                           </div>
                         </div>
@@ -715,7 +714,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           />
         </div>
 
-        <div ref={conclusionRunwayRef} aria-hidden="true" />
         <div ref={footerLayerRef} className={`relative z-[5] ${immersiveStyles.footerLayer}`}>
           <HomeScrollSeparator />
           <FooterPro showBrandLogo />

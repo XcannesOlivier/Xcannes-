@@ -1,58 +1,212 @@
 .carousel {
   position: relative;
   isolation: isolate;
+  min-block-size: 10.5rem;
   background: radial-gradient(ellipse at 0% 0%, rgb(0 84 61 / 0.26), transparent 65%), #0b1513;
 }
 
-.carousel[data-artwork="freedom"] {
-  border-radius: 18px;
-  outline: 1px solid rgb(0 208 164 / 0.7);
+.carousel[data-artwork] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.85rem clamp(0.65rem, 3.5vw, 1.1rem) 0.6rem;
+  border-radius: 1.25rem;
+  outline: 1px solid #278061;
   outline-offset: -1px;
+  background: #051414;
 }
 
-.freedomArtwork {
+.carousel[data-artwork="freedom"] {
+  --value-artwork: url("/assets/home/financial-freedom.webp");
+  --value-artwork-height: clamp(5.2rem, 27.5vw, 6.7rem);
+}
+
+.carousel[data-artwork="accessibility"] {
+  --value-artwork: url("/assets/home/financial-accessibility.webp");
+}
+
+.carousel[data-artwork="stability"] {
+  --value-artwork: url("/assets/home/dollar-stability.webp");
+}
+
+.carousel[data-artwork="control"] {
+  --value-artwork: url("/assets/home/money-control.webp");
+}
+
+.carousel[data-artwork="multiplatform"] {
+  --value-artwork: url("/assets/home/multiplatform-access.webp");
+}
+
+.carousel:is([data-artwork="control"], [data-artwork="multiplatform"]) {
+  --value-title-size: clamp(1rem, 4.25vw, 1.5rem);
+  --value-top-glow: rgb(1 229 156 / 0.72);
+}
+
+.carousel[data-artwork]:where(:not([data-artwork="freedom"])) {
+  --value-artwork-height: clamp(6.25rem, 28vw, 7.35rem);
+  --value-text-artwork-space: clamp(6.25rem, 28vw, 9rem);
+  outline-color: #178a6d;
+  background:
+    radial-gradient(ellipse 32% 3px at 36% 0%, var(--value-top-glow, transparent), transparent),
+    radial-gradient(ellipse 43% 2px at 54% 100%, rgb(1 229 156 / 0.72), transparent),
+    radial-gradient(ellipse 48% 8px at 54% 100%, rgb(1 229 156 / 0.23), transparent),
+    #051414;
+}
+
+.artwork {
   position: absolute;
   z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background-color: #05110f;
-  background-image:
-    linear-gradient(90deg, #05110f 0%, rgb(5 17 15 / 0.78) 38%, transparent 65%),
-    url("/assets/home/financial-freedom.webp");
-  background-position: center, right center;
-  background-repeat: no-repeat;
-  background-size: 100% 100%, auto 135%;
+  inset-block: 29% 17%;
+  inset-inline-start: calc(100% - clamp(7.5rem, 36vw, 10.5rem));
+  inset-inline-end: 0.2rem;
+  background: var(--value-artwork, none) right -0.5rem center / auto var(--value-artwork-height, 100%) no-repeat;
+  mask-image:
+    linear-gradient(to right, transparent, #000 27%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 12%, #000 84%, transparent);
+  mask-composite: intersect;
   opacity: 0;
   pointer-events: none;
   transition: opacity 400ms ease-in-out;
 }
 
-.carousel[data-artwork="freedom"] .freedomArtwork {
+.carousel[data-artwork] .artwork {
   opacity: 1;
 }
 
-@media (min-width: 1024px) {
-  .freedomArtwork {
-    background-image:
-      linear-gradient(90deg, #05110f 0%, rgb(5 17 15 / 0.78) 40%, transparent 62%),
-      linear-gradient(270deg, #05110f 90px, transparent 142px),
-      url("/assets/home/financial-freedom.webp");
-    background-position: center, center, right 90px center;
-    background-size: 100% 100%, 100% 100%, auto 155%;
+.carousel[data-artwork] .illustratedSlide {
+  gap: clamp(0.55rem, 3.2vw, 0.95rem);
+}
+
+.carousel[data-artwork] .illustratedSlide .valueIcon {
+  min-block-size: 3.4rem;
+  padding-inline-end: clamp(0.45rem, 3vw, 0.95rem);
+  border-inline-end: 1px solid rgb(80 177 143 / 0.42);
+  color: #00df8f;
+}
+
+.carousel[data-artwork] .illustratedSlide .valueIcon > :first-child {
+  --value-icon-size: clamp(1.5rem, 7.5vw, 2rem);
+  inline-size: var(--value-icon-size);
+  block-size: var(--value-icon-size);
+}
+
+.carousel[data-artwork] .illustratedSlide .copy {
+  flex: 1;
+}
+
+.carousel[data-artwork] .illustratedSlide h3 {
+  font-size: var(--value-title-size, clamp(1rem, 4.8vw, 1.5rem));
+  font-weight: 700;
+}
+
+.carousel[data-artwork] .illustratedSlide p {
+  max-inline-size: max(7rem, calc(100% - var(--value-text-artwork-space, clamp(4.6rem, 19.5vw, 8rem))));
+  margin-top: 0.35rem;
+  color: #d7dfde;
+  font-size: clamp(0.8rem, 3.25vw, 0.95rem);
+  line-height: 1.4;
+}
+
+.carousel[data-artwork] .pagination button {
+  inline-size: clamp(1.5rem, 7.35vw, 2rem);
+  block-size: 1.75rem;
+}
+
+.carousel[data-artwork] .pagination button > span {
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  background: #4a5d5b;
+}
+
+.carousel[data-artwork] .pagination button[aria-pressed="true"] > span {
+  background: #00e696;
+}
+
+@media (min-width: 768px) {
+  .carousel {
+    min-block-size: 9.25rem;
+  }
+
+  .carousel[data-artwork] {
+    grid-template: auto / minmax(0, 1fr) auto;
+    gap: clamp(0.5rem, 1.35vw, 1.25rem);
+    padding: 0.85rem clamp(0.9rem, 3vw, 2.5rem);
+  }
+
+  .carousel[data-artwork="freedom"] {
+    --value-artwork-height: clamp(7.75rem, 17vw, 15rem);
+  }
+
+  .carousel[data-artwork]:where(:not([data-artwork="freedom"])) {
+    --value-artwork-height: clamp(10rem, 18vw, 14.5rem);
+  }
+
+  .carousel[data-artwork="multiplatform"] {
+    --value-artwork-height: clamp(8rem, 16.5vw, 12.75rem);
+  }
+
+  .artwork {
+    inset-block: 1px;
+    inset-inline: 48% clamp(6.25rem, 10vw, 8.5rem);
+    background-position: right center;
+    mask-image: linear-gradient(to right, transparent 2%, #000 26%, #000 89%, transparent);
+  }
+
+  .carousel[data-artwork]:where(:not([data-artwork="freedom"])) .artwork {
+    inset-inline-start: auto;
+    inline-size: min(48%, calc(var(--value-artwork-height) * 1.5));
+  }
+
+  .carousel[data-artwork="multiplatform"] .artwork {
+    inset-inline-end: clamp(6.65rem, 11.25vw, 9rem);
+    mask-image: linear-gradient(to right, transparent 2%, #000 24%, #000 82%, transparent 97%);
+  }
+
+  .carousel[data-artwork] .illustratedSlide {
+    gap: clamp(0.75rem, 2vw, 1.6rem);
+  }
+
+  .carousel[data-artwork] .illustratedSlide .valueIcon {
+    min-block-size: 4.65rem;
+    padding-inline-end: clamp(0.85rem, 2.2vw, 1.9rem);
+  }
+
+  .carousel[data-artwork] .illustratedSlide .valueIcon > :first-child {
+    --value-icon-size: clamp(2rem, 4vw, 3.35rem);
+  }
+
+  .carousel[data-artwork] .illustratedSlide h3 {
+    font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+  }
+
+  .carousel[data-artwork="multiplatform"] .illustratedSlide h3 {
+    max-inline-size: calc(100% - clamp(6rem, 12vw, 11rem));
+  }
+
+  .carousel[data-artwork] .illustratedSlide p {
+    max-inline-size: calc(100% - clamp(9rem, 21vw, 14rem));
+    font-size: clamp(0.9rem, 1.45vw, 1.2rem);
+  }
+
+  .carousel[data-artwork] .pagination button {
+    inline-size: clamp(1.5rem, 2.2vw, 1.8rem);
   }
 }
 
-@media (max-width: 767px) {
-  .freedomArtwork {
-    background-image:
-      linear-gradient(90deg, #05110f 0%, rgb(5 17 15 / 0.83) 47%, rgb(5 17 15 / 0.35) 78%, transparent 100%),
-      url("/assets/home/financial-freedom.webp");
-    background-size: 100% 100%, auto 120%;
+@media (min-width: 1024px) {
+  .carousel[data-artwork]:where(:not([data-artwork="freedom"])) .illustratedSlide p {
+    max-inline-size: calc(100% - clamp(7rem, 15vw, 11rem));
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  }
+
+  .carousel:is([data-artwork="stability"], [data-artwork="control"]) .illustratedSlide p {
+    font-size: 0.97rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .freedomArtwork {
+  .artwork {
     transition: none;
   }
 }
