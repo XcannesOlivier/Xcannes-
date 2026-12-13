@@ -33,7 +33,8 @@
 }
 
 .installSeparator {
-  display: none;
+  position: absolute;
+  inset: 0 0 auto;
 }
 
 .headerShell {
@@ -70,8 +71,79 @@
   background-image: none;
 }
 
+.heroMain {
+  overflow: clip;
+}
+
 .heroIntro {
-  display: contents;
+  --home-hero-map-height: calc(50vw - 0.5rem);
+  display: grid;
+  height: calc(100vh - var(--home-header-height));
+  height: calc(100svh - var(--home-header-height));
+  min-height: min-content;
+  padding-inline: 1.5rem;
+  grid-template:
+    "." minmax(0, 0.5fr)
+    "heading" auto
+    "map" minmax(3rem, var(--home-hero-map-height))
+    "subtitle" auto
+    "." minmax(0, 1fr)
+    / minmax(0, 1fr);
+  position: sticky;
+  top: min(var(--home-header-height), calc(100vh - var(--home-hero-intro-height, 0px)));
+  top: min(var(--home-header-height), calc(100svh - var(--home-hero-intro-height, 0px)));
+  padding-block: clamp(0.75rem, calc(8svh - 2.25rem), 1.5rem);
+}
+
+.heroHeading {
+  grid-area: heading;
+}
+
+.heroSubtitle {
+  grid-area: subtitle;
+}
+
+.heroMap {
+  /* Le SVG s’ajuste à la hauteur disponible sans dimensionner la grille. */
+  grid-area: map;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  pointer-events: none;
+}
+
+@media (width >= 768px) {
+  .heroIntro {
+    --home-hero-map-height: clamp(8rem, 38svh, 25rem);
+  }
+}
+
+@media (width >= 768px) and (height <= 660px) {
+  .heroHeading h1 {
+    font-size: clamp(2rem, 9svh, 3.75rem);
+  }
+
+  .heroHeading > p {
+    font-size: clamp(1rem, 3.8svh, 1.5rem);
+  }
+
+  .heroSubtitle {
+    font-size: clamp(0.875rem, 2.9svh, 1.125rem);
+  }
+
+  .heroSubtitle > a {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (width >= 768px) and (height <= 600px) and (orientation: landscape) {
+  /* La page d’accueil reste accessible sur les écrans larges de faible hauteur. */
+  :global(body):has(.content)::after {
+    content: none;
+  }
 }
 
 .mobileDemoStage {
@@ -107,48 +179,11 @@
     margin-block-start: var(--home-demo-gap);
   }
 
-  .heroMain {
-    overflow: clip;
-  }
-
-  .heroIntro,
-  .heroInstall {
-    min-height: calc(100vh - var(--home-header-height));
-    min-height: calc(100svh - var(--home-header-height));
-    padding-inline: 1.5rem;
-  }
-
-  .heroIntro {
-    display: grid;
-    height: calc(100vh - var(--home-header-height));
-    height: calc(100svh - var(--home-header-height));
-    min-height: min-content;
-    grid-template:
-      "." minmax(0, 0.5fr)
-      "heading" auto
-      "map" minmax(3rem, calc(50vw - 0.5rem))
-      "subtitle" auto
-      "." minmax(0, 1fr)
-      / minmax(0, 1fr);
-    position: sticky;
-    top: min(var(--home-header-height), calc(100vh - var(--home-hero-intro-height, 0px)));
-    top: min(var(--home-header-height), calc(100svh - var(--home-hero-intro-height, 0px)));
-    padding-block: clamp(0.75rem, calc(8svh - 2.25rem), 1.5rem);
-
-    @media (height <= 600px) {
+  @media (height <= 600px) {
+    .heroIntro {
       padding-block-start: 0.5625rem;
     }
-  }
 
-  .heroHeading {
-    grid-area: heading;
-  }
-
-  .heroMobileSubtitle {
-    grid-area: subtitle;
-  }
-
-  @media (height <= 600px) {
     .heroHeading h1 {
       font-size: clamp(30px, 10vw, 36px);
     }
@@ -157,78 +192,15 @@
       font-size: 18px;
     }
 
-    .heroMobileSubtitle {
+    .heroSubtitle {
       font-size: 14px;
       line-height: 1.4;
     }
 
-    .heroMobileSubtitle > p + p,
-    .heroMobileSubtitle > a {
+    .heroSubtitle > p + p,
+    .heroSubtitle > a {
       margin-top: 0.5rem;
     }
-  }
-
-  .heroMap {
-    /* Le SVG s’ajuste à la hauteur disponible sans dimensionner la grille. */
-    grid-area: map;
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    container-type: size;
-    pointer-events: none;
-  }
-
-  .heroInstall {
-    --home-install-padding: 1.5rem;
-    display: grid;
-    grid-template:
-      "." minmax(0, 1fr)
-      "title" auto
-      "download" auto
-      "." minmax(0, 1fr)
-      "devices" auto
-      "notice" auto
-      "." minmax(0, 1fr)
-      / minmax(0, 1fr);
-    position: relative;
-    z-index: 1;
-    padding-block: var(--home-install-padding);
-    background: #0b0f10;
-    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2);
-  }
-
-  .heroInstall > .installSeparator {
-    display: block;
-    position: absolute;
-    inset: 0 0 auto;
-  }
-
-  .heroInstall > h2 {
-    grid-area: title;
-    scroll-margin-top: calc(var(--home-header-height) + var(--home-install-padding));
-  }
-
-  .heroInstallOptions {
-    display: contents;
-  }
-
-  .heroInstallDownload {
-    grid-area: download;
-    margin-block-start: 0.75rem;
-  }
-
-  .heroInstallDevices {
-    grid-area: devices;
-    margin-block-start: 1rem;
-  }
-
-  .heroInstall > p {
-    grid-area: notice;
-    margin-block-start: 1rem;
-    position: relative;
-    inset-block-start: 1rem;
   }
 
   .mobileDemoStage {

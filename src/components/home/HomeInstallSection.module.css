@@ -1,0 +1,297 @@
+.section {
+  --accent: #00e695;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--home-header-height));
+  min-height: calc(100svh - var(--home-header-height));
+  padding: clamp(1.125rem, 3svh, 2rem) clamp(1rem, 3vw, 3rem);
+  background: #090f10;
+  color: #f6f8f8;
+  text-align: center;
+  box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2);
+}
+
+.title {
+  font-size: clamp(1.625rem, 6.8vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.08;
+  scroll-margin-top: 1rem;
+}
+
+.title > span {
+  display: block;
+  color: var(--accent);
+}
+
+.tagline {
+  margin-top: 0.5rem;
+  color: #d4dddd;
+  font-size: clamp(0.85rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.layout {
+  display: grid;
+  gap: 0.35rem;
+  width: min(100%, 82rem);
+  margin-inline: auto;
+}
+
+.visual {
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: 1.65;
+  object-fit: contain;
+  /* Start the fade inside the image, past the inset created by object-fit. */
+  mask-image:
+    linear-gradient(to right, transparent 6%, #000 13%, #000 87%, transparent 94%),
+    linear-gradient(to bottom, transparent 2%, #000 12%, #000 84%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+
+.devices {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  text-align: start;
+}
+
+.devices li {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.deviceIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  color: var(--accent);
+}
+
+.devices h3,
+.webAccess h3 {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.devices p {
+  color: #ccd5d5;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.installButton {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  min-width: min(100%, 12rem);
+  margin-top: 0.1rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid #03ab62;
+  border-radius: 0.7rem;
+  background: linear-gradient(#008d4e, #006235);
+  box-shadow: inset 0 3px 10px rgb(0 255 154 / 0.6);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.installButton:hover {
+  background: linear-gradient(#009854, #00703e);
+}
+
+.installButton:focus-visible,
+.qrRow a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.webAccess {
+  display: none;
+}
+
+.stores p {
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.stores ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.stores li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #4e5a5c;
+  border-radius: 0.4rem;
+  background: #090f10;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.stores svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.smartphoneOnly,
+.notice {
+  line-height: 1.35;
+}
+
+.smartphoneOnly {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+.notice {
+  color: #b8c3c3;
+  font-size: 0.6875rem;
+}
+
+@media (width < 768px) {
+  .devices,
+  .smartphoneOnly,
+  .notice {
+    max-width: 21rem;
+  }
+}
+
+@media (width < 768px) and (height <= 680px) {
+  .section {
+    padding-block: 0.875rem;
+  }
+
+  .visual {
+    width: min(100%, 43svh);
+  }
+
+  .content {
+    gap: 0.5rem;
+  }
+}
+
+@media (width >= 768px) {
+  .title {
+    font-size: clamp(2.125rem, min(4.1vw, 7svh), 3.25rem);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.75rem, 2.3vw, 2rem);
+    margin-top: clamp(0.75rem, 2svh, 1.5rem);
+  }
+
+  .visual {
+    width: min(100%, 76svh);
+  }
+
+  .content {
+    justify-items: start;
+    gap: clamp(0.55rem, 1.5svh, 0.95rem);
+    width: 100%;
+    text-align: start;
+  }
+
+  .devices {
+    gap: clamp(0.55rem, 1.6svh, 1rem);
+  }
+
+  .devices li {
+    grid-template-columns: clamp(1.35rem, 2.6vw, 2rem) minmax(0, 1fr);
+    gap: clamp(0.65rem, 1.5vw, 1.25rem);
+  }
+
+  .deviceIcon {
+    width: 100%;
+    height: auto;
+  }
+
+  .devices h3,
+  .webAccess h3 {
+    font-size: clamp(0.875rem, 1.35vw, 1.125rem);
+  }
+
+  .devices p,
+  .smartphoneOnly {
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+  }
+
+  .installButton {
+    display: none;
+  }
+
+  .webAccess {
+    display: grid;
+    gap: 0.45rem;
+    width: 100%;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .qrRow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .qrRow svg {
+    flex: none;
+    border-radius: 0.35rem;
+  }
+
+  .qrRow a {
+    max-width: 13rem;
+    padding-block: 0.65rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid rgb(255 255 255 / 0.2);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .qrRow a:hover {
+    text-decoration: underline;
+  }
+
+  .stores p,
+  .stores li {
+    font-size: 0.875rem;
+  }
+
+  .stores ul {
+    justify-content: flex-start;
+  }
+
+  .stores li {
+    padding: 0.42rem 0.65rem;
+  }
+
+  .stores svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

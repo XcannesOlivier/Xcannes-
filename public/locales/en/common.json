@@ -778,9 +778,12 @@
   ],
   "home_hero_install": {
     "title": "Your smartphone. Your key to access.",
+    "tagline": "Access your account on all your devices.",
+    "installAction": "Install XCANNES",
+    "available": "Available now",
     "download": "Download the XCANNES app to create your account.",
     "web": "Or install the XCANNES web app directly.",
-    "scan": "Scan with your smartphone.",
+    "scan": "Scan to access XCANNES.",
     "mobileTitle": "On your smartphone",
     "mobileBody": "Create your account, sign in, and approve your transactions with Face ID or Touch ID.",
     "desktopTitle": "On your computer or tablet",

@@ -1,0 +1,58 @@
+.carousel {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 0% 0%, rgb(0 84 61 / 0.26), transparent 65%), #0b1513;
+}
+
+.carousel[data-artwork="freedom"] {
+  border-radius: 18px;
+  outline: 1px solid rgb(0 208 164 / 0.7);
+  outline-offset: -1px;
+}
+
+.freedomArtwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: #05110f;
+  background-image:
+    linear-gradient(90deg, #05110f 0%, rgb(5 17 15 / 0.78) 38%, transparent 65%),
+    url("/assets/home/financial-freedom.webp");
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, auto 135%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease-in-out;
+}
+
+.carousel[data-artwork="freedom"] .freedomArtwork {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .freedomArtwork {
+    background-image:
+      linear-gradient(90deg, #05110f 0%, rgb(5 17 15 / 0.78) 40%, transparent 62%),
+      linear-gradient(270deg, #05110f 90px, transparent 142px),
+      url("/assets/home/financial-freedom.webp");
+    background-position: center, center, right 90px center;
+    background-size: 100% 100%, 100% 100%, auto 155%;
+  }
+}
+
+@media (max-width: 767px) {
+  .freedomArtwork {
+    background-image:
+      linear-gradient(90deg, #05110f 0%, rgb(5 17 15 / 0.83) 47%, rgb(5 17 15 / 0.35) 78%, transparent 100%),
+      url("/assets/home/financial-freedom.webp");
+    background-size: 100% 100%, auto 120%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .freedomArtwork {
+    transition: none;
+  }
+}

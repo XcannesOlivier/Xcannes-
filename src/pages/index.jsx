@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
-import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
-import { QRCodeSVG } from "qrcode.react";
 import Header from "@/components/layout/Header";
 import FooterPro from "@/components/layout/FooterPro";
 import SEOHead from "@/components/layout/SEOHead";
@@ -16,6 +14,7 @@ import flipStyles from "@/components/home/HomePillarFlip.module.css";
 import HomeValuesCarousel from "@/components/home/HomeValuesCarousel";
 import MobileHeroCarousel from "@/components/home/MobileHeroCarousel";
 import HomeConclusion from "@/components/home/HomeConclusion";
+import HomeInstallSection from "@/components/home/HomeInstallSection";
 import primaryButtonStyles from "@/components/home/HomePrimaryButton.module.css";
 import { getHomeConclusionCopy } from "@/components/home/homeConclusionCopy";
 import HomeScrollSeparator from "@/components/home/HomeScrollSeparator";
@@ -75,7 +74,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const [showHeroTitle, setShowHeroTitle] = useState(false);
   const [showHeroSubtitle, setShowHeroSubtitle] = useState(false);
   const [showHeroCarousel, setShowHeroCarousel] = useState(false);
-  const [showHeroBadges, setShowHeroBadges] = useState(false);
   const [showHeroCards, setShowHeroCards] = useState(false);
   const heroAnimationRef = useRef(false);
 
@@ -125,7 +123,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
     setShowHeroTitle(true);
     setShowHeroSubtitle(true);
     setShowHeroCarousel(true);
-    setShowHeroBadges(true);
     setShowHeroCards(true);
   }, []);
 
@@ -265,10 +262,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
     }, heroRevealDelay + 300);
     
     const timer4 = setTimeout(() => {
-      setShowHeroBadges(true);
-    }, heroRevealDelay + 400);
-    
-    const timer5 = setTimeout(() => {
       setShowHeroCards(true);
       // Ne verrouiller la séquence qu'une fois terminée, même si React rejoue l'effet.
       heroAnimationRef.current = true;
@@ -280,7 +273,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
       clearTimeout(timer2);
       clearTimeout(timer3);
       clearTimeout(timer4);
-      clearTimeout(timer5);
     };
   }, []);
 
@@ -429,13 +421,12 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
         {/* LAYER 1 : Hero – reste derrière la section suivante */}
         <div ref={heroLayerRef} className="sticky-layer sticky-layer--hero z-[1] bg-xcannes-surface-demo">
-        <main className={`${immersiveStyles.heroMain} relative md:overflow-hidden`}>
+        <main className={`${immersiveStyles.heroMain} relative`}>
           <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.025),transparent_55%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-xcannes-surface-demo md:h-36" />
 
-            <div ref={heroContentRef} className="relative z-10 max-w-[1600px] mx-auto pb-24 md:px-6 md:pt-16 md:pb-32">
-            <div className="mx-auto max-w-6xl text-center">
-                <div ref={heroIntroRef} className={immersiveStyles.heroIntro}>
+            <div ref={heroContentRef} className="relative z-10 pb-24 text-center md:pb-32">
+                <div ref={heroIntroRef} className={`${immersiveStyles.heroIntro} mx-auto max-w-6xl`}>
                   <div className={`${immersiveStyles.heroHeading} font-montserrat transition-all duration-700 ${
                     showHeroTitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 -translate-x-16 translate-y-8'
                   }`}>
@@ -446,17 +437,13 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                     <p className="mt-3 md:mt-4 text-[20px] md:text-[24px] lg:text-[30px] font-normal leading-tight text-white/90">
                       {heroTitleEmphasis}
                     </p>
-                    <div className="hidden md:block">{discoverWalletLink}</div>
                   </div>
 
-                  {isMobile && (
-                    <div className={`${immersiveStyles.heroMap} md:hidden`}>
-                      <AnimatedWorldMap />
-                    </div>
-                  )}
+                  <div className={immersiveStyles.heroMap}>
+                    <AnimatedWorldMap />
+                  </div>
 
-                  {/* Sous-titre sur mobile */}
-                  <div className={`${immersiveStyles.heroMobileSubtitle} text-[16px] text-white/85 font-light leading-relaxed md:hidden transition-all duration-700 delay-200 ${
+                  <div className={`${immersiveStyles.heroSubtitle} text-[16px] text-white/85 font-light leading-relaxed transition-all duration-700 delay-200 md:text-[18px] md:text-white/90 lg:text-[20px] ${
                     showHeroSubtitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                   }`}>
                     <p dangerouslySetInnerHTML={{
@@ -467,87 +454,12 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   </div>
                 </div>
 
-                {/* Texte sur desktop uniquement */}
-                <div className={`mt-8 md:mt-12 text-[18px] lg:text-[20px] text-white/90 font-light leading-relaxed hidden md:block transition-all duration-700 delay-200 ${
-                  showHeroSubtitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 translate-x-16 translate-y-8'
-                }`}>
-                  <p dangerouslySetInnerHTML={{
-                    __html: heroSubtitle.replace('⮕', '<span class="inline-block text-xcannes-green animate-pulse">⮕</span>')
-                  }} />
-                  <p className="mt-3 text-center font-medium text-white">{heroSignupMessage}</p>
-                </div>
+                <HomeInstallSection
+                  copy={heroInstall}
+                  nativeAppsAvailability={nativeAppsAvailability}
+                  walletAppUrl={walletAppUrl}
+                />
 
-                <div aria-hidden="true" className="mx-auto my-4 hidden h-px w-[70%] max-w-[1000px] bg-[linear-gradient(to_right,transparent,rgba(255,255,255,0.15),transparent)] md:block" />
-
-                <section
-                  aria-labelledby="home-install-title"
-                  className={`${immersiveStyles.heroInstall} mx-auto max-w-[1100px] md:transition-all md:duration-700 md:delay-500 ${
-                    showHeroBadges ? 'md:opacity-100 md:translate-x-0' : 'md:opacity-0 md:translate-x-16'
-                  }`}
-                >
-                  <HomeScrollSeparator className={immersiveStyles.installSeparator} />
-                  <h2 id="home-install-title" className="text-lg font-medium text-white md:text-xl lg:text-2xl">
-                    {heroInstall.title}
-                  </h2>
-                  <div className={`${immersiveStyles.heroInstallOptions} mt-2 grid items-start gap-4 md:grid-cols-3 md:gap-5 lg:gap-8`}>
-                    <div className={`${immersiveStyles.heroInstallDownload} min-w-0`}>
-                      <p className="mb-2 text-[15px] font-medium leading-[19px] text-white/95">
-                        {nativeAppsAvailability}
-                      </p>
-                      <ul className="flex flex-wrap justify-center gap-2 text-sm text-white/75">
-                        {["App Store", "Google Play"].map((store) => (
-                          <li key={store} className="rounded-md border border-white/15 px-3 py-2">
-                            {store}
-                          </li>
-                        ))}
-                      </ul>
-                      {/* Lien PWA install — mobile uniquement */}
-                      <a
-                        href="/wallet-app/"
-                        className="mt-2 inline-flex md:hidden items-center gap-2 text-xs text-white/75 hover:text-white transition-colors"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0 0l-4-4m4 4l4-4" />
-                        </svg>
-                        {t("home_install_pwa_link", "Installer Xcannes App sur l'écran d'accueil")}
-                      </a>
-                    </div>
-
-                    <div className="hidden min-w-0 flex-col items-center gap-1 md:flex">
-                      <p className="text-[15px] leading-[19px] text-white/95">{heroInstall.web}</p>
-                      <div className="inline-block rounded-xl bg-white p-2">
-                        <QRCodeSVG
-                          value={walletAppUrl}
-                          size={120}
-                          level="M"
-                          includeMargin={false}
-                        />
-                      </div>
-                      <p className="text-[13px] leading-4 text-white/85">{heroInstall.scan}</p>
-                    </div>
-
-                    <div className={`${immersiveStyles.heroInstallDevices} mx-auto grid min-w-0 max-w-sm gap-2 text-start md:mx-0`}>
-                      <div className="flex items-start gap-2.5">
-                        <DevicePhoneMobileIcon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#00D084]" strokeWidth={1.5} />
-                        <div className="min-w-0">
-                          <h3 className="text-[15px] font-semibold leading-[18px] text-white">{heroInstall.mobileTitle}</h3>
-                          <p className="text-[13px] leading-4 text-white/85">{heroInstall.mobileBody}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <ComputerDesktopIcon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#00D084]" strokeWidth={1.5} />
-                        <div className="min-w-0">
-                          <h3 className="text-[15px] font-semibold leading-[18px] text-white">{heroInstall.desktopTitle}</h3>
-                          <p className="text-[13px] leading-4 text-white/85">{heroInstall.desktopBody}</p>
-                        </div>
-                      </div>
-                      <p className="text-[13px] font-medium leading-4 text-[#00D084]">{heroInstall.smartphoneOnly}</p>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-xs leading-snug text-white/80">{heroInstall.identityNotice}</p>
-                </section>
-
-            </div>
           </div>
         </main>
         </div>
