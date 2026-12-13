@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import Header from "@/components/layout/Header";
-import FooterPro from "@/components/layout/FooterPro";
 import SEOHead from "@/components/layout/SEOHead";
 import SupportAssistantWidget from "@/components/layout/SupportAssistantWidget";
 import { useTranslation } from "next-i18next";
@@ -14,19 +13,18 @@ import flipStyles from "@/components/home/HomePillarFlip.module.css";
 import HomeValuesCarousel from "@/components/home/HomeValuesCarousel";
 import MobileHeroCarousel from "@/components/home/MobileHeroCarousel";
 import HomeConclusion from "@/components/home/HomeConclusion";
+import HomeFooter from "@/components/home/HomeFooter";
 import HomeInstallSection from "@/components/home/HomeInstallSection";
 import primaryButtonStyles from "@/components/home/HomePrimaryButton.module.css";
 import { getHomeConclusionCopy } from "@/components/home/homeConclusionCopy";
-import HomeScrollSeparator from "@/components/home/HomeScrollSeparator";
 import useHomeImmersiveScroll from "@/components/home/useHomeImmersiveScroll";
-import useHomeScrollStops from "@/components/home/useHomeScrollStops";
 import immersiveStyles from "@/components/home/HomeImmersive.module.css";
 import { lockBodyScroll } from "@/utils/bodyScrollLock";
 
 const HOME_INTRO_DURATION_MS = 2000;
 const AnimatedWorldMap = dynamic(() => import("@/components/home/AnimatedWorldMap"), { ssr: false });
 
-export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, conclusionCopy }) {
+export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, conclusionCopy, footerCopy }) {
   const { t } = useTranslation("common");
   const [keyboardFlippedCard, setKeyboardFlippedCard] = useState(null);
   const [frontFacingCard, setFrontFacingCard] = useState(null);
@@ -51,18 +49,11 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const [visibleCards, setVisibleCards] = useState(new Set());
   const cardRefs = useRef([]);
   const pillarGridRef = useRef(null);
-  const pillarsLayerRef = useRef(null);
   const headerShellRef = useRef(null);
-  const homeContentRef = useRef(null);
   const walletSectionRef = useRef(null);
   const openWalletDemoRef = useRef(null);
-  const coverLayerRef = useRef(null);
-  const footerLayerRef = useRef(null);
-  const updateImmersiveScroll = useHomeImmersiveScroll(headerShellRef, pillarsLayerRef, walletSectionRef, coverLayerRef, footerLayerRef);
-  useHomeScrollStops(homeContentRef, headerShellRef);
-  const heroLayerRef = useRef(null);
-  const heroContentRef = useRef(null);
-  const heroIntroRef = useRef(null);
+  const supportAssistantRef = useRef(null);
+  const updateImmersiveScroll = useHomeImmersiveScroll(headerShellRef, walletSectionRef);
   const [pillarGridVisible, setPillarGridVisible] = useState(false);
   const isHeroModalOpen =
     speedModalOpen || securityModalOpen || feesModalOpen || valueModalOpen;
@@ -75,40 +66,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const [showHeroCarousel, setShowHeroCarousel] = useState(false);
   const [showHeroCards, setShowHeroCards] = useState(false);
   const heroAnimationRef = useRef(false);
-
-  useEffect(() => {
-    const layer = heroLayerRef.current;
-    const content = heroContentRef.current;
-    const intro = heroIntroRef.current;
-    if (!layer || !content || !intro) return;
-
-    const updateHeight = () => {
-      const bottomPadding = Number.parseFloat(window.getComputedStyle(content).paddingBottom);
-      const visibleContentHeight = Math.ceil(content.getBoundingClientRect().height - bottomPadding);
-      layer.style.setProperty("--home-hero-content-height", `${visibleContentHeight}px`);
-      intro.style.setProperty("--home-hero-intro-height", `${intro.offsetHeight}px`);
-    };
-    updateHeight();
-
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(content);
-    observer.observe(intro);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const layer = pillarsLayerRef.current;
-    if (!layer) return;
-
-    const updateHeight = () => {
-      layer.style.setProperty("--home-pillars-height", `${layer.offsetHeight}px`);
-    };
-    updateHeight();
-
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(layer);
-    return () => observer.disconnect();
-  }, []);
 
   // Lecture sessionStorage côté client uniquement (après hydration)
   // Si déjà animé dans cette session, on affiche tout immédiatement
@@ -391,14 +348,17 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
     }, getModalCloseDelay());
   };
 
+  function openWalletDemo(event) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (!openWalletDemoRef.current?.open()) return;
+    event.preventDefault();
+  }
+
   const discoverWalletLink = (
     <a
       href="#demo"
       className={`${primaryButtonStyles.primary} mt-3 inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-5`}
-      onClick={(event) => {
-        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-        if (openWalletDemoRef.current?.open()) event.preventDefault();
-      }}
+      onClick={openWalletDemo}
     >
       {discoverWalletLabel}
     </a>
@@ -416,16 +376,15 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
         <Header introDuration={HOME_INTRO_DURATION_MS} introSlogan={introSlogan} onPageScroll={updateImmersiveScroll} />
       </div>
 
-      <div ref={homeContentRef} className={`pt-16 home-content-wrapper ${immersiveStyles.content}`}>
+      <div className={`pt-16 home-content-wrapper ${immersiveStyles.content}`}>
 
-        {/* LAYER 1 : Hero – reste derrière la section suivante */}
-        <div ref={heroLayerRef} className="sticky-layer sticky-layer--hero z-[1] bg-xcannes-surface-demo">
+        <div className="bg-xcannes-surface-demo">
         <main className={`${immersiveStyles.heroMain} relative`}>
           <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.025),transparent_55%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-xcannes-surface-demo md:h-36" />
 
-            <div ref={heroContentRef} className="relative z-10 pb-24 text-center md:pb-32">
-                <div ref={heroIntroRef} className={`${immersiveStyles.heroIntro} mx-auto max-w-6xl`}>
+            <div className="relative z-10 pb-8 text-center md:pb-12">
+                <div className={`${immersiveStyles.heroIntro} mx-auto max-w-6xl`}>
                   <div className={`${immersiveStyles.heroHeading} font-montserrat transition-all duration-700 ${
                     showHeroTitle ? 'opacity-100 translate-x-0 translate-y-0' : 'opacity-0 -translate-x-16 translate-y-8'
                   }`}>
@@ -463,9 +422,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
         </main>
         </div>
 
-        {/* LAYER 2 : Pillar cards – sticky, recouvrent le Hero */}
-        <div ref={pillarsLayerRef} className="sticky-layer home-pillars-surface z-[2]">
-          <HomeScrollSeparator />
+        <div id="features" tabIndex={-1} className="bg-xcannes-surface-demo">
           <div className="relative z-10 max-w-[1600px] mx-auto px-6 pb-10 md:pt-6 md:pb-8 overflow-visible">
             <div className="mx-auto max-w-6xl overflow-visible">
 
@@ -705,8 +662,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
         <WalletProductSection sectionRef={walletSectionRef} openDemoRef={openWalletDemoRef} heading={demoHeading} journeys={demoJourneys} />
 
-        <div ref={coverLayerRef} className={`sticky-layer--cover z-[4] ${immersiveStyles.coverLayer}`}>
-          <HomeScrollSeparator />
+        <div className={immersiveStyles.coverLayer}>
           <HomeConclusion
             firstLine={heroTitleLineOne}
             controlDescription={heroPillarFronts[1].subtitle}
@@ -714,9 +670,13 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           />
         </div>
 
-        <div ref={footerLayerRef} className={`relative z-[5] ${immersiveStyles.footerLayer}`}>
-          <HomeScrollSeparator />
-          <FooterPro showBrandLogo />
+        <div className={immersiveStyles.footerLayer}>
+          <HomeFooter
+            copy={footerCopy}
+            onOpenDemo={openWalletDemo}
+            onOpenHelp={() => supportAssistantRef.current?.open()}
+            onOpenFees={openFeesModal}
+          />
         </div>
 
         {speedModalRoot &&
@@ -1200,7 +1160,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           )}
       </div>
 
-      <SupportAssistantWidget />
+      <SupportAssistantWidget openRef={supportAssistantRef} />
     </>);
 
 }
@@ -1244,6 +1204,13 @@ export async function getServerSideProps({ locale }) {
         back: messages.home_hero_pillar_flip_back || "Back",
       },
       conclusionCopy: getHomeConclusionCopy(activeLocale),
+      footerCopy: {
+        ...english.home_footer,
+        ...localized.home_footer,
+        legal: messages.footer_nav_legal,
+        location: messages.contact_company_location,
+        registration: messages.ui_reg_no_10157026_e69505fd0c,
+      },
     }
   };
 }

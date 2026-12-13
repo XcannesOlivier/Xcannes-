@@ -4,9 +4,7 @@
   z-index: 1;
   display: grid;
   align-content: center;
-  min-height: calc(100vh - var(--home-header-height));
-  min-height: calc(100svh - var(--home-header-height));
-  padding: clamp(1.125rem, 3svh, 2rem) clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.75rem, 5svh, 3rem) clamp(1rem, 3vw, 3rem);
   background: #090f10;
   color: #f6f8f8;
   text-align: center;

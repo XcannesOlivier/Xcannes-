@@ -1,128 +1,41 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getHomeLayerTop } from "./homeLayerPositions";
 
 const MOBILE_VIEWPORT = "(width < 768px)";
-const VISIBILITY_SAMPLE_MS = 60;
-const STABLE_SCROLL_TOLERANCE = 1;
-const EXIT_SCROLL_DISTANCE = 8;
+const VISIBILITY_DELAY_MS = 90;
+const OPEN_VISIBLE_RATIO = 0.8;
+const REARM_VISIBLE_RATIO = 0.65;
 const SWIPE_DISTANCE = 12;
-const VIEWPORT_EDGE_TOLERANCE = 2;
 
-function hasOpenDialog(screen) {
-  return [...screen.querySelectorAll('[role="dialog"], [aria-modal="true"]')]
-    .some((dialog) => dialog.getClientRects().length > 0);
-}
-
-function pageScrollLocked() {
-  return document.documentElement.style.overflow === "hidden";
-}
-
-function isFullyVisible(slot) {
-  const viewport = window.visualViewport;
-  if (viewport && Math.abs(viewport.scale - 1) > 0.01) return false;
-  const viewportTop = viewport?.offsetTop ?? 0;
-  const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
-  const { top, bottom, left, width, height } = slot.getBoundingClientRect();
-  if (height <= 0 || top < viewportTop - VIEWPORT_EDGE_TOLERANCE ||
-      bottom > viewportBottom + VIEWPORT_EDGE_TOLERANCE) return false;
-
-  // Sticky sections can cover the wallet even when its bounds fit in the viewport.
-  const x = left + width / 2;
-  const first = document.elementFromPoint(x, top + 4);
-  const last = document.elementFromPoint(x, bottom - 4);
-  return slot.contains(first) && slot.contains(last);
+function scrollRoom(list, direction) {
+  if (!list) return 0;
+  return Math.max(0, direction > 0 ? list.scrollHeight - list.clientHeight - list.scrollTop : list.scrollTop);
 }
 
 export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef) {
   const [fullscreen, setFullscreen] = useState(false);
-  const navigate = useRef(null);
+  const exitDistance = useRef(0);
   const open = useRef(null);
   const openFullscreen = useCallback(() => open.current?.() ?? false, []);
 
   useEffect(() => {
     const slot = slotRef.current;
     const screen = screenRef.current;
-    const section = sectionRef.current;
-    if (!slot || !screen || !section) return;
+    const header = sectionRef.current?.parentElement.previousElementSibling?.querySelector("header");
+    if (!slot || !screen || !header) return;
 
     const mobile = window.matchMedia(MOBILE_VIEWPORT);
     const viewport = window.visualViewport;
     let visibilityTimer;
-    let scrollCheck;
     let slotIntersects = false;
-    let openedAt = null;
+    let active = false;
     let waitingForReturn = false;
     let touching = false;
     let swipe;
 
     function canChangeFullscreen() {
-      return !pageScrollLocked() && !hasOpenDialog(screen);
-    }
-
-    function close() {
-      openedAt = null;
-      waitingForReturn = true;
-      setFullscreen(false);
-      scheduleVisibilityCheck();
-    }
-
-    function openFromHero() {
-      if (!mobile.matches || !canChangeFullscreen()) return false;
-      const top = getHomeLayerTop(section);
-      if (!Number.isFinite(top)) return false;
-
-      cancelVisibilityCheck();
-      const slotOffset = slot.getBoundingClientRect().top - section.getBoundingClientRect().top;
-      window.scrollTo({ top: Math.ceil(top + slotOffset), behavior: "instant" });
-      openedAt = window.scrollY;
-      waitingForReturn = false;
-      setFullscreen(true);
-      screen.focus({ preventScroll: true });
-      return true;
-    }
-
-    function navigateOut(direction) {
-      if (openedAt === null || !mobile.matches || !canChangeFullscreen()) return;
-
-      const header = section.parentElement.previousElementSibling?.querySelector("header");
-      const headerHeight = header?.offsetHeight ?? 0;
-      const cards = section.querySelector("[data-home-demo-cards]");
-      const target = direction < 0
-        ? getHomeLayerTop(section.previousElementSibling)
-        : getHomeLayerTop(section) + cards.getBoundingClientRect().top - section.getBoundingClientRect().top;
-
-      close();
-      window.scrollTo({
-        top: Math.ceil(target - headerHeight),
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
-    }
-
-    function checkVisibility(initialPosition) {
-      visibilityTimer = undefined;
-      if (!mobile.matches || touching || openedAt !== null) return;
-
-      const position = window.scrollY;
-      if (Math.abs(position - initialPosition) > STABLE_SCROLL_TOLERANCE) {
-        scheduleVisibilityCheck();
-        return;
-      }
-      if (!canChangeFullscreen()) return;
-
-      if (!isFullyVisible(slot)) {
-        waitingForReturn = false;
-        return;
-      }
-      if (waitingForReturn) return;
-
-      openedAt = position;
-      setFullscreen(true);
-    }
-
-    function scheduleVisibilityCheck() {
-      if (!mobile.matches || touching || openedAt !== null || visibilityTimer !== undefined) return;
-      // Changes to browser chrome can emit viewport events even after the page stops moving.
-      visibilityTimer = window.setTimeout(checkVisibility, VISIBILITY_SAMPLE_MS, window.scrollY);
+      return document.documentElement.style.overflow !== "hidden" &&
+        ![...screen.querySelectorAll('[role="dialog"], [aria-modal="true"]')]
+          .some((dialog) => dialog.getClientRects().length > 0);
     }
 
     function cancelVisibilityCheck() {
@@ -130,38 +43,64 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       visibilityTimer = undefined;
     }
 
-    function onScroll() {
-      if (openedAt !== null) {
-        if (Math.abs(window.scrollY - openedAt) < EXIT_SCROLL_DISTANCE || !canChangeFullscreen()) return;
-        close();
-      }
-      // Record the wallet leaving view during the gesture so a quick return can open it again.
-      if (waitingForReturn && !isFullyVisible(slot)) waitingForReturn = false;
-      scheduleVisibilityCheck();
+    function activate() {
+      cancelVisibilityCheck();
+      active = true;
+      waitingForReturn = false;
+      setFullscreen(true);
     }
 
-    function watchSlotScroll() {
-      window.clearInterval(scrollCheck);
-      if (!mobile.matches || !slotIntersects) return;
-      // WebKit can update the scroll position without delivering every scroll event.
-      let lastPosition = window.scrollY;
-      scrollCheck = window.setInterval(() => {
-        const position = window.scrollY;
-        if (position === lastPosition) return;
-        lastPosition = position;
-        onScroll();
-      }, 50);
+    function close(distance = 0) {
+      active = false;
+      waitingForReturn = true;
+      exitDistance.current = distance;
+      const focused = document.activeElement;
+      if (distance && focused instanceof HTMLElement && screen.contains(focused)) focused.blur();
+      setFullscreen(false);
+    }
+
+    function openFromLink() {
+      if (!mobile.matches || !canChangeFullscreen()) return false;
+
+      window.scrollBy({ top: slot.getBoundingClientRect().top - header.offsetHeight, behavior: "instant" });
+      activate();
+      return true;
+    }
+
+    function visibleRatio() {
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const availableTop = viewportTop + header.offsetHeight;
+      const availableBottom = viewportTop + (viewport?.height ?? window.innerHeight);
+      const { top, bottom, width, height } = slot.getBoundingClientRect();
+      if (!width || !height) return 0;
+      return Math.max(0, Math.min(bottom, availableBottom) - Math.max(top, availableTop)) / height;
+    }
+
+    function checkVisibility() {
+      visibilityTimer = undefined;
+      if (!mobile.matches || touching || active || waitingForReturn || !slotIntersects || !canChangeFullscreen()) return;
+      if (viewport && Math.abs(viewport.scale - 1) > 0.01) return;
+      if (visibleRatio() >= OPEN_VISIBLE_RATIO) activate();
+    }
+
+    function scheduleVisibilityCheck() {
+      cancelVisibilityCheck();
+      if (mobile.matches && slotIntersects && !active) {
+        // Require a clearer exit before rearming, so a small swipe cannot reopen the wallet.
+        if (waitingForReturn && visibleRatio() < REARM_VISIBLE_RATIO) {
+          waitingForReturn = false;
+        }
+        if (!touching && !waitingForReturn) visibilityTimer = window.setTimeout(checkVisibility, VISIBILITY_DELAY_MS);
+      }
     }
 
     function onViewportModeChange() {
       if (!mobile.matches) {
-        cancelVisibilityCheck();
+        if (active) close();
+        waitingForReturn = false;
         touching = false;
         swipe = undefined;
-        if (openedAt !== null) close();
-        waitingForReturn = false;
       }
-      watchSlotScroll();
       scheduleVisibilityCheck();
     }
 
@@ -171,7 +110,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       swipe = undefined;
       cancelVisibilityCheck();
       const target = event.target;
-      if (openedAt === null || event.touches.length !== 1 || !(target instanceof Element) || !screen.contains(target) ||
+      if (!active || event.touches.length !== 1 || !(target instanceof Element) || !screen.contains(target) ||
           target.closest('[role="menu"]') || !canChangeFullscreen()) return;
 
       const { clientX, clientY } = event.touches[0];
@@ -179,9 +118,9 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       swipe = {
         clientX,
         clientY,
-        position: window.scrollY,
-        canScrollUp: list?.scrollTop > 1,
-        canScrollDown: list ? list.scrollHeight - list.clientHeight - list.scrollTop > 1 : false,
+        list,
+        roomUp: scrollRoom(list, -1),
+        roomDown: scrollRoom(list, 1),
       };
     }
 
@@ -189,7 +128,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       touching = event.touches.length > 0;
       const start = swipe;
       swipe = undefined;
-      if (openedAt === null) {
+      if (!active) {
         scheduleVisibilityCheck();
         return;
       }
@@ -197,19 +136,30 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
 
       const end = event.changedTouches[0];
       const delta = start.clientY - end.clientY;
-      const listCanScroll = delta > 0 ? start.canScrollDown : start.canScrollUp;
-      if (listCanScroll || Math.abs(delta) < SWIPE_DISTANCE ||
-          Math.abs(delta) <= Math.abs(start.clientX - end.clientX)) return;
+      if (Math.abs(delta) <= Math.abs(start.clientX - end.clientX)) return;
+      const initialRoom = delta > 0 ? start.roomDown : start.roomUp;
+      const remainingGesture = Math.abs(delta) - initialRoom;
+      if (remainingGesture < SWIPE_DISTANCE || scrollRoom(start.list, delta) > 1) return;
 
-      close();
-      // A swipe on the fixed screen can end without moving the page in WebKit.
-      if (Math.abs(window.scrollY - start.position) < EXIT_SCROLL_DISTANCE) {
-        window.scrollTo({ top: start.position + delta, behavior: "instant" });
-      }
+      close(Math.sign(delta) * remainingGesture);
+    }
+
+    function onWheel(event) {
+      const target = event.target;
+      if (!active || event.defaultPrevented || event.ctrlKey || event.shiftKey ||
+          Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !(target instanceof Element) ||
+          target.closest('[role="menu"]') || !canChangeFullscreen()) return;
+      const list = target.closest("[data-demo-wallet-token-scroll]");
+      if (scrollRoom(list, event.deltaY) > 1) return;
+
+      event.preventDefault();
+      const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
+      close(event.deltaY * scale);
     }
 
     function onKeyDown(event) {
-      if (openedAt !== null && event.key === "Escape" && !event.defaultPrevented && canChangeFullscreen()) {
+      if (active && event.key === "Escape" && !event.defaultPrevented && canChangeFullscreen()) {
         event.preventDefault();
         close();
       }
@@ -219,35 +169,34 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     size.observe(slot);
     const visibility = new IntersectionObserver(([entry]) => {
       slotIntersects = entry.isIntersecting;
-      watchSlotScroll();
-      onScroll();
-    }, { threshold: [0, 1] });
+      if (!slotIntersects) waitingForReturn = false;
+      scheduleVisibilityCheck();
+    });
     visibility.observe(slot);
-    navigate.current = navigateOut;
-    open.current = openFromHero;
+
+    open.current = openFromLink;
     const touchOptions = { passive: true, capture: true };
     window.addEventListener("touchstart", onTouchStart, touchOptions);
     window.addEventListener("touchend", onTouchEnd, touchOptions);
     window.addEventListener("touchcancel", onTouchEnd, touchOptions);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    screen.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", scheduleVisibilityCheck, { passive: true });
     window.addEventListener("resize", scheduleVisibilityCheck);
     window.addEventListener("keydown", onKeyDown);
     viewport?.addEventListener("resize", scheduleVisibilityCheck);
     viewport?.addEventListener("scroll", scheduleVisibilityCheck);
     mobile.addEventListener("change", onViewportModeChange);
-    scheduleVisibilityCheck();
 
     return () => {
-      navigate.current = null;
       open.current = null;
       cancelVisibilityCheck();
-      window.clearInterval(scrollCheck);
       size.disconnect();
       visibility.disconnect();
       window.removeEventListener("touchstart", onTouchStart, touchOptions);
       window.removeEventListener("touchend", onTouchEnd, touchOptions);
       window.removeEventListener("touchcancel", onTouchEnd, touchOptions);
-      window.removeEventListener("scroll", onScroll);
+      screen.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", scheduleVisibilityCheck);
       window.removeEventListener("resize", scheduleVisibilityCheck);
       window.removeEventListener("keydown", onKeyDown);
       viewport?.removeEventListener("resize", scheduleVisibilityCheck);
@@ -256,5 +205,33 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     };
   }, [slotRef, screenRef, sectionRef]);
 
-  return { fullscreen, openFullscreen, navigateOut: (direction) => navigate.current?.(direction) };
+  useEffect(() => {
+    if (fullscreen || !exitDistance.current) return;
+    const distance = exitDistance.current;
+    exitDistance.current = 0;
+    window.scrollBy({ top: distance, behavior: "instant" });
+  }, [fullscreen]);
+
+  useEffect(() => {
+    const screen = screenRef.current;
+    const content = sectionRef.current?.parentElement;
+    if (!fullscreen || !screen || !content) return;
+
+    // Keep keyboard focus inside the fixed screen while the page is behind it.
+    const background = [];
+    for (let node = screen; node && node !== content; node = node.parentElement) {
+      for (const sibling of node.parentElement.children) {
+        if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert) {
+          sibling.inert = true;
+          background.push(sibling);
+        }
+      }
+    }
+    screen.focus({ preventScroll: true });
+    return () => {
+      for (const element of background) element.inert = false;
+    };
+  }, [fullscreen, screenRef, sectionRef]);
+
+  return { fullscreen, openFullscreen };
 }

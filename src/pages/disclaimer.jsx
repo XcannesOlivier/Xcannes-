@@ -85,6 +85,7 @@ export default function Disclaimer() {
   },
   {
     number: "06",
+    anchor: "privacy",
     icon: "🔒",
     title: "Données Personnelles et Confidentialité",
     content: [
@@ -186,7 +187,7 @@ export default function Disclaimer() {
           </div>
 
           {/* ============= SECTION 1: LLC INFORMATION ============= */}
-          <div className="mb-16">
+          <div id="legal-notice" className="mb-16">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-orbitron font-bold text-white mb-3">{t("ui_company_information_54e39aebe6", "🏛️ Company Information")}
 
@@ -339,7 +340,7 @@ export default function Disclaimer() {
           </div>
 
           {/* ============= SECTION 2: TERMS & DISCLAIMER ============= */}
-          <div className="mb-16">
+          <div id="terms-of-use" className="mb-16">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-orbitron font-bold text-white mb-3">{t("ui_terms_of_use_disclaimer_399eab8038", "📋 Terms of Use & Disclaimer")}
 
@@ -389,6 +390,7 @@ export default function Disclaimer() {
             <div className="space-y-6">
               {sections.map((section, index) =>
               <div
+                id={section.anchor}
                 key={index}
                 className="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden hover:border-xcannes-green/20 transition-all duration-300">
 

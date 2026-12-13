@@ -150,13 +150,11 @@
   }
 
   .section[data-conclusion-ready] [data-conclusion-step] {
-    --reveal: clamp(0, (var(--conclusion-depth, 0) - var(--reveal-start, 0)) / 96, 1);
-    opacity: var(--reveal);
-    transform: translateY(calc((1 - var(--reveal)) * 18px));
+    transition: opacity 400ms ease-out, transform 400ms ease-out;
   }
 
-  .section[data-conclusion-ready] [data-conclusion-step]:focus-within {
-    opacity: 1;
-    transform: none;
+  .section[data-conclusion-ready] [data-conclusion-step]:not([data-conclusion-visible]):not(:focus-within) {
+    opacity: 0;
+    transform: translateY(18px);
   }
 }

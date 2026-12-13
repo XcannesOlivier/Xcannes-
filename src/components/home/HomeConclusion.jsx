@@ -1,16 +1,14 @@
 import { CurrencyDollarIcon, GlobeAltIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { useEffect, useRef } from "react";
 import styles from "./HomeConclusion.module.css";
 
-function openInstallationOptions(event) {
+export function openInstallationOptions(event) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const heading = document.getElementById("home-install-title");
   if (!heading) return;
   event.preventDefault();
 
-  // Reveal the options before the next sticky layer starts to cover the Hero.
-  window.scrollTo(0, 0);
-  const optionsBottom = heading.parentElement.getBoundingClientRect().bottom;
-  window.scrollTo(0, Math.max(0, optionsBottom - document.documentElement.clientHeight + 16));
+  heading.scrollIntoView({ block: "start", behavior: "instant" });
   if (!heading.hasAttribute("tabindex")) {
     heading.tabIndex = -1;
     heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
@@ -19,6 +17,24 @@ function openInstallationOptions(event) {
 }
 
 export default function HomeConclusion({ firstLine, controlDescription, copy }) {
+  const sectionRef = useRef(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    if (!section || !motion.matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-conclusion-visible", "");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.08 });
+    section.setAttribute("data-conclusion-ready", "");
+    section.querySelectorAll("[data-conclusion-step]").forEach((step) => observer.observe(step));
+    return () => observer.disconnect();
+  }, []);
+
   const commitments = [
     { title: copy.stability, description: copy.account, Icon: CurrencyDollarIcon },
     { title: copy.freedom, description: copy.borderless, Icon: GlobeAltIcon },
@@ -26,7 +42,7 @@ export default function HomeConclusion({ firstLine, controlDescription, copy }) 
   ];
 
   return (
-    <section aria-labelledby="home-conclusion-title" data-home-conclusion className={styles.section}>
+    <section ref={sectionRef} aria-labelledby="home-conclusion-title" data-home-conclusion className={styles.section}>
       <div className={styles.headline}>
         <h2 id="home-conclusion-title" className={styles.title}>
           <span data-conclusion-step>{firstLine}</span>
@@ -35,7 +51,7 @@ export default function HomeConclusion({ firstLine, controlDescription, copy }) 
         </h2>
       </div>
 
-      <div data-conclusion-body className={styles.body}>
+      <div className={styles.body}>
         <p className={styles.subtitle} data-conclusion-step>
           <span>{copy.currencies}</span>
           <span>{copy.manage}</span>

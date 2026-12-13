@@ -35,6 +35,14 @@
 }
 
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .panel[data-swipe-scroll="static"] {
+    touch-action: pan-x pinch-zoom;
+  }
+
+  .panel[data-swipe-scroll="top"] {
+    touch-action: pan-x pan-down pinch-zoom;
+  }
+
   .dragHandle {
     display: grid;
     place-items: center;

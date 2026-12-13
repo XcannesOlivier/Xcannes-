@@ -1,8 +1,6 @@
 import Image from "next/image";
 import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
 import { QRCodeSVG } from "qrcode.react";
-import HomeScrollSeparator from "./HomeScrollSeparator";
-import immersiveStyles from "./HomeImmersive.module.css";
 import styles from "./HomeInstallSection.module.css";
 
 export default function HomeInstallSection({ copy, nativeAppsAvailability, walletAppUrl }) {
@@ -14,7 +12,6 @@ export default function HomeInstallSection({ copy, nativeAppsAvailability, walle
 
   return (
     <section aria-labelledby="home-install-title" className={styles.section}>
-      <HomeScrollSeparator className={immersiveStyles.installSeparator} />
       <h2 id="home-install-title" className={styles.title}>
         {titleLead ?? copy.title}
         {titleAccent && <> <span>{titleAccent}</span></>}

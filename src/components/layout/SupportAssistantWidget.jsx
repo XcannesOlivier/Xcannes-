@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "next-i18next";
 import { useModalDragToClose } from "@/components/wallet/hooks/useModalDragToClose";
@@ -6,9 +6,9 @@ import SupportAssistantLauncher from "./SupportAssistantLauncher";
 import SupportAssistantPanel from "./SupportAssistantPanel";
 import styles from "./SupportAssistantLauncher.module.css";
 
-const CHAT_SWIPE = { minDistance: 80, maxDistance: 130, heightRatio: 0.16 };
+const CHAT_SWIPE = { minDistance: 50, maxDistance: 64, heightRatio: 0.12 };
 
-export default function SupportAssistantWidget({ mode = "support" }) {
+export default function SupportAssistantWidget({ mode = "support", openRef }) {
   const { t, i18n } = useTranslation("common");
   const isTrading = mode === "trading";
   const [assistantContainer, setAssistantContainer] = useState(null);
@@ -19,12 +19,22 @@ export default function SupportAssistantWidget({ mode = "support" }) {
   const panelRef = useRef(null);
   const panelId = useId();
 
+  useImperativeHandle(openRef, () => ({
+    open: () => setAssistantOpen(true),
+  }), []);
+
   function closeAssistant() {
     setAssistantOpen(false);
     launcherRef.current?.focus({ preventScroll: true });
   }
 
-  const swipe = useModalDragToClose({ open: assistantOpen, onClose: closeAssistant, config: CHAT_SWIPE });
+  const swipe = useModalDragToClose({
+    open: assistantOpen,
+    onClose: closeAssistant,
+    scrollContainerRef: panelRef,
+    config: CHAT_SWIPE,
+    blockButtons: true,
+  });
   const swipeClosing = swipe.closeRequestedRef;
 
   function dismissAssistant() {
