@@ -3,7 +3,9 @@ import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/
 import { QRCodeSVG } from "qrcode.react";
 import styles from "./HomeInstallSection.module.css";
 
-export default function HomeInstallSection({ copy, nativeAppsAvailability, walletAppUrl }) {
+const PUBLIC_WALLET_APP_URL = "https://www.xcannes.com/wallet-app";
+
+export default function HomeInstallSection({ copy, nativeAppsAvailability }) {
   const [, titleLead, titleAccent] = copy.title.match(/^(.+?[.。।۔])\s*(.+)$/u) ?? [];
   const devices = [
     { Icon: DevicePhoneMobileIcon, title: copy.mobileTitle, description: copy.mobileBody },
@@ -48,7 +50,7 @@ export default function HomeInstallSection({ copy, nativeAppsAvailability, walle
           <div className={styles.webAccess}>
             <h3>{copy.available ?? copy.web}</h3>
             <div className={styles.qrRow}>
-              <QRCodeSVG value={walletAppUrl} size={92} level="M" marginSize={4} aria-hidden="true" />
+              <QRCodeSVG value={PUBLIC_WALLET_APP_URL} size={92} level="M" marginSize={4} aria-hidden="true" />
               <a href="/wallet-app/">{copy.scan}</a>
             </div>
           </div>

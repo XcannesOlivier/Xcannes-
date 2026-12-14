@@ -45,7 +45,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   const [valueModalClosing, setValueModalClosing] = useState(false);
   const valueModalCloseTimerRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [walletAppUrl, setWalletAppUrl] = useState("/wallet-app/");
   const [visibleCards, setVisibleCards] = useState(new Set());
   const cardRefs = useRef([]);
   const pillarGridRef = useRef(null);
@@ -88,7 +87,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
   };
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setWalletAppUrl(`${window.location.origin}/wallet-app/`);
     const mediaQuery = window.matchMedia("(max-width: 767px)");
     const handleChange = () => setIsMobile(mediaQuery.matches);
     handleChange();
@@ -415,7 +413,6 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                 <HomeInstallSection
                   copy={heroInstall}
                   nativeAppsAvailability={nativeAppsAvailability}
-                  walletAppUrl={walletAppUrl}
                 />
 
           </div>

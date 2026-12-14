@@ -860,10 +860,6 @@ body {
   }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
 /* ====== HOME PAGE CONTENT WRAPPER (ajustement pour animation header) ====== */
 
 .home-content-wrapper {

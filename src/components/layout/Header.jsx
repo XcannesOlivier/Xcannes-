@@ -22,7 +22,6 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
   const [showIntro, setShowIntro] = useState(false);
   const [animationComplete, setAnimationComplete] = useState(false);
   const hasPlayedIntro = useRef(false);
-  const [showMobileButtons, setShowMobileButtons] = useState(false);
 
   const withHardNavFallback = useCallback(
     (href, { onBeforeFallback } = {}) =>
@@ -264,27 +263,20 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
     if (!introDuration || hasPlayedIntro.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShowIntro(false);
       setAnimationComplete(true);
-      setShowMobileButtons(false);
       return;
     }
 
     setShowIntro(true);
-    let mobileButtonsTimer;
     const introTimer = window.setTimeout(() => {
       setShowIntro(false);
       setAnimationComplete(true);
       hasPlayedIntro.current = true;
       try { sessionStorage.setItem(HOME_INTRO_SESSION_KEY, "1"); } catch {}
 
-      if (window.matchMedia("(max-width: 767px)").matches) {
-        setShowMobileButtons(true);
-        mobileButtonsTimer = window.setTimeout(() => setShowMobileButtons(false), 2000);
-      }
     }, introDuration);
 
     return () => {
       window.clearTimeout(introTimer);
-      window.clearTimeout(mobileButtonsTimer);
     };
   }, [isHome, introDuration]);
 
@@ -345,12 +337,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
           </div>
 
           <div className="flex items-center gap-5">
-        {/* Navigation épurée - Desktop toujours, Mobile temporairement après animation */}
-        <nav className={`items-center gap-30 font-[300] transition-opacity duration-300 ${
-          // Desktop : hidden md:flex avec text-xl
-          // Mobile : affichage conditionnel avec showMobileButtons et text réduit
-          showMobileButtons ? 'flex md:flex text-sm md:text-xl' : 'hidden md:flex md:text-xl'
-        } ${animationComplete || !isHome ? 'opacity-100' : 'opacity-0'}`}>
+        <nav className={`hidden items-center gap-30 font-[300] transition-opacity duration-300 md:flex md:text-xl ${animationComplete || !isHome ? 'opacity-100' : 'opacity-0'}`}>
           {!isHome &&
           <Link
             href="/"
@@ -362,7 +349,6 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
             </Link>
           }
 
-	          {/* Le lien "Mes comptes" n'apparaît pas dans la navigation temporaire mobile, seulement dans le menu burger */}
 	          {showHomeWalletLink &&
 	          <Link
 	            href="/wallet"
@@ -386,16 +372,12 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
 
         </nav>
 
-        <HeaderLanguageStrip 
-          className={`${showMobileButtons ? 'flex md:flex' : 'hidden md:flex'} ml-4 transition-opacity duration-300 ${animationComplete || !isHome ? 'opacity-100' : 'opacity-0'}`} 
-          compact={showMobileButtons}
+        <HeaderLanguageStrip
+          className={`ml-4 hidden transition-opacity duration-300 md:flex ${animationComplete || !isHome ? 'opacity-100' : 'opacity-0'}`}
         />
 
-	        {/* Menu mobile minimaliste - masqué pendant l'animation et pendant l'affichage des boutons, puis visible */}
 	        <button
-	          className={`md:hidden text-white focus:outline-none hover:text-white/90 transition-opacity duration-300 ${
-	            (animationComplete || !isHome) && !showMobileButtons ? 'opacity-100' : 'opacity-0 pointer-events-none'
-	          }`}
+	          className="md:hidden text-white focus:outline-none hover:text-white/90"
 	          onClick={() => setMenuOpen(!menuOpen)}
 	          aria-label={t("ui_toggle_menu_9e88e70e51", "Toggle menu")}
 	          aria-expanded={menuOpen}>
