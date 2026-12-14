@@ -18,7 +18,8 @@ import { useTranslation } from "next-i18next";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { FingerPrintIcon, LockClosedIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { QRCodeSVG } from "qrcode.react";
+import { ArrowLeftIcon, FingerPrintIcon, LockClosedIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import { isMobileDevice } from "@/utils/deviceDetect";
 import styles from "./WalletConnectScreen.module.css";
 
@@ -34,6 +35,28 @@ function useIsMobile() {
   const [mobile, setMobile] = useState(false);
   useEffect(() => setMobile(isMobileDevice()), []);
   return mobile;
+}
+
+function AppStoreBadges() {
+  return (
+    <ul className={styles.stores}>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.1 12.4c0-2 1-3 2.1-3.7-1-1.5-2.6-2-3.7-2-1.6-.2-3.1 1-3.9 1-.8 0-2-1-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.2-.5 7.8 1.3 10.4.9 1.3 1.9 2.6 3.3 2.5 1.3-.1 1.8-.9 3.4-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.2-2.5.9-1.4 1.4-2.8 1.4-2.9-1.8-.8-3.1-2.3-3.1-4.5ZM14.7 5c.7-.8 1.2-2 1.1-3.2-1 .1-2.3.7-3.1 1.6-.6.7-1.3 1.9-1.2 3.1 1.2.1 2.4-.6 3.2-1.5Z" />
+        </svg>
+        App Store
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path fill="#00d2ff" d="M3 2.8v18.4c0 .4.2.7.5.8L14 12 3.5 2c-.3.2-.5.5-.5.8Z" />
+          <path fill="#00ef70" d="M3.5 2c.3-.2.7-.2 1.1 0l12 6.8L14 12Z" />
+          <path fill="#ffce00" d="m16.6 8.8 4.1 2.3c.8.4.8 1.4 0 1.8l-4.1 2.3L14 12Z" />
+          <path fill="#ff445e" d="M3.5 22c.3.2.7.2 1.1 0l12-6.8L14 12Z" />
+        </svg>
+        Google Play
+      </li>
+    </ul>
+  );
 }
 
 // ── Main Component ─────────────────────────────────────────────
@@ -163,7 +186,10 @@ export default function WalletConnectScreen() {
 
   return (
     <main className={styles.page}>
-      <Link href="/" className={styles.back} aria-label={t("nav_home", "Accueil")}>‹</Link>
+      <Link href="/" className={styles.back}>
+        <ArrowLeftIcon aria-hidden="true" strokeWidth={1.5} />
+        {t("contact_back_home", "Back to home")}
+      </Link>
 
       <div className={styles.layout}>
         <section className={styles.presentation} aria-labelledby="wallet-connect-intro">
@@ -176,19 +202,18 @@ export default function WalletConnectScreen() {
           </p>
           <div className={styles.visual}>
             <Image
-              src="/assets/wallet-connect-devices.webp?v=scanner-status-bar"
+              src="/assets/wallet-connect-devices.webp?v=connection-preview"
               className={styles.deviceArt}
               alt=""
               fill
               sizes="(min-width: 1200px) 510px, (min-width: 768px) 43vw, 100vw"
             />
-            <Image
-              src="/assets/assistant/xcannes-header-x.png"
-              className={styles.deviceLogo}
-              alt=""
-              width={56}
-              height={42}
-            />
+            <div className={styles.devicePanel} aria-hidden="true">
+              <Image src="/assets/assistant/xcannes-header-x.png" className={styles.deviceMark} width={28} height={21} alt="" />
+              <p className={styles.deviceTitle}>Connectez-vous à votre compte</p>
+              <QRCodeSVG className={styles.deviceCode} value="XCANNES — Aperçu visuel du QR code de connexion — Decorative sign-in preview" size={96} marginSize={2} />
+              <p>Scannez avec l’application XCANNES</p>
+            </div>
           </div>
           <ul className={styles.features}>
             {features.map(({ Icon, label }) => (
@@ -245,23 +270,7 @@ export default function WalletConnectScreen() {
             <h3>{t("wallet_connect_install_title", "Don’t have the app yet?")}</h3>
             <p>{t("wallet_connect_install_desc", "Use XCANNES on your phone to create an account and sign in securely.")}</p>
             <p className={styles.availability}>{t("home_hero_native_apps_coming_soon", "Coming soon")}</p>
-            <ul className={styles.stores}>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.1 12.4c0-2 1-3 2.1-3.7-1-1.5-2.6-2-3.7-2-1.6-.2-3.1 1-3.9 1-.8 0-2-1-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.2-.5 7.8 1.3 10.4.9 1.3 1.9 2.6 3.3 2.5 1.3-.1 1.8-.9 3.4-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.2-2.5.9-1.4 1.4-2.8 1.4-2.9-1.8-.8-3.1-2.3-3.1-4.5ZM14.7 5c.7-.8 1.2-2 1.1-3.2-1 .1-2.3.7-3.1 1.6-.6.7-1.3 1.9-1.2 3.1 1.2.1 2.4-.6 3.2-1.5Z" />
-                </svg>
-                App Store
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path fill="#00d2ff" d="M3 2.8v18.4c0 .4.2.7.5.8L14 12 3.5 2c-.3.2-.5.5-.5.8Z" />
-                  <path fill="#00ef70" d="M3.5 2c.3-.2.7-.2 1.1 0l12 6.8L14 12Z" />
-                  <path fill="#ffce00" d="m16.6 8.8 4.1 2.3c.8.4.8 1.4 0 1.8l-4.1 2.3L14 12Z" />
-                  <path fill="#ff445e" d="M3.5 22c.3.2.7.2 1.1 0l12-6.8L14 12Z" />
-                </svg>
-                Google Play
-              </li>
-            </ul>
+            <AppStoreBadges />
             <a href="/wallet-app/" className={styles.webLink}>
               {t("wallet_connect_web_app", "Ou utilisez la version web")}
             </a>

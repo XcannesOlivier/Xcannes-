@@ -13,11 +13,31 @@
 
 .back {
   position: absolute;
-  inset-block-start: 1rem;
-  inset-inline-start: 1.5rem;
-  color: #ddd;
-  font-size: 1.75rem;
-  line-height: 1;
+  top: 32px;
+  left: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c6cbcc;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: color 200ms ease;
+}
+
+.back svg {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+}
+
+.back:hover {
+  color: var(--connect-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
+  }
 }
 
 .layout {
@@ -55,6 +75,7 @@
 
 .visual {
   position: relative;
+  container-type: inline-size;
   max-inline-size: 34rem;
   aspect-ratio: 3 / 2;
   margin-block: 1rem 0.625rem;
@@ -67,12 +88,34 @@
   object-fit: contain;
 }
 
-.deviceLogo {
+.devicePanel {
   position: absolute;
-  inset: 44% auto auto 54%;
-  inline-size: 11%;
+  inset: 43% auto auto 54%;
+  display: grid;
+  justify-items: center;
+  gap: 1.15cqw;
+  inline-size: 39%;
+  color: #fff;
+  font-size: 1.3cqw;
+  line-height: 1.25;
+  text-align: center;
+  transform: translate(-50%, -50%) skewX(3deg);
+  pointer-events: none;
+}
+
+.deviceMark {
+  inline-size: 4.6cqw;
   block-size: auto;
-  transform: translate(-50%, -50%);
+}
+
+.deviceTitle {
+  font-size: 1.9cqw;
+  font-weight: 700;
+}
+
+.deviceCode {
+  inline-size: 13.2cqw;
+  block-size: 13.2cqw;
 }
 
 .features {
