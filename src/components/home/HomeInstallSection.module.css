@@ -5,10 +5,10 @@
   display: grid;
   align-content: center;
   padding: clamp(1.75rem, 5svh, 3rem) clamp(1rem, 3vw, 3rem);
-  background: #090f10;
+  background: linear-gradient(to bottom, #0b0f10, #090f10 4rem);
   color: #f6f8f8;
   text-align: center;
-  box-shadow: 0 -12px 40px rgb(0 0 0 / 0.2);
+  box-shadow: 0 -12px 40px rgb(0 0 0 / 0.08);
 }
 
 .title {

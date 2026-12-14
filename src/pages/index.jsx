@@ -380,7 +380,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
         <div className="bg-xcannes-surface-demo">
         <main className={`${immersiveStyles.heroMain} relative`}>
-          <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.025),transparent_55%)]" />
+          <div className="absolute inset-0 bg-xcannes-surface-demo bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.05),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.003),transparent_55%)]" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-xcannes-surface-demo md:h-36" />
 
             <div className="relative z-10 pb-8 text-center md:pb-12">

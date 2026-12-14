@@ -123,6 +123,12 @@
   background: #00e696;
 }
 
+@media (width < 768px) {
+  .carousel .valueIcon {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .carousel {
     min-block-size: 9.25rem;
