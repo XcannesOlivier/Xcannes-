@@ -176,7 +176,7 @@ export default function WalletConnectScreen() {
           </p>
           <div className={styles.visual}>
             <Image
-              src="/assets/wallet-connect-devices.webp?v=emerald-scanner"
+              src="/assets/wallet-connect-devices.webp?v=scanner-status-bar"
               className={styles.deviceArt}
               alt=""
               fill
