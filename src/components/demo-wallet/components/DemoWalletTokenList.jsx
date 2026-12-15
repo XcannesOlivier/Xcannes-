@@ -33,7 +33,7 @@ export default function DemoWalletTokenList({
       <div
         data-demo-wallet-token-scroll
         onScroll={onScroll}
-        className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain rounded-2xl px-3 pb-[calc(50px+env(safe-area-inset-bottom,0px))] scroll-pb-[calc(50px+env(safe-area-inset-bottom,0px))]"
+        className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain rounded-2xl px-3 pb-[calc(50px+var(--demo-wallet-bottom-inset,env(safe-area-inset-bottom,0px)))] scroll-pb-[calc(50px+var(--demo-wallet-bottom-inset,env(safe-area-inset-bottom,0px)))]"
       >
         <div className="h-[92px]" aria-hidden="true" />
         <div className="relative z-[5] overflow-x-clip">{headerTitle}</div>

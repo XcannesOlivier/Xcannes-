@@ -8,7 +8,7 @@ export default function DemoWalletFooter({ onScan, onHistory, onAddCurrency, hel
   const { t } = useTranslation("common");
 
   return (
-    <div className="relative z-30 shrink-0 bg-[#0b0f10]" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
+    <div className="relative z-30 shrink-0 bg-[#0b0f10]" style={{ paddingBottom: "var(--demo-wallet-bottom-inset, env(safe-area-inset-bottom, 0px))" }}>
       <div className="flex h-[62px] items-center">
         <div className="flex h-full min-w-0 flex-1 items-center justify-center">
           <DemoCurrencyPicker

@@ -159,6 +159,8 @@
   }
 
   .walletLayer[data-home-demo-fullscreen] .mobileDemoScreen {
+    /* The screen already reserves the bottom safe area for the dashboard. */
+    --demo-wallet-bottom-inset: 0px;
     position: fixed;
     inset: 0;
     z-index: 1;
