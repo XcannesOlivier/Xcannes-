@@ -17,6 +17,7 @@ const CLOSE_DURATION = 240;
 const MOBILE = "(max-width: 520px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse)";
 const SCROLL_TOUCH_ACTION = "pan-x pan-down pinch-zoom";
 const SPACING_REDUCTION = "--explanation-space-saved";
+const MOBILE_SCROLL_FLOWS = new Set(["buy", "sell", "lines", "config"]);
 
 function touchPointerId(touch) {
   return -1 - touch.identifier;
@@ -81,7 +82,7 @@ function useMobileExplanationLayout(dialogRef, bodyRef, flowKey, language) {
     }
 
     function fitAndUpdate() {
-      fitMobileExplanation(dialog, body);
+      if (!MOBILE_SCROLL_FLOWS.has(flowKey)) fitMobileExplanation(dialog, body);
       update();
     }
 
