@@ -37,7 +37,7 @@ export default function useJourneyLinkHighlight(sectionRef) {
 
     function schedule() {
       if (timer !== undefined || !canRun()) return;
-      const delay = Math.max(3000 + Math.random() * 2000, resumeAt - performance.now());
+      const delay = Math.max(1500 + Math.random() * 1000, resumeAt - performance.now());
       timer = window.setTimeout(highlightNext, delay);
     }
 

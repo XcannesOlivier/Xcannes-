@@ -175,7 +175,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .journeys:has([data-journey-highlight]) {
     /* Leave a few pixels for the scaled text while keeping wrapped dividers clipped. */
-    overflow-clip-margin: 8px;
+    overflow-clip-margin: 10px;
   }
 
   .journeys button[data-journey-highlight]:not(:focus-visible, :active) .journeyLabel {
@@ -196,7 +196,7 @@
 
   25%, 75% {
     color: #fff;
-    transform: scale(1.08);
+    transform: scale(1.12);
     text-decoration-color: rgb(255 255 255 / 0.35);
   }
 }
