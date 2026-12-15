@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lockBodyScroll } from "@/utils/bodyScrollLock";
 
 const MOBILE_VIEWPORT = "(width < 768px)";
 const VISIBILITY_DELAY_MS = 90;
@@ -9,6 +10,11 @@ const SWIPE_DISTANCE = 12;
 function scrollRoom(list, direction) {
   if (!list) return 0;
   return Math.max(0, direction > 0 ? list.scrollHeight - list.clientHeight - list.scrollTop : list.scrollTop);
+}
+
+function verticalDelta(start, touch) {
+  const delta = start.clientY - touch.clientY;
+  return Math.abs(delta) > Math.abs(start.clientX - touch.clientX) ? delta : 0;
 }
 
 export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef) {
@@ -33,7 +39,8 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     let swipe;
 
     function canChangeFullscreen() {
-      return document.documentElement.style.overflow !== "hidden" &&
+      return (active || document.documentElement.style.overflow !== "hidden") &&
+        !document.querySelector("dialog[open]:modal") &&
         ![...screen.querySelectorAll('[role="dialog"], [aria-modal="true"]')]
           .some((dialog) => dialog.getClientRects().length > 0);
     }
@@ -134,14 +141,19 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       }
       if (!start || touching || event.type === "touchcancel" || !canChangeFullscreen()) return;
 
-      const end = event.changedTouches[0];
-      const delta = start.clientY - end.clientY;
-      if (Math.abs(delta) <= Math.abs(start.clientX - end.clientX)) return;
+      const delta = verticalDelta(start, event.changedTouches[0]);
+      if (!delta) return;
       const initialRoom = delta > 0 ? start.roomDown : start.roomUp;
       const remainingGesture = Math.abs(delta) - initialRoom;
       if (remainingGesture < SWIPE_DISTANCE || scrollRoom(start.list, delta) > 1) return;
 
       close(Math.sign(delta) * remainingGesture);
+    }
+
+    function onTouchMove(event) {
+      if (!swipe || event.touches.length !== 1 || !event.cancelable) return;
+      const delta = verticalDelta(swipe, event.touches[0]);
+      if (delta && scrollRoom(swipe.list, delta) <= 1) event.preventDefault();
     }
 
     function onWheel(event) {
@@ -179,6 +191,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     window.addEventListener("touchstart", onTouchStart, touchOptions);
     window.addEventListener("touchend", onTouchEnd, touchOptions);
     window.addEventListener("touchcancel", onTouchEnd, touchOptions);
+    screen.addEventListener("touchmove", onTouchMove, { passive: false });
     screen.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", scheduleVisibilityCheck, { passive: true });
     window.addEventListener("resize", scheduleVisibilityCheck);
@@ -195,6 +208,7 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
       window.removeEventListener("touchstart", onTouchStart, touchOptions);
       window.removeEventListener("touchend", onTouchEnd, touchOptions);
       window.removeEventListener("touchcancel", onTouchEnd, touchOptions);
+      screen.removeEventListener("touchmove", onTouchMove);
       screen.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", scheduleVisibilityCheck);
       window.removeEventListener("resize", scheduleVisibilityCheck);
@@ -205,7 +219,12 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     };
   }, [slotRef, screenRef, sectionRef]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!fullscreen) return;
+    return lockBodyScroll();
+  }, [fullscreen]);
+
+  useLayoutEffect(() => {
     if (fullscreen || !exitDistance.current) return;
     const distance = exitDistance.current;
     exitDistance.current = 0;

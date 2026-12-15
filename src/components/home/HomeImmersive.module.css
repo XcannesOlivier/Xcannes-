@@ -139,8 +139,9 @@
     overflow: clip;
   }
 
-  :global(html):has(.walletLayer[data-home-demo-fullscreen]) {
-    overflow-y: hidden;
+  :global(html):has(.walletLayer[data-home-demo-fullscreen]),
+  :global(body):has(.walletLayer[data-home-demo-fullscreen]) {
+    overscroll-behavior-y: none;
   }
 
   .walletLayer[data-home-demo-fullscreen] {
