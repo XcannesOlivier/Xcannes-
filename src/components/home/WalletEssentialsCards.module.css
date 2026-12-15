@@ -110,6 +110,15 @@
   max-inline-size: 100%;
 }
 
+@media (max-width: 520px) {
+  .operation[data-demo-category="receive_request"] .journeys {
+    --journey-separator-spacing: 6px;
+    flex-wrap: nowrap;
+    font-size: clamp(12px, 3.7vw, 14px);
+    margin-inline-end: -12px;
+  }
+}
+
 .journeys button {
   max-inline-size: 100%;
   min-block-size: 24px;
@@ -166,7 +175,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .journeys:has([data-journey-highlight]) {
     /* Leave a few pixels for the scaled text while keeping wrapped dividers clipped. */
-    overflow-clip-margin: 4px;
+    overflow-clip-margin: 8px;
   }
 
   .journeys button[data-journey-highlight]:not(:focus-visible, :active) .journeyLabel {
@@ -187,7 +196,7 @@
 
   25%, 75% {
     color: #fff;
-    transform: scale(1.03);
+    transform: scale(1.08);
     text-decoration-color: rgb(255 255 255 / 0.35);
   }
 }
