@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeftIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import { getPageTranslations } from "@/i18n/getPageTranslations";
@@ -26,7 +26,10 @@ export default function Contact() {
     message: ""
   });
   const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaUnavailable, setCaptchaUnavailable] = useState(false);
   const [status, setStatus] = useState("idle");
+  const showUnavailable = status === "protection-unavailable" ||
+    (RECAPTCHA_SITE_KEY && !captchaToken && captchaUnavailable);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -49,7 +52,8 @@ export default function Contact() {
       setForm({ name: "", email: "", message: "" });
       setCaptchaToken(null);
     } else {
-      setStatus("error");
+      const data = res.status === 503 ? await res.json().catch(() => null) : null;
+      setStatus(data?.code === "CONTACT_PROTECTION_UNAVAILABLE" ? "protection-unavailable" : "error");
     }
   };
 
@@ -78,7 +82,7 @@ export default function Contact() {
                 alt="XCANNES"
                 width={2172}
                 height={724}
-                sizes="(min-width: 768px) 310px, 220px"
+                sizes="(min-width: 1600px) 400px, (min-width: 768px) 320px, 220px"
               />
             </div>
             <h1 id="contact-title" className={styles.title}>
@@ -92,7 +96,7 @@ export default function Contact() {
               alt=""
               width={960}
               height={640}
-              sizes="(min-width: 768px) 420px, 90vw"
+              sizes="(min-width: 1600px) 520px, 420px"
             />
           </section>
 
@@ -139,19 +143,22 @@ export default function Contact() {
                 />
               </label>
 
-              <div className={styles.protection}>
-                <p>
-                  <ShieldCheckIcon aria-hidden="true" strokeWidth={1.6} />
-                  {RECAPTCHA_SITE_KEY
-                    ? t("contact_spam_protection", "Spam protection")
-                    : t("contact_spam_unavailable", "Spam protection is temporarily unavailable.")}
-                </p>
-                {RECAPTCHA_SITE_KEY && (
-                  <div className={styles.captcha}>
-                    <ReCAPTCHA sitekey={RECAPTCHA_SITE_KEY} onChange={setCaptchaToken} theme="dark" />
-                  </div>
-                )}
-              </div>
+              {RECAPTCHA_SITE_KEY && (
+                <div className={styles.captcha}>
+                  <ReCAPTCHA
+                    sitekey={RECAPTCHA_SITE_KEY}
+                    theme="dark"
+                    onChange={(token) => {
+                      setCaptchaToken(token);
+                      if (token) setCaptchaUnavailable(false);
+                    }}
+                    onErrored={() => setCaptchaUnavailable(true)}
+                    asyncScriptOnLoad={({ errored }) => {
+                      if (errored) setCaptchaUnavailable(true);
+                    }}
+                  />
+                </div>
+              )}
 
               <button
                 type="submit"
@@ -162,13 +169,18 @@ export default function Contact() {
               </button>
             </form>
 
-            {status === "success" && (
+            {status === "success" && !showUnavailable && (
               <div className={styles.feedback} role="status">
                 <strong>{t("contact_form_success_title")}</strong>
                 <p>{t("contact_form_success_text")}</p>
               </div>
             )}
-            {status === "error" && (
+            {showUnavailable && (
+              <p className={styles.feedback} role="alert">
+                {t("contact_form_temporarily_unavailable", "Sending is temporarily unavailable. Please try again in a moment.")}
+              </p>
+            )}
+            {status === "error" && !showUnavailable && (
               <div className={styles.feedback} role="alert">
                 <strong>{t("contact_form_error_title")}</strong>
                 <p>{t("contact_form_error_text")}</p>

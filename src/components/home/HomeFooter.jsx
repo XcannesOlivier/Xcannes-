@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useId, useState } from "react";
 import { ChevronDownIcon, CubeIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 import { useWallet } from "@/context/WalletContext";
@@ -45,11 +46,9 @@ function FooterGroup({ title, Icon, children }) {
 }
 
 export default function HomeFooter({ copy, onOpenDemo, onOpenHelp, onOpenFees }) {
-  const { isConnected, isConnecting, connect, disconnect } = useWallet();
-
-  function handleWalletAction() {
-    return isConnected ? disconnect() : connect();
-  }
+  const { isConnected, isConnecting, disconnect } = useWallet();
+  const { locale, defaultLocale } = useRouter();
+  const signInHref = locale && locale !== defaultLocale ? `/${locale}/wallet` : "/wallet";
 
   return (
     <footer className={styles.footer}>
@@ -83,9 +82,13 @@ export default function HomeFooter({ copy, onOpenDemo, onOpenHelp, onOpenFees })
                 <a href="#home-install-title" onClick={openInstallationOptions} className={styles.desktopSignup}>{copy.createAccount}</a>
               </li>
               <li>
-                <button type="button" disabled={isConnecting} onClick={handleWalletAction}>
-                  {isConnected ? copy.signOut : copy.signIn}
-                </button>
+                {isConnected ? (
+                  <button type="button" disabled={isConnecting} onClick={() => disconnect()}>
+                    {copy.signOut}
+                  </button>
+                ) : (
+                  <a href={signInHref}>{copy.signIn}</a>
+                )}
               </li>
             </FooterGroup>
 

@@ -92,6 +92,7 @@ dialog .panel {
 .header { padding-block: 30px 16px; }
 
 .panel[data-send-flow] .header {
+  --explanation-header-end: 17px;
   padding-block: 14px 17px;
   padding-inline: calc(var(--send-gutter) + 4px) 40px;
   text-align: start;
@@ -598,7 +599,7 @@ dialog .panel {
   justify-content: center;
   align-items: center;
   gap: 6px;
-  margin-block-start: 11px;
+  margin-block-start: max(5px, calc(11px - var(--explanation-space-saved, 0px)));
   color: var(--send-muted);
   font-size: 12px;
   line-height: 1.3;
@@ -610,11 +611,31 @@ dialog .panel {
   .guide[aria-hidden="true"] { display: none; }
   .header { padding-block: 28px 12px; }
   .header h2 { padding-inline: 10px; }
-  .footer { padding-block: 14px 16px; }
+  .footer { padding-block: max(6px, calc(14px - var(--explanation-space-saved, 0px)))
+    max(8px, calc(16px - var(--explanation-space-saved, 0px))); }
 
   .choices { gap: 8px; }
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .step { min-block-size: 0; }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: max(4px, calc(8px - var(--explanation-space-saved, 0px)));
+  }
+  .step {
+    min-block-size: 0;
+    row-gap: max(3px, calc(7px - var(--explanation-space-saved, 0px)));
+    padding-block: max(5px, calc(10px - var(--explanation-space-saved, 0px)))
+      max(5px, calc(12px - var(--explanation-space-saved, 0px)));
+  }
+  .guide h3 { margin-block-end: max(5px, calc(10px - var(--explanation-space-saved, 0px))); }
+  .stepCopy p { margin-block-start: max(2px, calc(4px - var(--explanation-space-saved, 0px))); }
+  .example { min-block-size: max(28px, calc(33px - var(--explanation-space-saved, 0px))); }
+  .example:has(.amount) { min-block-size: max(29px, calc(37px - var(--explanation-space-saved, 0px))); }
+  .example:has(.total small) { min-block-size: max(39px, calc(45px - var(--explanation-space-saved, 0px))); }
+  .confirmation {
+    inline-size: max(30px, calc(49px - var(--explanation-space-saved, 0px) * 2));
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+  .confirmation svg { inline-size: max(19px, calc(30px - var(--explanation-space-saved, 0px))); }
 
   .panel:is([data-send-flow], [data-receive-flow], [data-convert-flow]) .choice {
     grid-template-columns: 24px minmax(0, 1fr);

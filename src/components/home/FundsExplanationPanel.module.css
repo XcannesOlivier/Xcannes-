@@ -8,6 +8,7 @@ dialog .panel[data-funds-flow] {
 }
 
 .panel .header {
+  --explanation-header-end: 17px;
   padding-block: 14px 17px;
   padding-inline: calc(var(--send-gutter) + 4px) 40px;
   text-align: start;
@@ -202,7 +203,10 @@ dialog .panel[data-funds-flow] {
 .steps h4 { color: white; font-size: 13px; line-height: 1.25; font-weight: 600; }
 .steps p { margin-block-start: 4px; color: #e1ebe6; font-size: 11px; line-height: 1.48; }
 
-.panel .footer { padding-block: 24px 28px; }
+.panel .footer {
+  padding-block: max(6px, calc(24px - var(--explanation-space-saved, 0px)))
+    max(7px, calc(28px - var(--explanation-space-saved, 0px)));
+}
 .panel .footer > button { inline-size: min(100%, 310px); }
 .providerNotice {
   margin-block: 14px 3px;
@@ -219,7 +223,37 @@ dialog .panel[data-funds-flow] {
 @media (max-width: 520px) {
   .tabs button { gap: 5px; color: white; font-size: 12px; font-weight: 500; }
   .tabs svg { inline-size: 18px; }
-  .panel .footer { padding-block: 12px 13px; }
+  .panel .footer {
+    padding-block: max(6px, calc(12px - var(--explanation-space-saved, 0px)))
+      max(7px, calc(13px - var(--explanation-space-saved, 0px)));
+  }
+}
+
+@container explanation (max-height: 820px) {
+  .layout { gap: max(7px, calc(18px - var(--explanation-space-saved))); }
+  .example {
+    gap: max(3px, calc(6px - var(--explanation-space-saved)));
+    padding: max(5px, calc(13px - var(--explanation-space-saved)));
+  }
+  .methods, .account, .bank, .provider { min-inline-size: 0; padding-block: 4px; }
+  .methods p { margin-block-end: 4px; }
+  .methods li > span { min-block-size: 26px; }
+  .methods svg, .arrow { inline-size: 17px; }
+  .provider img { block-size: 19px; }
+  .bank li > span { min-block-size: 19px; }
+  .bank li svg { inline-size: 16px; }
+  .guide h3 { margin-block-end: max(5px, calc(11px - var(--explanation-space-saved))); }
+  .steps > li { padding-block: 3px max(4px, calc(11px - var(--explanation-space-saved))); }
+  .steps > li:not(:last-child) > div { padding-block-end: max(4px, calc(10px - var(--explanation-space-saved))); }
+  .providerNotice { margin-block-start: max(5px, calc(14px - var(--explanation-space-saved))); }
+}
+
+@container explanation (max-height: 820px) and (min-width: 340px) and (max-width: 550px) {
+  .layout { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+  .methods ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps > li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 6px; }
+  .steps > li:not(:last-child)::before { inset-inline-start: 12px; }
+  .number { inline-size: 24px; block-size: 24px; }
 }
 
 dialog .panel[data-funds-flow="sell"] {

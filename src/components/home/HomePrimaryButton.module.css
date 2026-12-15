@@ -1,6 +1,10 @@
-.primary {
-  border-radius: 14px;
+.gradient {
   background: linear-gradient(180deg, #2cb967, #0e673a);
+}
+
+.primary {
+  composes: gradient;
+  border-radius: 14px;
   box-shadow:
     0 22px 42px rgb(0 0 0 / 0.78),
     0 10px 22px rgb(0 0 0 / 0.55),

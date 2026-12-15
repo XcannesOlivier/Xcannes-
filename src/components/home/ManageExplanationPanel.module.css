@@ -15,7 +15,12 @@ dialog .panel[data-manage-flow="config"] {
   background: var(--explanation-surface);
 }
 
-.panel .header { padding-block: 12px 14px; padding-inline: var(--send-gutter) 44px; text-align: start; }
+.panel .header {
+  --explanation-header-end: 14px;
+  padding-block: 12px 14px;
+  padding-inline: var(--send-gutter) 44px;
+  text-align: start;
+}
 .panel .header h2 { padding: 0; font-size: clamp(21px, 4.5vw, 26px); font-weight: 600; text-wrap: initial; }
 .panel .header p { color: #edf5f1; }
 
@@ -228,7 +233,11 @@ dialog .panel[data-manage-flow="config"] {
 .control { display: flex; align-items: center; gap: 8px; padding: 10px 4px 0; border-block-start: 1px solid #345047; color: #ebf4ef; font-size: 10px; line-height: 1.5; }
 .control svg { inline-size: 20px; flex: none; color: #bdc9c3; }
 
-.panel .footer { padding-block: 13px 22px; text-align: end; }
+.panel .footer {
+  padding-block: max(6px, calc(13px - var(--explanation-space-saved, 0px)))
+    max(7px, calc(22px - var(--explanation-space-saved, 0px)));
+  text-align: end;
+}
 .panel .footer > p { justify-content: flex-end; }
 .panel .footer > button { inline-size: min(100%, 224px); min-block-size: 41px; font-size: 13px; }
 
@@ -242,7 +251,11 @@ dialog .panel[data-manage-flow="config"] {
   .benefits { grid-template-columns: minmax(0, 1fr); gap: 5px; margin-block: 11px; }
   .benefits li { justify-content: start; }
   .benefits li + li { border-inline-start: 0; }
-  .panel .footer { padding-block: 10px 14px; text-align: center; }
+  .panel .footer {
+    padding-block: max(6px, calc(10px - var(--explanation-space-saved, 0px)))
+      max(7px, calc(14px - var(--explanation-space-saved, 0px)));
+    text-align: center;
+  }
   .panel .footer > p { justify-content: center; }
 }
 
@@ -316,11 +329,64 @@ dialog .panel[data-manage-flow="config"] {
 .settingsSupport li + li { border-block-start: 1px solid rgb(238 247 247 / 0.17); }
 .settingsSupport li { padding-inline: 7px 3px; }
 
-.panel[data-manage-flow="config"] .footer { padding-block: 22px 28px; text-align: center; }
+.panel[data-manage-flow="config"] .footer {
+  padding-block: max(6px, calc(22px - var(--explanation-space-saved, 0px)))
+    max(7px, calc(28px - var(--explanation-space-saved, 0px)));
+  text-align: center;
+}
 .panel[data-manage-flow="config"] .footer > button { inline-size: min(100%, 330px); min-block-size: 44px; }
-.panel[data-manage-flow="config"] .footer > p { margin-block-start: 9px; justify-content: center; }
+.panel[data-manage-flow="config"] .footer > p {
+  margin-block-start: max(5px, calc(9px - var(--explanation-space-saved, 0px)));
+  justify-content: center;
+}
 
 @media (max-width: 520px) {
   .settingsGrid { grid-template-columns: minmax(0, 1fr); }
-  .panel[data-manage-flow="config"] .footer { padding-block: 12px 14px; }
+  .panel[data-manage-flow="config"] .footer {
+    padding-block: max(6px, calc(12px - var(--explanation-space-saved, 0px)))
+      max(7px, calc(14px - var(--explanation-space-saved, 0px)));
+  }
+}
+
+@container explanation (max-height: 820px) {
+  .layout { gap: max(6px, calc(15px - var(--explanation-space-saved))); }
+  .example { padding: max(6px, calc(12px - var(--explanation-space-saved))); }
+  .split, .merge { block-size: 22px; }
+  .split::before, .merge::before { block-size: 10px; }
+  .split::after, .merge::after { block-size: 12px; }
+  .merge::before { inset-block-start: 12px; }
+  .guide h3 { margin-block: 2px max(4px, calc(11px - var(--explanation-space-saved))); }
+  .steps > li { padding-block: 2px max(4px, calc(10px - var(--explanation-space-saved))); }
+  .steps > li:not(:last-child) > div { padding-block-end: max(4px, calc(10px - var(--explanation-space-saved))); }
+  .benefits { margin-block: max(5px, calc(11px - var(--explanation-space-saved))); }
+  .control { padding-block-start: max(4px, calc(10px - var(--explanation-space-saved))); }
+  .settingsGrid { gap: max(5px, calc(10px - var(--explanation-space-saved))); }
+  .settingsCard { gap: 4px; padding: max(6px, calc(11px - var(--explanation-space-saved))); }
+  .settingsCard h4 { gap: 5px; }
+  .settingsRow, .settingsSupport li { gap: 4px; padding-inline: 4px; }
+  .settingsCurrency { flex-wrap: wrap; }
+}
+
+@container explanation (max-height: 820px) and (min-width: 330px) and (max-width: 550px) {
+  .settingsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits li { align-items: start; gap: 4px; padding-inline: 2px; }
+  .benefits li:last-child { grid-column: 1 / -1; }
+  .benefits svg { inline-size: 16px; }
+}
+
+@container explanation (max-height: 820px) and (min-width: 345px) and (max-width: 550px) {
+  .layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .example figcaption, .result strong { line-height: 1.25; }
+  .result p { margin-block-start: 2px; }
+  .picker { gap: 4px; padding-inline: 5px; }
+  .picker svg { inline-size: 12px; }
+  .branches { gap: 4px; }
+  .branch { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 4px; }
+  .branch > svg { inline-size: 17px; }
+  .amounts { padding-inline: 2px; }
+  .amounts p { flex-wrap: wrap; gap: 2px; }
+  .steps > li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 6px; }
+  .steps > li:not(:last-child)::before { inset-inline-start: 12px; }
+  .number { inline-size: 24px; block-size: 24px; }
 }

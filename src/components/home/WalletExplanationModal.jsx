@@ -35,6 +35,11 @@ function useMobileScrollFades(bodyRef, flowKey) {
       const fadeSize = 14;
 
       body.dataset.swipeScroll = remaining <= 1 ? "static" : top === 0 ? "top" : "scrolling";
+      if (remaining > 1) {
+        body.tabIndex = 0;
+      } else {
+        body.removeAttribute("tabindex");
+      }
       body.toggleAttribute("data-scroll-fades", top > 1 || bottom > 1);
       body.style.setProperty("--explanation-fade-top", top > 1 ? Math.max(0, 1 - top / fadeSize) : 1);
       body.style.setProperty("--explanation-fade-bottom", bottom > 1 ? Math.max(0, 1 - bottom / fadeSize) : 1);
@@ -43,8 +48,11 @@ function useMobileScrollFades(bodyRef, flowKey) {
     function disconnect() {
       observer?.disconnect();
       body.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("resize", update);
       body.removeAttribute("data-scroll-fades");
       body.removeAttribute("data-swipe-scroll");
+      body.removeAttribute("tabindex");
       body.style.removeProperty("--explanation-fade-top");
       body.style.removeProperty("--explanation-fade-bottom");
     }
@@ -54,6 +62,8 @@ function useMobileScrollFades(bodyRef, flowKey) {
       if (!mobile.matches) return;
 
       body.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      window.visualViewport?.addEventListener("resize", update);
       observer = new ResizeObserver(update);
       observer.observe(body);
       for (const child of body.children) observer.observe(child);

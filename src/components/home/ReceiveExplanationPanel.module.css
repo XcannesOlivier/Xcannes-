@@ -17,6 +17,7 @@ dialog .panel[data-receive-flow="request"] {
 }
 
 .panel .heading {
+  --explanation-header-end: 17px;
   padding-block: 14px 17px;
   padding-inline: calc(var(--send-gutter) + 4px) 40px;
   text-align: start;
@@ -228,7 +229,10 @@ dialog .panel[data-receive-flow="request"] {
 .amount bdi { white-space: nowrap; }
 .amount small { display: block; color: #c6d3cf; font-size: 9px; font-weight: 400; }
 
-.footer { padding-block: 16px 22px; }
+.footer {
+  padding-block: max(6px, calc(16px - var(--explanation-space-saved, 0px)))
+    max(7px, calc(22px - var(--explanation-space-saved, 0px)));
+}
 .footer > button { inline-size: min(100%, 314px); }
 
 @media (max-width: 580px) {
@@ -245,8 +249,8 @@ dialog .panel[data-receive-flow="request"] {
   .panel[data-receive-flow] .choice .choiceIcon svg { inline-size: 28px; }
   .choiceLabel svg { display: none; }
   .panel .heading h2 { font-size: 20px; }
-  .guideTitle { margin-block: 8px 7px; }
-  .timeline { gap: 6px; }
+  .guideTitle { margin-block: max(4px, calc(8px - var(--explanation-space-saved))) max(4px, calc(7px - var(--explanation-space-saved))); }
+  .timeline { gap: max(4px, calc(6px - var(--explanation-space-saved))); }
   .step:not(:last-child)::before { inset-inline-start: 21px; }
   .number {
     inline-size: 28px;
@@ -255,24 +259,23 @@ dialog .panel[data-receive-flow="request"] {
     font-size: 12px;
   }
   .stepCard {
-    gap: 5px;
+    gap: max(3px, calc(5px - var(--explanation-space-saved)));
     min-block-size: 0;
-    padding-block: 6px;
+    padding-block: max(4px, calc(6px - var(--explanation-space-saved)));
     padding-inline-start: 46px;
   }
-  .footer { padding-block: 9px 11px; }
+  .footer {
+    padding-block: max(6px, calc(9px - var(--explanation-space-saved)))
+      max(7px, calc(11px - var(--explanation-space-saved)));
+  }
 }
 
-@media (max-width: 520px) and (max-height: 860px) {
-  .panel[data-receive-flow="request"] .preview { display: none; }
+.qr svg {
+  inline-size: max(36px, calc(49px - var(--explanation-space-saved, 0px)));
+  block-size: auto;
 }
-
-@media (max-width: 520px) and (max-height: 760px) {
-  .preview { display: none; }
-  .stepCopy ul { padding-inline-start: 0; }
-  .stepCopy li { display: inline; }
-  .stepCopy li::before { content: "•\00a0"; color: var(--receive-accent); }
-  .stepCopy li + li { margin-inline-start: 0.5em; }
+.sharePreview > span {
+  block-size: max(28px, calc(41px - var(--explanation-space-saved, 0px)));
 }
 
 @media (max-width: 340px) {

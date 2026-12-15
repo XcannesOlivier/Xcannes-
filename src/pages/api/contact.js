@@ -30,8 +30,21 @@ export default async function handler(req, res) {
   // Vérifier le token reCAPTCHA (optionnel si RECAPTCHA_SECRET n'est pas configuré)
   if (process.env.RECAPTCHA_SECRET && process.env.RECAPTCHA_SECRET !== "XXXXXXXXXXXXXXXXXXXXXXXXXX") {
     const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET}&response=${captchaToken}`;
-    const captchaRes = await fetch(verifyUrl, { method: "POST" });
-    const captchaData = await captchaRes.json();
+    let captchaData;
+    try {
+      const captchaRes = await fetch(verifyUrl, { method: "POST" });
+      if (captchaRes.ok) captchaData = await captchaRes.json();
+    } catch {
+      // A failed verification request must never reach the mail transport.
+    }
+
+    const errors = captchaData?.["error-codes"];
+    const invalidSecret = Array.isArray(errors) && errors.some((code) =>
+      code === "missing-input-secret" || code === "invalid-input-secret"
+    );
+    if (typeof captchaData?.success !== "boolean" || invalidSecret || (!captchaData.success && !captchaToken)) {
+      return res.status(503).json({ code: "CONTACT_PROTECTION_UNAVAILABLE" });
+    }
 
     if (!captchaData.success) {
       return res.status(400).json({ message: i18n.captchaError });

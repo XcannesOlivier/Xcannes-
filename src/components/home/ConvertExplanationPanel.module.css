@@ -18,6 +18,7 @@ dialog .panel[data-convert-flow="convert"] {
 }
 
 .panel .header {
+  --explanation-header-end: 22px;
   padding-block: 24px 22px;
   padding-inline: var(--send-gutter) 52px;
   text-align: start;
@@ -279,7 +280,7 @@ dialog .panel[data-convert-flow="convert"] {
 .exportPreview svg { inline-size: 17px; flex: none; }
 .exportPreview strong { color: #f0f3f4; }
 
-.panel .footer { padding-block: 24px; }
+.panel .footer { padding-block: max(7px, calc(24px - var(--explanation-space-saved, 0px))); }
 .panel .footer > button {
   inline-size: min(100%, 314px);
   border-color: var(--convert-border);
@@ -315,5 +316,46 @@ dialog .panel[data-convert-flow="convert"] {
   .panel[data-convert-flow] .choice[aria-pressed] strong + span { display: none; }
   .movementIcon { inline-size: 15px; block-size: 15px; }
   .movementChevron { inline-size: 10px; block-size: 10px; }
-  .panel .footer { padding-block: 12px 15px; }
+  .panel .footer {
+    padding-block: max(6px, calc(12px - var(--explanation-space-saved, 0px)))
+      max(7px, calc(15px - var(--explanation-space-saved, 0px)));
+  }
+}
+
+@container explanation (max-height: 790px) {
+  .layout { gap: max(7px, calc(18px - var(--explanation-space-saved))); }
+  .example, .statement { padding: max(6px, calc(12px - var(--explanation-space-saved))); }
+  .guide { padding-block-start: max(5px, calc(16px - var(--explanation-space-saved))); }
+  .guide h3 { margin-block-end: max(5px, calc(14px - var(--explanation-space-saved))); }
+  .steps > li:not(:last-child) { padding-block-end: max(5px, calc(13px - var(--explanation-space-saved))); }
+  .amountRow { min-block-size: max(29px, calc(36px - var(--explanation-space-saved))); }
+  .rate { margin-block: 3px; }
+  .rate > span { inline-size: 23px; block-size: 23px; }
+  .balance { padding-block: 3px; }
+  .movements li { min-block-size: 24px; padding-block: 2px; }
+  .exportPreview { margin-block-start: 4px; padding-block-start: 4px; }
+}
+
+@container explanation (max-height: 760px) and (min-width: 345px) and (max-width: 540px) {
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(28%) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 6px;
+  }
+  .example > :is(figcaption, .quote) { grid-column: 1 / -1; }
+  .rate { text-align: center; }
+  .rate::before { content: none; }
+  .amountRow { flex-wrap: wrap; }
+
+  .statement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 7px;
+  }
+  .statement figcaption { margin-block-end: 4px; }
+  .statement .balance { gap: 2px; padding-inline: 5px; }
+  .statement .balance bdi { font-size: 21px; }
+  .statement > :not(figcaption, .balance) { grid-column: 1 / -1; }
 }

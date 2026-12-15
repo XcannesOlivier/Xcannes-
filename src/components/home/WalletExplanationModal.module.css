@@ -358,15 +358,29 @@
   .dialog {
     --explanation-inset-top: env(safe-area-inset-top, 0px);
     --explanation-inset-bottom: env(safe-area-inset-bottom, 0px);
-    --explanation-available-height: calc(100dvh - var(--explanation-inset-top) - var(--explanation-inset-bottom));
-    block-size: 100dvh;
+    --explanation-viewport-height: 100vh;
+    --explanation-available-height: calc(var(--explanation-viewport-height) - var(--explanation-inset-top) - var(--explanation-inset-bottom));
+    /* Shrink spacing continuously with the usable height, even when only the browser bars change. */
+    --explanation-space-saved: clamp(0px, (830px - var(--explanation-available-height)) / 14, 16px);
+    container: explanation / size;
+    box-sizing: border-box;
+    block-size: var(--explanation-viewport-height);
     padding: var(--explanation-inset-top) max(var(--explanation-inset), env(safe-area-inset-right, 0px))
       var(--explanation-inset-bottom) max(var(--explanation-inset), env(safe-area-inset-left, 0px));
+    overflow: hidden;
     translate: 0 var(--explanation-swipe-offset, 0px);
     opacity: var(--explanation-swipe-opacity, 1);
     transition: --explanation-glow var(--explanation-color-motion),
       --explanation-button-top var(--explanation-color-motion), --explanation-button-bottom var(--explanation-color-motion),
       translate 180ms ease-out, opacity 180ms ease-out;
+  }
+
+  @supports (height: 100svh) {
+    .dialog { --explanation-viewport-height: 100svh; }
+  }
+
+  @supports (height: 100dvh) {
+    .dialog { --explanation-viewport-height: 100dvh; }
   }
 
   .dialog[open] > .panel {
@@ -394,10 +408,21 @@
 
   dialog.dialog .panel > header:has(.dismissButton) {
     position: relative;
-    padding-block-start: 39px;
+    padding-block-start: max(30px, calc(39px - var(--explanation-space-saved)));
+    padding-block-end: max(6px, calc(var(--explanation-header-end, 10px) - var(--explanation-space-saved)));
   }
 
   .panel > header h2[tabindex="-1"]:focus { outline: none; }
+
+  .panel > div[data-swipe-scroll] {
+    min-inline-size: 0;
+    scrollbar-gutter: auto;
+  }
+
+  .panel > div[data-swipe-scroll]:focus-visible {
+    outline: 2px solid var(--explanation-label);
+    outline-offset: -2px;
+  }
 
   .panel > :is(header, footer),
   .dialog [data-swipe-scroll="static"] { touch-action: pan-x pinch-zoom; }
@@ -415,7 +440,7 @@
     justify-items: center;
     align-items: start;
     inline-size: 100px;
-    block-size: 37px;
+    block-size: max(29px, calc(37px - var(--explanation-space-saved)));
     padding-block-start: 12px;
     border-radius: 12px;
     touch-action: none;
@@ -440,6 +465,27 @@
       rgb(0 0 0 / var(--explanation-fade-bottom)));
     -webkit-mask-image: var(--explanation-scroll-mask);
     mask-image: var(--explanation-scroll-mask);
+  }
+
+  .body { padding-block-end: max(4px, calc(12px - var(--explanation-space-saved))); }
+  .intro { margin-block-end: max(6px, calc(16px - var(--explanation-space-saved))); }
+  .timeline { margin-block-start: max(6px, calc(16px - var(--explanation-space-saved))); }
+  .step:not(:last-child) { padding-block-end: max(6px, calc(16px - var(--explanation-space-saved))); }
+  .footer {
+    padding-block: max(6px, calc(12px - var(--explanation-space-saved)))
+      max(6px, calc(clamp(14px, 3dvh, 24px) - var(--explanation-space-saved)));
+  }
+}
+
+@media (max-width: 960px) and (max-height: 400px) and (orientation: landscape) and (pointer: coarse) {
+  .dialog { --explanation-space-saved: 16px; }
+}
+
+@container explanation (max-height: 790px) {
+  dialog.dialog .panel > header:has(.dismissButton) { padding-inline: var(--send-gutter, 16px); }
+
+  .panel > header h2 + p {
+    margin-block-start: max(4px, calc(7px - var(--explanation-space-saved)));
   }
 }
 
