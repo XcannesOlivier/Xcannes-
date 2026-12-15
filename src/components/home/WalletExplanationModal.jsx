@@ -16,16 +16,51 @@ import styles from "./WalletExplanationModal.module.css";
 const CLOSE_DURATION = 240;
 const MOBILE = "(max-width: 520px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse)";
 const SCROLL_TOUCH_ACTION = "pan-x pan-down pinch-zoom";
+const SPACING_REDUCTION = "--explanation-space-saved";
 
 function touchPointerId(touch) {
   return -1 - touch.identifier;
 }
 
-function useMobileScrollFades(bodyRef, flowKey) {
+function fitMobileExplanation(dialog, body) {
+  const scrollTop = body.scrollTop;
+  const setReduction = (pixels) => dialog.style.setProperty(SPACING_REDUCTION, `${pixels}px`);
+  const fits = () => body.scrollHeight <= body.clientHeight + 1;
+
+  dialog.removeAttribute("data-compact-layout");
+  setReduction(0);
+  if (fits()) return;
+
+  // Try easing the spacing before switching to the compact illustration layouts.
+  let maxReduction = 4;
+  setReduction(maxReduction);
+  if (!fits()) {
+    dialog.setAttribute("data-compact-layout", "");
+    maxReduction = 16;
+    setReduction(maxReduction);
+  }
+
+  if (fits()) {
+    let minReduction = 0;
+    while (minReduction < maxReduction) {
+      const reduction = Math.floor((minReduction + maxReduction) / 2);
+      setReduction(reduction);
+      if (fits()) maxReduction = reduction;
+      else minReduction = reduction + 1;
+    }
+    setReduction(maxReduction);
+  }
+
+  body.scrollTop = scrollTop;
+}
+
+function useMobileExplanationLayout(dialogRef, bodyRef, flowKey, language) {
   useLayoutEffect(() => {
     const body = bodyRef.current;
+    const dialog = dialogRef.current;
     const mobile = window.matchMedia(MOBILE);
     let observer;
+    let pendingFit = null;
 
     function update() {
       const { scrollTop, scrollHeight, clientHeight } = body;
@@ -45,11 +80,29 @@ function useMobileScrollFades(bodyRef, flowKey) {
       body.style.setProperty("--explanation-fade-bottom", bottom > 1 ? Math.max(0, 1 - bottom / fadeSize) : 1);
     }
 
+    function fitAndUpdate() {
+      fitMobileExplanation(dialog, body);
+      update();
+    }
+
+    function scheduleFit() {
+      if (pendingFit !== null) return;
+      pendingFit = window.setTimeout(() => {
+        pendingFit = null;
+        fitAndUpdate();
+      }, 0);
+    }
+
     function disconnect() {
       observer?.disconnect();
+      window.clearTimeout(pendingFit);
+      pendingFit = null;
       body.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      window.visualViewport?.removeEventListener("resize", update);
+      window.removeEventListener("resize", scheduleFit);
+      window.visualViewport?.removeEventListener("resize", scheduleFit);
+      document.fonts?.removeEventListener("loadingdone", scheduleFit);
+      dialog.style.removeProperty(SPACING_REDUCTION);
+      dialog.removeAttribute("data-compact-layout");
       body.removeAttribute("data-scroll-fades");
       body.removeAttribute("data-swipe-scroll");
       body.removeAttribute("tabindex");
@@ -62,12 +115,17 @@ function useMobileScrollFades(bodyRef, flowKey) {
       if (!mobile.matches) return;
 
       body.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      window.visualViewport?.addEventListener("resize", update);
-      observer = new ResizeObserver(update);
+      window.addEventListener("resize", scheduleFit);
+      window.visualViewport?.addEventListener("resize", scheduleFit);
+      document.fonts?.addEventListener("loadingdone", scheduleFit);
+      observer = new ResizeObserver((entries) => {
+        if (entries.some(({ target }) => target === dialog)) scheduleFit();
+        else update();
+      });
+      observer.observe(dialog);
       observer.observe(body);
       for (const child of body.children) observer.observe(child);
-      update();
+      fitAndUpdate();
     }
 
     watchMobileBody();
@@ -76,7 +134,7 @@ function useMobileScrollFades(bodyRef, flowKey) {
       mobile.removeEventListener("change", watchMobileBody);
       disconnect();
     };
-  }, [bodyRef, flowKey]);
+  }, [dialogRef, bodyRef, flowKey, language]);
 }
 
 function Bullets({ items }) {
@@ -178,7 +236,7 @@ export default function WalletExplanationModal({ action, flow, journeys, trigger
     return () => dialog.removeEventListener("touchmove", preventDownwardScroll);
   }, []);
 
-  useMobileScrollFades(bodyRef, flowKey);
+  useMobileExplanationLayout(dialogRef, bodyRef, flowKey, i18n.language);
 
   function close(nextDestination, fromSwipe = false) {
     if (!dialogRef.current?.open || closing || closeTimer.current || (swipeClosing && !fromSwipe)) return;

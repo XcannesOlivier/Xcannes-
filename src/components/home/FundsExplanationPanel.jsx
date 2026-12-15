@@ -3,6 +3,7 @@ import {
   ShieldCheckIcon, UserIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
+import { useId } from "react";
 import ExplanationTitle from "./ExplanationTitle";
 import { useTranslation } from "next-i18next";
 import illustrated from "./SendExplanationPanel.module.css";
@@ -51,6 +52,7 @@ function BankExample({ t }) {
 }
 
 function FundsExample({ buying, t, locale }) {
+  const logoFilterId = useId();
   const amount = new Intl.NumberFormat(locale, {
     style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", signDisplay: buying ? "always" : "auto",
   }).format(100);
@@ -59,7 +61,21 @@ function FundsExample({ buying, t, locale }) {
       {buying ? <PaymentMethods t={t} /> : <AccountExample amount={amount} />}
       <ArrowDownIcon className={styles.arrow} />
       <div className={styles.provider}>
-        <Image src="/assets/payment-logos/moonpay.png" alt="MoonPay" width={124} height={32} unoptimized />
+        <svg className={styles.providerLogo} viewBox="0 0 1325 338" width="124" height="32" role="img" aria-label="MoonPay">
+          <defs>
+            <filter id={logoFilterId} colorInterpolationFilters="sRGB">
+              {/* The dark logo becomes white and the light background becomes transparent. */}
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.5315 -1.788 -0.1805 0 1.75" />
+              <feComposite in2="SourceGraphic" operator="in" />
+            </filter>
+          </defs>
+          <image
+            href="/assets/payment-logos/moonpay.png"
+            width="1325"
+            height="338"
+            filter={`url(#${logoFilterId})`}
+          />
+        </svg>
         <p>{t(buying ? `${COPY}.provider` : `${COPY}.sell.provider`)}</p>
       </div>
       <ArrowDownIcon className={styles.arrow} />
