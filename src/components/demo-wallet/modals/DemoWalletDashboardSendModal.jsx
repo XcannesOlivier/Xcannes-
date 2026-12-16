@@ -8,9 +8,11 @@ import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import { DemoSwipeFade, useDemoDismissSurface } from '../components/DemoDismissControls';
 import { useDemoWalletPortal } from '../components/DemoWalletPortal';
 import { getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
+import useDemoVisibleFrame from '../hooks/useDemoVisibleFrame';
 import styles from '../DemoWalletFrame.module.css';
 import { isDemoSendDestination } from '../utils/demoWalletHelpers';
 import DemoSendAmount, { DemoSendSummary } from './DemoSendAmount';
+import amountStyles from './DemoSendAmount.module.css';
 import DemoTransactionProgress from './DemoTransactionProgress';
 import DemoSendRecipient, { getDemoRecipientLabel } from './DemoSendRecipient';
 import motionStyles from './DemoSendRecipient.module.css';
@@ -55,6 +57,7 @@ export default function DemoWalletDashboardSendModal({
   const { t, i18n } = useTranslation('common');
   const locale = i18n.language || 'en';
   const titleId = useId();
+  const panelRef = useRef(null);
   const scrollRef = useRef(null);
   const submitRevision = useRef(0);
   const [sendStep, setSendStep] = useState('payment');
@@ -78,8 +81,10 @@ export default function DemoWalletDashboardSendModal({
     goToStep('recipient');
   };
   const dismiss = useDemoDismissSurface(showPanel && !showProgress, isAmount ? showPreviousStep : onClose, 10001, {
+    ref: panelRef,
     scrollContainerRef: isAmount ? scrollRef : undefined,
   });
+  useDemoVisibleFrame(panelRef, isAmount && showPanel && shouldRender);
 
   useEffect(() => {
     if (!open) {
@@ -175,7 +180,7 @@ export default function DemoWalletDashboardSendModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className={`wallet-modal-panel wallet-send-modal pointer-events-auto fixed inset-0 z-[10001] flex flex-col bg-[#0b0f10] px-4 pb-[env(safe-area-inset-bottom)] shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${motionStyles.modalMotion} ${isClosing ? 'wallet-modal-lift-out' : 'wallet-modal-lift-in'}`}
+            className={`wallet-modal-panel wallet-send-modal pointer-events-auto fixed z-[10001] flex flex-col bg-[#0b0f10] px-4 pb-[env(safe-area-inset-bottom)] shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${isAmount ? `inset-x-0 ${amountStyles.panel}` : 'inset-0'} ${motionStyles.modalMotion} ${isClosing ? 'wallet-modal-lift-out' : 'wallet-modal-lift-in'}`}
           >
             {dismiss.button}
             <div
@@ -192,9 +197,9 @@ export default function DemoWalletDashboardSendModal({
             <div
               ref={scrollRef}
               {...dismiss.scrollProps}
-              className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain mt-[54px] -mx-4 px-4"
+              className={`relative flex-1 min-h-0 overflow-y-auto overscroll-contain -mx-4 px-4 ${isAmount ? amountStyles.content : 'mt-[54px]'}`}
             >
-              <div data-demo-send-step={isAmount ? 'payment' : sendStep} className="flex flex-col gap-3">
+              <div data-demo-send-step={isAmount ? 'payment' : sendStep} className={`flex flex-col gap-3 ${isAmount ? amountStyles.layout : ''}`}>
                 {isAmount ? (
                   <DemoSendAmount
                     titleId={titleId}
@@ -264,7 +269,7 @@ export default function DemoWalletDashboardSendModal({
                     )}
                   </div>
                 )}
-                <div className={`sticky bottom-0 pt-8 mt-auto space-y-2 z-10 ${isAmount ? "pb-4" : "pb-3"}`}>
+                <div className={`sticky bottom-0 pt-8 mt-auto space-y-2 z-10 ${isAmount ? `pb-4 ${amountStyles.footer}` : 'pb-3'}`}>
                   {submitStatus === 'error' && (
                     <div
                       role="alert"

@@ -9,6 +9,8 @@ import DemoHomeIndicator from "../components/DemoHomeIndicator";
 import DemoTransactionProgress from "./DemoTransactionProgress";
 import { useDemoWalletPortal } from "../components/DemoWalletPortal";
 import { formatAmountWithSymbol, getDisplayCurrencyCode } from "../demoWalletDashboardConfig";
+import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
+import styles from "./DemoPayreqSummary.module.css";
 
 const enabledButtonStyle = {
   background: "linear-gradient(180deg, #f5a623 0%, #d98c0f 100%)",
@@ -18,7 +20,7 @@ const disabledButtonStyle = {
   background: "linear-gradient(180deg, rgba(245,166,35,0.34) 0%, rgba(217,140,15,0.34) 100%)",
   boxShadow: "0 12px 24px rgba(0,0,0,0.44), 0 5px 12px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -10px 16px rgba(0,0,0,0.24)",
 };
-const summaryRow = "flex items-baseline justify-between gap-4";
+const summaryRow = `flex items-baseline justify-between gap-4 ${styles.row}`;
 const summaryLabel = "shrink-0 text-[15px] text-white/50";
 
 export default function DemoWalletDashboardPayreqModal({
@@ -55,6 +57,7 @@ export default function DemoWalletDashboardPayreqModal({
     ref: panelRef,
     scrollContainerRef: scrollRef,
   });
+  useDemoVisibleFrame(panelRef, showSummary && shouldRender && !showProgress);
 
   const destination = String(sendPaymentRequest?.to || sendDestination || "").trim();
   const compactAddress = destination.length > 14
@@ -148,35 +151,35 @@ export default function DemoWalletDashboardPayreqModal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`wallet-modal-panel wallet-send-modal wallet-payreq-modal pointer-events-auto relative flex h-full w-full flex-col bg-[#0b0f10] pt-4 shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${isClosing ? "wallet-modal-lift-out" : "wallet-modal-lift-in"}`}
+        className={`wallet-modal-panel wallet-send-modal wallet-payreq-modal pointer-events-auto relative flex w-full flex-col bg-[#0b0f10] pt-4 shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${styles.panel} ${isClosing ? "wallet-modal-lift-out" : "wallet-modal-lift-in"}`}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(700px_circle_at_100%_50%,rgba(245,166,35,0.07),transparent_60%)]" />
         {dismiss.button}
-        <div {...dismiss.handleProps} className="relative flex shrink-0 touch-none justify-center pb-[110px]" aria-hidden="true">
+        <div {...dismiss.handleProps} className={`relative flex shrink-0 touch-none justify-center pb-[110px] ${styles.handle}`} aria-hidden="true">
           <span className="block h-1.5 w-12 rounded-full bg-white/20" />
         </div>
         <button type="button" onClick={onClose} className="sr-only">{t("close", "Fermer")}</button>
         <div
           ref={scrollRef}
           {...dismiss.scrollProps}
-          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8"
+          className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8 ${styles.content}`}
         >
-          <div className="flex flex-col gap-3">
-            <div className="space-y-6">
-              <div className="space-y-2 pt-1 text-center">
-                <h3 className="text-[30px] font-light tracking-tight text-white">{title}</h3>
-                <p className="mx-auto max-w-[34ch] text-[19px] font-light leading-tight text-white/50">
+          <div className={`flex flex-col gap-3 ${styles.layout}`}>
+            <div className={styles.body}>
+              <header className={`pt-1 text-center ${styles.heading}`}>
+                <h3 className={`text-[30px] font-light tracking-tight text-white ${styles.title}`}>{title}</h3>
+                <p className={`mx-auto max-w-[34ch] text-[19px] font-light leading-tight text-white/50 ${styles.subtitle}`}>
                   {t("ui_payreq_summary_subtitle", "Vérifiez les détails avant de confirmer le paiement.")}
                 </p>
-                <div className="flex justify-center">
+                <div className={`flex justify-center ${styles.account}`}>
                   <DemoAccountPill accountLabel={accountLabel} accent="amber" raised />
                 </div>
-              </div>
+              </header>
 
-              <div className="space-y-4">
+              <div className={styles.details}>
                 <div className={summaryRow}>
                   <span className={summaryLabel}>{t("ui_payreq_requested_by_label", "Demandé par")}</span>
-                  <span className="truncate text-right text-[22px] font-light text-white">
+                  <span className={`truncate text-right text-[22px] font-light text-white ${styles.beneficiary}`}>
                     {beneficiary || t("ui_wallet_unknown", "Wallet inconnu")}
                   </span>
                 </div>
@@ -186,7 +189,7 @@ export default function DemoWalletDashboardPayreqModal({
                     type="button"
                     aria-expanded={showFullAddress}
                     onClick={() => setShowFullAddress((current) => !current)}
-                    className={`max-w-[60%] text-right font-mono text-[15px] text-white/70 underline decoration-white/25 underline-offset-2 transition-colors hover:decoration-white/60 ${showFullAddress ? "break-all" : "truncate"}`}
+                    className={`max-w-[60%] text-right font-mono text-[15px] text-white/70 underline decoration-white/25 underline-offset-2 transition-colors hover:decoration-white/60 ${styles.address} ${showFullAddress ? "break-all" : "truncate"}`}
                     title={t("ui_toggle_full_account_number", "Afficher/masquer l’adresse complète")}
                   >
                     {showFullAddress ? destination : compactAddress || "—"}
@@ -197,14 +200,14 @@ export default function DemoWalletDashboardPayreqModal({
                   <span className="text-[17px] text-white/90">{currency || "—"}</span>
                 </div>
                 {memo && (
-                  <div className={summaryRow}>
+                  <div className={`${summaryRow} ${styles.memoRow}`}>
                     <span className={summaryLabel}>{t("ui_memo_label", "Motif")}</span>
                     <span className="max-w-[60%] break-words text-right text-[15px] text-white/80">{memo}</span>
                   </div>
                 )}
-                <div className={summaryRow}>
-                  <span className="text-[20px] text-white">{t("ui_total_to_send_label", "Total à envoyer")}</span>
-                  <span className="text-right text-3xl font-light text-white">{requestAmountLabel}</span>
+                <div className={`${summaryRow} ${styles.totalRow}`}>
+                  <span className={`text-[20px] text-white ${styles.totalLabel}`}>{t("ui_total_to_send_label", "Total à envoyer")}</span>
+                  <span className={`text-right text-3xl font-light text-white ${styles.totalAmount}`}>{requestAmountLabel}</span>
                 </div>
               </div>
 
@@ -218,7 +221,7 @@ export default function DemoWalletDashboardPayreqModal({
               )}
             </div>
 
-            <div className="space-y-2 pt-8 pb-3">
+            <div className={`space-y-2 pt-8 pb-3 ${styles.footer}`}>
               {submitError && <p role="alert" className="rounded-[16px] bg-orange-400/10 px-4 py-3 text-xs text-orange-200/90 ring-1 ring-inset ring-orange-400/30">{submitError}</p>}
               <button
                 type="button"
@@ -236,7 +239,7 @@ export default function DemoWalletDashboardPayreqModal({
                     </svg>
                     {warning}
                   </span>
-                ) : <span className="text-[22px]">{buttonLabel}</span>}
+                ) : <span className={`text-[22px] ${styles.buttonLabel}`}>{buttonLabel}</span>}
               </button>
             </div>
           </div>
