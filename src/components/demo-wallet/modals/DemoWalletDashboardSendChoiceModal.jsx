@@ -10,6 +10,7 @@ import { canStartDemoDismissDrag, DemoDismissButton, demoMouseCloseDistance, use
 import { useDemoWalletPortal } from "../components/DemoWalletPortal";
 import { useTranslation } from "next-i18next";
 import { useModalTransition } from "@/hooks/useModalTransition";
+import styles from "./DemoSendChoice.module.css";
 
 export default function DemoWalletDashboardSendChoiceModal({
   open,
@@ -32,7 +33,7 @@ export default function DemoWalletDashboardSendChoiceModal({
   const [overlayDragging, setOverlayDragging] = useState(false);
   const [overlayTranslateY, setOverlayTranslateY] = useState(0);
   const overlayRef = useRef(null);
-  const overlayListRef = useRef(null);
+  const scrollRef = useRef(null);
   const overlayDragMetaRef = useRef({
     startY: 0,
     startAt: 0,
@@ -65,6 +66,44 @@ export default function DemoWalletDashboardSendChoiceModal({
     }
   }, [open, initialView]);
 
+  useEffect(() => {
+    const surface = overlayRef.current;
+    const frame = surface?.parentElement;
+    if (!open || !frame) return;
+
+    const touch = window.matchMedia("(pointer: coarse)");
+    const viewport = window.visualViewport;
+
+    function fitVisibleFrame() {
+      if (viewport && Math.abs(viewport.scale - 1) > 0.01) return;
+
+      // The demo can be embedded in a frame that extends below the mobile viewport.
+      const { top, bottom } = frame.getBoundingClientRect();
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
+      const intersects = touch.matches && top < viewportBottom && bottom > viewportTop;
+
+      surface.style.setProperty("--send-choice-clip-top", `${intersects ? Math.max(0, viewportTop - top) : 0}px`);
+      surface.style.setProperty("--send-choice-clip-bottom", `${intersects ? Math.max(0, bottom - viewportBottom) : 0}px`);
+    }
+
+    const observer = new ResizeObserver(fitVisibleFrame);
+    observer.observe(frame);
+    fitVisibleFrame();
+    window.addEventListener("scroll", fitVisibleFrame, { passive: true });
+    window.addEventListener("resize", fitVisibleFrame);
+    viewport?.addEventListener("scroll", fitVisibleFrame);
+    viewport?.addEventListener("resize", fitVisibleFrame);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", fitVisibleFrame);
+      window.removeEventListener("resize", fitVisibleFrame);
+      viewport?.removeEventListener("scroll", fitVisibleFrame);
+      viewport?.removeEventListener("resize", fitVisibleFrame);
+    };
+  }, [open, shouldRender]);
+
   const maybeStartOverlayDrag = useCallback(
     (event, source) => {
 
@@ -77,7 +116,7 @@ export default function DemoWalletDashboardSendChoiceModal({
         return;
 
       if (source === "list") {
-        const list = overlayListRef.current;
+        const list = scrollRef.current;
         if (list && list.scrollTop > 0) return;
       }
 
@@ -183,6 +222,7 @@ export default function DemoWalletDashboardSendChoiceModal({
     "relative w-full wallet-modal-panel wallet-cash-modal wallet-modal-no-top-highlight-mobile overflow-hidden flex flex-col pointer-events-auto pb-[env(safe-area-inset-bottom)]",
     "h-full rounded-none",
     "bg-xcannes-surface-demo demo-wallet-tooltip-scope",
+    styles.panel,
     isClosing
         ? "wallet-modal-lift-out"
         : "wallet-modal-lift-in",
@@ -207,24 +247,20 @@ export default function DemoWalletDashboardSendChoiceModal({
                   }
                 : undefined
           }
-        />     <div className={wrapperClass}>
+      />
+      <div className={wrapperClass}>
         <div
           ref={overlayRef}
-          className="pointer-events-auto h-full min-h-0 w-full"
-          style={
-            {
-                  transform: `translateY(${Math.max(0, overlayTranslateY)}px)`,
-                  transition: overlayDragging
-                    ? "none"
-                    : "transform 220ms cubic-bezier(0.2,0,0,1)",
-                  opacity:
-                    overlayTranslateY > 0
-                      ? Math.max(0, Math.min(1, 1 - overlayTranslateY / 420))
-                      : undefined,
-                  willChange: overlayTranslateY ? "transform" : undefined,
-                  visibility: subModal ? "hidden" : undefined,
-                }
-          }
+          className={`pointer-events-auto min-h-0 w-full ${styles.surface}`}
+          style={{
+            transform: `translateY(${Math.max(0, overlayTranslateY)}px)`,
+            transition: overlayDragging ? "none" : "transform 220ms cubic-bezier(0.2,0,0,1)",
+            opacity: overlayTranslateY > 0
+              ? Math.max(0, Math.min(1, 1 - overlayTranslateY / 420))
+              : undefined,
+            willChange: overlayTranslateY ? "transform" : undefined,
+            visibility: subModal ? "hidden" : undefined,
+          }}
           onPointerMove={handleOverlayPointerMove}
           onPointerUp={handleOverlayPointerEnd}
           onPointerCancel={handleOverlayPointerEnd}
@@ -239,47 +275,33 @@ export default function DemoWalletDashboardSendChoiceModal({
             }}
           >
             <DemoDismissButton onClick={dismissSendChoice} />
-            <div className="relative z-10 flex flex-col flex-1 min-h-0">
-              <div
-                  className="flex justify-center pt-3 touch-none cursor-grab sc-enter"
-                  aria-hidden
-                  onPointerDown={(event) => {
-                    maybeStartOverlayDrag(event, "handle");
-                  }}
-                >
-                  <span className="block w-12 h-1.5 rounded-full bg-white/20" />
-              </div>
-              <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[max(env(safe-area-inset-bottom),10px)] z-20" aria-hidden>
-                <span className="block w-36 h-1.5 rounded-full bg-white/80" />
-              </div>
-              <div className="flex-1 min-h-0 flex flex-col">
+            <div
+              className="relative z-10 flex shrink-0 justify-center pt-3 touch-none cursor-grab sc-enter"
+              aria-hidden
+              onPointerDown={(event) => maybeStartOverlayDrag(event, "handle")}
+            >
+              <span className="block w-12 h-1.5 rounded-full bg-white/20" />
+            </div>
+            <div
+              ref={scrollRef}
+              className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain"
+              onPointerDown={(event) => maybeStartOverlayDrag(event, "list")}
+            >
+              <header className={`flex flex-col items-center text-center ${styles.heading}`}>
+                <h3 id={titleId} className={`mt-1 px-4 font-light text-white tracking-tight [text-wrap:balance] sc-enter ${styles.title}`} style={{ animationDelay: "80ms" }}>
+                  {t(
+                    "ui_send_choice_subtitle",
+                    "Comment souhaitez-vous envoyer de l'argent ?",
+                  )}
+                </h3>
                 <div
-                  className="pt-[40px]  pb-3 flex flex-col items-center text-center"
-                  onPointerDown={(event) => {
-                    maybeStartOverlayDrag(event, "fixed");
-                  }}
+                  className={`sc-enter flex w-full justify-center px-4 motion-reduce:animate-none ${styles.account}`}
+                  style={{ animationDelay: "180ms" }}
                 >
-                  <h3 id={titleId} className="mt-1 px-4 text-[30px] font-light text-white tracking-tight [text-wrap:balance] sc-enter" style={{ animationDelay: "80ms" }}>
-                    {t(
-                      "ui_send_choice_subtitle",
-                      "Comment souhaitez-vous envoyer de l'argent ?",
-                    )}
-                  </h3>
-                  <div
-                    className="sc-enter mt-[40px] flex w-full justify-center px-4 motion-reduce:animate-none"
-                    style={{ animationDelay: "180ms" }}
-                  >
-                    <DemoAccountPill accountLabel={accountLabel} mobilePulse />
-                  </div>
+                  <DemoAccountPill accountLabel={accountLabel} mobilePulse />
                 </div>
-
-              <div
-                ref={overlayListRef}
-                className="flex-1 min-h-0 flex flex-col justify-start gap-[32px] mt-8 pt-1 px-4 overflow-y-auto overscroll-contain"
-                onPointerDown={(event) => {
-                  maybeStartOverlayDrag(event, "list");
-                }}
-              >
+              </header>
+              <div className={`flex flex-col px-4 ${styles.cards}`}>
                 <DemoSendChoiceCards
                   onChoose={setSubModal}
                   onShowSteps={type => setSteps(current => ({ type, open: !(current?.open && current.type === type) }))}
@@ -287,7 +309,9 @@ export default function DemoWalletDashboardSendChoiceModal({
                 />
               </div>
             </div>
-          </div>
+            <div className="pointer-events-none relative z-20 flex shrink-0 justify-center pb-2.5 pt-1.5" aria-hidden>
+              <span className="block w-36 h-1.5 rounded-full bg-white/80" />
+            </div>
           </div>
         </div>
       </div>

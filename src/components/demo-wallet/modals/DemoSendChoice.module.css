@@ -1,3 +1,129 @@
+.surface {
+  --send-choice-clip-top: 0px;
+  --send-choice-clip-bottom: 0px;
+  block-size: calc(100% - var(--send-choice-clip-top) - var(--send-choice-clip-bottom));
+  margin-block: var(--send-choice-clip-top) var(--send-choice-clip-bottom);
+}
+
+.panel {
+  container: demo-send-choice / size;
+}
+
+.heading {
+  padding-block: 2.5rem 0.75rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  overflow-wrap: anywhere;
+}
+
+.account {
+  margin-block-start: 2.5rem;
+}
+
+.cards {
+  gap: 2rem;
+  padding-block: 2.25rem 0.25rem;
+}
+
+.card {
+  padding: 1rem;
+}
+
+.cardBody {
+  --icon-size: 3rem;
+  --chevron-size: 1.75rem;
+  grid-template-columns: var(--icon-size) 1px minmax(0, 1fr) var(--chevron-size);
+  gap: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.cardIcon {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+}
+
+.cardBadges {
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+.cardChevron {
+  margin-inline-end: 0.5rem;
+}
+
+.cardChevron svg {
+  inline-size: var(--chevron-size);
+  block-size: var(--chevron-size);
+}
+
+.cardSteps {
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+}
+
+@container demo-send-choice (max-height: 740px) or (max-width: 360px) {
+  .heading {
+    padding-block: clamp(0.25rem, 2cqh, 0.875rem) 0.25rem;
+  }
+
+  .title {
+    font-size: clamp(1.25rem, 6.6cqw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .account {
+    margin-block-start: clamp(0.375rem, 1.75cqh, 0.875rem);
+  }
+
+  .account > :global([data-demo-account-pill="send"]) {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0.25rem 0.625rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  .cards {
+    gap: clamp(0.5rem, 2.25cqh, 1rem);
+    padding-block-start: clamp(0.375rem, 1.75cqh, 0.875rem);
+  }
+
+  .card {
+    padding: clamp(0.5rem, 1.6cqh, 0.875rem) clamp(0.625rem, 3cqw, 0.875rem);
+  }
+
+  .cardBody {
+    --icon-size: 2.25rem;
+    --chevron-size: 1.25rem;
+    gap: clamp(0.375rem, 2cqw, 0.625rem);
+  }
+
+  .cardIcon svg {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+
+  .cardTitle {
+    line-height: 1.35;
+  }
+
+  .cardBadges {
+    gap: 0.25rem 0.375rem;
+    margin-block-start: 0.375rem;
+  }
+
+  .cardChevron {
+    margin-inline-end: 0;
+  }
+
+  .cardSteps {
+    min-block-size: 2.75rem;
+    margin-block-start: 0.375rem;
+    padding-block-start: 0;
+  }
+}
+
 /* Keep the mobile border tint even when the demo is embedded in a wide viewport. */
 .borderFade {
   inset: 0;
