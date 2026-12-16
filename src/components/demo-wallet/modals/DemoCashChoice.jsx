@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'next-i18next';
+import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import styles from './DemoCash.module.css';
 
 const FundsCardAddIcon = () => (
@@ -133,16 +134,16 @@ function renderStablecoinHint(text, incoming) {
 function ChoiceCard({ card, sparkle, onChoose }) {
   const { id, title, hint, Icon, delay } = card;
   return (
-    <div className="relative">
+    <div className={`relative ${styles.choiceCard}`}>
       <button
         type="button"
         onClick={() => onChoose(id)}
-        className={`cc-enter ${cardClassName}`}
+        className={`cc-enter ${cardClassName} ${styles.choiceCardButton}`}
         style={{ animationDelay: `${delay}ms` }}
       >
-        <div className="flex items-center gap-3">
+        <div className={`flex items-center gap-3 ${styles.choiceCardContent}`}>
           <div
-            className="w-11 h-11 rounded-[16px] bg-transparent flex items-center justify-center shrink-0 cc-enter"
+            className={`w-11 h-11 rounded-[16px] bg-transparent flex items-center justify-center shrink-0 cc-enter ${styles.choiceCardIcon}`}
             style={{ animationDelay: `${delay + 50}ms` }}
           >
             <Icon />
@@ -150,13 +151,13 @@ function ChoiceCard({ card, sparkle, onChoose }) {
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
               <p
-                className="text-[20px] text-white font-light truncate cc-enter"
+                className={`text-[20px] text-white font-light truncate cc-enter ${styles.choiceCardTitle}`}
                 style={{ animationDelay: `${delay + 70}ms` }}
               >
                 {title}
               </p>
               <svg
-                className={`w-5 h-5 ${styles.text45} cc-enter`}
+                className={`w-5 h-5 shrink-0 ${styles.text45} cc-enter ${styles.choiceCardChevron}`}
                 style={{ animationDelay: `${delay + 130}ms` }}
                 viewBox="0 0 24 24"
                 fill="none"
@@ -172,7 +173,7 @@ function ChoiceCard({ card, sparkle, onChoose }) {
               </svg>
             </div>
             <p
-              className={`mt-1 text-[15px] leading-snug ${id === 'buy' ? `${styles.text45} flex items-center gap-1.5` : 'text-white/50'}`}
+              className={`mt-1 text-[15px] leading-snug ${styles.choiceCardHint} ${id === 'buy' ? `${styles.text45} flex items-center gap-1.5` : 'text-white/50'}`}
             >
               {hint}
             </p>
@@ -292,7 +293,7 @@ export default function DemoCashChoice({ open, walletLabel, onChoose, handleProp
       className="cc-enter flex items-center gap-3 px-1"
       style={{ animationDelay: `${animDelay}ms` }}
     >
-      <div className={`text-[13px] tracking-[0.22em] ${styles.text45}`}>{label}</div>
+      <h4 className={`text-[13px] tracking-[0.22em] ${styles.text45} ${styles.choiceGroupTitle}`}>{label}</h4>
       <div className="h-px flex-1 bg-white/10" aria-hidden />
     </div>
   );
@@ -309,62 +310,55 @@ export default function DemoCashChoice({ open, walletLabel, onChoose, handleProp
       </div>
 
       <div className="relative z-10 flex flex-col flex-1 min-h-0">
-        <div>
-          <div
-            className="relative z-10 flex justify-center pt-3 cc-enter touch-none cursor-grab"
-            {...handleProps}
-            style={{ animationDelay: '0ms' }}
-            aria-hidden
-          >
-            <span className="block w-12 h-1.5 rounded-full bg-white/20" />
-          </div>
-          <div {...handleProps} className="pt-6 pb-3 flex touch-none flex-col items-center text-center px-4">
-            <h3
-              className="mt-1 text-[30px] font-light text-white tracking-tight cc-enter"
-              style={{ animationDelay: '80ms' }}
-            >
-              {t('ui_funds_manage_title', 'Gérer vos fonds')}
-            </h3>
-            <p
-              className="mt-2 text-[19px] font-light text-white/50 max-w-[34ch] leading-tight cc-enter"
-              style={{ animationDelay: '160ms' }}
-            >
-              {choiceText('ui_funds_manage_subtitle', 'Ajoutez, retirez ou transférez vos fonds facilement.')}
-            </p>
-          </div>
+        <div
+          className="relative z-10 flex shrink-0 justify-center pt-3 cc-enter touch-none cursor-grab"
+          {...handleProps}
+          aria-hidden
+        >
+          <span className="block w-12 h-1.5 rounded-full bg-white/20" />
         </div>
 
-        <div ref={scrollRef} {...scrollProps} className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4">
-          <div className="flex flex-col gap-7 pb-2">
-            <div className="space-y-4">
-              {sectionHeader(t('ui_funds_section_agent', 'Compte bancaire'), 240)}
-              {card(0)}
-              <div className="mb-5" />
-              {card(1)}
-            </div>
-            <div>
-              <div className="space-y-4">
+        <div ref={scrollRef} {...scrollProps} className={`flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-4 ${styles.choiceContent}`}>
+          <div className={styles.choiceLayout}>
+            <header className={`pt-6 pb-3 flex flex-col items-center text-center ${styles.choiceHeading}`}>
+              <h3
+                className={`mt-1 text-[30px] font-light text-white tracking-tight cc-enter ${styles.choiceTitle}`}
+                style={{ animationDelay: '80ms' }}
+              >
+                {t('ui_funds_manage_title', 'Gérer vos fonds')}
+              </h3>
+              <p
+                className={`mt-2 text-[19px] font-light text-white/50 max-w-[34ch] leading-tight cc-enter ${styles.choiceSubtitle}`}
+                style={{ animationDelay: '160ms' }}
+              >
+                {choiceText('ui_funds_manage_subtitle', 'Ajoutez, retirez ou transférez vos fonds facilement.')}
+              </p>
+            </header>
+
+            <div className={`flex flex-col gap-7 pt-4 pb-2 ${styles.choiceSections}`}>
+              <section className={styles.choiceGroup}>
+                {sectionHeader(t('ui_funds_section_agent', 'Compte bancaire'), 240)}
+                <div className={styles.choiceCards}>
+                  {card(0)}
+                  {card(1)}
+                </div>
+              </section>
+              <section className={styles.choiceGroup}>
                 {sectionHeader(choiceText('ui_funds_section_digital_dollars', 'Stablecoins en USD'), 620)}
-                {card(2)}
-                <div className="mb-5" />
-                {card(3)}
-              </div>
-              <div className="mt-[14px] cc-enter" style={{ animationDelay: '980ms' }}>
-                <p className="px-2 w-full mx-auto text-center text-[12px] font-light text-white/65 leading-snug">
+                <div className={styles.choiceCards}>
+                  {card(2)}
+                  {card(3)}
+                </div>
+                <p className="cc-enter px-2 w-full mx-auto text-center text-[12px] font-light text-white/65 leading-snug" style={{ animationDelay: '980ms' }}>
                   {stablecoinLiquidityNote}
                 </p>
-              </div>
+              </section>
             </div>
           </div>
         </div>
       </div>
 
-      <div
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[max(env(safe-area-inset-bottom),10px)] z-20"
-        aria-hidden="true"
-      >
-        <span className="block w-36 h-1.5 rounded-full bg-white/80" />
-      </div>
+      <DemoHomeIndicator />
     </>
   );
 }

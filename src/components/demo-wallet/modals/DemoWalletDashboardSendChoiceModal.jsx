@@ -1,6 +1,7 @@
 "use client";
 
 import DemoAccountPill from "../components/DemoAccountPill";
+import DemoHomeIndicator from "../components/DemoHomeIndicator";
 import DemoSendChoiceCards from "./DemoSendChoiceCards";
 import DemoSendChoiceSteps from "./DemoSendChoiceSteps";
 import DemoSendRecipient from "./DemoSendRecipient";
@@ -274,9 +275,7 @@ export default function DemoWalletDashboardSendChoiceModal({
                 />
               </div>
             </div>
-            <div className="pointer-events-none relative z-20 flex shrink-0 justify-center pb-2.5 pt-1.5" aria-hidden>
-              <span className="block w-36 h-1.5 rounded-full bg-white/80" />
-            </div>
+            <DemoHomeIndicator className="relative z-20 flex shrink-0 justify-center pb-2.5 pt-1.5" />
           </div>
         </div>
       </div>

@@ -10,16 +10,19 @@ import { useModalTransition } from "@/hooks/useModalTransition";
 import DemoCurrencyPicker from "../components/DemoCurrencyPicker";
 import { useDemoDismissLayer } from "../components/DemoDismissControls";
 import { useDemoWalletPortal } from "../components/DemoWalletPortal";
+import useDemoDropdownPlacement from "../hooks/useDemoDropdownPlacement";
+import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
 import { getDemoConversionQuote } from "../DemoWalletModel";
 import { formatAmountWithSymbol, getCurrencyFlag, getDisplayCurrencyCode } from "../demoWalletDashboardConfig";
 import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import styles from "../DemoWalletFrame.module.css";
+import conversionStyles from "./DemoConversion.module.css";
 import DemoTransactionProgress from "./DemoTransactionProgress";
 import useDemoWalletSheetSwipe from "./useDemoWalletSheetSwipe";
 
-const amountBox = "pt-5 pb-5 rounded-[18px] bg-[#111518] ring-1 ring-white/10 ring-inset transition-all duration-200 shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30)] focus-within:ring-white/25 focus-within:shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30),0_0_0_1px_rgba(255,255,255,0.10),0_0_24px_rgba(255,255,255,0.06)] wallet-amount-shimmer [&_input]:!text-4xl [&_input]:font-light [&_input]:placeholder:text-white/35";
+const amountBox = `pt-5 pb-5 rounded-[18px] bg-[#111518] ring-1 ring-white/10 ring-inset transition-all duration-200 shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30)] focus-within:ring-white/25 focus-within:shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30),0_0_0_1px_rgba(255,255,255,0.10),0_0_24px_rgba(255,255,255,0.06)] wallet-amount-shimmer [&_input]:font-light [&_input]:placeholder:text-white/35 ${conversionStyles.amountBox}`;
 const currencyButton = "flex w-full items-center justify-between gap-2 bg-gradient-to-b from-[#101415] to-[#0d1214] ring-1 ring-white/[0.07] ring-inset rounded-[14px] px-3.5 text-xl text-white font-light transition-all duration-150 shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]";
-const activeButton = "!rounded-b-none !bg-white/10 !ring-1 !ring-white/10 !shadow-[0_8px_18px_rgba(0,0,0,0.45)]";
+const activeButton = "!bg-white/10 !ring-1 !ring-white/10 !shadow-[0_8px_18px_rgba(0,0,0,0.45)]";
 const rotateStyle = {
   background: "linear-gradient(160deg, #1a1f22 0%, #111518 100%)",
   boxShadow: "0 0 0 1px rgba(255,255,255,0.09), 0 6px 18px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.11), inset 0 -6px 12px rgba(0,0,0,0.35)",
@@ -37,20 +40,20 @@ function ConversionCurrencySelect({
 }) {
   const { t } = useTranslation("common");
   const triggerRef = useRef(null);
+  const dropdownRef = useRef(null);
   const panelId = useId();
   const { shouldRender, isClosing } = useModalTransition(open, { duration: 130, durationMobile: 130 });
-  const formatName = (code) => {
-    const name = getCurrencyDescription(code) || code;
-    return name.length > 15 ? name.slice(0, 15) + "…" : name;
-  };
+  const placement = useDemoDropdownPlacement(triggerRef, dropdownRef, open && shouldRender, isTarget ? 250 : 450);
+  const opensAbove = placement?.opensAbove;
+  const formatName = (code) => getCurrencyDescription(code) || code;
   const select = (code) => {
     onSelect(code);
     triggerRef.current?.focus({ preventScroll: true });
   };
 
   return (
-    <div className={`relative ${aboveBackdrop ? "z-[70]" : shouldRender ? "z-[65]" : ""}`}>
-      <div className="mb-2 text-[13px] font-light text-white/55">{label}</div>
+    <div className={`relative ${shouldRender ? "z-[75]" : aboveBackdrop ? "z-[70]" : ""}`}>
+      <div className={`mb-2 text-[13px] font-light text-white/55 ${conversionStyles.fieldLabel}`}>{label}</div>
       <div className="relative">
         <button
           ref={triggerRef}
@@ -60,11 +63,11 @@ function ConversionCurrencySelect({
           aria-expanded={open}
           aria-controls={shouldRender ? panelId : undefined}
           onClick={onToggle}
-          className={`${currencyButton} ${isTarget ? "py-2" : "py-1.5"} ${shouldRender ? activeButton : ""}`}
+          className={`${currencyButton} ${conversionStyles.currencyTrigger} ${isTarget ? "py-2" : "py-1.5"} ${shouldRender ? `${activeButton} ${opensAbove ? "!rounded-t-none" : "!rounded-b-none"}` : ""}`}
         >
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <CurrencyFlag code={value} icon={symbols?.[value]} />
-            <span className="truncate">{formatName(value)}</span>
+            <span className="truncate" title={formatName(value)}>{formatName(value)}</span>
             {!open && value ? (
               <span className="ms-auto inline-flex shrink-0 items-center gap-[3px] text-[10px] font-light text-white/30">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 opacity-50">
@@ -82,10 +85,12 @@ function ConversionCurrencySelect({
         {shouldRender ? (
           <div
             id={panelId}
+            ref={dropdownRef}
             data-modal-select-dropdown
             inert={isClosing ? "" : undefined}
             aria-hidden={isClosing || undefined}
-            className={`absolute z-50 w-full origin-top overflow-y-auto overscroll-contain rounded-b-[14px] bg-[#101415] pt-1 shadow-2xl ring-1 ring-inset ring-white/10 touch-pan-y ${styles.convertMenu} ${isTarget ? "max-h-[250px]" : "max-h-[450px]"} ${isClosing ? styles.convertMenuClosing : ""}`}
+            style={{ maxHeight: placement?.maxHeight }}
+            className={`absolute z-50 w-full overflow-y-auto overscroll-contain bg-[#101415] pt-1 shadow-2xl ring-1 ring-inset ring-white/10 touch-pan-y ${opensAbove ? "bottom-full origin-bottom rounded-t-[14px]" : "top-full origin-top rounded-b-[14px]"} ${styles.convertMenu} ${isTarget ? "max-h-[250px]" : "max-h-[450px]"} ${isClosing ? styles.convertMenuClosing : ""}`}
           >
             <div className="flex justify-end px-3 pb-1 pt-2">
               <span className={`rounded px-1.5 py-0.5 text-[11px] font-thin leading-none text-white/50 ${styles.convertBalancesHeader}`}>{t("ui_your_balances_header", "Vos soldes")}</span>
@@ -151,6 +156,7 @@ export default function DemoWalletDashboardSwapModal({
     blocked: Boolean(menu),
     fullPanelSwipe: true,
   });
+  useDemoVisibleFrame(swipe.surfaceProps.ref, showForm && shouldRender && !showProgress);
   useDemoDismissLayer(showForm && !showProgress && Boolean(menu), () => setMenu(null), contentRef, 10011);
 
   useEffect(() => {
@@ -165,6 +171,28 @@ export default function DemoWalletDashboardSwapModal({
       clearTimeout(invertTimer.current);
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!showForm || !shouldRender || showProgress) return;
+    let frame;
+
+    function keepAmountVisible() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const field = document.activeElement;
+        if (field?.matches('input[inputmode="decimal"]') && contentRef.current?.contains(field)) {
+          field.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    const viewport = window.visualViewport;
+    viewport?.addEventListener("resize", keepAmountVisible);
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport?.removeEventListener("resize", keepAmountVisible);
+    };
+  }, [showForm, shouldRender, showProgress]);
 
   if (showProgress) return renderPortal(<DemoTransactionProgress kind="conversion" receipt={receipt} onClose={onClose} />);
   if (!shouldRender || receipt) return null;
@@ -252,28 +280,28 @@ export default function DemoWalletDashboardSwapModal({
           role="dialog"
           aria-modal="true"
           aria-label={t("ui_convert_title_main", "Convertissez vos devises")}
-          className={`pointer-events-auto relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-none bg-elevated wallet-modal-panel wallet-convert-modal shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${swipe.panelAnimation}`}
+          className={`pointer-events-auto relative flex min-h-0 w-full flex-col overflow-hidden rounded-none bg-elevated wallet-modal-panel wallet-convert-modal shadow-[inset_0_-26px_46px_rgba(0,0,0,0.55)] ${conversionStyles.panel} ${swipe.panelAnimation}`}
           onClick={(event) => event.stopPropagation()}
         >
           {swipe.controls}
           {menu ? (
             <div aria-hidden="true" className="absolute inset-0 z-[45] bg-black/80 backdrop-blur-[4px]" onClick={() => setMenu(null)} />
           ) : null}
-          <div ref={contentRef} {...swipe.scrollProps} className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pb-[calc(28px+env(safe-area-inset-bottom,0px))] [scrollbar-width:none]">
-            <div {...swipe.handleProps} className="relative -mt-1 flex touch-none cursor-grab select-none justify-center pb-2 pt-1 active:cursor-grabbing" aria-hidden="true">
+          <div ref={contentRef} {...swipe.scrollProps} data-demo-form-scroll className={`min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pb-[calc(28px+env(safe-area-inset-bottom,0px))] [scrollbar-width:none] ${conversionStyles.content}`}>
+            <div {...swipe.handleProps} className={`relative -mt-1 flex touch-none cursor-grab select-none justify-center pb-2 pt-1 active:cursor-grabbing ${conversionStyles.handle}`} aria-hidden="true">
               <span className="block h-1.5 w-12 rounded-full bg-white/20" />
             </div>
-            <div className={styles.convertForm}>
-              <div className="flex flex-col gap-4 pt-1">
-                <div className={`relative text-center ${menu ? "z-[70]" : ""}`} {...swipe.handleProps}>
-                  <h3 className="text-[30px] font-light tracking-tight text-white">{t("ui_convert_title_main", "Convertissez vos devises")}</h3>
-                  <p className="mx-auto mt-2 max-w-[34ch] text-[19px] font-light leading-tight text-white/50">{t("ui_convert_subtitle_main", "Choisissez les devises et le montant à convertir.")}</p>
-                  <div className="mt-[14px] mb-[6px] flex justify-center">
+            <div className={`${styles.convertForm} ${conversionStyles.form}`}>
+              <div className={`flex flex-col gap-4 pt-1 ${conversionStyles.layout}`}>
+                <header className={`relative text-center ${conversionStyles.heading} ${menu ? "z-[70]" : ""}`} {...swipe.handleProps}>
+                  <h3 className={`text-[30px] font-light tracking-tight text-white ${conversionStyles.title}`}>{t("ui_convert_title_main", "Convertissez vos devises")}</h3>
+                  <p className={`mx-auto mt-2 max-w-[34ch] text-[19px] font-light leading-tight text-white/50 ${conversionStyles.subtitle}`}>{t("ui_convert_subtitle_main", "Choisissez les devises et le montant à convertir.")}</p>
+                  <div className={`mt-[14px] mb-[6px] flex justify-center ${conversionStyles.account}`}>
                     <DemoAccountPill accountLabel={walletLabel} variant="convert" />
                   </div>
-                </div>
+                </header>
 
-                <div className="space-y-3">
+                <div className={`space-y-3 ${conversionStyles.controls}`}>
                   <ConversionCurrencySelect
                     {...selectProps}
                     label={t("ui_convert_from_label", "Vous convertissez")}
@@ -285,10 +313,8 @@ export default function DemoWalletDashboardSwapModal({
                     onToggle={() => setMenu(menu === "base" ? null : "base")}
                   />
 
-                  <div className={menu === "base"
-                    ? "!my-0 max-h-0 overflow-hidden opacity-0"
-                    : `relative transition-opacity duration-200 ${quoteMenuOpen ? "z-[70]" : ""}`}>
-                    <div className="flex items-center gap-3 px-2 pb-2 text-white/45">
+                  <div className={`relative ${menu === "base" ? "invisible" : quoteMenuOpen ? "z-[70]" : ""}`}>
+                    <div className={`flex items-center gap-3 px-2 pb-2 text-white/45 ${conversionStyles.rate}`}>
                       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
                       <span className="relative -top-px whitespace-nowrap text-[11px] leading-none tracking-[0.02em]" dir="ltr">{rateText()}</span>
                       <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/20" />
@@ -338,22 +364,22 @@ export default function DemoWalletDashboardSwapModal({
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className={`space-y-2 ${conversionStyles.summary}`}>
                   <div className="overflow-hidden rounded-[16px]">
-                    <div className="flex flex-col gap-0.5 px-6 py-2 text-[11px] font-light tabular-nums text-white/40">
+                    <div className={`flex flex-col gap-0.5 px-6 py-2 text-[11px] font-light tabular-nums text-white/40 ${conversionStyles.fees}`}>
                       <span>{t("statement_conversion_fee_label", "Frais")} — {money(estimate?.feeUsd || 0, "USD")}</span>
                       <span>{t("ui_exchange_rate_label", "Taux de change")} — <bdi>{rateText(4)}</bdi></span>
                     </div>
-                    <div className="mt-3 px-3"><div className="h-px rounded-full bg-white/45" /></div>
-                    <div className="mx-1 mb-1 mt-0.5 flex items-center justify-between gap-2 rounded-[12px] px-4 py-4">
+                    <div className={`mt-3 px-3 ${conversionStyles.divider}`}><div className="h-px rounded-full bg-white/45" /></div>
+                    <div className={`mx-1 mb-1 mt-0.5 flex items-center justify-between gap-2 rounded-[12px] px-4 py-4 ${conversionStyles.total}`}>
                       <span className="text-[15px] font-light tracking-[0.02em] text-white/45">{t("ui_total_received_label", "Total reçu")}</span>
-                      <span className="text-3xl font-light tracking-tight text-white">{quote ? money(estimate?.toAmount || 0, quote) : "—"}</span>
+                      <span className={`text-3xl font-light tracking-tight text-white ${conversionStyles.totalValue}`}>{quote ? money(estimate?.toAmount || 0, quote) : "—"}</span>
                     </div>
                   </div>
                   {submitError ? <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-200 ring-1 ring-inset ring-red-500/30">{submitError}</p> : null}
                 </div>
 
-                <div className="pt-1">
+                <div className={`pt-1 ${conversionStyles.footer}`}>
                   <button
                     type="button"
                     disabled={disabled}

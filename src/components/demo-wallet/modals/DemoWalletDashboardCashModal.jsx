@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import { useModalTransition } from '@/hooks/useModalTransition';
 import { useDemoWalletPortal } from '../components/DemoWalletPortal';
+import useDemoVisibleFrame from '../hooks/useDemoVisibleFrame';
 import DemoCashChoice from './DemoCashChoice';
 import DemoCashOperation from './DemoCashOperation';
 import useDemoWalletSheetSwipe from './useDemoWalletSheetSwipe';
@@ -40,6 +41,7 @@ export default function DemoWalletDashboardCashModal({
     fullPanelSwipe: true,
     variant: isChoice ? undefined : stablecoin ? 'stablecoin' : 'bank',
   });
+  useDemoVisibleFrame(swipe.surfaceProps.ref, open && shouldRender && isChoice);
   useEffect(() => {
     if (!open) setOverlay(null);
   }, [open]);
@@ -59,7 +61,7 @@ export default function DemoWalletDashboardCashModal({
         aria-modal="true"
         aria-label={title}
         aria-labelledby={isChoice ? undefined : titleId}
-        className={`fixed inset-0 z-[10001] flex flex-col overflow-hidden pointer-events-auto ${styles.panel} ${isChoice ? styles.choiceSafeArea : ''} ${swipe.panelAnimation}`}
+        className={`fixed z-[10001] flex flex-col overflow-hidden pointer-events-auto ${styles.panel} ${isChoice ? `inset-x-0 ${styles.choicePanel}` : 'inset-0'} ${swipe.panelAnimation}`}
         onClick={event => event.stopPropagation()}
       >
         {swipe.controls}
@@ -78,6 +80,7 @@ export default function DemoWalletDashboardCashModal({
             open={open}
             view={cashModalTab}
             titleId={titleId}
+            panelRef={swipe.surfaceProps.ref}
             handleProps={swipe.handleProps}
             scrollRef={scrollRef}
             scrollProps={swipe.scrollProps}

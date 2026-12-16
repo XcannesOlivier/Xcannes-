@@ -3,6 +3,7 @@ import Image from 'next/image';
 import TokenAmountInput from '@/components/ui/TokenAmountInput';
 import DemoAccountPill from '../components/DemoAccountPill';
 import { useDemoDismissLayer } from '../components/DemoDismissControls';
+import useDemoDropdownPlacement from '../hooks/useDemoDropdownPlacement';
 import { getCurrencyDescription } from '../utils/demoCurrencyDescriptions';
 import { formatAmountWithSymbol, getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
 import { modalSelectButtonCls } from './demoWalletModalTokens';
@@ -49,7 +50,7 @@ function SendCurrencySelect({ tokens, selectedToken, setSendAssetKey, selectIcon
   const closeTimer = useRef(null);
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [placement, setPlacement] = useState(null);
+  const placement = useDemoDropdownPlacement(triggerRef, dropdownRef, open, 420);
 
   const close = useCallback((restoreFocus = false) => {
     setVisible(false);
@@ -80,39 +81,6 @@ function SendCurrencySelect({ tokens, selectedToken, setSendAssetKey, selectIcon
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, [open, close]);
-
-  useEffect(() => {
-    if (!open) return;
-    const trigger = triggerRef.current;
-    const dropdown = dropdownRef.current;
-    const scrollArea = trigger.closest(`.${amountStyles.content}`);
-    if (!scrollArea) return;
-
-    function placeDropdown() {
-      const anchor = trigger.getBoundingClientRect();
-      const bounds = scrollArea.getBoundingClientRect();
-      const spaceAbove = anchor.top - bounds.top;
-      const spaceBelow = bounds.bottom - anchor.bottom;
-      const preferredHeight = Math.min(420, dropdown.scrollHeight);
-      const opensAbove = spaceBelow < preferredHeight && spaceAbove > spaceBelow;
-      const space = opensAbove ? spaceAbove : spaceBelow;
-      const maxHeight = Math.max(0, Math.floor(Math.min(preferredHeight, space)));
-      setPlacement(previous => (
-        previous?.opensAbove === opensAbove && previous.maxHeight === maxHeight
-          ? previous : { opensAbove, maxHeight }
-      ));
-    }
-
-    placeDropdown();
-    const observer = new ResizeObserver(placeDropdown);
-    observer.observe(scrollArea);
-    observer.observe(trigger);
-    scrollArea.addEventListener('scroll', placeDropdown, { passive: true });
-    return () => {
-      observer.disconnect();
-      scrollArea.removeEventListener('scroll', placeDropdown);
-    };
-  }, [open]);
 
   const getIcon = token => selectIconByAssetKey[token?.key] || selectIconByAssetKey[token?.currency];
   const getBalance = token => balances[token?.key] || balances[token?.currency];

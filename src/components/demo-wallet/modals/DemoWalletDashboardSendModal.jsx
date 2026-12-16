@@ -197,6 +197,7 @@ export default function DemoWalletDashboardSendModal({
             <div
               ref={scrollRef}
               {...dismiss.scrollProps}
+              data-demo-form-scroll={isAmount ? "" : undefined}
               className={`relative flex-1 min-h-0 overflow-y-auto overscroll-contain -mx-4 px-4 ${isAmount ? amountStyles.content : 'mt-[54px]'}`}
             >
               <div data-demo-send-step={isAmount ? 'payment' : sendStep} className={`flex flex-col gap-3 ${isAmount ? amountStyles.layout : ''}`}>

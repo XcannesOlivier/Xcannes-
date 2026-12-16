@@ -256,16 +256,7 @@ export function DemoStatementExportButton({ onClick, currency = false }) {
   );
 }
 
-export function DemoStatementBottomBar() {
-  return (
-    <div
-      className="pointer-events-none absolute bottom-[max(env(safe-area-inset-bottom),10px)] left-1/2 z-20 -translate-x-1/2"
-      aria-hidden="true"
-    >
-      <span className="block h-1.5 w-36 rounded-full bg-white/80" />
-    </div>
-  );
-}
+export { default as DemoStatementBottomBar } from '../components/DemoHomeIndicator';
 
 export function DemoStatementRow({ type, direction = type, title, amount, rowRef, onClick }) {
   const icon = type === 'conversion' ? '⇄' : type === 'credit' ? '↓' : '↑';

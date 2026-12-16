@@ -2,6 +2,7 @@ import { useId, useRef } from 'react';
 import { useTranslation } from 'next-i18next';
 import { useModalTransition } from '@/hooks/useModalTransition';
 import { useDemoDismissSurface } from '../components/DemoDismissControls';
+import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import styles from './DemoSendChoice.module.css';
 
 export default function DemoSendChoiceSteps({ kind, open, onClose }) {
@@ -374,12 +375,7 @@ export default function DemoSendChoiceSteps({ kind, open, onClose }) {
           )}
         </div>
       </section>
-      <div
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[max(env(safe-area-inset-bottom),10px)] z-20"
-        aria-hidden
-      >
-        <span className="block w-36 h-1.5 rounded-full bg-white/80" />
-      </div>
+      <DemoHomeIndicator barClassName="bg-white/15" />
     </div>
   );
 }

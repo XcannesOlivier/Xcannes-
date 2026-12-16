@@ -43,8 +43,256 @@
   }
 }
 
-.choiceSafeArea {
-  padding-bottom: env(safe-area-inset-bottom);
+.choicePanel {
+  container: demo-cash-choice / size;
+  inset-block: var(--demo-frame-clip-top, 0px) var(--demo-frame-clip-bottom, 0px);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+}
+
+.choiceGroup,
+.choiceCards {
+  display: flex;
+  flex-direction: column;
+}
+
+.choiceGroup {
+  gap: 1rem;
+}
+
+.choiceCards {
+  gap: 2rem;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .choicePanel .choiceContent {
+    padding-block: 0.375rem 1.5rem;
+  }
+
+  .choiceLayout {
+    display: flex;
+    min-block-size: 100%;
+    flex-direction: column;
+  }
+
+  .choiceHeading {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+
+  .choiceHeading .choiceTitle {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .choiceSections {
+    flex: 3 0 auto;
+  }
+
+  .choiceGroup,
+  .choiceCards {
+    flex: 1 0 auto;
+  }
+
+  .choiceCards {
+    justify-content: space-evenly;
+  }
+
+  .choiceCard .choiceCardTitle {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .choiceCardHint {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  @container demo-cash-choice (max-height: 820px) or (max-width: 400px) {
+    .choicePanel .choiceContent {
+      padding-inline: clamp(0.75rem, 4cqw, 1rem);
+    }
+
+    .choiceLayout .choiceHeading {
+      padding-block: clamp(0.375rem, 1.3cqh, 0.875rem) 0.5rem;
+    }
+
+    .choiceHeading .choiceTitle {
+      font-size: clamp(1.25rem, 7cqw, 1.5rem);
+      line-height: 1.2;
+    }
+
+    .choiceHeading .choiceSubtitle {
+      margin-block-start: 0.25rem;
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+
+    .choiceLayout .choiceSections {
+      gap: clamp(0.75rem, 2cqh, 1.25rem);
+      padding-block: 0.25rem 0;
+    }
+
+    .choiceGroup,
+    .choiceCards {
+      gap: clamp(0.375rem, 1.4cqh, 0.875rem);
+    }
+
+    .choiceGroupTitle {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      overflow-wrap: anywhere;
+    }
+
+    .choiceCard .choiceCardButton {
+      min-block-size: 3rem;
+      padding: clamp(0.375rem, 1.3cqh, 0.875rem) 0.75rem;
+    }
+
+    .choiceCard .choiceCardContent {
+      gap: 0.5rem;
+    }
+
+    .choiceCard .choiceCardIcon {
+      inline-size: clamp(1.75rem, 8cqw, 2.25rem);
+      block-size: clamp(1.75rem, 8cqw, 2.25rem);
+    }
+
+    .choiceCardIcon > svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    .choiceCard .choiceCardTitle {
+      font-size: clamp(0.9375rem, 4.4cqw, 1.0625rem);
+      line-height: 1.25;
+    }
+
+    .choiceCard .choiceCardChevron {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .choiceCard .choiceCardHint {
+      margin-block-start: 0.1875rem;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+    }
+  }
+}
+
+.panel:has(.bankForm) {
+  container: demo-bank-form / size;
+  inset-block: var(--demo-frame-clip-top, 0px) var(--demo-frame-clip-bottom, 0px);
+}
+
+.bankForm .bankLayout > * + * {
+  margin-block-start: 1.25rem;
+}
+
+.bankForm .bankLayout > .bankContinue {
+  margin-block-start: var(--demo-bank-continue-margin, 1.75rem);
+}
+
+.bankBalanceWarning {
+  margin-block-start: 0.375rem;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .panel .bankForm {
+    padding-block: 0.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-block: 0.5rem 0.75rem;
+  }
+
+  .bankLayout {
+    display: flex;
+    min-block-size: 100%;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: clamp(0.5rem, 1.5cqh, 1rem);
+  }
+
+  .bankLayout > * {
+    flex: none;
+  }
+
+  .bankForm .bankLayout > * + *,
+  .bankForm .bankLayout > .bankContinue {
+    margin-block-start: 0;
+  }
+
+  .bankLayout .bankHeading {
+    padding: 0.375rem 0 0.5rem;
+  }
+
+  .bankHeading h3 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .bankLayout .bankSpacer {
+    display: none;
+  }
+
+  .bankDetails {
+    overflow-wrap: anywhere;
+  }
+
+  .bankLayout .bankBalanceWarning {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .bankLayout .bankContinue {
+    block-size: auto;
+    min-block-size: 3.25rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  @container demo-bank-form (max-height: 820px) or (max-width: 400px) {
+    .panel .bankForm {
+      padding-inline: clamp(0.75rem, 4cqw, 1rem);
+    }
+
+    .bankLayout .bankHeading > h3 {
+      font-size: clamp(1.25rem, 7cqw, 1.5rem);
+      line-height: 1.2;
+    }
+
+    .bankLayout .bankHeading > p {
+      margin-block: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+
+    .bankHeading > :global([data-demo-account-pill="bank"]) {
+      flex-flow: row wrap;
+      justify-content: center;
+      gap: 0.25rem 0.625rem;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .bankLayout .bankLabel {
+      margin-block-end: 0.25rem;
+    }
+
+    .bankLayout .bankAmountBox {
+      padding-block: clamp(0.5rem, 1.6cqh, 0.875rem);
+    }
+
+    .bankAmountBox input {
+      min-block-size: 2rem;
+      font-size: clamp(1.5rem, 8cqw, 1.875rem);
+      line-height: 1.15;
+    }
+
+    .bankLayout .bankDetails {
+      gap: 0.25rem;
+    }
+
+    .bankLayout .bankNotice {
+      line-height: 1.4;
+    }
+  }
 }
 
 .bankBuy {
@@ -55,6 +303,7 @@
 }
 
 .bankSell {
+  --demo-bank-continue-margin: 2.75rem;
   --cash-primary: 124 58 237;
   --cash-secondary: 91 33 182;
   --cash-accent: #7c3aed;

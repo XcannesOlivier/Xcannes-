@@ -1,4 +1,4 @@
-import { isValidElement, useId, useRef, useState } from 'react';
+import { isValidElement, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import {
   ArrowPathIcon,
@@ -13,7 +13,10 @@ import {
 import { QRCodeCanvas } from 'qrcode.react';
 import { getCurrencyDescription } from '@/utils/currencyDescriptions';
 import DemoAccountPill from '../components/DemoAccountPill';
+import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import { useDemoDismissSurface } from '../components/DemoDismissControls';
+import useDemoDropdownPlacement from '../hooks/useDemoDropdownPlacement';
+import useDemoVisibleFrame from '../hooks/useDemoVisibleFrame';
 import useDemoWalletSheetSwipe from './useDemoWalletSheetSwipe';
 import { formatUnitsWithSymbol } from '../utils/demoWalletHelpers';
 import { modalSelectButtonCls } from './demoWalletModalTokens';
@@ -30,15 +33,6 @@ const stablecoins = [
   ['USDC', 'POLYGON', 'USD Coin'],
   ['USDC', 'OPTIMISM', 'USD Coin'],
 ].map(([code, network, name]) => ({ id: `${code}-${network}`, code, network, name }));
-
-const panelIndicator = (
-  <div
-    className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[max(env(safe-area-inset-bottom),10px)] z-20"
-    aria-hidden="true"
-  >
-    <span className="block w-36 h-1.5 rounded-full bg-white/80" />
-  </div>
-);
 
 function Chevron() {
   return (
@@ -145,7 +139,7 @@ function DetailsSheet({ onClose, title, children, accent, stable }) {
         {swipe.controls}
         <Handle drag={swipe.handleProps} className="mb-4" />
         {children}
-        {panelIndicator}
+        <DemoHomeIndicator />
       </section>
     </div>
   );
@@ -352,6 +346,7 @@ export default function DemoCashOperation({
   onSubmit,
   onClose,
   titleId,
+  panelRef,
 }) {
   const { t, i18n } = useTranslation('common');
   const stable = view === 'stableBuy' || view === 'stableSell';
@@ -382,12 +377,46 @@ export default function DemoCashOperation({
   const [copied, setCopied] = useState(false);
   const submitting = useRef(false);
   const bankMenu = useRef(null);
+  const bankTrigger = useRef(null);
+  const amountField = useRef(null);
+  const amountGroup = useRef(null);
   const inputId = useId();
+  const isBankForm = !stable && step === 'form';
+  const bankMenuOpen = overlay === 'bank';
+  const bankPlacement = useDemoDropdownPlacement(bankTrigger, bankMenu, isBankForm && bankMenuOpen, 450);
+  const opensAbove = isBankForm && bankPlacement?.opensAbove;
   const selected = (stable ? currencyOptions : bankOptions).find(({ id }) => id === currency) || bankOptions[0];
+  const quantity = Number(amount.trim().replace(',', '.'));
+  const insufficientBalance = outgoing && quantity > selected?.value;
+  useDemoVisibleFrame(panelRef, open && isBankForm);
+
+  useEffect(() => {
+    if (!open || !isBankForm) return;
+    let frame;
+
+    function keepAmountVisible() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const field = amountField.current;
+        if (!field || document.activeElement !== field) return;
+        const group = amountGroup.current;
+        const fits = group && group.offsetHeight <= scrollRoot.current?.clientHeight;
+        (fits ? group : field).scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize', keepAmountVisible);
+    if (insufficientBalance) keepAmountVisible();
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport?.removeEventListener('resize', keepAmountVisible);
+    };
+  }, [open, isBankForm, insufficientBalance, scrollRoot]);
+
   const closeOverlay = () => setOverlay(null);
   const childDismiss = useDemoDismissSurface(open && Boolean(overlay) && overlay !== 'details', closeOverlay, 10040, { ref: bankMenu });
   const rate = selected?.id === 'RLUSD' ? 1 : Number(rates[selected?.id]);
-  const quantity = Number(amount.trim().replace(',', '.'));
   const ledgerAmount = stable && !outgoing ? quantity / rate : quantity;
   const receiveAmount = outgoing ? quantity * rate : ledgerAmount;
   const validAmount = Boolean(selected && Number.isFinite(ledgerAmount) && ledgerAmount >= 0.000001);
@@ -438,6 +467,7 @@ export default function DemoCashOperation({
     else setCurrency(item.id);
     setError('');
     closeOverlay();
+    if (isBankForm && bankMenuOpen) bankTrigger.current?.focus({ preventScroll: true });
   };
 
   const summary =
@@ -505,6 +535,8 @@ export default function DemoCashOperation({
   const amountInput = className => (
     <input
       id={inputId}
+      ref={isBankForm ? amountField : undefined}
+      aria-describedby={isBankForm && insufficientBalance ? `${inputId}-balance-warning` : undefined}
       inputMode="decimal"
       type={stable || outgoing ? 'text' : 'number'}
       step="0.0001"
@@ -527,14 +559,20 @@ export default function DemoCashOperation({
     />
   );
 
+  const balanceWarning = insufficientBalance && (
+    <p id={`${inputId}-balance-warning`} role="alert" className={`text-[11px] text-red-300 ${isBankForm ? styles.bankBalanceWarning : ''}`}>
+      {t('demo_error_insufficient', 'Solde insuffisant')}
+    </p>
+  );
+
   return (
     <div className={`contents ${styles[accent]}`}>
       {step === 'form' && <div className={`absolute inset-0 pointer-events-none ${styles.glow}`} aria-hidden="true" />}
       <Handle drag={handleProps} className={stable ? 'pt-[14px] pb-3' : 'pt-2 pb-3'} />
-      <div ref={scrollRoot} {...scrollProps} className="relative z-[2] flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-8">
-        <div className={stable ? 'space-y-5' : 'wallet-tab-unfold-in space-y-5'}>
+      <div ref={scrollRoot} {...scrollProps} data-demo-form-scroll={isBankForm ? '' : undefined} className={`relative z-[2] flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-8 ${isBankForm ? styles.bankForm : ''}`}>
+        <div className={stable ? 'space-y-5' : `wallet-tab-unfold-in ${isBankForm ? styles.bankLayout : 'space-y-5'}`}>
           {(step === 'form' || step === 'address') && (
-            <header className={`px-4 pb-4 text-center ${stable || !valid ? 'pt-[40px]' : 'pt-4'}`}>
+            <header className={`px-4 pb-4 text-center ${stable || !valid ? 'pt-[40px]' : 'pt-4'} ${isBankForm ? styles.bankHeading : ''}`}>
               <h3
                 id={titleId}
                 className={`tracking-tight ${stable ? 'mb-2 text-[26px] font-medium text-white/95' : 'text-[30px] font-light text-white/80'}`}
@@ -613,91 +651,95 @@ export default function DemoCashOperation({
             ) : (
               <>
                 <div className="relative z-20">
-                  <p className={`text-[13px] font-light mb-2 ${styles.text55}`}>
+                  <p className={`text-[13px] font-light mb-2 ${styles.text55} ${styles.bankLabel}`}>
                     {outgoing
                       ? t('moonpay_sell_send_currency_label', 'Devise à transférer')
                       : t('moonpay_buy_receive_currency_label', 'Devise à recevoir')}
                   </p>
-                  <button
-                    type="button"
-                    aria-expanded={overlay === 'bank'}
-                    onClick={() => setOverlay(overlay === 'bank' ? null : 'bank')}
-                    className={`w-full flex items-center justify-between gap-3 min-h-11 ${modalSelectButtonCls} ${overlay === 'bank' ? '!bg-white/10 !rounded-b-none !ring-white/10' : ''}`}
-                  >
-                    <span className="flex min-w-0 items-center gap-2 text-base font-light">
-                      <AssetIcon icon={selected?.icon} className="text-[22px] leading-none" />
-                      {selected?.name.length > 15 ? `${selected.name.slice(0, 15)}…` : selected?.name}
-                    </span>
-                    <span className="flex items-center gap-2 shrink-0">
-                      {overlay !== 'bank' && (
-                        <span className="inline-flex items-center gap-[3px] text-[10px] text-white/30">
-                          <svg
-                            width="11"
-                            height="11"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            className="opacity-50 shrink-0"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                            />
-                            <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
-                          </svg>
-                          {t('ui_balances_short_label_aa12', 'Solde disponible')}
-                        </span>
-                      )}
-                      <Chevron />
-                    </span>
-                  </button>
-                  {overlay === 'bank' && (
-                    <>
-                      <div className="fixed inset-0 -z-10" onClick={closeOverlay} aria-hidden="true" />
-                      <div
-                        ref={bankMenu}
-                        className="absolute z-30 top-full w-full max-h-[min(450px,35cqh)] overflow-y-auto overscroll-contain rounded-b-[14px] bg-[#101415] ring-1 ring-inset ring-white/10 shadow-2xl"
-                      >
-                        <p className="flex justify-end px-3 pb-1 pt-2">
-                          <span className="rounded border border-white/20 px-1.5 py-0.5 text-[11px] font-thin leading-none text-white/50">
-                            {t('ui_your_balances_header', 'Vos soldes')}
-                          </span>
-                        </p>
-                        {bankOptions
-                          .filter(({ id }) => id !== selected?.id)
-                          .map(item => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              onClick={() => choose(item)}
-                              className="flex items-center gap-2 w-full px-3.5 py-2 text-left text-base font-light text-white/60 hover:bg-white/5"
+                  <div className="relative">
+                    <button
+                      ref={bankTrigger}
+                      type="button"
+                      aria-expanded={bankMenuOpen}
+                      onClick={() => setOverlay(bankMenuOpen ? null : 'bank')}
+                      className={`w-full flex items-center justify-between gap-3 min-h-11 ${modalSelectButtonCls} ${bankMenuOpen ? `!bg-white/10 !ring-white/10 ${opensAbove ? '!rounded-t-none' : '!rounded-b-none'}` : ''}`}
+                    >
+                      <span className="flex min-w-0 items-center gap-2 text-base font-light">
+                        <AssetIcon icon={selected?.icon} className="text-[22px] leading-none" />
+                        <span className="truncate" title={selected?.name}>{selected?.name}</span>
+                      </span>
+                      <span className="flex items-center gap-2 shrink-0">
+                        {!bankMenuOpen && (
+                          <span className="inline-flex items-center gap-[3px] text-[10px] text-white/30">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              className="opacity-50 shrink-0"
+                              aria-hidden="true"
                             >
-                              <AssetIcon icon={item.icon} className="text-2xl leading-none opacity-60" />
-                              <span className="flex-1 truncate">
-                                {item.name.length > 15 ? `${item.name.slice(0, 15)}…` : item.name}
-                              </span>
-                              <span>{item.balance}</span>
-                            </button>
-                          ))}
-                      </div>
-                    </>
-                  )}
+                              <path
+                                d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                              />
+                              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
+                            </svg>
+                            {t('ui_balances_short_label_aa12', 'Solde disponible')}
+                          </span>
+                        )}
+                        <Chevron />
+                      </span>
+                    </button>
+                    {bankMenuOpen && (
+                      <>
+                        <div className="fixed inset-0 -z-10" onClick={closeOverlay} aria-hidden="true" />
+                        <div
+                          ref={bankMenu}
+                          data-modal-select-dropdown
+                          style={{ maxHeight: bankPlacement?.maxHeight }}
+                          className={`absolute z-30 w-full max-h-[min(450px,35cqh)] overflow-y-auto overscroll-contain bg-[#101415] ring-1 ring-inset ring-white/10 shadow-2xl touch-pan-y ${opensAbove ? 'bottom-full rounded-t-[14px]' : 'top-full rounded-b-[14px]'}`}
+                        >
+                          <p className="flex justify-end px-3 pb-1 pt-2">
+                            <span className="rounded border border-white/20 px-1.5 py-0.5 text-[11px] font-thin leading-none text-white/50">
+                              {t('ui_your_balances_header', 'Vos soldes')}
+                            </span>
+                          </p>
+                          {bankOptions
+                            .filter(({ id }) => id !== selected?.id)
+                            .map(item => (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => choose(item)}
+                                className="flex items-center gap-2 w-full px-3.5 py-2 text-left text-base font-light text-white/60 hover:bg-white/5"
+                              >
+                                <AssetIcon icon={item.icon} className="text-2xl leading-none opacity-60" />
+                                <span className="flex-1 truncate">{item.name}</span>
+                                <span>{item.balance}</span>
+                              </button>
+                            ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div className="mt-6">
-                  <label htmlFor={inputId} className={`block text-[13px] font-light mb-2 ${styles.text55}`}>
+                <div ref={amountGroup} className="mt-6">
+                  <label htmlFor={inputId} className={`block text-[13px] font-light mb-2 ${styles.text55} ${styles.bankLabel}`}>
                     {outgoing
                       ? t('moonpay_amount_to_sell', 'Montant')
                       : t('moonpay_buy_selected_asset_amount', 'Montant')}
                   </label>
                   <div className="rounded-[18px] bg-[#111518]">
-                    <div className="relative flex items-center gap-3 p-5 overflow-hidden rounded-[18px] bg-black/40 backdrop-blur-sm ring-1 ring-white/10 ring-inset wallet-amount-shimmer !transition-all duration-200 shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30)] focus-within:ring-white/25 focus-within:shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30),0_0_0_1px_rgba(255,255,255,0.10),0_0_24px_rgba(255,255,255,0.06)]">
+                    <div className={`relative flex items-center gap-3 p-5 overflow-hidden rounded-[18px] bg-black/40 backdrop-blur-sm ring-1 ring-white/10 ring-inset wallet-amount-shimmer !transition-all duration-200 shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30)] focus-within:ring-white/25 focus-within:shadow-[0_4px_18px_rgba(0,0,0,0.6),inset_0_16px_28px_rgba(255,255,255,0.08),inset_0_-14px_24px_rgba(0,0,0,0.30),0_0_0_1px_rgba(255,255,255,0.10),0_0_24px_rgba(255,255,255,0.06)] ${styles.bankAmountBox}`}>
                       {amountInput('flex-1 font-light placeholder:text-white/35')}
                       <span className="shrink-0 text-white/70 drop-shadow-sm text-2xl font-light">
                         {selected?.code === 'RLUSD' ? 'USD' : selected?.code}
                       </span>
                     </div>
                   </div>
+                  {balanceWarning}
                 </div>
               </>
             ))}
@@ -705,7 +747,7 @@ export default function DemoCashOperation({
           {step === 'form' && (
             <>
               {valid && (!stable || stablecoin) && (
-                <div className="mt-4 flex flex-col gap-2 animate-fade-in">
+                <div className={`mt-4 flex flex-col gap-2 animate-fade-in ${isBankForm ? styles.bankDetails : ''}`}>
                   {!stable && <p className={`text-[13px] font-light leading-snug ${styles.text45}`}>{summary}</p>}
                   <button
                     type="button"
@@ -716,12 +758,8 @@ export default function DemoCashOperation({
                   </button>
                 </div>
               )}
-              {outgoing && quantity > selected?.value && (
-                <p role="alert" className="text-[11px] text-red-300">
-                  {t('demo_error_insufficient', 'Solde insuffisant')}
-                </p>
-              )}
-              <div className="px-1 py-2" aria-hidden="true" />
+              {stable && balanceWarning}
+              <div className={`px-1 py-2 ${isBankForm ? styles.bankSpacer : ''}`} aria-hidden="true" />
               <ContinueButton
                 disabled={!valid || (stable && !stablecoin)}
                 prompt={
@@ -730,7 +768,7 @@ export default function DemoCashOperation({
                     : t(outgoing ? 'ui_sell_fill_cta' : 'ui_buy_fill_cta', 'Choisissez la devise et le montant')
                 }
                 stable={stable}
-                className={stable || outgoing ? '!mt-11' : '!mt-7'}
+                className={stable ? '!mt-11' : styles.bankContinue}
                 onClick={() => goTo(stable ? (outgoing ? 'address' : 'deposit') : 'confirm')}
               >
                 {stable
@@ -743,7 +781,7 @@ export default function DemoCashOperation({
                   <span className="text-[13px] font-bold text-white/95 drop-shadow-sm">SimpleSwap</span>
                 </p>
               ) : (
-                <div className="text-center text-[12px] font-light text-white/50 leading-relaxed">
+                <div className={`text-center text-[12px] font-light text-white/50 leading-relaxed ${styles.bankNotice}`}>
                   <p>
                     {outgoing
                       ? t('moonpay_sell_bank_partner_notice_full', 'Transfert sécurisé via MoonPay ou Topper.')
@@ -904,7 +942,7 @@ export default function DemoCashOperation({
           )}
         </div>
       </div>
-      {panelIndicator}
+      <DemoHomeIndicator />
 
       {overlay === 'details' && (
         <DetailsSheet
