@@ -1,8 +1,8 @@
 .surface {
-  --send-choice-clip-top: 0px;
-  --send-choice-clip-bottom: 0px;
-  block-size: calc(100% - var(--send-choice-clip-top) - var(--send-choice-clip-bottom));
-  margin-block: var(--send-choice-clip-top) var(--send-choice-clip-bottom);
+  --demo-frame-clip-top: 0px;
+  --demo-frame-clip-bottom: 0px;
+  block-size: calc(100% - var(--demo-frame-clip-top) - var(--demo-frame-clip-bottom));
+  margin-block: var(--demo-frame-clip-top) var(--demo-frame-clip-bottom);
 }
 
 .panel {

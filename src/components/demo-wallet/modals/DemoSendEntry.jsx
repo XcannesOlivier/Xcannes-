@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import DemoAccountPill from '../components/DemoAccountPill';
 import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import { DemoSwipeFade, useDemoDismissSurface } from '../components/DemoDismissControls';
+import useDemoVisibleFrame from '../hooks/useDemoVisibleFrame';
 import frameStyles from '../DemoWalletFrame.module.css';
 import styles from './DemoSendRecipient.module.css';
 
@@ -31,7 +32,7 @@ const paths = {
 };
 
 export const entryMethodSurface = 'xcannes-fade-border-y rounded-[20px] shadow-[inset_0_-14px_18px_rgba(0,0,0,0.55)]';
-export const entryTitleStyle = 'truncate text-[15px] font-light text-white';
+export const entryTitleStyle = `truncate text-[15px] font-light text-white ${styles.entryLabel}`;
 
 export function EntryIcon({ kind, empty = false, accent = 'green' }) {
   const icon = (
@@ -49,7 +50,7 @@ export function EntryIcon({ kind, empty = false, accent = 'green' }) {
   if (empty) return icon;
 
   return (
-    <span className="w-14 flex items-center justify-center shrink-0">
+    <span className={`w-14 flex items-center justify-center shrink-0 ${styles.entryIcon}`}>
       <span className="xcannes-fade-ring-y size-[52px] rounded-full bg-black/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0.02)_50%,rgba(255,255,255,0)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] flex items-center justify-center">
         {icon}
       </span>
@@ -64,7 +65,7 @@ export function EntryMethod({ kind, title, description, preview, onClick, expand
       onClick={onClick}
       disabled={disabled}
       aria-expanded={expanded}
-      className={`w-full grid grid-cols-[56px_1fr_24px] items-center gap-2 pl-2 pr-3 py-4 hover:bg-white/[0.02] transition-colors duration-150 text-left ${kind !== 'manual' ? (accent === 'amber' ? entryMethodSurface : 'rounded-[20px]') : ''}`}
+      className={`w-full grid grid-cols-[56px_1fr_24px] items-center gap-2 pl-2 pr-3 py-4 hover:bg-white/[0.02] transition-colors duration-150 text-left ${styles.entryMethod} ${kind !== 'manual' ? (accent === 'amber' ? entryMethodSurface : 'rounded-[20px]') : ''}`}
     >
       <EntryIcon kind={kind} accent={accent} />
       <span className="min-w-0">
@@ -106,11 +107,14 @@ export function EntrySurface({
   accountLabel,
   accent = 'green',
   topSpacing,
+  recipientLayout = false,
   children,
   fileReader,
 }) {
+  const surfaceRef = useRef(null);
   const scrollContainerRef = useRef(null);
-  const dismiss = useDemoDismissSurface(active, onClose, 10100, { scrollContainerRef });
+  const dismiss = useDemoDismissSurface(active, onClose, 10100, { ref: surfaceRef, scrollContainerRef });
+  useDemoVisibleFrame(surfaceRef, recipientLayout && active);
   const amber = accent === 'amber';
   return (
     <DemoSwipeFade dismiss={dismiss} className="z-[10100]">
@@ -123,7 +127,7 @@ export function EntrySurface({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`wallet-modal-panel wallet-cash-modal pointer-events-auto fixed inset-0 flex flex-col overflow-hidden bg-[#0b0f10] shadow-[8px_16px_48px_rgba(255,255,255,0.07),0_0_0_1px_rgba(255,255,255,0.06)] pb-[env(safe-area-inset-bottom)] ${styles.modalMotion} ${isClosing ? 'wallet-modal-lift-out' : 'wallet-modal-lift-in'}`}
+        className={`wallet-modal-panel wallet-cash-modal pointer-events-auto fixed inset-x-0 flex flex-col overflow-hidden bg-[#0b0f10] shadow-[8px_16px_48px_rgba(255,255,255,0.07),0_0_0_1px_rgba(255,255,255,0.06)] pb-[env(safe-area-inset-bottom)] ${recipientLayout ? styles.recipientPanel : 'inset-y-0'} ${styles.modalMotion} ${isClosing ? 'wallet-modal-lift-out' : 'wallet-modal-lift-in'}`}
       >
         {dismiss.button}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -140,14 +144,14 @@ export function EntrySurface({
         <div
           ref={scrollContainerRef}
           {...dismiss.scrollProps}
-          className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pb-5 ${amber ? 'pt-[70px] flex flex-col' : topSpacing}`}
+          className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pb-5 ${amber ? 'pt-[70px] flex flex-col' : topSpacing} ${recipientLayout ? styles.recipientContent : ''}`}
         >
-          <header className="flex flex-col items-center text-center mb-[40px]">
-            <h3 id={titleId} className="mt-1 text-[30px] font-light text-white tracking-tight">
+          <header className={`flex flex-col items-center text-center mb-[40px] ${styles.entryHeading}`}>
+            <h3 id={titleId} className={`mt-1 text-[30px] font-light text-white tracking-tight ${styles.entryTitle}`}>
               {title}
             </h3>
-            <p className="mt-px text-[19px] font-light text-white/50 max-w-[34ch] leading-[22.5px]">{subtitle}</p>
-            <div className={`flex justify-center px-4 w-full ${amber ? 'mt-[40px]' : 'mt-6'}`}>
+            <p className={`mt-px text-[19px] font-light text-white/50 max-w-[34ch] leading-[22.5px] ${styles.entrySubtitle}`}>{subtitle}</p>
+            <div className={`flex justify-center px-4 w-full ${amber ? 'mt-[40px]' : 'mt-6'} ${styles.entryAccount}`}>
               <DemoAccountPill accountLabel={accountLabel} accent={accent} mobilePulse />
             </div>
           </header>
@@ -160,9 +164,9 @@ export function EntrySurface({
   );
 }
 
-export function EntryMethods({ children }) {
+export function EntryMethods({ children, className = '' }) {
   return (
-    <div className="rounded-[26px] bg-[#0b0f10]/40 ring-1 ring-white/10 ring-inset shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_-26px_46px_rgba(0,0,0,0.55)] p-3 flex flex-col gap-3">
+    <div className={`rounded-[26px] bg-[#0b0f10]/40 ring-1 ring-white/10 ring-inset shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_-26px_46px_rgba(0,0,0,0.55)] p-3 flex flex-col gap-3 ${className}`}>
       {children}
     </div>
   );
@@ -174,7 +178,7 @@ export function EntryField({ value, onChange, onValidate, inputRef, placeholder,
     if (value.trim()) onValidate(value, 'manual');
   };
   return (
-    <form className="pl-2 pr-3 pb-4 -mt-2" onSubmit={submit}>
+    <form className={`pl-2 pr-3 pb-4 -mt-2 ${styles.entryField}`} onSubmit={submit}>
       <div className="relative">
         <input
           ref={inputRef}

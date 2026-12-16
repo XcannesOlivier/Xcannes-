@@ -118,7 +118,7 @@ function SavedRecipients({ entries, selected, onSelect, open, onToggle, onClose,
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={listId}
-        className="w-full grid grid-cols-[56px_1fr] gap-3 pl-2 pr-3 py-4 text-left"
+        className={`w-full grid grid-cols-[56px_1fr] gap-3 pl-2 pr-3 py-4 text-left ${styles.savedRecipientTrigger}`}
       >
         <EntryIcon kind="contact" />
         <span className="min-w-0">
@@ -312,7 +312,17 @@ export default function DemoSendRecipient({
 
   useEffect(() => {
     if (!manualOpen) return;
-    manualInputRef.current?.focus();
+    const field = manualInputRef.current;
+    if (!field) return;
+
+    function keepFieldVisible() {
+      if (document.activeElement === field) field.scrollIntoView({ block: 'nearest' });
+    }
+
+    field.focus();
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize', keepFieldVisible);
+    return () => viewport?.removeEventListener('resize', keepFieldVisible);
   }, [manualOpen]);
 
   useEffect(() => {
@@ -406,6 +416,7 @@ export default function DemoSendRecipient({
     <>
       <EntrySurface
         active={open && !scannerOpen}
+        recipientLayout
         isClosing={isClosing}
         onClose={onClose}
         titleId={titleId}
@@ -423,7 +434,7 @@ export default function DemoSendRecipient({
           </>
         }
       >
-        <EntryMethods>
+        <EntryMethods className={styles.recipientMethods}>
           <SavedRecipients
             entries={entries}
             selected={selection?.method === 'saved' ? selection : null}
@@ -486,7 +497,7 @@ export default function DemoSendRecipient({
           {error && error.method !== 'manual' && errorNotice}
         </EntryMethods>
 
-        <div className={selection ? 'pt-2' : 'pt-6'}>
+        <div className={`${selection ? 'pt-2' : 'pt-6'} ${styles.recipientFooter}`}>
           {selection && (
             <div className="mb-2 flex items-center gap-2 min-w-0">
               <span className={`shrink-0 text-[11px] tracking-wide font-light ${styles.text45}`}>

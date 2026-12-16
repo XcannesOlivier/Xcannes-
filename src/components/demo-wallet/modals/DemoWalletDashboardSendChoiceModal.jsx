@@ -8,6 +8,7 @@ import DemoSendPaymentRequest from "./DemoSendPaymentRequest";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { canStartDemoDismissDrag, DemoDismissButton, demoMouseCloseDistance, useDemoDismissLayer } from "../components/DemoDismissControls";
 import { useDemoWalletPortal } from "../components/DemoWalletPortal";
+import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
 import { useTranslation } from "next-i18next";
 import { useModalTransition } from "@/hooks/useModalTransition";
 import styles from "./DemoSendChoice.module.css";
@@ -66,43 +67,7 @@ export default function DemoWalletDashboardSendChoiceModal({
     }
   }, [open, initialView]);
 
-  useEffect(() => {
-    const surface = overlayRef.current;
-    const frame = surface?.parentElement;
-    if (!open || !frame) return;
-
-    const touch = window.matchMedia("(pointer: coarse)");
-    const viewport = window.visualViewport;
-
-    function fitVisibleFrame() {
-      if (viewport && Math.abs(viewport.scale - 1) > 0.01) return;
-
-      // The demo can be embedded in a frame that extends below the mobile viewport.
-      const { top, bottom } = frame.getBoundingClientRect();
-      const viewportTop = viewport?.offsetTop ?? 0;
-      const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
-      const intersects = touch.matches && top < viewportBottom && bottom > viewportTop;
-
-      surface.style.setProperty("--send-choice-clip-top", `${intersects ? Math.max(0, viewportTop - top) : 0}px`);
-      surface.style.setProperty("--send-choice-clip-bottom", `${intersects ? Math.max(0, bottom - viewportBottom) : 0}px`);
-    }
-
-    const observer = new ResizeObserver(fitVisibleFrame);
-    observer.observe(frame);
-    fitVisibleFrame();
-    window.addEventListener("scroll", fitVisibleFrame, { passive: true });
-    window.addEventListener("resize", fitVisibleFrame);
-    viewport?.addEventListener("scroll", fitVisibleFrame);
-    viewport?.addEventListener("resize", fitVisibleFrame);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", fitVisibleFrame);
-      window.removeEventListener("resize", fitVisibleFrame);
-      viewport?.removeEventListener("scroll", fitVisibleFrame);
-      viewport?.removeEventListener("resize", fitVisibleFrame);
-    };
-  }, [open, shouldRender]);
+  useDemoVisibleFrame(overlayRef, open && shouldRender);
 
   const maybeStartOverlayDrag = useCallback(
     (event, source) => {
