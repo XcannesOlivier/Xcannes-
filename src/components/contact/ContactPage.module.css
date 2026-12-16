@@ -122,7 +122,9 @@
 }
 
 .form {
+  position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--contact-unit);
 }
 
@@ -163,8 +165,13 @@
 }
 
 .captcha {
-  max-width: 100%;
-  overflow-x: auto;
+  margin-block-start: -0.25rem;
+}
+
+.captcha:empty {
+  position: absolute;
+  inset-inline: 0;
+  visibility: hidden;
 }
 
 .submit {

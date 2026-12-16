@@ -2,8 +2,6 @@
 const { i18n } = require("./next-i18next.config");
 const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
 
-// CSP gérée dynamiquement par src/middleware.js (nonce par requête).
-// Seuls les headers non-CSP restent ici (statiques).
 const securityHeaders = [
   {
     key: "X-DNS-Prefetch-Control",
@@ -17,27 +15,29 @@ const securityHeaders = [
     key: "X-Content-Type-Options",
     value: "nosniff",
   },
-  // Phase 1: allow MoonPay widget iframe (Buy + Sell).
-  // Keep this directive isolated to avoid breaking existing resource loading
-  // (the stricter nonce-based CSP can be reintroduced later via middleware).
-  {
-    key: "Content-Security-Policy",
-    value: (() => {
-      const frameSrc = ["'self'"];
-      if (process.env.MOONPAY_UI_ENABLED === "true") {
-        frameSrc.push("https://moonpay.com", "https://*.moonpay.com");
-      }
-      if (process.env.TOPPER_UI_ENABLED === "true") {
-        frameSrc.push(
-          "https://app.topperpay.com",
-          "https://app.sandbox.topperpay.com",
-          "https://*.topperpay.com",
-        );
-      }
-      return `frame-src ${frameSrc.join(" ")}`;
-    })(),
-  },
-].filter(Boolean);
+];
+
+const frameSources = ["'self'"];
+if (process.env.MOONPAY_UI_ENABLED === "true") {
+  frameSources.push("https://moonpay.com", "https://*.moonpay.com");
+}
+if (process.env.TOPPER_UI_ENABLED === "true") {
+  frameSources.push(
+    "https://app.topperpay.com",
+    "https://app.sandbox.topperpay.com",
+    "https://*.topperpay.com",
+  );
+}
+
+const framePolicy = {
+  key: "Content-Security-Policy",
+  value: `frame-src ${frameSources.join(" ")}`,
+};
+
+const contactFramePolicy = {
+  ...framePolicy,
+  value: `${framePolicy.value} https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/`,
+};
 
 const nextConfig = {
   reactStrictMode: true,
@@ -113,7 +113,11 @@ const nextConfig = {
       },
       {
         source: "/:path*",
-        headers: securityHeaders,
+        headers: [...securityHeaders, framePolicy],
+      },
+      {
+        source: "/contact",
+        headers: [contactFramePolicy],
       },
     ];
   },

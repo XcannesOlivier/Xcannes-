@@ -1,22 +1,21 @@
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
-import { getPageTranslations } from "@/i18n/getPageTranslations";
 import ReCAPTCHA from "react-google-recaptcha";
 import SEOHead from "@/components/layout/SEOHead";
 import styles from "@/components/contact/ContactPage.module.css";
 
-const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY !== "your_recaptcha_site_key_here"
-  ? process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
-  : null;
+const publicKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim();
+const RECAPTCHA_SITE_KEY = publicKey && publicKey !== "your_recaptcha_site_key_here" ? publicKey : null;
+const NORMAL_CAPTCHA_WIDTH = 304;
 
 export default function Contact() {
   const router = useRouter();
   const { t } = useTranslation("common");
   const locale = router.locale || "en";
+  const homeHref = locale === router.defaultLocale ? "/" : `/${locale}`;
   const title = t("contact_intro_title", { fallbackLng: false, defaultValue: t("contact_title") });
   const titleAccent = t("contact_intro_accent", { fallbackLng: false, defaultValue: "" });
 
@@ -26,10 +25,39 @@ export default function Contact() {
     message: ""
   });
   const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaSize, setCaptchaSize] = useState(null);
   const [captchaUnavailable, setCaptchaUnavailable] = useState(false);
   const [status, setStatus] = useState("idle");
-  const showUnavailable = status === "protection-unavailable" ||
-    (RECAPTCHA_SITE_KEY && !captchaToken && captchaUnavailable);
+  const captchaSlotRef = useRef(null);
+  const captchaRef = useRef(null);
+  const showUnavailable = !RECAPTCHA_SITE_KEY || status === "protection-unavailable" || captchaUnavailable;
+
+  useEffect(() => {
+    // The browser keeps the original document's frame policy during Next.js navigation.
+    // Load the contact document before mounting Google from another page.
+    if (window.__NEXT_DATA__?.page !== "/contact" && window.__NEXT_DATA__?.page) {
+      router.reload();
+      return;
+    }
+
+    const slot = captchaSlotRef.current;
+    if (!slot) return;
+    let currentSize;
+    const updateSize = () => {
+      const size = slot.clientWidth < NORMAL_CAPTCHA_WIDTH ? "compact" : "normal";
+      if (size === currentSize) return;
+      if (currentSize) {
+        captchaRef.current?.reset();
+        setCaptchaToken(null);
+      }
+      currentSize = size;
+      setCaptchaSize(size);
+    };
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, [router]);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -37,42 +65,51 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!captchaToken || status === "loading") return;
     setStatus("loading");
 
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ ...form, captchaToken, locale })
-    });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ...form, captchaToken, locale })
+      });
 
-    if (res.ok) {
-      setStatus("success");
-      setForm({ name: "", email: "", message: "" });
+      if (res.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        const data = res.status === 503 ? await res.json() : null;
+        setStatus(data?.code === "CONTACT_PROTECTION_UNAVAILABLE" ? "protection-unavailable" : "error");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      captchaRef.current?.reset();
       setCaptchaToken(null);
-    } else {
-      const data = res.status === 503 ? await res.json().catch(() => null) : null;
-      setStatus(data?.code === "CONTACT_PROTECTION_UNAVAILABLE" ? "protection-unavailable" : "error");
     }
+  };
+
+  const handleCaptchaError = () => {
+    setCaptchaToken(null);
+    setCaptchaUnavailable(true);
   };
 
   return (
     <>
       <SEOHead
-        title={t("ui_contact_xcannes_0ab0a4c3d1", "Contact - XCANNES")}
-        description={t(
-          "contact_meta_description",
-          "Contact the XCANNES team for any question, suggestion, or partnership. We are listening."
-        )}
+        title={t("ui_contact_xcannes_0ab0a4c3d1")}
+        description={t("contact_meta_description", { fallbackLng: false, defaultValue: t("contact_subtitle") })}
         canonical="https://xcannes.com/contact" />
 
 
       <main className={styles.page}>
-        <Link href="/" className={styles.back}>
+        <a href={homeHref} className={styles.back}>
           <ArrowLeftIcon aria-hidden="true" strokeWidth={1.5} />
-          {t("contact_back_home", "Back to home")}
-        </Link>
+          {t("contact_back_home")}
+        </a>
 
         <div className={styles.layout}>
           <section className={styles.intro} aria-labelledby="contact-title">
@@ -144,26 +181,32 @@ export default function Contact() {
               </label>
 
               {RECAPTCHA_SITE_KEY && (
-                <div className={styles.captcha}>
-                  <ReCAPTCHA
-                    sitekey={RECAPTCHA_SITE_KEY}
-                    theme="dark"
-                    onChange={(token) => {
-                      setCaptchaToken(token);
-                      if (token) setCaptchaUnavailable(false);
-                    }}
-                    onErrored={() => setCaptchaUnavailable(true)}
-                    asyncScriptOnLoad={({ errored }) => {
-                      if (errored) setCaptchaUnavailable(true);
-                    }}
-                  />
+                <div className={styles.captcha} ref={captchaSlotRef}>
+                  {captchaSize && (
+                    <ReCAPTCHA
+                      key={captchaSize}
+                      ref={captchaRef}
+                      sitekey={RECAPTCHA_SITE_KEY}
+                      theme="dark"
+                      size={captchaSize}
+                      hl={locale}
+                      onChange={(token) => {
+                        setCaptchaToken(token);
+                        if (token) setCaptchaUnavailable(false);
+                      }}
+                      onErrored={handleCaptchaError}
+                      asyncScriptOnLoad={({ errored }) => {
+                        if (errored) handleCaptchaError();
+                      }}
+                    />
+                  )}
                 </div>
               )}
 
               <button
                 type="submit"
                 className={styles.submit}
-                disabled={(!captchaToken && !!RECAPTCHA_SITE_KEY) || status === "loading"}
+                disabled={!captchaToken || status === "loading"}
               >
                 {status === "loading" ? t("contact_form_sending") : t("contact_form_send")}
               </button>
@@ -177,7 +220,7 @@ export default function Contact() {
             )}
             {showUnavailable && (
               <p className={styles.feedback} role="alert">
-                {t("contact_form_temporarily_unavailable", "Sending is temporarily unavailable. Please try again in a moment.")}
+                {t("contact_form_temporarily_unavailable")}
               </p>
             )}
             {status === "error" && !showUnavailable && (
@@ -194,9 +237,21 @@ export default function Contact() {
 }
 
 export async function getServerSideProps({ locale }) {
+  const activeLocale = locale || "en";
+  // Bundle the catalogs for the serverless route, as on the landing page.
+  const loadCatalog = require.context("../../public/locales", true, /\/common\.json$/, "lazy");
+  const english = await loadCatalog("./en/common.json");
+  const localized = activeLocale === "en" ? english : await loadCatalog(`./${activeLocale}/common.json`);
   return {
     props: {
-      ...(await getPageTranslations(locale, ["common"]))
-    }
+      _nextI18Next: {
+        initialLocale: activeLocale,
+        ns: ["common"],
+        initialI18nStore: {
+          en: { common: english },
+          [activeLocale]: { common: localized },
+        },
+      },
+    },
   };
 }
