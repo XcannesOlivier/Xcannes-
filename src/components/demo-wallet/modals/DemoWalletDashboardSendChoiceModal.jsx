@@ -284,7 +284,7 @@ export default function DemoWalletDashboardSendChoiceModal({
             </div>
             <div
               ref={scrollRef}
-              className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain"
+              className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain ${styles.content}`}
               onPointerDown={(event) => maybeStartOverlayDrag(event, "list")}
             >
               <header className={`flex flex-col items-center text-center ${styles.heading}`}>

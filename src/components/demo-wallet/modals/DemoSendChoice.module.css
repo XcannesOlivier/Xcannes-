@@ -63,6 +63,23 @@
   padding-block-start: 0.75rem;
 }
 
+@media (pointer: coarse), (max-width: 767px) {
+  .content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .heading {
+    flex: 1 0 auto;
+    justify-content: space-evenly;
+  }
+
+  .cards {
+    flex: 2 0 auto;
+    justify-content: space-evenly;
+  }
+}
+
 @container demo-send-choice (max-height: 740px) or (max-width: 360px) {
   .heading {
     padding-block: clamp(0.25rem, 2cqh, 0.875rem) 0.25rem;
