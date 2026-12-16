@@ -244,7 +244,7 @@ export default function DemoWalletDashboardPayreqModal({
             </div>
           </div>
         </div>
-        <DemoHomeIndicator />
+        <DemoHomeIndicator hideOnMobile />
       </section>
     </DemoSwipeFade>,
   );

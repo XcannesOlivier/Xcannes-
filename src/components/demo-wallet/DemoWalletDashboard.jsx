@@ -44,6 +44,7 @@ export default function DemoWalletDashboard({
   demoState,
   setDemoState,
   allowBackgroundScrollOnMobile = false,
+  fullscreenControl,
 }) {
   const { t } = useTranslation("common");
   const router = useRouter();
@@ -428,6 +429,7 @@ export default function DemoWalletDashboard({
             <div className="relative flex min-h-0 flex-1 flex-col bg-[#0b0f10]">
               {/* Header */}
               <DemoWalletHeader
+                fullscreenControl={fullscreenControl}
                 locale={locale}
                 displayAmount={displayTotal}
                 displayCurrency={displayCurrency}

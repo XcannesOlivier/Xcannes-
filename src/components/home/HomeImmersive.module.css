@@ -135,7 +135,7 @@
   }
 
   .walletLayer:not([data-home-demo-fullscreen]) .mobileDemoScreen [data-demo-wallet-token-scroll] {
-    /* Scroll the page to the activation range before the demo takes over the gesture. */
+    /* Let the page scroll through the embedded demo to the cards below it. */
     overflow: clip;
   }
 

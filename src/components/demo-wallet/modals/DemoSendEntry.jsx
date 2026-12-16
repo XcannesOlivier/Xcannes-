@@ -157,7 +157,7 @@ export function EntrySurface({
           {children}
         </div>
         {fileReader}
-        <DemoHomeIndicator />
+        <DemoHomeIndicator hideOnMobile />
       </section>
     </DemoSwipeFade>
   );

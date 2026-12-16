@@ -26,6 +26,7 @@ export default function DemoWalletHeader({
   onSelectDemoAccount,
   setupProgress,
   onAdvanceSetup,
+  fullscreenControl,
 }) {
   const { t } = useTranslation("common");
   return (
@@ -40,7 +41,7 @@ export default function DemoWalletHeader({
               onSwitchWallet={onSwitchWallet}
             />
 
-            <div className="ms-auto shrink-0">
+            <div className={`ms-auto shrink-0${fullscreenControl ? " max-md:flex max-md:items-center" : ""}`}>
               <DemoWalletSettingsDropdown
                 onOpenInfo={onOpenInfo}
                 onSelectDemoAccount={onSelectDemoAccount}
@@ -48,6 +49,7 @@ export default function DemoWalletHeader({
                 preferredCurrency={preferredCurrency}
                 onPreferredCurrencyChange={onPreferredCurrencyChange}
               />
+              {fullscreenControl}
             </div>
           </div>
         </div>

@@ -1,4 +1,6 @@
 {
+  "home_demo_expand_wallet": "Agrandir le wallet démo",
+  "home_demo_reduce_wallet": "Réduire le wallet démo",
   "home_demo_journeys": {
     "or": "ou",
     "statements": "Relevés",

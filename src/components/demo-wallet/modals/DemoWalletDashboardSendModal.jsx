@@ -323,7 +323,7 @@ export default function DemoWalletDashboardSendModal({
                 </div>
               </div>
             </div>
-            {isAmount && <DemoHomeIndicator />}
+            {isAmount && <DemoHomeIndicator hideOnMobile />}
           </section>
         </DemoSwipeFade>
       )}

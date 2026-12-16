@@ -1228,7 +1228,10 @@ export default function DemoWalletDashboardReceiveModal({
             ) : null}
           </div>
         </div>
-        <DemoHomeIndicator barClassName={receiveView === "request" ? "bg-white/[0.13]" : undefined} />
+        <DemoHomeIndicator
+          barClassName={receiveView === "request" ? "bg-white/[0.13]" : undefined}
+          hideOnMobile={receiveView === "request" || receiveView === "share"}
+        />
       </div>
     </>
   );

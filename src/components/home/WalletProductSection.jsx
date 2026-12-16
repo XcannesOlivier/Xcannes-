@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { ArrowsPointingInIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 import { useTranslation } from "next-i18next";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
 import DemoSmartphoneFrame from "./DemoSmartphoneFrame";
@@ -8,7 +9,7 @@ import useJourneyLinkHighlight from "./useJourneyLinkHighlight";
 import useWalletProductLayout from "./useWalletProductLayout";
 import useMobileWalletFullscreen from "./useMobileWalletFullscreen";
 
-export default function WalletProductSection({ sectionRef, openDemoRef, heading, journeys }) {
+export default function WalletProductSection({ sectionRef, openDemoRef, heading, journeys, fullscreenLabels }) {
   const { t } = useTranslation("common");
   const { title, emphasis } = heading;
   const subtitle = t("home_v2_demo_subtitle", "Les essentiels, au quotidien.");
@@ -23,7 +24,9 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
   const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
-  const { fullscreen, openFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  const { fullscreen, openFullscreen, toggleFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  const fullscreenLabel = fullscreen ? fullscreenLabels.reduce : fullscreenLabels.expand;
+  const FullscreenIcon = fullscreen ? ArrowsPointingInIcon : ArrowsPointingOutIcon;
   useJourneyLinkHighlight(sectionRef);
 
   useImperativeHandle(openDemoRef, () => ({
@@ -131,6 +134,16 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
                       navigationRef={mobileNavigation}
                       defaultWalletId="A"
                       allowBackgroundScrollOnMobile={!fullscreen}
+                      fullscreenControl={
+                        <button
+                          type="button"
+                          onClick={toggleFullscreen}
+                          className="grid size-11 shrink-0 place-items-center rounded-md text-white/60 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/70 active:scale-95 md:hidden"
+                          aria-label={fullscreenLabel}
+                        >
+                          <FullscreenIcon className="size-[22px]" aria-hidden="true" />
+                        </button>
+                      }
                       mobilePresentation
                     />
                   </div>

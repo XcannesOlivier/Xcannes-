@@ -24,7 +24,7 @@ import { lockBodyScroll } from "@/utils/bodyScrollLock";
 const HOME_INTRO_DURATION_MS = 2000;
 const AnimatedWorldMap = dynamic(() => import("@/components/home/AnimatedWorldMap"), { ssr: false });
 
-export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, conclusionCopy, footerCopy }) {
+export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, demoFullscreenLabels, conclusionCopy, footerCopy }) {
   const { t } = useTranslation("common");
   const [keyboardFlippedCard, setKeyboardFlippedCard] = useState(null);
   const [frontFacingCard, setFrontFacingCard] = useState(null);
@@ -657,7 +657,13 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           </div>
         </div>
 
-        <WalletProductSection sectionRef={walletSectionRef} openDemoRef={openWalletDemoRef} heading={demoHeading} journeys={demoJourneys} />
+        <WalletProductSection
+          sectionRef={walletSectionRef}
+          openDemoRef={openWalletDemoRef}
+          heading={demoHeading}
+          journeys={demoJourneys}
+          fullscreenLabels={demoFullscreenLabels}
+        />
 
         <div className={immersiveStyles.coverLayer}>
           <HomeConclusion
@@ -1189,6 +1195,10 @@ export async function getServerSideProps({ locale }) {
       heroInstall: messages.home_hero_install,
       nativeAppsAvailability: messages.home_hero_native_apps_coming_soon || "Coming soon",
       demoJourneys: messages.home_demo_journeys,
+      demoFullscreenLabels: {
+        expand: messages.home_demo_expand_wallet,
+        reduce: messages.home_demo_reduce_wallet,
+      },
       demoHeading: {
         title: messages.home_v2_demo_title,
         emphasis: getWalletProductCopy(activeLocale).emphasis,

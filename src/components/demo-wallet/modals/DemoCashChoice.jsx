@@ -358,7 +358,7 @@ export default function DemoCashChoice({ open, walletLabel, onChoose, handleProp
         </div>
       </div>
 
-      <DemoHomeIndicator />
+      <DemoHomeIndicator hideOnMobile />
     </>
   );
 }

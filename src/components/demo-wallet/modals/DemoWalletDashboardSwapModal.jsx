@@ -408,7 +408,7 @@ export default function DemoWalletDashboardSwapModal({
               </div>
             </div>
           </div>
-          <DemoHomeIndicator />
+          <DemoHomeIndicator hideOnMobile />
         </div>
       </div>
     </>,
