@@ -298,7 +298,6 @@ export default function DemoSendRecipient({
   const titleId = useId();
   const readerId = `demo-recipient-qr-${useId().replace(/:/g, '')}`;
   const fileInputRef = useRef(null);
-  const manualInputRef = useRef(null);
   const importRevision = useRef(0);
   const importInProgress = useRef(false);
   const [draft, setDraft] = useState('');
@@ -309,21 +308,6 @@ export default function DemoSendRecipient({
   const [scannerOpen, setScannerOpen] = useState(false);
   const [importing, setImporting] = useState(false);
   const { shouldRender, isClosing } = useModalTransition(open, { duration: 500, durationMobile: 500 });
-
-  useEffect(() => {
-    if (!manualOpen) return;
-    const field = manualInputRef.current;
-    if (!field) return;
-
-    function keepFieldVisible() {
-      if (document.activeElement === field) field.scrollIntoView({ block: 'nearest' });
-    }
-
-    field.focus();
-    const viewport = window.visualViewport;
-    viewport?.addEventListener('resize', keepFieldVisible);
-    return () => viewport?.removeEventListener('resize', keepFieldVisible);
-  }, [manualOpen]);
 
   useEffect(() => {
     if (open) {
@@ -416,7 +400,6 @@ export default function DemoSendRecipient({
     <>
       <EntrySurface
         active={open && !scannerOpen}
-        recipientLayout
         isClosing={isClosing}
         onClose={onClose}
         titleId={titleId}
@@ -434,7 +417,7 @@ export default function DemoSendRecipient({
           </>
         }
       >
-        <EntryMethods className={styles.recipientMethods}>
+        <EntryMethods>
           <SavedRecipients
             entries={entries}
             selected={selection?.method === 'saved' ? selection : null}
@@ -469,7 +452,6 @@ export default function DemoSendRecipient({
             />
             {manualOpen && (
               <EntryField
-                inputRef={manualInputRef}
                 value={draft}
                 onChange={value => {
                   setDraft(value);
@@ -497,7 +479,7 @@ export default function DemoSendRecipient({
           {error && error.method !== 'manual' && errorNotice}
         </EntryMethods>
 
-        <div className={`${selection ? 'pt-2' : 'pt-6'} ${styles.recipientFooter}`}>
+        <div className={`${selection ? 'pt-2' : 'pt-6'} ${styles.entryFooter}`}>
           {selection && (
             <div className="mb-2 flex items-center gap-2 min-w-0">
               <span className={`shrink-0 text-[11px] tracking-wide font-light ${styles.text45}`}>

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import DemoAccountPill from '../components/DemoAccountPill';
 import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import { DemoSwipeFade, useDemoDismissSurface } from '../components/DemoDismissControls';
@@ -107,14 +107,13 @@ export function EntrySurface({
   accountLabel,
   accent = 'green',
   topSpacing,
-  recipientLayout = false,
   children,
   fileReader,
 }) {
   const surfaceRef = useRef(null);
   const scrollContainerRef = useRef(null);
   const dismiss = useDemoDismissSurface(active, onClose, 10100, { ref: surfaceRef, scrollContainerRef });
-  useDemoVisibleFrame(surfaceRef, recipientLayout && active);
+  useDemoVisibleFrame(surfaceRef, active);
   const amber = accent === 'amber';
   return (
     <DemoSwipeFade dismiss={dismiss} className="z-[10100]">
@@ -127,7 +126,7 @@ export function EntrySurface({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`wallet-modal-panel wallet-cash-modal pointer-events-auto fixed inset-x-0 flex flex-col overflow-hidden bg-[#0b0f10] shadow-[8px_16px_48px_rgba(255,255,255,0.07),0_0_0_1px_rgba(255,255,255,0.06)] pb-[env(safe-area-inset-bottom)] ${recipientLayout ? styles.recipientPanel : 'inset-y-0'} ${styles.modalMotion} ${isClosing ? 'wallet-modal-lift-out' : 'wallet-modal-lift-in'}`}
+        className={`wallet-modal-panel wallet-cash-modal pointer-events-auto fixed inset-x-0 flex flex-col overflow-hidden bg-[#0b0f10] shadow-[8px_16px_48px_rgba(255,255,255,0.07),0_0_0_1px_rgba(255,255,255,0.06)] pb-[env(safe-area-inset-bottom)] ${styles.entryPanel} ${styles.modalMotion} ${isClosing ? 'wallet-modal-lift-out' : 'wallet-modal-lift-in'}`}
       >
         {dismiss.button}
         <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -144,7 +143,7 @@ export function EntrySurface({
         <div
           ref={scrollContainerRef}
           {...dismiss.scrollProps}
-          className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pb-5 ${amber ? 'pt-[70px] flex flex-col' : topSpacing} ${recipientLayout ? styles.recipientContent : ''}`}
+          className={`relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pb-5 ${amber ? 'pt-[70px] flex flex-col' : topSpacing} ${styles.entryContent}`}
         >
           <header className={`flex flex-col items-center text-center mb-[40px] ${styles.entryHeading}`}>
             <h3 id={titleId} className={`mt-1 text-[30px] font-light text-white tracking-tight ${styles.entryTitle}`}>
@@ -164,15 +163,30 @@ export function EntrySurface({
   );
 }
 
-export function EntryMethods({ children, className = '' }) {
+export function EntryMethods({ children }) {
   return (
-    <div className={`rounded-[26px] bg-[#0b0f10]/40 ring-1 ring-white/10 ring-inset shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_-26px_46px_rgba(0,0,0,0.55)] p-3 flex flex-col gap-3 ${className}`}>
+    <div className={`rounded-[26px] bg-[#0b0f10]/40 ring-1 ring-white/10 ring-inset shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_-26px_46px_rgba(0,0,0,0.55)] p-3 flex flex-col gap-3 ${styles.entryMethods}`}>
       {children}
     </div>
   );
 }
 
-export function EntryField({ value, onChange, onValidate, inputRef, placeholder, validateLabel, children }) {
+export function EntryField({ value, onChange, onValidate, placeholder, validateLabel, children }) {
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    const field = inputRef.current;
+
+    function keepFieldVisible() {
+      if (document.activeElement === field) field.scrollIntoView({ block: 'nearest' });
+    }
+
+    field.focus();
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize', keepFieldVisible);
+    return () => viewport?.removeEventListener('resize', keepFieldVisible);
+  }, []);
+
   const submit = event => {
     event.preventDefault();
     if (value.trim()) onValidate(value, 'manual');
@@ -226,7 +240,7 @@ export function EntryAction({ ready, busy, onClick, label, idleLabel, warning, a
       aria-busy={busy || undefined}
       disabled={!enabled}
       onClick={onClick}
-      className={`w-full h-[52px] shrink-0 flex items-center justify-center rounded-[14px] font-light transition-all duration-200 ${accent === 'amber' ? 'text-[17px]' : 'text-[22px]'} ${enabled ? 'text-white hover:scale-[1.01] active:scale-[0.98]' : `text-white/90 cursor-not-allowed ring-[0.5px] ${ring} ring-inset`}`}
+      className={`w-full shrink-0 flex items-center justify-center rounded-[14px] font-light transition-all duration-200 ${accent === 'amber' ? 'min-h-[52px] px-2 py-2 text-center text-[17px]' : 'h-[52px] text-[22px]'} ${enabled ? 'text-white hover:scale-[1.01] active:scale-[0.98]' : `text-white/90 cursor-not-allowed ring-[0.5px] ${ring} ring-inset`}`}
       style={{
         background: `linear-gradient(180deg, rgba(${start},${opacity}) 0%, rgba(${end},${opacity}) 100%)`,
         boxShadow: enabled

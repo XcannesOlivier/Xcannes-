@@ -8,6 +8,7 @@ import { decodeDemoQrImage } from '../utils/demoQrImage';
 import { isSimulatedDemoAddress } from '../utils/demoWalletHelpers';
 import { buildDemoPayreq, DEMO_PAYREQ_SCHEMA, decodeDemoPayreqQR, encodeDemoPayreqQR } from '../utils/demoXrplMemo';
 import { EntryAction, EntryField, EntryMethod, EntryMethods, EntrySurface, entryMethodSurface } from './DemoSendEntry';
+import styles from './DemoSendRecipient.module.css';
 
 const sampleRecipient = DEMO_COUNTERPARTIES[0];
 const sampleRequest = encodeDemoPayreqQR(
@@ -172,7 +173,7 @@ export default function DemoSendPaymentRequest({ open, onClose, onContinue, acco
             onClick={() => fileInput.current?.click()}
           />
         </EntryMethods>
-        <div className="pt-[34px]">
+        <div className={`pt-[34px] ${styles.entryFooter}`}>
           <EntryAction
             accent="amber"
             ready={ready}
