@@ -190,7 +190,7 @@ export default function DemoWalletDashboardSendModal({
             <div
               {...dismiss.handleProps}
               aria-hidden="true"
-              className={`relative flex shrink-0 justify-center touch-none cursor-grab select-none ${isAmount ? 'pt-4' : ''}`}
+              className={`relative flex shrink-0 justify-center touch-none cursor-grab select-none ${isAmount ? 'pt-4' : 'max-md:pt-4'}`}
             >
               <span className="block w-12 h-1.5 rounded-full bg-white/20" />
             </div>

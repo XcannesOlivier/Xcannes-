@@ -1,0 +1,99 @@
+@media (width < 768px) {
+  .panel {
+    container: demo-receive-qr / size;
+    align-self: flex-start;
+    margin-block-start: var(--demo-frame-clip-top, 0px);
+    block-size: calc(100% - var(--demo-frame-clip-top, 0px) - var(--demo-frame-clip-bottom, 0px));
+    padding: 0.75rem clamp(0.75rem, 4vw, 1rem)
+      calc(1.5rem + var(--demo-wallet-bottom-inset, env(safe-area-inset-bottom, 0px)));
+  }
+
+  .panel .heading {
+    flex: none;
+    padding-block: clamp(0.625rem, 1.7cqh, 1.375rem) 0.25rem;
+  }
+
+  .heading h2 {
+    margin-block: 0;
+    font-size: clamp(1.25rem, 6cqw, 1.875rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .heading p {
+    margin-block: 0.25rem 0;
+    font-size: clamp(0.875rem, 3.5cqw, 1.0625rem);
+    line-height: 1.35;
+  }
+
+  .panel .content {
+    flex: 1 0 auto;
+  }
+
+  .panel .layout {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: clamp(0.4375rem, 1.45cqh, 1rem);
+    padding-block: 0.25rem;
+    --receive-qr-size: clamp(8rem, calc(100cqh - 25rem), 15rem);
+  }
+
+  .panel .share {
+    --receive-qr-size: clamp(8rem, calc(100cqh - 18rem), 17.5rem);
+  }
+
+  .panel .layout > * + * {
+    margin-block: 0 !important;
+  }
+
+  .panel .card {
+    padding-block: clamp(0.5rem, 1.7cqh, 1.125rem) clamp(0.25rem, 1cqh, 0.75rem);
+  }
+
+  .card .code {
+    inline-size: min(100%, var(--receive-qr-size));
+    padding: clamp(0.375rem, 1.6cqw, 0.75rem);
+  }
+
+  .card .zoom {
+    margin-block-start: 0.25rem;
+    min-block-size: 2rem;
+    font-size: clamp(0.875rem, 3.8cqw, 1.0625rem);
+  }
+
+  .zoom svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .panel .amount {
+    font-size: clamp(1.5rem, 5cqh, 2.5rem);
+  }
+
+  .panel .details > div {
+    font-size: clamp(0.75rem, 3cqw, 0.8125rem);
+    overflow-wrap: anywhere;
+  }
+
+  .panel .actions {
+    gap: 0.625rem;
+  }
+
+  .actions > button {
+    margin-block-start: 0;
+    block-size: auto;
+    min-block-size: 2.75rem;
+  }
+
+  .actions > button:last-child {
+    font-size: clamp(0.875rem, 3.8cqw, 1.0625rem);
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+  }
+
+  .status:empty {
+    display: none;
+  }
+}

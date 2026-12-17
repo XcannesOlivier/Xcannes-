@@ -15,6 +15,8 @@ import { getCurrencySymbol, getDisplayCurrencyCode } from "../demoWalletDashboar
 import { buildDemoPayreq, encodeDemoPayreqQR } from "../utils/demoXrplMemo";
 import { useModalTransition } from "@/hooks/useModalTransition";
 import requestStyles from "./DemoReceiveRequest.module.css";
+import qrStyles from "./DemoReceiveQr.module.css";
+import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
 import DemoReceiveAccount from "./DemoReceiveAccount";
 import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import useDemoWalletSheetSwipe from "./useDemoWalletSheetSwipe";
@@ -237,6 +239,7 @@ export default function DemoWalletDashboardReceiveModal({
   const [requestCurrencyOpen, setRequestCurrencyOpen] = useState(false);
   const [activeView, setReceiveView] = useState("choice");
   const receiveView = activeView === "request" && generatedRequest ? "request_qr" : activeView;
+  const qrView = receiveView === "share" || receiveView === "request_qr";
   const formatUnits = (value, currencyCode = "USD") => {
     const num = Number(value);
     if (!Number.isFinite(num)) return "0";
@@ -584,6 +587,7 @@ export default function DemoWalletDashboardReceiveModal({
     return `xrpl:${wallet}?label=${encodeURIComponent(label)}`;
   }, [wallet, walletLabel]);
   const { shouldRender, isClosing } = useModalTransition(open);
+  useDemoVisibleFrame(receivePanelRef, open && shouldRender && qrView);
 
   const swipe = useDemoWalletSheetSwipe({
     open,
@@ -643,6 +647,7 @@ export default function DemoWalletDashboardReceiveModal({
   const panelClass = [
     "relative w-full wallet-modal-panel wallet-receive-modal p-4 space-y-0 flex flex-col min-h-0 overflow-y-auto overscroll-contain pointer-events-auto pb-[env(safe-area-inset-bottom)]",
     "h-full rounded-none",
+    qrView ? qrStyles.panel : "",
     receiveView === "share" ? "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "",
     noticeVariant === "demo" ? "bg-xcannes-surface-demo" : "bg-elevated",
     noticeVariant === "demo" ? "demo-wallet-tooltip-scope" : "",
@@ -680,7 +685,7 @@ export default function DemoWalletDashboardReceiveModal({
             </svg>
           </button>
           <div
-            className="my-auto w-[80vw] max-w-[360px] aspect-square rounded-none border-[20px] border-black flex items-center justify-center"
+            className="my-auto w-[80vw] max-w-[360px] aspect-square rounded-none border-[20px] border-black flex items-center justify-center max-md:w-[min(92vw,calc(100dvh-5rem))] max-md:border-8"
             style={{ backgroundColor: "#E8E8E8" }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -746,12 +751,12 @@ export default function DemoWalletDashboardReceiveModal({
               <p className="mb-[3.5px] mt-px max-w-[34ch] text-[19px] font-light leading-[22.5px] text-white/50">{headerSubtitle}</p>
             </div>
           ) : receiveView === "share" ? (
-            <div {...swipe.handleProps} className="relative z-[66] flex flex-col items-start pb-3 pt-2 text-left">
+            <div {...swipe.handleProps} className={`relative z-[66] flex flex-col items-start pb-3 pt-2 text-left ${qrStyles.heading}`}>
               <h2 className="mt-[10px] text-[30px] font-light tracking-tight text-white">{headerTitle}</h2>
               <p className="mb-[3.5px] mt-px max-w-[34ch] text-[19px] font-light leading-[22.5px] text-white/50">{headerSubtitle}</p>
             </div>
           ) : receiveView !== "choice" ? (
-            <div {...swipe.handleProps} className={`relative z-[66] pb-3 flex flex-col ${receiveView === "request_qr" ? "items-start text-start" : "items-center pt-2 text-center"}`}>
+            <div {...swipe.handleProps} className={`relative z-[66] pb-3 flex flex-col ${qrStyles.heading} ${receiveView === "request_qr" ? "items-start text-start" : "items-center pt-2 text-center"}`}>
               <h2 className={`text-[30px] tracking-tight ${receiveView === "request_qr" ? "mt-4 font-light text-white" : "mt-[19px] font-bold text-white/95"}`}>
                 {headerTitle}
               </h2>
@@ -762,7 +767,7 @@ export default function DemoWalletDashboardReceiveModal({
             </div>
           ) : null}
 
-          <div className="flex-1 min-h-0 flex flex-col">
+          <div className={`flex-1 min-h-0 flex flex-col ${qrView ? qrStyles.content : ""}`}>
             {receiveView === "choice" ? (
               <div className="flex-1 min-h-0 flex flex-col">
                 <div {...swipe.handleProps} className="pt-[80px] pb-0 flex flex-col items-center text-center">
@@ -855,7 +860,7 @@ export default function DemoWalletDashboardReceiveModal({
             ) : null}
 
             {receiveView === "share" ? (
-              <div className="space-y-5 pt-2 relative z-[2]">
+              <div className={`space-y-5 pt-2 relative z-[2] ${qrStyles.layout} ${qrStyles.share}`}>
                 <DemoReceiveAccount
                   accounts={receiveAccounts}
                   activeId={activeWalletId}
@@ -868,11 +873,11 @@ export default function DemoWalletDashboardReceiveModal({
                   }}
                 />
 
-                <div className="qr-border-animated w-full flex flex-col items-center bg-[#232829] rounded-[20px] pt-10 pb-3 shadow-[0_2px_0_rgba(255,255,255,0.04)_inset,0_-2px_0_rgba(0,0,0,0.6)_inset,-10px_28px_55px_rgba(0,0,0,0.72),18px_10px_42px_rgba(0,0,0,0.38),2px_60px_36px_-16px_rgba(0,0,0,0.65),-6px_-14px_28px_rgba(0,0,0,0.22)]">
+                <div className={`qr-border-animated w-full flex flex-col items-center bg-[#232829] rounded-[20px] pt-10 pb-3 shadow-[0_2px_0_rgba(255,255,255,0.04)_inset,0_-2px_0_rgba(0,0,0,0.6)_inset,-10px_28px_55px_rgba(0,0,0,0.72),18px_10px_42px_rgba(0,0,0,0.38),2px_60px_36px_-16px_rgba(0,0,0,0.65),-6px_-14px_28px_rgba(0,0,0,0.22)] ${qrStyles.card}`}>
                   <span className="share-qr-glass" aria-hidden="true" />
                   <div
                     ref={receiveQrContainerRef}
-                    className="w-[280px] max-w-full aspect-square rounded-none p-3 cursor-pointer border-[20px] border-black"
+                    className={`w-[280px] max-w-full aspect-square rounded-none p-3 cursor-pointer border-[20px] border-black ${qrStyles.code}`}
                     style={{ backgroundColor: "#E8E8E8" }}
                     onClick={() => setQrZoomValue(receiveQrValue)}
                   >
@@ -889,7 +894,7 @@ export default function DemoWalletDashboardReceiveModal({
                   <button
                     type="button"
                     onClick={() => setQrZoomValue(receiveQrValue)}
-                    className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[17px] text-white/70 hover:text-white/90 transition-colors duration-150"
+                    className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[17px] text-white/70 hover:text-white/90 transition-colors duration-150 ${qrStyles.zoom}`}
                     aria-label={t(
                       "ui_enlarge_qr",
                       "Agrandir le QR code",
@@ -914,7 +919,7 @@ export default function DemoWalletDashboardReceiveModal({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-5">
+                <div className={`grid grid-cols-2 gap-5 ${qrStyles.actions}`}>
                   <button
                     type="button"
                     onClick={async (e) => {
@@ -1113,7 +1118,7 @@ export default function DemoWalletDashboardReceiveModal({
             ) : null}
 
             {receiveView === "request_qr" ? (
-              <div className="space-y-5 pt-[18px] pb-4 relative z-[2]">
+              <div className={`space-y-5 pt-[18px] pb-4 relative z-[2] ${qrStyles.layout}`}>
                 <div className="flex justify-center pt-1 pb-1">
                   <DemoAccountPill
                     accountLabel={accountLabel}
@@ -1123,11 +1128,11 @@ export default function DemoWalletDashboardReceiveModal({
                   />
                 </div>
 
-                <div className="qr-border-animated shimmer-seq shimmer-seq-1 relative overflow-hidden w-full flex flex-col items-center bg-[#232829] rounded-[20px] pt-5 pb-2 shadow-[0_2px_0_rgba(255,255,255,0.04)_inset,0_-2px_0_rgba(0,0,0,0.6)_inset,12px_36px_52px_rgba(0,0,0,0.68),-14px_14px_38px_rgba(0,0,0,0.42),0_64px_30px_-20px_rgba(0,0,0,0.6),8px_-10px_22px_rgba(0,0,0,0.28)]">
+                <div className={`qr-border-animated shimmer-seq shimmer-seq-1 relative overflow-hidden w-full flex flex-col items-center bg-[#232829] rounded-[20px] pt-5 pb-2 shadow-[0_2px_0_rgba(255,255,255,0.04)_inset,0_-2px_0_rgba(0,0,0,0.6)_inset,12px_36px_52px_rgba(0,0,0,0.68),-14px_14px_38px_rgba(0,0,0,0.42),0_64px_30px_-20px_rgba(0,0,0,0.6),8px_-10px_22px_rgba(0,0,0,0.28)] ${qrStyles.card}`}>
                   <span aria-hidden="true" className="request-qr-glass" />
                   <div
                     ref={requestQrContainerRef}
-                    className="w-[240px] aspect-square rounded-none p-3 cursor-pointer border-[20px] border-black"
+                    className={`w-[240px] aspect-square rounded-none p-3 cursor-pointer border-[20px] border-black ${qrStyles.code}`}
                     style={{ backgroundColor: "#E8E8E8" }}
                     onClick={() => setQrZoomValue(requestQrValue)}
                   >
@@ -1144,7 +1149,7 @@ export default function DemoWalletDashboardReceiveModal({
                   <button
                     type="button"
                     onClick={() => setQrZoomValue(requestQrValue)}
-                    className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[17px] text-white/70 hover:text-white/90 transition-colors duration-150"
+                    className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[17px] text-white/70 hover:text-white/90 transition-colors duration-150 ${qrStyles.zoom}`}
                     aria-label={t(
                       "ui_enlarge_qr",
                       "Agrandir le QR code",
@@ -1170,11 +1175,11 @@ export default function DemoWalletDashboardReceiveModal({
                 </div>
 
                 <div className="relative z-10 !mt-2 text-center">
-                  <div className="request-qr-amount-breathe wallet-request-amount-shimmer text-[40px] font-light tracking-tight leading-none text-white">
+                  <div className={`request-qr-amount-breathe wallet-request-amount-shimmer text-[40px] font-light tracking-tight leading-none text-white ${qrStyles.amount}`}>
                     {requestDisplayAmountLabel}
                   </div>
                 </div>
-                <div className="shimmer-seq shimmer-seq-5 relative !mt-1.5 flex flex-col gap-1 overflow-hidden rounded-[14px] bg-[#232829] px-3 py-2 ring-1 ring-inset ring-white/15">
+                <div className={`shimmer-seq shimmer-seq-5 relative !mt-1.5 flex flex-col gap-1 overflow-hidden rounded-[14px] bg-[#232829] px-3 py-2 ring-1 ring-inset ring-white/15 ${qrStyles.details}`}>
                   <span aria-hidden="true" className="request-qr-glass-details" />
                   <div className="flex items-center justify-between gap-2 text-[13px] font-medium">
                     <span className="text-white/70">{t("ui_date_time_label", "Date & Heure")}</span>
@@ -1187,7 +1192,7 @@ export default function DemoWalletDashboardReceiveModal({
                     </div>
                   ) : null}
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className={`grid grid-cols-2 gap-3 ${qrStyles.actions}`}>
                   <button
                     type="button"
                     onClick={async (e) => {
@@ -1214,8 +1219,8 @@ export default function DemoWalletDashboardReceiveModal({
                     <span>{t("ui_share_qr_cta", "Partager")}</span>
                   </button>
                 </div>
-                <p role="status" className="!mt-2 min-h-4 text-center text-[11px] text-xcannes-green/90">{copyToast}</p>
-                <button type="button" onClick={returnToRequest} className="mx-auto block px-3 py-1 text-sm text-white/60 transition-colors hover:text-white">
+                <p role="status" className={`!mt-2 min-h-4 text-center text-[11px] text-xcannes-green/90 ${qrStyles.status}`}>{copyToast}</p>
+                <button type="button" onClick={returnToRequest} className="mx-auto block px-3 py-1 text-sm text-white/60 transition-colors hover:text-white max-md:hidden">
                   {t("ui_back", "Retour")}
                 </button>
               </div>
