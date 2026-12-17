@@ -263,10 +263,10 @@ export function DemoStatementFooter() {
   return (
     <footer
       aria-hidden="true"
-      className="pointer-events-none shrink-0 border-t border-white/5 bg-[#101415] pb-[var(--demo-wallet-bottom-inset,env(safe-area-inset-bottom,0px))]"
+      className="pointer-events-none shrink-0 border-t border-white/5 bg-[#101415] pb-[var(--demo-wallet-bottom-inset,env(safe-area-inset-bottom,0px))] max-md:hidden"
     >
-      <div className="flex h-3 items-center justify-center md:h-[25px]">
-        <DemoHomeIndicator className="shrink-0" hideOnMobile />
+      <div className="flex h-[25px] items-center justify-center">
+        <DemoHomeIndicator className="shrink-0" />
       </div>
     </footer>
   );

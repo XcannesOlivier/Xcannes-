@@ -249,7 +249,7 @@ export default function DemoGlobalStatement({
                 </div>
               </div>
             </div>
-            <div ref={listRef} {...swipe.listProps} {...swipe.scrollProps} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-3 pt-4">
+            <div ref={listRef} {...swipe.listProps} {...swipe.scrollProps} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-3 pt-4 max-md:pb-[calc(0.75rem+var(--demo-wallet-bottom-inset,env(safe-area-inset-bottom,0px)))]">
               {!groups.some(group => group.length) ? (
                 <div className="rounded-[20px] bg-white/5 px-3 py-3 text-sm text-white/70 ring-1 ring-inset ring-white/10">
                   {t('ui_no_transactions_found_af217af8de', 'No transactions found')}
