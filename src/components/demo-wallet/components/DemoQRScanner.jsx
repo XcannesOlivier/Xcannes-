@@ -410,7 +410,8 @@ export default function DemoQRScanner({
         {/* Close Button */}
         {showClose && onClose ? (
           <button
-            onClick={onClose}
+            onClick={dismissScanner.dismiss}
+            aria-label={t("close", "Fermer")}
             className={
               embedded
                 ? "absolute top-3 right-3 text-white/60 hover:text-white transition-colors"

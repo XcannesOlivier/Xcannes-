@@ -6,6 +6,7 @@ import { useTranslation } from "next-i18next";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
 import styles from "../DemoWalletFrame.module.css";
 import { canStartDemoDismissDrag, DemoDismissButton, demoMouseCloseDistance, useDemoDismissLayer, useDemoDismissSurface } from "./DemoDismissControls";
+import { useDemoWalletPageClose } from "./DemoWalletPortal";
 import DemoWalletNetworkActivity from "./DemoWalletNetworkActivity";
 import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 
@@ -263,8 +264,10 @@ export default function DemoWalletSettingsDropdown({
 }) {
   const { t } = useTranslation("common");
   const [isOpen, setIsOpen] = useState(false);
+  const closePage = useDemoWalletPageClose(() => setIsOpen(false));
   const [overlayDragging, setOverlayDragging] = useState(false);
   const closeRequested = useRef(false);
+  const closeTimer = useRef(null);
   const [overlayTranslateY, setOverlayTranslateY] = useState(0);
   const overlayRef = useRef(null);
   const overlayListRef = useRef(null);
@@ -469,13 +472,14 @@ export default function DemoWalletSettingsDropdown({
   }, [isOpen]);
 
   const closeDemoAccount = () => setShowDemoAccountModal(false);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [isOpen]);
   const dismissSettings = (distance = 0) => {
     if (closeRequested.current) return;
     closeRequested.current = true;
     const height = window.innerHeight;
     setOverlayDragging(false);
     setOverlayTranslateY(Math.max(distance, height));
-    window.setTimeout(() => setIsOpen(false), 180);
+    closeTimer.current = window.setTimeout(closePage, 180);
   };
 
   useDemoDismissLayer(isOpen, dismissSettings, overlayRef, 50);
@@ -958,7 +962,7 @@ export default function DemoWalletSettingsDropdown({
             </div>
             <button
               type="button"
-              onClick={() => setShowDemoAccountModal(false)}
+              onClick={dismissAccount.dismiss}
               className={`absolute top-4 right-4 z-20 p-2 text-white/45 hover:text-white/80 transition-colors ${styles.touchDismissButton}`}
               aria-label={t("close", "Fermer")}
             >

@@ -28,10 +28,11 @@ export default function DemoWalletHeader({
   onAdvanceSetup,
   fullscreenControl,
   previewOnly = false,
+  pageRevision,
 }) {
   const { t } = useTranslation("common");
   const previewInert = previewOnly ? "" : undefined;
-  const controlMode = previewOnly ? "preview" : "interactive";
+  const controlKey = `${previewOnly}-${pageRevision}`;
   return (
     <div className="relative flex flex-col shrink-0 bg-[#0b0f10] px-3 pt-3 pb-2">
       <div className="flex flex-col items-center gap-2">
@@ -39,7 +40,7 @@ export default function DemoWalletHeader({
           <div className="relative flex items-center gap-2.5 w-full">
             <div inert={previewInert} className="contents">
               <DemoWalletAccountSwitcher
-                key={controlMode}
+                key={controlKey}
                 accountLabel={walletContextLabel}
                 address={wallet}
                 accounts={walletAddresses}
@@ -49,7 +50,7 @@ export default function DemoWalletHeader({
 
             <div className={`ms-auto shrink-0${fullscreenControl ? " max-md:flex max-md:items-center" : ""}`}>
               <DemoWalletSettingsDropdown
-                key={controlMode}
+                key={controlKey}
                 previewOnly={previewOnly}
                 onOpenInfo={onOpenInfo}
                 onSelectDemoAccount={onSelectDemoAccount}
@@ -82,7 +83,7 @@ export default function DemoWalletHeader({
         </div>
         {activeWalletId === "B" && setupProgress !== null && setupProgress < 2 && (
           <div inert={previewInert} className="contents">
-            <DemoWalletSetup key={controlMode} progress={setupProgress} onAdvance={onAdvanceSetup} />
+            <DemoWalletSetup key={controlKey} progress={setupProgress} onAdvance={onAdvanceSetup} />
           </div>
         )}
       </div>

@@ -1,25 +1,24 @@
 import { useRef } from 'react';
-import { useDemoDismissLayer } from '../components/DemoDismissControls';
+import { useDemoDismissSurface } from '../components/DemoDismissControls';
 import { useDemoWalletPortal } from '../components/DemoWalletPortal';
 
 export default function DemoStatementPreview({ preview, onClose }) {
   const renderPortal = useDemoWalletPortal();
-  const panelRef = useRef(null);
   const frameRef = useRef(null);
-  useDemoDismissLayer(Boolean(preview), onClose, panelRef, 10410);
+  const dismiss = useDemoDismissSurface(Boolean(preview), onClose, 10410);
   if (!preview) return null;
 
   return renderPortal(
     <div className="fixed inset-0 z-[10410] flex items-center justify-center p-2">
       <div className="absolute inset-0 bg-black/55" onClick={onClose} />
       <div
-        ref={panelRef}
+        {...dismiss.props}
         role="dialog"
         aria-modal="true"
         aria-label={preview.title}
         className="relative z-10 flex h-[94%] w-full flex-col overflow-hidden rounded-[16px] shadow-[0_32px_80px_rgba(0,0,0,0.7)]"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
+        <div {...dismiss.handleProps} className="flex shrink-0 touch-none items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
           <span className="min-w-0 truncate text-[13px] font-semibold text-gray-700">{preview.title}</span>
           <div className="flex shrink-0 items-center gap-2">
             <button
@@ -45,7 +44,7 @@ export default function DemoStatementPreview({ preview, onClose }) {
             </button>
             <button
               type="button"
-              onClick={onClose}
+              onClick={dismiss.dismiss}
               className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 text-sm font-bold leading-none text-gray-500 hover:bg-gray-200 hover:text-gray-800"
               aria-label="Fermer l’aperçu"
             >

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { useModalDragToClose } from "@/components/wallet/hooks/useModalDragToClose";
+import { useDemoWalletPageClose } from "./DemoWalletPortal";
 import styles from "../DemoWalletFrame.module.css";
 
 const layers = new Set();
@@ -52,17 +53,27 @@ export function demoMouseCloseDistance(node) {
 }
 
 export function useDemoDismissDrag(options) {
-  const touch = useModalDragToClose(options);
+  const active = useRef(options.open);
+  const touch = useModalDragToClose({
+    ...options,
+    onClose: () => {
+      if (active.current) options.onClose?.();
+    },
+  });
   const mouse = useRef(null);
   const closeTimer = useRef(null);
   const [mouseOffset, setMouseOffset] = useState(0);
   const [mouseDragging, setMouseDragging] = useState(false);
 
   useEffect(() => {
+    active.current = options.open;
     mouse.current = null;
     setMouseDragging(false);
     setMouseOffset(0);
-    return () => window.clearTimeout(closeTimer.current);
+    return () => {
+      active.current = false;
+      window.clearTimeout(closeTimer.current);
+    };
   }, [options.open]);
 
   return {
@@ -124,20 +135,24 @@ export function useDemoSwipeScroll(open, scrollContainerRef) {
 }
 
 export function useDemoDismissSurface(open, onClose, order, { ref, scrollContainerRef } = {}) {
-  const gesture = useDemoDismissDrag({ open, onClose, scrollContainerRef });
+  const closePage = useDemoWalletPageClose(onClose);
+  const gesture = useDemoDismissDrag({ open, onClose: closePage, scrollContainerRef });
   const surfaceRef = ref || gesture.overlayRef;
   const scrollProps = useDemoSwipeScroll(open, scrollContainerRef);
   const dismiss = () => {
-    if (!gesture.closeRequestedRef.current) onClose();
+    if (!gesture.closeRequestedRef.current) closePage();
   };
   const startDrag = (event, source = "fixed") => {
     if (gesture.closeRequestedRef.current || event.target?.closest?.(interactive)) return false;
     if (source === "list" && event.target?.closest?.('[data-modal-select-dropdown], [role="menu"]')) return false;
     return gesture.maybeStartDrag(event, source);
   };
-  useDemoDismissLayer(open, dismiss, surfaceRef, order);
+  useDemoDismissLayer(open, () => {
+    if (!gesture.closeRequestedRef.current) onClose();
+  }, surfaceRef, order);
 
   return {
+    dismiss,
     translateY: gesture.translateY,
     dragging: gesture.dragging,
     swipeClosing: gesture.closeRequestedRef.current,

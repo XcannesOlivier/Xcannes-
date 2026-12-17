@@ -8,7 +8,7 @@ import DemoSendRecipient from "./DemoSendRecipient";
 import DemoSendPaymentRequest from "./DemoSendPaymentRequest";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { canStartDemoDismissDrag, DemoDismissButton, demoMouseCloseDistance, useDemoDismissLayer } from "../components/DemoDismissControls";
-import { useDemoWalletPortal } from "../components/DemoWalletPortal";
+import { useDemoWalletPageClose, useDemoWalletPortal } from "../components/DemoWalletPortal";
 import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
 import { useTranslation } from "next-i18next";
 import { useModalTransition } from "@/hooks/useModalTransition";
@@ -26,6 +26,7 @@ export default function DemoWalletDashboardSendChoiceModal({
 }) {
   const titleId = useId();
   const renderPortal = useDemoWalletPortal();
+  const closePage = useDemoWalletPageClose(onClose);
   const { t } = useTranslation("common");
   const { shouldRender, isClosing } = useModalTransition(open);
   const [subModal, setSubModal] = useState(null);
@@ -46,6 +47,9 @@ export default function DemoWalletDashboardSendChoiceModal({
     dragging: false,
   });
   const closeRequestedRef = useRef(false);
+  const closeTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [open]);
 
   useEffect(() => {
     if (!open) {
@@ -147,9 +151,7 @@ export default function DemoWalletDashboardSendChoiceModal({
         if (!closeRequestedRef.current) {
           closeRequestedRef.current = true;
           setOverlayTranslateY(Math.max(delta, height));
-          window.setTimeout(() => {
-            onClose?.();
-          }, 180);
+          closeTimer.current = window.setTimeout(closePage, 180);
         }
         return;
       }
@@ -165,7 +167,7 @@ export default function DemoWalletDashboardSendChoiceModal({
         dragging: false,
       };
     },
-    [onClose, subModal, steps?.open],
+    [closePage, subModal, steps?.open],
   );
 
   const closeSubModal = useCallback(() => {
@@ -176,7 +178,7 @@ export default function DemoWalletDashboardSendChoiceModal({
   }, []);
 
   const dismissSendChoice = () => {
-    if (!closeRequestedRef.current) onClose();
+    if (!closeRequestedRef.current) closePage();
   };
   useDemoDismissLayer(open && !subModal && !steps?.open, dismissSendChoice, overlayRef, 10001);
 

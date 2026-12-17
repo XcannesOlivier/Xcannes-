@@ -82,7 +82,7 @@ export default function DemoWalletScanPage({ onClose, onSimulate }) {
         <button
           type="button"
           aria-label={t("close", "Fermer")}
-          onClick={onClose}
+          onClick={dismiss.dismiss}
           className="absolute end-2 top-1 z-20 hidden size-9 place-items-center text-white/60 hover:text-white [@media(any-pointer:fine)]:grid"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">

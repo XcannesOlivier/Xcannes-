@@ -4,7 +4,7 @@ import { useTranslation } from "next-i18next";
 import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { DemoDismissButton, useDemoDismissDrag, useDemoDismissLayer, useDemoSwipeScroll } from "./DemoDismissControls";
 import styles from "../DemoWalletFrame.module.css";
-import { useDemoWalletPortal } from "./DemoWalletPortal";
+import { useDemoWalletPageClose, useDemoWalletPortal } from "./DemoWalletPortal";
 import { DEMO_RATES_USD_PER_UNIT } from "../DemoWalletModel";
 import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import DemoCurrencyAccount from "./DemoCurrencyAccount";
@@ -47,8 +47,9 @@ export default function DemoCurrencyPicker({
     setOpen(false);
     triggerRef.current?.focus({ preventScroll: true });
   };
+  const closePage = useDemoWalletPageClose(close);
   const { overlayRef, translateY, dragging, maybeStartDrag, handlePointerMove, handlePointerEnd } =
-    useDemoDismissDrag({ open, onClose: close, scrollContainerRef: listRef });
+    useDemoDismissDrag({ open, onClose: closePage, scrollContainerRef: listRef });
   const scrollProps = useDemoSwipeScroll(open, conversion ? undefined : listRef);
   const startFixedSwipe = (event) => {
     if (!event.target.closest("input, textarea, select, button, a, label, [role='button']")) {
@@ -107,7 +108,7 @@ export default function DemoCurrencyPicker({
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerEnd}
           >
-            <DemoDismissButton onClick={close} />
+            <DemoDismissButton onClick={closePage} />
             <header className="touch-none" onPointerDown={(event) => maybeStartDrag(event, "fixed")}>
               <div className=" flex justify-center pt-3 pb-1">
                 <div className="flex h-5 w-16 items-center justify-center" aria-hidden="true">

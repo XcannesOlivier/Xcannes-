@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DemoDismissButton, useDemoDismissLayer, useDemoSwipeScroll } from "../components/DemoDismissControls";
+import { useDemoWalletPageClose } from "../components/DemoWalletPortal";
 import styles from "../DemoWalletFrame.module.css";
 
 function capturePointer(surface, pointerId) {
@@ -23,6 +24,7 @@ function releaseDrag(dragRef) {
 export default function useDemoWalletSheetSwipe({
   open, isClosing, onClose, scrollRef, blocked, variant, layerOrder = 10001, allowMouseSwipe = false, fullPanelSwipe = false,
 }) {
+  const closePage = useDemoWalletPageClose(onClose);
   const surfaceRef = useRef(null);
   const dragRef = useRef(null);
   const closeTimer = useRef(null);
@@ -138,14 +140,14 @@ export default function useDemoWalletSheetSwipe({
 
     if (details && closing) {
       setMotion(null);
-      onClose();
+      closePage();
       return;
     }
 
     setMotion({ distance: closing ? Math.max(distance, height) : 0, dragging: false, closing });
     if (closing) {
-      if (statement) onClose();
-      else closeTimer.current = window.setTimeout(onClose, 180);
+      if (statement) closePage();
+      else closeTimer.current = window.setTimeout(closePage, 180);
     }
   }
 
@@ -209,7 +211,9 @@ export default function useDemoWalletSheetSwipe({
     controls: (
       <>
         {!statement && <div aria-hidden="true" className={styles.touchDragEdge} />}
-        <DemoDismissButton onClick={dismiss} />
+        <DemoDismissButton onClick={() => {
+          if (!closingBySwipe) closePage();
+        }} />
       </>
     ),
   };

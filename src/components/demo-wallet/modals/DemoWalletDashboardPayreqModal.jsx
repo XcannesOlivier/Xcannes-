@@ -158,7 +158,7 @@ export default function DemoWalletDashboardPayreqModal({
         <div {...dismiss.handleProps} className={`relative flex shrink-0 touch-none justify-center pb-[110px] ${styles.handle}`} aria-hidden="true">
           <span className="block h-1.5 w-12 rounded-full bg-white/20" />
         </div>
-        <button type="button" onClick={onClose} className="sr-only">{t("close", "Fermer")}</button>
+        <button type="button" onClick={dismiss.dismiss} className="sr-only">{t("close", "Fermer")}</button>
         <div
           ref={scrollRef}
           {...dismiss.scrollProps}

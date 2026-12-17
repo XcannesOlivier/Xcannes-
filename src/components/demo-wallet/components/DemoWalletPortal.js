@@ -1,9 +1,13 @@
 import { createContext, useContext } from "react";
 import { createPortal } from "react-dom";
 
-export const DemoWalletPortalTarget = createContext(null);
+export const DemoWalletPageContext = createContext(null);
 
 export function useDemoWalletPortal() {
-  const target = useContext(DemoWalletPortalTarget);
+  const target = useContext(DemoWalletPageContext)?.portalTarget;
   return (content) => target ? createPortal(content, target) : null;
+}
+
+export function useDemoWalletPageClose(onClose) {
+  return useContext(DemoWalletPageContext)?.closePages ?? onClose;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
 import {
@@ -17,7 +17,7 @@ import DemoRecentActivity from "./components/DemoRecentActivity";
 import DemoStatementDetail from "./statements/DemoStatementDetail";
 import { describeDemoGlobalMovement } from "./statements/DemoGlobalMovementRow";
 import styles from "./DemoWalletFrame.module.css";
-import { DemoWalletPortalTarget } from "./components/DemoWalletPortal";
+import { DemoWalletPageContext } from "./components/DemoWalletPortal";
 import DemoWalletModals from "./components/DemoWalletModals";
 import { useDemoSendForm } from "./hooks/useDemoSendForm";
 import { useDemoPaymentRequestForm } from "./hooks/useDemoPaymentRequestForm";
@@ -72,6 +72,8 @@ export default function DemoWalletDashboard({
   const [recentDetail, setRecentDetail] = useState(null);
   const [recentDetailOpen, setRecentDetailOpen] = useState(false);
   const [portalTarget, setPortalTarget] = useState(null);
+  const [pageRevision, setPageRevision] = useState(0);
+  const currentPageRevision = useRef(pageRevision);
   const [tokenListScrolled, setTokenListScrolled] = useState(false);
 
   const activeWallet = state.wallets[activeWalletId];
@@ -420,8 +422,7 @@ export default function DemoWalletDashboard({
     return lockBodyScroll();
   }, [shouldLockBodyScroll]);
 
-  useEffect(() => {
-    if (!previewOnly) return;
+  const resetOpenPages = useCallback(() => {
     setActiveAction(null);
     setGuidedEntry(null);
     setShowGlobalStatement(false);
@@ -429,13 +430,31 @@ export default function DemoWalletDashboard({
     setWalletInfoOpen(false);
     setRecentDetailOpen(false);
     setQrScannerOpen(false);
-  }, [previewOnly, setQrScannerOpen]);
+  }, [setQrScannerOpen]);
+
+  const closePages = useCallback(() => {
+    // Ignore a delayed swipe completion after another close has already reset these pages.
+    if (currentPageRevision.current !== pageRevision) return;
+    currentPageRevision.current += 1;
+    resetOpenPages();
+    setPageRevision(currentPageRevision.current);
+  }, [pageRevision, resetOpenPages]);
+  const pageContext = useMemo(() => ({ portalTarget, closePages }), [portalTarget, closePages]);
+
+  useEffect(() => {
+    if (previewOnly) resetOpenPages();
+  }, [previewOnly, resetOpenPages]);
+
+  useLayoutEffect(() => {
+    if (pageRevision) dashboardRef.current?.focus({ preventScroll: true });
+  }, [pageRevision]);
 
   const previewInert = previewOnly ? "" : undefined;
 
   return (
     <div
       ref={dashboardRef}
+      tabIndex={-1}
       className="w-full h-full min-h-0 flex justify-center demo-wallet-tooltip-scope demo-wallet-demo-scope"
       onClickCapture={previewOnly ? (event) => {
         if (!(event.target instanceof Element) || !event.target.closest("[inert]")) return;
@@ -448,12 +467,13 @@ export default function DemoWalletDashboard({
           if (event.pointerType === "mouse") event.currentTarget.dataset.demoMouse = "";
           else delete event.currentTarget.dataset.demoMouse;
         }}>
-          <DemoWalletPortalTarget.Provider value={portalTarget}>
+          <DemoWalletPageContext.Provider value={pageContext}>
             <div className="relative flex min-h-0 flex-1 flex-col bg-[#0b0f10]">
               {/* Header */}
               <DemoWalletHeader
                 fullscreenControl={fullscreenControl}
                 previewOnly={previewOnly}
+                pageRevision={pageRevision}
                 locale={locale}
                 displayAmount={displayTotal}
                 displayCurrency={displayCurrency}
@@ -516,7 +536,7 @@ export default function DemoWalletDashboard({
 
               <div inert={previewInert} className="absolute inset-x-0 bottom-0 z-30">
                 <DemoWalletFooter
-                  key={previewOnly ? "preview" : "interactive"}
+                  key={`${previewOnly}-${pageRevision}`}
                   heldCurrencies={new Set(currencyLines.map(({ currencyCode }) => currencyCode))}
                   walletLabel={walletContextLabel}
                   walletAddress={wallet}
@@ -534,6 +554,7 @@ export default function DemoWalletDashboard({
               <>
                 <div ref={setPortalTarget} className={`absolute inset-0 z-[10000] pointer-events-none ${styles.portal}`}>
                   <DemoWalletModals
+                    key={pageRevision}
                     walletInfoOpen={walletInfoOpen}
                     setWalletInfoOpen={setWalletInfoOpen}
                     activeAction={activeAction}
@@ -604,7 +625,7 @@ export default function DemoWalletDashboard({
                   />
                 </div>
                 <DemoStatementDetail
-                  key={recentDetail?.id}
+                  key={`${pageRevision}-${recentDetail?.id}`}
                   transaction={recentDetail}
                   open={recentDetailOpen}
                   onClose={() => setRecentDetailOpen(false)}
@@ -614,7 +635,7 @@ export default function DemoWalletDashboard({
                 />
               </>
             )}
-          </DemoWalletPortalTarget.Provider>
+          </DemoWalletPageContext.Provider>
         </div>
       </div>
     </div>

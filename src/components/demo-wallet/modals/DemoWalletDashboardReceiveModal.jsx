@@ -660,7 +660,7 @@ export default function DemoWalletDashboardReceiveModal({
           {dismissZoom.button}
           <button
             type="button"
-            onClick={() => setQrZoomValue(null)}
+            onClick={dismissZoom.dismiss}
             className={`absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-white/10 ring-1 ring-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 transition-colors duration-150 ${styles.touchDismissButton}`}
             aria-label={t("ui_close", "Fermer")}
           >

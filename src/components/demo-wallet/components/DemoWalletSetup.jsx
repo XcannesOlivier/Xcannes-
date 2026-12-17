@@ -42,7 +42,7 @@ export default function DemoWalletSetup({ progress, onAdvance }) {
               type="button"
               aria-label={t("close", "Fermer")}
               className="text-xl text-white/60 hover:text-white"
-              onClick={closeSetup}
+              onClick={dismissSetup.dismiss}
             >✕</button>
           </div>
           <div className="h-1 w-full bg-white/5">

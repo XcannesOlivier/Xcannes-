@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
 import { useModalTransition } from '@/hooks/useModalTransition';
 import { formatAmountWithSymbol } from '../demoWalletDashboardConfig';
@@ -336,7 +337,17 @@ export default function DemoStatementDetail({ transaction, open, name, address, 
                 : null}
           </span>
         </div>
-        <div className="mt-1.5 text-center text-[11px] tracking-[0.08em] text-white/30">XCANNES</div>
+        {/* Crop the existing logo to the wordmark. */}
+        <Image
+          src="/symbols/Logo%20complet%20blanc.png"
+          alt="XCANNES"
+          width={1066}
+          height={235}
+          className="mx-auto mt-1.5 h-3 w-24 object-cover object-[center_20%]"
+          loading="eager"
+          unoptimized
+          draggable={false}
+        />
       </div>
     </DemoSwipeFade>,
   );
