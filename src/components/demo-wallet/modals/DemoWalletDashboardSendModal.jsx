@@ -270,7 +270,7 @@ export default function DemoWalletDashboardSendModal({
                     )}
                   </div>
                 )}
-                <div className={`sticky bottom-0 pt-8 mt-auto space-y-2 z-10 ${isAmount ? `pb-4 ${amountStyles.footer}` : 'pb-3'}`}>
+                <div className={`sticky bottom-0 pt-8 mt-auto space-y-2 z-10 ${isAmount ? `pb-4 ${amountStyles.footer}` : 'pb-6'}`}>
                   {submitStatus === 'error' && (
                     <div
                       role="alert"
@@ -323,7 +323,7 @@ export default function DemoWalletDashboardSendModal({
                 </div>
               </div>
             </div>
-            {isAmount && <DemoHomeIndicator hideOnMobile />}
+            <DemoHomeIndicator hideOnMobile={isAmount} />
           </section>
         </DemoSwipeFade>
       )}
