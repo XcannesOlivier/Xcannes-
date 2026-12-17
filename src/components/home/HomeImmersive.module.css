@@ -125,7 +125,7 @@
   }
 
   .mobileDemoStage {
-    --home-mobile-demo-height: min(var(--home-demo-height), calc(100svh - var(--home-header-height, 64px) - clamp(2rem, 7svh, 4rem)));
+    --home-mobile-demo-height: calc(100dvh - var(--home-header-height, 64px));
   }
 
   .mobileDemoSlot,
