@@ -255,6 +255,7 @@ function DemoPreferredCurrencySelector({
 export default function DemoWalletSettingsDropdown({
   onOpenInfo,
   onSelectDemoAccount,
+  previewOnly = false,
   networkBalance,
   preferredCurrency = "USD",
   onPreferredCurrencyChange,
@@ -450,11 +451,11 @@ export default function DemoWalletSettingsDropdown({
   const closeTermsModal = useMemo(() => makeModalCloser(setShowTermsModal), [makeModalCloser]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (previewOnly || typeof window === "undefined") return;
     const handler = () => setIsOpen(true);
     window.addEventListener("xcannes:demo-wallet-settings-open", handler);
     return () => window.removeEventListener("xcannes:demo-wallet-settings-open", handler);
-  }, []);
+  }, [previewOnly]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -636,7 +637,7 @@ export default function DemoWalletSettingsDropdown({
   const swipeOpacity = Math.max(0, 1 - overlayTranslateY / 420);
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative" ref={ref} inert={previewOnly ? "" : undefined}>
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}

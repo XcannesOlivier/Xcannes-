@@ -27,22 +27,30 @@ export default function DemoWalletHeader({
   setupProgress,
   onAdvanceSetup,
   fullscreenControl,
+  previewOnly = false,
 }) {
   const { t } = useTranslation("common");
+  const previewInert = previewOnly ? "" : undefined;
+  const controlMode = previewOnly ? "preview" : "interactive";
   return (
     <div className="relative flex flex-col shrink-0 bg-[#0b0f10] px-3 pt-3 pb-2">
       <div className="flex flex-col items-center gap-2">
         <div className="mb-1 flex h-10 w-full justify-start">
           <div className="relative flex items-center gap-2.5 w-full">
-            <DemoWalletAccountSwitcher
-              accountLabel={walletContextLabel}
-              address={wallet}
-              accounts={walletAddresses}
-              onSwitchWallet={onSwitchWallet}
-            />
+            <div inert={previewInert} className="contents">
+              <DemoWalletAccountSwitcher
+                key={controlMode}
+                accountLabel={walletContextLabel}
+                address={wallet}
+                accounts={walletAddresses}
+                onSwitchWallet={onSwitchWallet}
+              />
+            </div>
 
             <div className={`ms-auto shrink-0${fullscreenControl ? " max-md:flex max-md:items-center" : ""}`}>
               <DemoWalletSettingsDropdown
+                key={controlMode}
+                previewOnly={previewOnly}
                 onOpenInfo={onOpenInfo}
                 onSelectDemoAccount={onSelectDemoAccount}
                 networkBalance={formatMoney(locale, totalInRlusd, "RLUSD")}
@@ -64,6 +72,7 @@ export default function DemoWalletHeader({
           {Number.isFinite(totalInRlusd) && totalInRlusd > 0 && displayCurrency !== "RLUSD" && (
             <button
               type="button"
+              disabled={previewOnly}
               onClick={onOpenInfo}
               className="mt-0.5 mb-1 text-[11px] text-white/50 hover:text-white/70 transition-colors duration-150"
             >
@@ -72,7 +81,9 @@ export default function DemoWalletHeader({
           )}
         </div>
         {activeWalletId === "B" && setupProgress !== null && setupProgress < 2 && (
-          <DemoWalletSetup progress={setupProgress} onAdvance={onAdvanceSetup} />
+          <div inert={previewInert} className="contents">
+            <DemoWalletSetup key={controlMode} progress={setupProgress} onAdvance={onAdvanceSetup} />
+          </div>
         )}
       </div>
     </div>

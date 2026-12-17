@@ -24,11 +24,19 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
   const layout = useWalletProductLayout(sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle);
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
-  const { fullscreen, openFullscreen, toggleFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  const [fullscreenDestination, setFullscreenDestination] = useState(null);
+  const { isMobile, fullscreen, openFullscreen, toggleFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  const previewOnly = isMobile && !fullscreen;
   const fullscreenHintId = useId();
   const fullscreenLabel = fullscreen ? fullscreenLabels.reduce : fullscreenLabels.expand;
   const FullscreenIcon = fullscreen ? ArrowsPointingInIcon : ArrowsPointingOutIcon;
   useJourneyLinkHighlight(sectionRef);
+
+  useEffect(() => {
+    if (!fullscreenDestination) return;
+    if (fullscreen) mobileNavigation.current?.open(fullscreenDestination);
+    setFullscreenDestination(null);
+  }, [fullscreen, fullscreenDestination]);
 
   useImperativeHandle(openDemoRef, () => ({
     open() {
@@ -57,6 +65,11 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
     const frame = desktop ? phoneRef.current : mobilePhoneRef.current;
     const navigation = desktop ? desktopNavigation.current : mobileNavigation.current;
     if (!section || !frame || !navigation) return;
+
+    if (previewOnly) {
+      if (openFullscreen()) setFullscreenDestination(destination);
+      return;
+    }
 
     const header = section.parentElement.previousElementSibling?.querySelector("header");
     const headerBottom = header?.parentElement.hasAttribute("inert") ? 0 : header?.getBoundingClientRect().bottom || 0;
@@ -142,6 +155,7 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
                       navigationRef={mobileNavigation}
                       defaultWalletId="A"
                       allowBackgroundScrollOnMobile={!fullscreen}
+                      previewOnly={previewOnly}
                       fullscreenControl={
                         <button
                           type="button"

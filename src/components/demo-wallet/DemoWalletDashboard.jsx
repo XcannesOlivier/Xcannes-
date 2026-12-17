@@ -44,6 +44,7 @@ export default function DemoWalletDashboard({
   demoState,
   setDemoState,
   allowBackgroundScrollOnMobile = false,
+  previewOnly = false,
   fullscreenControl,
 }) {
   const { t } = useTranslation("common");
@@ -205,7 +206,7 @@ export default function DemoWalletDashboard({
   useImperativeHandle(navigationRef, () => ({
     open(destination) {
       const root = dashboardRef.current;
-      if (!root?.getClientRects().length) return false;
+      if (previewOnly || !root?.getClientRects().length) return false;
       if (destination === "globalStatement") {
         setShowGlobalStatement(true);
         return true;
@@ -394,6 +395,7 @@ export default function DemoWalletDashboard({
       setSendPaymentRequest,
     });
   const shouldLockBodyScroll = Boolean(
+    !previewOnly &&
     !allowBackgroundScrollOnMobile &&
     (activeAction ||
       showGlobalStatement ||
@@ -418,8 +420,29 @@ export default function DemoWalletDashboard({
     return lockBodyScroll();
   }, [shouldLockBodyScroll]);
 
+  useEffect(() => {
+    if (!previewOnly) return;
+    setActiveAction(null);
+    setGuidedEntry(null);
+    setShowGlobalStatement(false);
+    setShowCurrencyStatement(false);
+    setWalletInfoOpen(false);
+    setRecentDetailOpen(false);
+    setQrScannerOpen(false);
+  }, [previewOnly, setQrScannerOpen]);
+
+  const previewInert = previewOnly ? "" : undefined;
+
   return (
-    <div ref={dashboardRef} className="w-full h-full min-h-0 flex justify-center demo-wallet-tooltip-scope demo-wallet-demo-scope">
+    <div
+      ref={dashboardRef}
+      className="w-full h-full min-h-0 flex justify-center demo-wallet-tooltip-scope demo-wallet-demo-scope"
+      onClickCapture={previewOnly ? (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest("[inert]")) return;
+        event.preventDefault();
+        event.stopPropagation();
+      } : undefined}
+    >
       <div className="w-full max-w-[410px] h-full min-h-0">
         <div className={`h-full min-h-0 overflow-hidden flex flex-col rounded-b-[28px] ring-1 ring-white/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.55)] relative font-montserrat text-white ${styles.frame}`} onPointerDownCapture={(event) => {
           if (event.pointerType === "mouse") event.currentTarget.dataset.demoMouse = "";
@@ -430,6 +453,7 @@ export default function DemoWalletDashboard({
               {/* Header */}
               <DemoWalletHeader
                 fullscreenControl={fullscreenControl}
+                previewOnly={previewOnly}
                 locale={locale}
                 displayAmount={displayTotal}
                 displayCurrency={displayCurrency}
@@ -451,7 +475,7 @@ export default function DemoWalletDashboard({
               />
 
               {/* Mobile content area */}
-              <div className="relative flex min-h-0 flex-1 flex-col pb-[20px]">
+              <div inert={previewInert} className="relative flex min-h-0 flex-1 flex-col pb-[20px]">
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-[8] bg-[#0b0f10]">
                   <div className="pointer-events-auto">
                     <DemoWalletActionBar
@@ -490,8 +514,9 @@ export default function DemoWalletDashboard({
                 />
               </div>
 
-              <div className="absolute inset-x-0 bottom-0 z-30">
+              <div inert={previewInert} className="absolute inset-x-0 bottom-0 z-30">
                 <DemoWalletFooter
+                  key={previewOnly ? "preview" : "interactive"}
                   heldCurrencies={new Set(currencyLines.map(({ currencyCode }) => currencyCode))}
                   walletLabel={walletContextLabel}
                   walletAddress={wallet}
@@ -505,86 +530,90 @@ export default function DemoWalletDashboard({
               </div>
             </div>
 
-            <div ref={setPortalTarget} className={`absolute inset-0 z-[10000] pointer-events-none ${styles.portal}`}>
-              <DemoWalletModals
-                walletInfoOpen={walletInfoOpen}
-                setWalletInfoOpen={setWalletInfoOpen}
-                activeAction={activeAction}
-                guidedEntry={guidedEntry}
-                setActiveAction={setActiveAction}
-                hasPayreq={hasPayreq}
-                setSendPaymentRequest={setSendPaymentRequest}
-                selectableTokens={selectableTokens}
-                selectedSendToken={selectedSendToken}
-                sendFxInfo={sendFxInfo}
-                setSendAssetKey={setSendAssetKey}
-                sendAmount={sendAmount}
-                setSendAmount={setSendAmount}
-                selectLabelByAssetKey={selectLabelByAssetKey}
-                selectLabelRightByAssetKey={selectLabelRightByAssetKey}
-                selectIconByAssetKey={selectIconByAssetKey}
-                selectLabelMobileByAssetKey={selectLabelMobileByAssetKey}
-                demoSavedAddresses={demoSavedAddresses}
-                sendDestination={sendDestination}
-                setSendDestination={setSendDestination}
-                handleSendSubmit={handleSendSubmit}
-                sendProcessing={sendProcessing}
-                sendPaymentRequest={sendPaymentRequest}
-                wallet={wallet}
-                receiveAccounts={walletAddresses}
-                activeWalletId={activeWalletId}
-                onSwitchReceiveAccount={setActiveWalletId}
-                requestAmount={requestAmount}
-                setRequestAmount={setRequestAmount}
-                requestCurrency={requestCurrency}
-                setRequestCurrency={setRequestCurrency}
-                allocationSummary={allocationSummary}
-                requestMemo={requestMemo}
-                setRequestMemo={setRequestMemo}
-                rlusdPerUnitRates={rlusdPerUnitRates}
-                currencyLines={currencyLines}
-                swapCurrencyOptions={swapCurrencyOptions}
-                convertBaseCurrency={convertBaseCurrency}
-                setConvertBaseCurrency={setConvertBaseCurrency}
-                convertQuoteCurrency={convertQuoteCurrency}
-                setConvertQuoteCurrency={setConvertQuoteCurrency}
-                convertAmount={convertAmount}
-                setConvertAmount={setConvertAmount}
-                handleDemoConvert={handleDemoConvert}
-                convertProcessing={convertProcessing}
-                walletContextLabel={walletContextLabel}
-                handleDemoBuy={handleDemoBuy}
-                handleDemoSell={handleDemoSell}
-                cashAvailableUsd={allocationSummary.unallocatedRlusd}
-                cashModalTab={cashModalTab}
-                setCashModalTab={setCashModalTab}
-                previewGlobalMovements={previewGlobalMovements}
-                previewCurrencyTransactions={previewCurrencyTransactions}
-                effectiveUsdPerUnitRates={rlusdPerUnitRates}
-                highlightTransactionId={highlightTransactionId}
-                showGlobalStatement={showGlobalStatement}
-                setShowGlobalStatement={setShowGlobalStatement}
-                showCurrencyStatement={showCurrencyStatement}
-                setShowCurrencyStatement={setShowCurrencyStatement}
-                selectedStatementToken={selectedStatementToken}
-                setSelectedStatementToken={setSelectedStatementToken}
-                statementBalance={statementBalance}
-                usdTotal={usdTotal}
-                globalStatementTokens={globalStatementTokens}
-                qrScannerOpen={qrScannerOpen}
-                handleDemoQrScan={handleDemoQrScan}
-                setQrScannerOpen={setQrScannerOpen}
-              />
-            </div>
-            <DemoStatementDetail
-              key={recentDetail?.id}
-              transaction={recentDetail}
-              open={recentDetailOpen}
-              onClose={() => setRecentDetailOpen(false)}
-              name={walletContextLabel}
-              address={wallet}
-              background="bg-xcannes-surface-demo"
-            />
+            {!previewOnly && (
+              <>
+                <div ref={setPortalTarget} className={`absolute inset-0 z-[10000] pointer-events-none ${styles.portal}`}>
+                  <DemoWalletModals
+                    walletInfoOpen={walletInfoOpen}
+                    setWalletInfoOpen={setWalletInfoOpen}
+                    activeAction={activeAction}
+                    guidedEntry={guidedEntry}
+                    setActiveAction={setActiveAction}
+                    hasPayreq={hasPayreq}
+                    setSendPaymentRequest={setSendPaymentRequest}
+                    selectableTokens={selectableTokens}
+                    selectedSendToken={selectedSendToken}
+                    sendFxInfo={sendFxInfo}
+                    setSendAssetKey={setSendAssetKey}
+                    sendAmount={sendAmount}
+                    setSendAmount={setSendAmount}
+                    selectLabelByAssetKey={selectLabelByAssetKey}
+                    selectLabelRightByAssetKey={selectLabelRightByAssetKey}
+                    selectIconByAssetKey={selectIconByAssetKey}
+                    selectLabelMobileByAssetKey={selectLabelMobileByAssetKey}
+                    demoSavedAddresses={demoSavedAddresses}
+                    sendDestination={sendDestination}
+                    setSendDestination={setSendDestination}
+                    handleSendSubmit={handleSendSubmit}
+                    sendProcessing={sendProcessing}
+                    sendPaymentRequest={sendPaymentRequest}
+                    wallet={wallet}
+                    receiveAccounts={walletAddresses}
+                    activeWalletId={activeWalletId}
+                    onSwitchReceiveAccount={setActiveWalletId}
+                    requestAmount={requestAmount}
+                    setRequestAmount={setRequestAmount}
+                    requestCurrency={requestCurrency}
+                    setRequestCurrency={setRequestCurrency}
+                    allocationSummary={allocationSummary}
+                    requestMemo={requestMemo}
+                    setRequestMemo={setRequestMemo}
+                    rlusdPerUnitRates={rlusdPerUnitRates}
+                    currencyLines={currencyLines}
+                    swapCurrencyOptions={swapCurrencyOptions}
+                    convertBaseCurrency={convertBaseCurrency}
+                    setConvertBaseCurrency={setConvertBaseCurrency}
+                    convertQuoteCurrency={convertQuoteCurrency}
+                    setConvertQuoteCurrency={setConvertQuoteCurrency}
+                    convertAmount={convertAmount}
+                    setConvertAmount={setConvertAmount}
+                    handleDemoConvert={handleDemoConvert}
+                    convertProcessing={convertProcessing}
+                    walletContextLabel={walletContextLabel}
+                    handleDemoBuy={handleDemoBuy}
+                    handleDemoSell={handleDemoSell}
+                    cashAvailableUsd={allocationSummary.unallocatedRlusd}
+                    cashModalTab={cashModalTab}
+                    setCashModalTab={setCashModalTab}
+                    previewGlobalMovements={previewGlobalMovements}
+                    previewCurrencyTransactions={previewCurrencyTransactions}
+                    effectiveUsdPerUnitRates={rlusdPerUnitRates}
+                    highlightTransactionId={highlightTransactionId}
+                    showGlobalStatement={showGlobalStatement}
+                    setShowGlobalStatement={setShowGlobalStatement}
+                    showCurrencyStatement={showCurrencyStatement}
+                    setShowCurrencyStatement={setShowCurrencyStatement}
+                    selectedStatementToken={selectedStatementToken}
+                    setSelectedStatementToken={setSelectedStatementToken}
+                    statementBalance={statementBalance}
+                    usdTotal={usdTotal}
+                    globalStatementTokens={globalStatementTokens}
+                    qrScannerOpen={qrScannerOpen}
+                    handleDemoQrScan={handleDemoQrScan}
+                    setQrScannerOpen={setQrScannerOpen}
+                  />
+                </div>
+                <DemoStatementDetail
+                  key={recentDetail?.id}
+                  transaction={recentDetail}
+                  open={recentDetailOpen}
+                  onClose={() => setRecentDetailOpen(false)}
+                  name={walletContextLabel}
+                  address={wallet}
+                  background="bg-xcannes-surface-demo"
+                />
+              </>
+            )}
           </DemoWalletPortalTarget.Provider>
         </div>
       </div>

@@ -10,6 +10,7 @@ function hasOpenDialog(screen) {
 }
 
 export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef) {
+  const [isMobile, setIsMobile] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
   const openFullscreen = useCallback(() => {
@@ -31,6 +32,17 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
   }
 
   useLayoutEffect(() => {
+    const mobile = window.matchMedia(MOBILE_VIEWPORT);
+    function onViewportModeChange() {
+      setIsMobile(mobile.matches);
+      if (!mobile.matches) setFullscreen(false);
+    }
+    onViewportModeChange();
+    mobile.addEventListener("change", onViewportModeChange);
+    return () => mobile.removeEventListener("change", onViewportModeChange);
+  }, []);
+
+  useLayoutEffect(() => {
     if (!fullscreen) return;
     return lockBodyScroll();
   }, [fullscreen]);
@@ -39,11 +51,6 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     const screen = screenRef.current;
     const content = sectionRef.current?.parentElement;
     if (!fullscreen || !screen || !content) return;
-
-    const mobile = window.matchMedia(MOBILE_VIEWPORT);
-    function onViewportModeChange() {
-      if (!mobile.matches) setFullscreen(false);
-    }
 
     function onKeyDown(event) {
       if (event.key !== "Escape" || event.defaultPrevented || hasOpenDialog(screen)) return;
@@ -63,14 +70,12 @@ export default function useMobileWalletFullscreen(slotRef, screenRef, sectionRef
     }
     if (!screen.contains(document.activeElement)) screen.focus({ preventScroll: true });
 
-    mobile.addEventListener("change", onViewportModeChange);
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      mobile.removeEventListener("change", onViewportModeChange);
       window.removeEventListener("keydown", onKeyDown);
       for (const element of background) element.inert = false;
     };
   }, [fullscreen, screenRef, sectionRef]);
 
-  return { fullscreen, openFullscreen, toggleFullscreen };
+  return { isMobile, fullscreen, openFullscreen, toggleFullscreen };
 }
