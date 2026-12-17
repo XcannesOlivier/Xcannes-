@@ -119,14 +119,7 @@ export default function HomeFooter({ copy, onOpenDemo, onOpenHelp, onOpenFees })
             <span>{copy.location}</span>
           </p>
           <span className={styles.network}>XRPL</span>
-          <a
-            className={styles.registration}
-            href="https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {copy.registration}
-          </a>
+          <span className={styles.registration}>{copy.registration}</span>
         </div>
       </div>
     </footer>
