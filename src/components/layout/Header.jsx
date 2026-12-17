@@ -320,7 +320,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
             <img
               src={LOGO_SRC}
               alt={t("ui_xcannes_43b38baa2c", "XCANNES")}
-              className={`${isHome ? "h-11 sm:h-14 md:h-16" : "h-8 sm:h-9 md:h-11"} w-auto object-contain`}
+              className={`${isHome ? "h-12 sm:h-[3.75rem] md:h-[4.25rem]" : "h-8 sm:h-9 md:h-11"} w-auto object-contain`}
               loading="eager"
               decoding="async"
             />
