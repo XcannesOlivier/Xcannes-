@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import { useDemoDismissLayer } from '../components/DemoDismissControls';
+import DemoHomeIndicator from '../components/DemoHomeIndicator';
 
 const filterColors = {
   all: ['rgba(255,255,255,0.10)', 'rgba(255,255,255,0.85)'],
@@ -256,7 +257,20 @@ export function DemoStatementExportButton({ onClick, currency = false }) {
   );
 }
 
-export { default as DemoStatementBottomBar } from '../components/DemoHomeIndicator';
+export { DemoHomeIndicator as DemoStatementBottomBar };
+
+export function DemoStatementFooter() {
+  return (
+    <footer
+      aria-hidden="true"
+      className="pointer-events-none shrink-0 border-t border-white/5 bg-[#101415] pb-[var(--demo-wallet-bottom-inset,env(safe-area-inset-bottom,0px))]"
+    >
+      <div className="flex h-3 items-center justify-center md:h-[25px]">
+        <DemoHomeIndicator className="shrink-0" hideOnMobile />
+      </div>
+    </footer>
+  );
+}
 
 export function DemoStatementRow({ type, direction = type, title, amount, rowRef, onClick }) {
   const icon = type === 'conversion' ? '⇄' : type === 'credit' ? '↓' : '↑';

@@ -12,9 +12,9 @@ import { buildDemoStatementHtml, escapeHtml } from '../utils/demoStatementExport
 import {
   cleanStatementFilterLabel,
   DemoStatementAccount,
-  DemoStatementBottomBar,
   DemoStatementExportButton,
   DemoStatementFilters,
+  DemoStatementFooter,
   DemoStatementGrip,
   DemoStatementRow,
 } from './DemoStatementControls';
@@ -294,7 +294,7 @@ export default function DemoCurrencyStatement({
               />
               <DemoStatementExportButton currency onClick={exportPeriod} />
             </div>
-            <div ref={listRef} {...swipe.listProps} {...swipe.scrollProps} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain pb-6">
+            <div ref={listRef} {...swipe.listProps} {...swipe.scrollProps} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain pb-3">
               {activeMonth === 'archives' ? (
                 <p className="mx-4 rounded-[20px] bg-blue-500/10 p-3 text-sm text-blue-300">
                   <strong>{t('ui_archives_743254edfe', 'Archives:')}</strong>{' '}
@@ -328,7 +328,7 @@ export default function DemoCurrencyStatement({
                 </div>
               )}
             </div>
-            <DemoStatementBottomBar />
+            <DemoStatementFooter />
           </div>
         </div>,
       )}
