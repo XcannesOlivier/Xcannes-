@@ -1198,6 +1198,7 @@ export async function getServerSideProps({ locale }) {
       demoFullscreenLabels: {
         expand: messages.home_demo_expand_wallet,
         reduce: messages.home_demo_reduce_wallet,
+        hint: messages.home_demo_fullscreen_hint,
       },
       demoHeading: {
         title: messages.home_v2_demo_title,

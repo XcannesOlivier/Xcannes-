@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 import { ArrowsPointingInIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 import { useTranslation } from "next-i18next";
 import DemoWalletDashboard from "@/components/demo-wallet/DemoWalletDashboard";
@@ -25,6 +25,7 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
   const mobileCardsRef = useRef(null);
   const [mobileCardsVisible, setMobileCardsVisible] = useState(false);
   const { fullscreen, openFullscreen, toggleFullscreen } = useMobileWalletFullscreen(mobilePhoneRef, mobileScreenRef, sectionRef);
+  const fullscreenHintId = useId();
   const fullscreenLabel = fullscreen ? fullscreenLabels.reduce : fullscreenLabels.expand;
   const FullscreenIcon = fullscreen ? ArrowsPointingInIcon : ArrowsPointingOutIcon;
   useJourneyLinkHighlight(sectionRef);
@@ -122,7 +123,14 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
       <div className="lg:hidden">
         <div data-demo-stage className={immersiveStyles.mobileDemoStage}>
           <div className="px-4 sm:px-6 pt-[var(--home-demo-padding)] pb-4">
-            <div className="relative max-w-7xl mx-auto flex justify-center">
+            <div className="relative max-w-7xl mx-auto flex justify-center max-md:flex-col max-md:items-center">
+              <p
+                id={fullscreenHintId}
+                className={`mb-2 w-full max-w-[440px] px-3 text-end text-xs leading-snug text-white/60 md:hidden${fullscreen ? " invisible" : ""}`}
+              >
+                <span aria-hidden="true" className="me-1 font-semibold text-emerald-400/80">*</span>
+                {fullscreenLabels.hint}
+              </p>
               <div ref={mobilePhoneRef} className={`w-full max-w-[440px] ${immersiveStyles.mobileDemoSlot}`}>
                 <DemoSmartphoneFrame>
                   <div
@@ -138,10 +146,14 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
                         <button
                           type="button"
                           onClick={toggleFullscreen}
-                          className="grid size-11 shrink-0 place-items-center rounded-md text-white/60 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/70 active:scale-95 md:hidden"
+                          className="relative grid size-11 shrink-0 place-items-center rounded-md text-white/60 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/70 active:scale-95 md:hidden"
                           aria-label={fullscreenLabel}
+                          aria-describedby={fullscreen ? undefined : fullscreenHintId}
                         >
                           <FullscreenIcon className="size-[22px]" aria-hidden="true" />
+                          {!fullscreen && (
+                            <span aria-hidden="true" className="absolute end-1 top-1.5 text-xs font-semibold leading-none text-emerald-400/80">*</span>
+                          )}
                         </button>
                       }
                       mobilePresentation
