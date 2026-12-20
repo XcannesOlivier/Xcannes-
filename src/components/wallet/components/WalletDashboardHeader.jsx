@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import WalletConnectButton from "@/components/wallet/WalletConnectButton";
 import WalletSettingsDropdown from "@/components/wallet/components/WalletSettingsDropdown";
 import WalletSetupDropdown from "@/components/wallet/components/WalletSetupDropdown";
+import HeaderLanguageStrip from "@/components/layout/HeaderLanguageStrip";
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
 import { apiUrl } from "@/lib/runtimeConfig";
@@ -698,39 +699,45 @@ export default function WalletDashboardHeader({
 
               {/* Copier / Refresh removed (mobile UI simplification) */}
 
-              {/* Bouton Paramètres (à côté du refresh, même style) */}
-              <div className="ml-auto">
-              <div className="lg:hidden">
-              <WalletSettingsDropdown
-                position="inline"
-                isDesktopPanel={isDesktopPanel}
-                onOpenInfo={onOpenInfo}
-                onOpenXrplActivity={onOpenXrplActivity}
-                onOpenSecurity={onOpenSecurity}
-                onOpenHelp={onOpenHelp}
-                onOpenTerms={onOpenTerms}
-                preferredCurrency={preferredCurrency}
-                topCurrencies={topCurrencies}
-                fawazCurrencies={fawazCurrencies}
-                fawazLoading={fawazLoading}
-                onLoadFawazCurrencies={onLoadFawazCurrencies}
-                onPreferredCurrencyChange={onPreferredCurrencyChange}
-                allowedCurrencyCodes={allowedCurrencyCodes}
-              />
-              </div>
-              <div className="hidden lg:flex items-center">
-                <Link
-                  href="/"
-                  className="flex items-center gap-1.5 text-[17px] text-white/45 hover:text-white/80 transition-colors px-5 py-1.5 rounded-lg"
-                  title="Retour à l'accueil"
-                >
-                  <svg className="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M12 2v6" />
-                    <path d="M6.8 6.8a8 8 0 1 0 10.4 0" />
-                  </svg>
-                  <span>Déconnexion</span>
-                </Link>
-              </div>
+              <div className="ml-auto flex shrink-0 items-start gap-2">
+                <div className="flex items-center gap-1 lg:hidden rtl:flex-row-reverse">
+                  <HeaderLanguageStrip
+                    compact
+                    clientNavigation
+                    showEnglishShortcut={false}
+                    className="z-[60] md:hidden"
+                  />
+                  <WalletSettingsDropdown
+                    position="inline"
+                    isDesktopPanel={isDesktopPanel}
+                    onOpenInfo={onOpenInfo}
+                    onOpenXrplActivity={onOpenXrplActivity}
+                    onOpenSecurity={onOpenSecurity}
+                    onOpenHelp={onOpenHelp}
+                    onOpenTerms={onOpenTerms}
+                    preferredCurrency={preferredCurrency}
+                    topCurrencies={topCurrencies}
+                    fawazCurrencies={fawazCurrencies}
+                    fawazLoading={fawazLoading}
+                    onLoadFawazCurrencies={onLoadFawazCurrencies}
+                    onPreferredCurrencyChange={onPreferredCurrencyChange}
+                    allowedCurrencyCodes={allowedCurrencyCodes}
+                  />
+                </div>
+                <div className="hidden md:flex md:flex-col md:items-end">
+                  <Link
+                    href="/"
+                    className="flex items-center gap-1.5 text-[17px] text-white/45 hover:text-white/80 transition-colors px-5 py-1.5 rounded-lg"
+                    title={t("contact_back_home", "Retour à l’accueil")}
+                  >
+                    <svg className="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M12 2v6" />
+                      <path d="M6.8 6.8a8 8 0 1 0 10.4 0" />
+                    </svg>
+                    <span>{t("wallet_disconnect", "Déconnexion")}</span>
+                  </Link>
+                  <HeaderLanguageStrip compact clientNavigation className="z-[60] me-5" />
+                </div>
               </div>
             </div>
           </div>

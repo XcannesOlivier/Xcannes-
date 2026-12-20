@@ -31,7 +31,7 @@ function getBrowserPreferences(header) {
     && quality >= 0 && quality <= 1).sort((a, b) => b.quality - a.quality);
 }
 
-export function getHomeLocalePreference({ cookie, acceptLanguage, country }) {
+export function getLocalePreference({ cookie, acceptLanguage, country }) {
   const saved = typeof cookie === "string" && configuredLocales.get(cookie.toLowerCase());
   if (saved) return saved;
 
@@ -56,4 +56,22 @@ export function getHomeLocalePreference({ cookie, acceptLanguage, country }) {
 
   return countryLocale && !excluded.has(countryLocale.toLowerCase())
     && !excluded.has(countryLocale.split("-")[0]) ? countryLocale : defaultLocale;
+}
+
+export function getLocaleRedirect(context, pathname) {
+  const { locale, defaultLocale: siteDefault = defaultLocale, req, res, resolvedUrl } = context;
+  if (locale && locale !== siteDefault) return null;
+
+  const preferredLocale = getLocalePreference({
+    cookie: req.cookies?.NEXT_LOCALE,
+    acceptLanguage: req.headers["accept-language"],
+    country: req.headers["x-vercel-ip-country"],
+  });
+  if (preferredLocale === siteDefault) return null;
+
+  const queryIndex = resolvedUrl.indexOf("?");
+  const search = queryIndex < 0 ? "" : resolvedUrl.slice(queryIndex);
+  const path = pathname === "/" ? "" : pathname;
+  res.setHeader("Cache-Control", "private, no-store");
+  return { redirect: { destination: `/${preferredLocale}${path}${search}`, permanent: false } };
 }

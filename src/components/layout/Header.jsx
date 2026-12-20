@@ -179,6 +179,9 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
   // Navigation robuste : router.push avec fallback hard-nav si le CDN/Vercel bloque
   const safeRouterPush = useCallback(
     (href) => {
+      const fallbackHref = href === "/wallet" && router.locale && router.locale !== router.defaultLocale
+        ? `/${router.locale}${href}`
+        : href;
       const events = router?.events;
       let didComplete = false;
       let fallbackTimer;
@@ -191,7 +194,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
       const onComplete = () => { didComplete = true; cleanup(); };
       const onError = () => {
         cleanup();
-        if (typeof window !== "undefined") window.location.assign(href);
+        if (typeof window !== "undefined") window.location.assign(fallbackHref);
       };
 
       events?.on?.("routeChangeComplete", onComplete);
@@ -201,7 +204,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
       fallbackTimer = setTimeout(() => {
         if (!didComplete && typeof window !== "undefined") {
           cleanup();
-          window.location.assign(href);
+          window.location.assign(fallbackHref);
         }
       }, 800);
 
@@ -373,7 +376,7 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
         </nav>
 
         <HeaderLanguageStrip
-          homeShortcut={isHome}
+          compact={isHome}
           className={isHome ? "shrink-0 md:ms-4" : "ml-4 hidden opacity-100 transition-opacity duration-300 md:flex"}
         />
 

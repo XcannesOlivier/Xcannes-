@@ -210,9 +210,9 @@ export default function WalletConnectScreen() {
             />
             <div className={styles.devicePanel} aria-hidden="true">
               <Image src="/assets/assistant/xcannes-header-x.png" className={styles.deviceMark} width={28} height={21} alt="" />
-              <p className={styles.deviceTitle}>Connectez-vous à votre compte</p>
+              <p className={styles.deviceTitle}>{t("wallet_connect_account_title", "Sign in to your account")}</p>
               <QRCodeSVG className={styles.deviceCode} value="XCANNES — Aperçu visuel du QR code de connexion — Decorative sign-in preview" size={96} marginSize={2} />
-              <p>Scannez avec l’application XCANNES</p>
+              <p>{t("wallet_connect_scan_with_app", "Scan this QR code with the XCANNES app on your phone.")}</p>
             </div>
           </div>
           <ul className={styles.features}>

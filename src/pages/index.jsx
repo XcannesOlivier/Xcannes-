@@ -7,7 +7,7 @@ import SupportAssistantWidget from "@/components/layout/SupportAssistantWidget";
 import { useTranslation } from "next-i18next";
 import PublicPageTranslations from "@/i18n/PublicPageTranslations";
 import { HOME_TRANSLATION_KEYS } from "@/i18n/homeTranslationKeys";
-import { getHomeLocalePreference } from "@/i18n/homeLocalePreference";
+import { getLocaleRedirect } from "@/i18n/localePreference";
 import { selectPageTranslationProps } from "@/i18n/selectPageTranslationProps";
 import WalletProductSection from "@/components/home/WalletProductSection";
 import { DemoCurrencyNamesContext, getDemoCurrencyNames } from "@/components/demo-wallet/utils/demoCurrencyDescriptions";
@@ -1187,22 +1187,10 @@ function HomeContent({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitl
 
 }
 
-export async function getServerSideProps({ locale, defaultLocale, req, res, resolvedUrl }) {
-  const siteDefault = defaultLocale || "en";
-  const activeLocale = locale || siteDefault;
-  if (activeLocale === siteDefault) {
-    const preferredLocale = getHomeLocalePreference({
-      cookie: req.cookies?.NEXT_LOCALE,
-      acceptLanguage: req.headers["accept-language"],
-      country: req.headers["x-vercel-ip-country"],
-    });
-    if (preferredLocale !== siteDefault) {
-      const queryIndex = resolvedUrl.indexOf("?");
-      const search = queryIndex < 0 ? "" : resolvedUrl.slice(queryIndex);
-      res.setHeader("Cache-Control", "private, no-store");
-      return { redirect: { destination: `/${preferredLocale}${search}`, permanent: false } };
-    }
-  }
+export async function getServerSideProps(context) {
+  const redirect = getLocaleRedirect(context, "/");
+  if (redirect) return redirect;
+  const activeLocale = context.locale || context.defaultLocale || "en";
   // Bundle the homepage catalogs so this route does not depend on public files at runtime.
   const loadCatalog = require.context("../../public/locales", true, /\/common\.json$/, "lazy");
   const english = await loadCatalog("./en/common.json");

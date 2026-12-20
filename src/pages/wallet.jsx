@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { getWalletPageTranslations } from "@/i18n/getWalletPageTranslations";
+import { getLocaleRedirect } from "@/i18n/localePreference";
 import WalletDashboard from "@/components/wallet/WalletDashboard";
 import WalletConnectScreen from "@/components/wallet/WalletConnectScreen";
 import SEOHead from "@/components/layout/SEOHead";
@@ -498,10 +499,15 @@ export default function Wallet() {
   );
 }
 
-export async function getServerSideProps({ locale }) {
+export async function getServerSideProps(context) {
+  // Keep provider return URLs on their existing path.
+  if (!context.query.moonpay) {
+    const redirect = getLocaleRedirect(context, "/wallet");
+    if (redirect) return redirect;
+  }
   return {
     props: {
-      ...(await getWalletPageTranslations(locale)),
+      ...(await getWalletPageTranslations(context.locale)),
     },
   };
 }

@@ -17,9 +17,14 @@ function formatLocaleInitials(locale) {
   return base.toUpperCase();
 }
 
-export default function HeaderLanguageStrip({ className = "", homeShortcut = false }) {
+export default function HeaderLanguageStrip({
+  className = "",
+  compact = false,
+  showEnglishShortcut = true,
+  clientNavigation = false,
+}) {
   const router = useRouter();
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const [menuOpen, setMenuOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -82,11 +87,11 @@ export default function HeaderLanguageStrip({ className = "", homeShortcut = fal
   }, [currentLanguage.code, preferredOrder, quickLanguages]);
 
   useEffect(() => {
-    if (menuOpen && !homeShortcut) setExpanded(true);
-  }, [homeShortcut, menuOpen]);
+    if (menuOpen && !compact) setExpanded(true);
+  }, [compact, menuOpen]);
 
   useEffect(() => {
-    if (homeShortcut || typeof window === "undefined") return;
+    if (compact || typeof window === "undefined") return;
     const media = window.matchMedia("(max-width: 767px)");
     const sync = () => setIsMobile(media.matches);
     sync();
@@ -96,7 +101,7 @@ export default function HeaderLanguageStrip({ className = "", homeShortcut = fal
     }
     media.addListener(sync);
     return () => media.removeListener(sync);
-  }, [homeShortcut]);
+  }, [compact]);
 
   useEffect(() => {
     if (!expanded && !menuOpen) return;
@@ -137,6 +142,19 @@ export default function HeaderLanguageStrip({ className = "", homeShortcut = fal
     setMenuOpen(false);
     setExpanded(false);
 
+    if (clientNavigation) {
+      globeRef.current?.focus();
+      if (locale !== router.locale) {
+        const { pathname, query, asPath } = router;
+        router.replace({ pathname, query }, asPath, { locale, scroll: false })
+          .then((changed) => {
+            if (changed) document.documentElement.dir = i18n.dir(locale);
+          })
+          .catch(() => setMenuOpen(true));
+      }
+      return;
+    }
+
     // Hard navigation pour garantir le changement de locale sur Vercel/CDN.
     // router.push({ locale }) échoue silencieusement sur les déploiements statiques
     // car le fetch /_next/data/... peut ne pas aboutir via le CDN.
@@ -157,11 +175,11 @@ export default function HeaderLanguageStrip({ className = "", homeShortcut = fal
     />
   );
 
-  if (homeShortcut) {
+  if (compact) {
     const english = allLanguages.find((language) => language.code === "en");
     return (
       <div ref={stripRef} onKeyDown={handleEscape} className={`relative flex items-center gap-1 ${className}`}>
-        {english && locale !== english.code && (
+        {showEnglishShortcut && english && locale !== english.code && (
           <button
             type="button"
             lang={english.code}
