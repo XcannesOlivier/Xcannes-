@@ -579,7 +579,7 @@ export default function WalletSettingsDropdown({
         ref={buttonRef}
         className={[
           inlineButton
-            ? "shrink-0 h-10 px-2.5 flex items-center justify-center gap-2 rounded-md transition-all active:scale-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]"
+            ? "shrink-0 h-10 px-2.5 flex items-center justify-center gap-2 rounded-md transition-all active:scale-95 max-md:text-white md:drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]"
             : "shrink-0 h-9 px-2.5 flex items-center justify-center gap-2 rounded-lg border transition-all active:scale-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]",
           isOpen
             ? inlineButton
@@ -592,7 +592,7 @@ export default function WalletSettingsDropdown({
         aria-expanded={isOpen}
       >
         <svg
-          className={inlineButton ? "w-[30px] h-[30px] lg:w-[20px] lg:h-[20px] opacity-70 hover:opacity-90" : "w-6 h-6 lg:w-5 lg:h-5"}
+          className={inlineButton ? "w-[30px] h-[30px] lg:w-[20px] lg:h-[20px] md:opacity-70 md:hover:opacity-90" : "w-6 h-6 lg:w-5 lg:h-5"}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

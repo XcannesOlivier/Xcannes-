@@ -5,9 +5,9 @@ import { useTranslation } from "next-i18next";
 import { languages, mainLanguages } from "@/i18n/languages";
 import LanguageSearchPanel from "./LanguageSearchPanel";
 
-function LanguageMenuIcon() {
+function LanguageMenuIcon({ size = 18 }) {
   return (
-    <Image src="/assets/language-globe.svg" alt="" width={18} height={18} unoptimized />
+    <Image src="/assets/language-globe.svg" alt="" width={size} height={size} unoptimized />
   );
 }
 
@@ -22,6 +22,7 @@ export default function HeaderLanguageStrip({
   compact = false,
   showEnglishShortcut = true,
   clientNavigation = false,
+  globeSize = 18,
 }) {
   const router = useRouter();
   const { t, i18n } = useTranslation("common");
@@ -199,7 +200,7 @@ export default function HeaderLanguageStrip({
           aria-controls={menuOpen ? panelId : undefined}
           className="flex h-10 w-9 items-center justify-center rounded-md text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:h-7 md:w-7"
         >
-          <LanguageMenuIcon />
+          <LanguageMenuIcon size={globeSize} />
         </button>
         {menuOpen && (
           <div className="max-md:absolute max-md:end-0 max-md:top-[calc(100%+0.5rem)] max-md:z-[60] max-md:w-[min(17.5rem,calc(100vw-6rem))]">

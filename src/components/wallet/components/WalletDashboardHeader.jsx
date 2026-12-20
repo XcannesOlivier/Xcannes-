@@ -705,6 +705,7 @@ export default function WalletDashboardHeader({
                     compact
                     clientNavigation
                     showEnglishShortcut={false}
+                    globeSize={22}
                     className="z-[60] md:hidden"
                   />
                   <WalletSettingsDropdown
@@ -727,7 +728,7 @@ export default function WalletDashboardHeader({
                 <div className="hidden md:flex md:flex-col md:items-end">
                   <Link
                     href="/"
-                    className="flex items-center gap-1.5 text-[17px] text-white/45 hover:text-white/80 transition-colors px-5 py-1.5 rounded-lg"
+                    className="flex items-center gap-1.5 text-[17px] text-white transition-colors px-5 py-1.5 rounded-lg"
                     title={t("contact_back_home", "Retour à l’accueil")}
                   >
                     <svg className="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
