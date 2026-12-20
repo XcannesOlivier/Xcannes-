@@ -8,7 +8,7 @@ import styles from "../DemoWalletFrame.module.css";
 import { canStartDemoDismissDrag, DemoDismissButton, demoMouseCloseDistance, useDemoDismissLayer, useDemoDismissSurface } from "./DemoDismissControls";
 import { useDemoWalletPageClose } from "./DemoWalletPortal";
 import DemoWalletNetworkActivity from "./DemoWalletNetworkActivity";
-import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
+import { useDemoCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 
 const AVAILABLE_DEFAULT_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "CAD", "JPY", "AUD"];
 const TOP_DEMO_CURRENCY_CODES = ["USD", "EUR", "GBP", "CHF", "CAD"];
@@ -96,6 +96,7 @@ function DemoPreferredCurrencySelector({
   onSelect,
 }) {
   const { t } = useTranslation("common");
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const rootRef = useRef(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [search, setSearch] = useState("");
@@ -107,7 +108,7 @@ function DemoPreferredCurrencySelector({
       code,
       name: getCurrencyDescription(code),
     }));
-  }, [allowedCurrencyCodes, currentCurrency]);
+  }, [allowedCurrencyCodes, currentCurrency, getCurrencyDescription]);
 
   const filteredCurrencies = useMemo(() => {
     if (!search.trim()) return uniqueCurrencies;

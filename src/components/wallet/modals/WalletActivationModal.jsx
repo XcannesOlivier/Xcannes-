@@ -41,6 +41,7 @@ export default function WalletActivationModal({
           defaultValue: bothProvidersEnabled
             ? `Acheter via partenaire (${providerLabel})`
             : `Acheter via partenaire (${primaryProvider})`,
+          partner: bothProvidersEnabled ? providerLabel : primaryProvider,
         });
   const buyDesc =
     moonpayEnabled && !topperEnabled
@@ -48,11 +49,14 @@ export default function WalletActivationModal({
           "ui_activation_buy_moonpay_desc_5c1d9a2b7e",
           "Acheter du XRP avec carte ou virement.",
         )
-      : t("ui_activation_buy_partner_desc", {
-          defaultValue: bothProvidersEnabled
+      : t(
+          bothProvidersEnabled
+            ? "ui_activation_buy_partner_choice_desc"
+            : "ui_activation_buy_partner_desc",
+          bothProvidersEnabled
             ? "Choisissez MoonPay ou Topper pour acheter du XRP."
             : "Acheter du XRP avec carte ou virement.",
-        });
+        );
   const shouldAnimate = !inline;
   const { shouldRender, isClosing } = useModalTransition(open, {
     enabled: shouldAnimate,

@@ -8,7 +8,6 @@ import { useMemo } from "react";
 import Image from "next/image";
 
 import { CRYPTO_ICONS } from "../utils/demoMarketConstants";
-import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import {
   DEMO_TOKEN_PRIORITY,
   formatUnitsWithSymbol,
@@ -17,7 +16,6 @@ import {
   DEMO_CURRENCY_LINE_ORDER,
   getCurrencyFlag,
   getDisplayCurrencyCode,
-  USD_STABLECOINS,
 } from "../demoWalletDashboardConfig";
 
 // ── Standalone helpers (no hooks) ─────────────────────────────────
@@ -38,14 +36,6 @@ export function renderDemoTokenIcon(code) {
     );
   }
   return getCurrencyFlag(display);
-}
-
-export function getDemoCurrencyLabel(code) {
-  const upper = String(code || "").toUpperCase();
-  if (upper === "USD") return "US Dollar";
-  if (upper === "RLUSD") return "US Dollar";
-  if (USD_STABLECOINS.includes(upper)) return "XRPL Stablecoin";
-  return getCurrencyDescription(upper) || upper;
 }
 
 // ── Hook ──────────────────────────────────────────────────────────

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+import { getDemoAccountLabels } from "../locales/demoAccountLabels";
 import styles from "./DemoReceiveRequest.module.css";
 
 export default function DemoReceiveAccount({ accounts = [], activeId, accountLabel, onSwitch, variant = "request" }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const [open, setOpen] = useState(false);
   const [showAddresses, setShowAddresses] = useState(false);
   const [expanded, setExpanded] = useState({});
@@ -112,7 +113,7 @@ export default function DemoReceiveAccount({ accounts = [], activeId, accountLab
             </div>
             <div className={`mx-3 h-px transition-colors duration-200 ${showAddresses ? accentDivider : "bg-white/10"}`} />
             <div className={`px-3 pt-1.5 text-[11px] transition-opacity duration-200 ${share ? "text-xcannes-green/80" : "text-[#f5a623]/80"} ${copied ? "opacity-100" : "opacity-0"}`} role="status">{copied ? t("ui_address_copied", "Adresse copiée") : " "}</div>
-            <div className="wallet-switch-label px-3 pb-1 pt-2 text-[13px]">{t("ui_switch_wallet", "Changer de compte")}</div>
+            <div className="wallet-switch-label px-3 pb-1 pt-2 text-[13px]">{getDemoAccountLabels(i18n.language).switchAccount}</div>
             <div className="max-h-[220px] overflow-y-auto overscroll-contain touch-pan-y">
               {accounts.filter(({ id }) => id !== activeId).map((account) => (
                 <div key={account.id} className="px-3 py-2.5 ps-7 transition-colors duration-150 hover:bg-white/[0.06]">

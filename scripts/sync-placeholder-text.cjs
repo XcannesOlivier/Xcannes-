@@ -47,6 +47,10 @@ function main() {
       results.push({ locale, status: "missing common.json" });
       continue;
     }
+    if (fs.lstatSync(targetPath).isSymbolicLink()) {
+      results.push({ locale, status: "shared catalog" });
+      continue;
+    }
 
     const obj = readJson(targetPath);
     const changedKeys = [];
@@ -80,6 +84,7 @@ function main() {
         updated: updated.length,
         ok: ok.length,
         missing: missing.map((m) => m.locale),
+        sharedCatalogs: results.filter((r) => r.status === "shared catalog").map((r) => r.locale),
         placeholderKeys,
       },
       null,

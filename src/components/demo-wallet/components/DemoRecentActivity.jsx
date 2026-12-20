@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
+import { formatDemoActivityDateTime } from "../utils/demoLocaleFormatting";
 import styles from "./DemoRecentActivity.module.css";
 
 const labels = {
@@ -70,11 +71,9 @@ function ActivityPlaceholder({ expired, t }) {
   );
 }
 
-function activityText(movement, locale) {
-  const dateLocale = locale.toLowerCase().startsWith("fr") ? "fr-FR" : locale;
+function activityText(movement, locale, t, useLocalTime) {
   const when = new Date(movement.createdAt);
-  const date = new Intl.DateTimeFormat(dateLocale, { day: "numeric", month: "short" }).format(when);
-  const time = new Intl.DateTimeFormat(dateLocale, { hour: "2-digit", minute: "2-digit", hour12: false }).format(when);
+  const { date, time } = formatDemoActivityDateTime(locale, when, useLocalTime);
   const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
   const amount = (value, code) => {
     const number = Number(value);
@@ -83,7 +82,7 @@ function activityText(movement, locale) {
   const { kind, counterparty, counterpartyLabel } = movement;
 
   if (kind === "CONVERSION") {
-    const prefix = "Vous avez converti";
+    const prefix = t("demo_recent_converted", "Vous avez converti");
     const source = `${amount(movement.fromAmount, movement.fromCurrencyCode)} →`;
     const destination = amount(movement.toAmount, movement.toCurrencyCode);
     return {
@@ -98,10 +97,14 @@ function activityText(movement, locale) {
 
   if (kind === "PAYMENT_OUT" || kind === "PAYMENT_IN") {
     const incoming = kind === "PAYMENT_IN";
-    const prefix = incoming ? "Vous avez reçu" : "Vous avez envoyé";
+    const prefix = incoming
+      ? t("demo_recent_received", "Vous avez reçu")
+      : t("demo_recent_sent", "Vous avez envoyé");
     const address = String(counterparty || "").trim();
     const party = counterpartyLabel || (address ? `${address.slice(0, 6)}…${address.slice(-4)}` : "");
-    const suffix = party ? ` ${incoming ? "de" : "à"} ${party}` : "";
+    const suffix = party
+      ? ` ${incoming ? t("demo_recent_from", "de {{party}}", { party }) : t("demo_recent_to", "à {{party}}", { party })}`
+      : "";
     const value = amount(movement.displayAmount, movement.displayCurrencyCode);
     return {
       date,
@@ -114,13 +117,15 @@ function activityText(movement, locale) {
     };
   }
 
-  return { date, time, message: "Nouvelle transaction" };
+  return { date, time, message: t("demo_recent_new_transaction", "Nouvelle transaction") };
 }
 
 export default function DemoRecentActivity({ movement, locale, onOpen }) {
   const { t } = useTranslation("common");
   const [expired, setExpired] = useState(false);
   const [tooltipOpen, setTooltipOpen] = useState(false);
+  const [useLocalTime, setUseLocalTime] = useState(false);
+  useEffect(() => setUseLocalTime(true), []);
   const hasMovement = Boolean(movement);
   useEffect(() => {
     setExpired(false);
@@ -129,7 +134,7 @@ export default function DemoRecentActivity({ movement, locale, onOpen }) {
     return () => clearTimeout(timer);
   }, [hasMovement]);
 
-  const activity = movement && activityText(movement, locale);
+  const activity = movement && activityText(movement, locale, t, useLocalTime);
   const kind = movement?.kind;
   const label = t(...(labels[kind] || ["ui_activity_short", "Activité"]));
   const stamp = activity && `${activity.date} • ${activity.time}`;

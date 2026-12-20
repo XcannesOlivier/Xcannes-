@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
-import { getPageTranslations } from "@/i18n/getPageTranslations";
+import { getWalletPageTranslations } from "@/i18n/getWalletPageTranslations";
 import WalletDashboard from "@/components/wallet/WalletDashboard";
 import WalletConnectScreen from "@/components/wallet/WalletConnectScreen";
 import SEOHead from "@/components/layout/SEOHead";
@@ -501,7 +501,7 @@ export default function Wallet() {
 export async function getServerSideProps({ locale }) {
   return {
     props: {
-      ...(await getPageTranslations(locale, ["common"])),
+      ...(await getWalletPageTranslations(locale)),
     },
   };
 }

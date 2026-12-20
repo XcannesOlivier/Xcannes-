@@ -215,7 +215,11 @@ export default function DemoGlobalStatement({
                           <span
                             className={`block font-medium leading-tight ${isTotal ? 'text-[14px]' : 'text-[13px]'} ${color}`}
                           >
-                            {count} transaction{count !== 1 ? 's' : ''}
+                            {t('ui_transactions_count_short', {
+                              count,
+                              defaultValue: '{{count}} transactions',
+                              defaultValue_one: '{{count}} transaction',
+                            })}
                           </span>
                           {isTotal ? <span className="block text-[10px] text-white/30">{summaryPeriod}</span> : null}
                         </span>

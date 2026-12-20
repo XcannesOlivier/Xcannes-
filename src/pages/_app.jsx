@@ -2,8 +2,9 @@ import "@/styles/globals.css";
 import "@/styles/animations.css";
 import "@/styles/wallet-actions.css";
 import "@/styles/demo-wallet.css";
-import { appWithTranslation } from "next-i18next";
+import { appWithTranslation, I18nContext } from "next-i18next";
 import nextI18NextConfig from "../../next-i18next.config";
+import { usePageTranslationContext } from "@/i18n/PublicPageTranslations";
 import { NativeWalletProvider } from "@/context/NativeWalletContext";
 import { PwaEmbeddedProvider } from "@/context/PwaEmbeddedContext";
 import { WalletProviderSwitch } from "@/context/WalletContext";
@@ -12,8 +13,25 @@ import WalletRelayQRModal from "@/components/wallet/WalletRelayQRModal";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 
-function App({ Component, pageProps }) {
+function App({ Component, pageProps = {} }) {
   const router = useRouter();
+  const walletTranslations = pageProps.walletTranslations;
+  const translationContext = usePageTranslationContext(walletTranslations);
+  const lastWalletContext = useRef(null);
+  const previousWallet = lastWalletContext.current;
+  const locale = pageProps._nextI18Next?.initialLocale ?? router.locale;
+  // A pending signing relay can remain open after leaving the wallet.
+  const relayContext = previousWallet && router.pathname !== "/wallet"
+    && previousWallet.i18n.language === locale
+    && !translationContext?.i18n?.hasResourceBundle(locale, "common")
+    ? previousWallet
+    : translationContext;
+  useEffect(() => {
+    if (router.pathname === "/wallet") {
+      lastWalletContext.current = walletTranslations ? translationContext : null;
+    }
+  }, [router.pathname, translationContext, walletTranslations]);
+
   const [isRouteChanging, setIsRouteChanging] = useState(false);
   const [transitionDirection, setTransitionDirection] = useState("from-right");
   // L'animation d'entrée ne joue qu'au tout premier chargement
@@ -99,22 +117,26 @@ function App({ Component, pageProps }) {
     : `page-transition page-transition--${transitionDirection}`;
 
   return (
-    <NativeWalletProvider>
-      <PwaEmbeddedProvider>
-        <WalletProviderSwitch>
-          <WalletRelayQRModal />
-          <div className="font-sans">
-            <div
-              className={`${transitionClass}${
-                isRouteChanging ? " page-transition--exit" : ""
-              }`}
-            >
-              <Component {...pageProps} />
+    <I18nContext.Provider value={translationContext}>
+      <NativeWalletProvider>
+        <PwaEmbeddedProvider>
+          <WalletProviderSwitch>
+            <I18nContext.Provider value={relayContext}>
+              <WalletRelayQRModal />
+            </I18nContext.Provider>
+            <div className="font-sans">
+              <div
+                className={`${transitionClass}${
+                  isRouteChanging ? " page-transition--exit" : ""
+                }`}
+              >
+                <Component {...pageProps} />
+              </div>
             </div>
-          </div>
-        </WalletProviderSwitch>
-      </PwaEmbeddedProvider>
-    </NativeWalletProvider>
+          </WalletProviderSwitch>
+        </PwaEmbeddedProvider>
+      </NativeWalletProvider>
+    </I18nContext.Provider>
   );
 }
 

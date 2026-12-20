@@ -17,7 +17,7 @@ function formatLocaleInitials(locale) {
   return base.toUpperCase();
 }
 
-export default function HeaderLanguageStrip({ className = "" }) {
+export default function HeaderLanguageStrip({ className = "", homeShortcut = false }) {
   const router = useRouter();
   const { t } = useTranslation("common");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -82,11 +82,11 @@ export default function HeaderLanguageStrip({ className = "" }) {
   }, [currentLanguage.code, preferredOrder, quickLanguages]);
 
   useEffect(() => {
-    if (menuOpen) setExpanded(true);
-  }, [menuOpen]);
+    if (menuOpen && !homeShortcut) setExpanded(true);
+  }, [homeShortcut, menuOpen]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (homeShortcut || typeof window === "undefined") return;
     const media = window.matchMedia("(max-width: 767px)");
     const sync = () => setIsMobile(media.matches);
     sync();
@@ -96,7 +96,7 @@ export default function HeaderLanguageStrip({ className = "" }) {
     }
     media.addListener(sync);
     return () => media.removeListener(sync);
-  }, []);
+  }, [homeShortcut]);
 
   useEffect(() => {
     if (!expanded && !menuOpen) return;
@@ -156,6 +156,41 @@ export default function HeaderLanguageStrip({ className = "" }) {
       onSelect={changeLanguage}
     />
   );
+
+  if (homeShortcut) {
+    const english = allLanguages.find((language) => language.code === "en");
+    return (
+      <div ref={stripRef} onKeyDown={handleEscape} className={`relative flex items-center gap-1 ${className}`}>
+        {english && locale !== english.code && (
+          <button
+            type="button"
+            lang={english.code}
+            aria-label={english.label}
+            onClick={() => changeLanguage(english.code)}
+            className="h-10 px-2 text-lg font-medium transition-colors hover:text-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:h-7"
+          >
+            {formatLocaleInitials(english.code)}
+          </button>
+        )}
+        <button
+          type="button"
+          ref={globeRef}
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={t("langswitcher_open_menu", "Afficher toutes les langues")}
+          aria-expanded={menuOpen}
+          aria-controls={menuOpen ? panelId : undefined}
+          className="flex h-10 w-9 items-center justify-center rounded-md text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:h-7 md:w-7"
+        >
+          <LanguageMenuIcon />
+        </button>
+        {menuOpen && (
+          <div className="max-md:absolute max-md:end-0 max-md:top-[calc(100%+0.5rem)] max-md:z-[60] max-md:w-[min(17.5rem,calc(100vw-6rem))]">
+            {searchPanel}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   if (isMobile) {
     return (

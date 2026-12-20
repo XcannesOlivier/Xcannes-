@@ -333,15 +333,11 @@ export default function WalletDashboardSwapModal({
                 <span>{t(
                   "ui_insufficient_balance_convert_a3b4c5d6",
                   "Solde insuffisant. Disponible : {{amount}} {{currency}}",
-                )
-                  .replace(
-                    "{{amount}}",
-                    insufficientBalance.availableUnits.toLocaleString(locale, { maximumFractionDigits: 2 }),
-                  )
-                  .replace(
-                    "{{currency}}",
-                    getDisplayCurrencyCode(insufficientBalance.currency),
-                  )}</span>
+                  {
+                    amount: insufficientBalance.availableUnits.toLocaleString(locale, { maximumFractionDigits: 2 }),
+                    currency: getDisplayCurrencyCode(insufficientBalance.currency),
+                  },
+                )}</span>
               </span>
             )
           : null)
@@ -825,7 +821,8 @@ export default function WalletDashboardSwapModal({
                         const newLineHint = t(
                           "ui_new_currency_line_auto_activate_a1b2c3",
                           "the {{currency}} line will be created automatically.",
-                        ).replace("{{currency}}", code);
+                          { currency: code },
+                        );
                         const labelWithHint = isNewLine ? (
                           <>{labelLeft} <span className="text-[11px] text-white/35 font-light">{newLineHint}</span></>
                         ) : labelLeft;

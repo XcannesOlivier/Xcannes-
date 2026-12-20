@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
+import { useTranslation } from "next-i18next";
 import { buildXrplJsonMemo, buildReconcileMemo } from "@/utils/xrplMemo";
 import {
   buildRlusdPaymentTxjson,
@@ -30,6 +31,7 @@ export function useReconciliation({
   signTransaction = null,
   onComplete = null,
 } = {}) {
+  const { t } = useTranslation("common");
   const [dismissed, setDismissed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -114,7 +116,7 @@ export function useReconciliation({
   const confirm = useCallback(async () => {
     if (!needed || submitting) return;
     if (!signTransaction) {
-      setError("Signing handler not available");
+      setError(t("wallet_reconciliation_signing_unavailable", "Signing handler not available"));
       return;
     }
 
@@ -124,7 +126,7 @@ export function useReconciliation({
 
       const txJson = buildReconcileTx();
       if (!txJson) {
-        setError("Failed to build reconciliation transaction");
+        setError(t("wallet_reconciliation_build_failed", "Failed to build reconciliation transaction"));
         return;
       }
 
@@ -142,7 +144,7 @@ export function useReconciliation({
             || result?.txResult?.engine_result_message
             || engineResult;
           console.error("[useReconciliation] XRPL rejected:", engineResult, msg);
-          setError(`Transaction rejected: ${msg}`);
+          setError(t("wallet_reconciliation_rejected", "Transaction rejected: {{detail}}", { detail: msg }));
           return;
         }
 
@@ -151,15 +153,15 @@ export function useReconciliation({
           onComplete();
         }
       } else {
-        setError("Transaction not signed");
+        setError(t("wallet_reconciliation_unsigned", "Transaction not signed"));
       }
     } catch (err) {
       console.error("[useReconciliation] Error:", err);
-      setError(err?.message || "Reconciliation failed");
+      setError(err?.message || t("wallet_reconciliation_failed", "Reconciliation failed"));
     } finally {
       setSubmitting(false);
     }
-  }, [needed, submitting, signTransaction, onComplete, buildReconcileTx]);
+  }, [needed, submitting, signTransaction, onComplete, buildReconcileTx, t]);
 
   /**
    * Dismiss the banner (user chooses to ignore for now).

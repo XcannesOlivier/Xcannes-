@@ -381,7 +381,7 @@ export default function DemoSendRecipient({
       ? t('ui_cannot_send_to_self', 'Vous ne pouvez pas envoyer à votre propre compte.')
       : error?.type === 'decode'
         ? t('ui_qr_decode_failed_3b5d7f9a2c', 'Impossible de décoder cette image. Essayez une capture plus nette.')
-        : t('demo_error_destination_required', 'Veuillez saisir une adresse de démonstration valide.');
+        : t('demo_error_destination_invalid', 'Veuillez saisir une adresse de démonstration valide.');
   const errorNotice = error && (
     <div
       role="alert"

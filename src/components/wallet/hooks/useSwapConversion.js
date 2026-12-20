@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from "react";
+import { useTranslation } from "next-i18next";
 import xcannesApi from "@/lib/xcannesApi";
 import { buildXrplJsonMemo, buildConversionMemo } from "@/utils/xrplMemo";
 import {
@@ -37,6 +38,8 @@ export function useSwapConversion({
   toast,
   setActiveAction,
 }) {
+  const { t } = useTranslation("common");
+
   useEffect(() => {
     if (!swapCurrencyOptions?.length) return;
     const baseCandidate = swapCurrencyOptions.includes("USD")
@@ -106,12 +109,12 @@ export function useSwapConversion({
       const amountBase = Number(convertAmount || "0");
 
       if (!base || !quote || base === quote) {
-        toast?.error("Please select two different currencies.");
+        toast?.error(t("wallet_conversion_choose_distinct_currencies", "Please select two different currencies."));
         return;
       }
 
       if (!Number.isFinite(amountBase) || amountBase <= 0) {
-        toast?.error("Please enter a valid amount.");
+        toast?.error(t("wallet_conversion_amount_invalid", "Please enter a valid amount."));
         return;
       }
 
@@ -119,14 +122,17 @@ export function useSwapConversion({
         demoLines?.[base] || (base === "RLUSD" ? demoLines?.RLUSD : null);
 
       if (!baseLine || !Number.isFinite(Number(baseLine.units || 0))) {
-        toast?.error("No demo balance available for the selected currency.");
+        toast?.error(t("wallet_preview_currency_balance_unavailable", "No demo balance available for the selected currency."));
         return;
       }
 
       const availableBaseUnits = Number(baseLine.units || 0);
       if (amountBase > availableBaseUnits + 1e-8) {
         toast?.error(
-          `Amount too high. Available ${base}: ${availableBaseUnits.toLocaleString("en-US", { maximumFractionDigits: 2 })}.`,
+          t("wallet_preview_amount_above_balance", "Amount too high. Available {{currency}}: {{available}}.", {
+            currency: base,
+            available: availableBaseUnits.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+          }),
         );
         return;
       }
@@ -142,7 +148,7 @@ export function useSwapConversion({
           !Number.isFinite(rlusdPerQuote) ||
           rlusdPerQuote <= 0
         ) {
-          toast?.error("Unable to fetch conversion rates for this pair.");
+          toast?.error(t("wallet_conversion_rate_fetch_failed", "Unable to fetch conversion rates for this pair."));
           return;
         }
 
@@ -230,7 +236,9 @@ export function useSwapConversion({
         setConvertAmount("");
       } catch (error) {
         console.error("Demo convert error:", error);
-        toast?.error("Demo conversion error: " + (error?.message || String(error)));
+        toast?.error(t("wallet_preview_conversion_error", "Demo conversion error: {{detail}}", {
+          detail: error?.message || String(error),
+        }));
       } finally {
         setConvertProcessing(false);
       }
@@ -239,15 +247,15 @@ export function useSwapConversion({
     }
 
     if (!isConnected || !backendWalletAddress) {
-      toast?.error("Please connect your wallet first.");
+      toast?.error(t("wallet_conversion_requires_connection", "Please connect your wallet first."));
       return;
     }
     if (!walletAddress || !signTransaction) {
-      toast?.error("Please connect your wallet first.");
+      toast?.error(t("wallet_conversion_requires_connection", "Please connect your wallet first."));
       return;
     }
     if (!hasOnChainRlusd) {
-      toast?.error("RLUSD trustline is not installed yet.");
+      toast?.error(t("wallet_conversion_rlusd_line_required", "RLUSD trustline is not installed yet."));
       return;
     }
 
@@ -256,12 +264,12 @@ export function useSwapConversion({
     const amountBase = Number(convertAmount || "0");
 
     if (!base || !quote || base === quote) {
-      toast?.error("Please select two different currencies.");
+      toast?.error(t("wallet_conversion_choose_distinct_currencies", "Please select two different currencies."));
       return;
     }
 
     if (!Number.isFinite(amountBase) || amountBase <= 0) {
-      toast?.error("Please enter a valid amount.");
+      toast?.error(t("wallet_conversion_amount_invalid", "Please enter a valid amount."));
       return;
     }
 
@@ -287,7 +295,7 @@ export function useSwapConversion({
         !Number.isFinite(rlusdPerQuote) ||
         rlusdPerQuote <= 0
       ) {
-        toast?.error("Unable to fetch conversion rates for this pair.");
+        toast?.error(t("wallet_conversion_rate_fetch_failed", "Unable to fetch conversion rates for this pair."));
         return;
       }
 
@@ -307,7 +315,9 @@ export function useSwapConversion({
           unallocated + EPSILON < grossRlusd
         ) {
           toast?.error(
-            `Insufficient unallocated RLUSD. Available: ${unallocated.toLocaleString("en-US", { maximumFractionDigits: 2 })} RLUSD.`,
+            t("wallet_conversion_unallocated_rlusd_insufficient", "Insufficient unallocated RLUSD. Available: {{available}} RLUSD.", {
+              available: unallocated.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+            }),
           );
           return;
         }
@@ -319,7 +329,15 @@ export function useSwapConversion({
           const maxUnits =
             availableAllocated > 0 ? availableAllocated / rlusdPerBase : 0;
           toast?.error(
-            `Amount too high. Available ${base}: ${maxUnits.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${base} (≈ ${availableAllocated.toLocaleString("en-US", { maximumFractionDigits: 2 })} RLUSD).`,
+            t(
+              "wallet_conversion_allocated_balance_insufficient",
+              "Amount too high. Available {{currency}}: {{available}} {{currency}} (≈ {{availableRlusd}} RLUSD).",
+              {
+                currency: base,
+                available: maxUnits.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+                availableRlusd: availableAllocated.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+              },
+            ),
           );
           return;
         }
@@ -334,11 +352,11 @@ export function useSwapConversion({
       }
 
       if (!Number.isFinite(netRlusd) || netRlusd <= 0) {
-        toast?.error("Amount too small after fees.");
+        toast?.error(t("wallet_conversion_amount_too_small_after_fees", "Amount too small after fees."));
         return;
       }
       if (!Number.isFinite(spreadFee) || spreadFee <= 0) {
-        toast?.error("Invalid conversion fees.");
+        toast?.error(t("wallet_conversion_fees_invalid", "Invalid conversion fees."));
         return;
       }
 
@@ -426,7 +444,7 @@ export function useSwapConversion({
       });
       if (!result?.signed) {
         restoreConvertActionAfterCancelledSigning();
-        toast?.error("Conversion annulée. Vous pouvez reprendre la validation quand vous voulez.");
+        toast?.error(t("wallet_conversion_cancelled", "Conversion annulée. Vous pouvez reprendre la validation quand vous voulez."));
         return;
       }
 
@@ -437,7 +455,7 @@ export function useSwapConversion({
       restoreConvertActionAfterCancelledSigning();
       console.error("Convert error:", error);
       const message = error?.message || String(error);
-      toast?.error("Conversion error: " + message);
+      toast?.error(t("wallet_conversion_error", "Conversion error: {{detail}}", { detail: message }));
     } finally {
       setConvertProcessing(false);
     }
@@ -462,6 +480,7 @@ export function useSwapConversion({
     setDemoLines,
     signTransaction,
     setActiveAction,
+    t,
     toast,
     walletAddress,
   ]);

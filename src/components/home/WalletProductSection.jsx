@@ -9,7 +9,7 @@ import useJourneyLinkHighlight from "./useJourneyLinkHighlight";
 import useWalletProductLayout from "./useWalletProductLayout";
 import useMobileWalletFullscreen from "./useMobileWalletFullscreen";
 
-export default function WalletProductSection({ sectionRef, openDemoRef, heading, journeys, fullscreenLabels }) {
+export default function WalletProductSection({ sectionRef, openDemoRef, heading, journeys, fullscreenLabels, demoReferenceTime }) {
   const { t } = useTranslation("common");
   const { title, emphasis } = heading;
   const subtitle = t("home_v2_demo_subtitle", "Les essentiels, au quotidien.");
@@ -154,6 +154,7 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
                     <DemoWalletDashboard
                       navigationRef={mobileNavigation}
                       defaultWalletId="A"
+                      demoReferenceTime={demoReferenceTime}
                       allowBackgroundScrollOnMobile={!fullscreen}
                       previewOnly={previewOnly}
                       fullscreenControl={
@@ -213,6 +214,7 @@ export default function WalletProductSection({ sectionRef, openDemoRef, heading,
                     <DemoWalletDashboard
                       navigationRef={desktopNavigation}
                       defaultWalletId="A"
+                      demoReferenceTime={demoReferenceTime}
                       allowBackgroundScrollOnMobile
                       mobilePresentation
                     />

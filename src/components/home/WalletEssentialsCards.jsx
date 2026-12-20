@@ -636,25 +636,25 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
               {
                 title: t(
                   "home_v2_essentials_lines_modal_flow_1_step_1_title",
-                  "Activer une devise"
+                  "Ouvrir une ligne par conversion"
                 ),
                 desc: t(
                   "home_v2_essentials_lines_modal_flow_1_step_1_desc",
-                  "Choisissez une devise locale et activez la ligne correspondante."
+                  "Choisissez la devise de destination pour effectuer la première conversion."
                 ),
                 details: [
                   t(
                     "home_v2_essentials_lines_modal_flow_1_step_1_detail_1",
-                    "Activation on-chain"
+                    "Conversion initiale"
                   ),
                   t(
                     "home_v2_essentials_lines_modal_flow_1_step_1_detail_2",
-                    "Devise disponible immédiatement"
+                    "Devise disponible après la conversion"
                   ),
                 ],
                 note: t(
                   "home_v2_essentials_lines_modal_flow_1_step_1_note_free_f5",
-                  "L’activation est gratuite (hors frais réseau XRPL)."
+                  "Pour ouvrir la ligne, effectuez une première conversion. Les frais de conversion habituels s’appliquent : 1 %, avec un minimum de 0,01 RLUSD."
                 ),
               },
               {
@@ -692,7 +692,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 ),
                 note: t(
                   "home_v2_essentials_lines_modal_flow_1_step_3_note_free_f5",
-                  "La désactivation est également gratuite (hors frais réseau XRPL)."
+                  "Si vous convertissez le solde restant, les frais de conversion habituels s’appliquent."
                 ),
               },
             ],
@@ -1262,25 +1262,25 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
               {
                 title: t(
                   "home_v2_essentials_lines_modal_flow_1_step_1_title",
-                  "Activer une devise"
+                  "Ouvrir une ligne par conversion"
                 ),
                 desc: t(
                   "home_v2_essentials_lines_modal_flow_1_step_1_desc",
-                  "Choisissez une devise locale et activez la ligne correspondante."
+                  "Choisissez la devise de destination pour effectuer la première conversion."
                 ),
                 details: [
                   t(
                     "home_v2_essentials_lines_modal_flow_1_step_1_detail_1",
-                    "Activation on-chain"
+                    "Conversion initiale"
                   ),
                   t(
                     "home_v2_essentials_lines_modal_flow_1_step_1_detail_2",
-                    "Devise disponible immédiatement"
+                    "Devise disponible après la conversion"
                   ),
                 ],
                 note: t(
                   "home_v2_essentials_lines_modal_flow_1_step_1_note_free_f5",
-                  "L’activation est gratuite (hors frais réseau XRPL)."
+                  "Pour ouvrir la ligne, effectuez une première conversion. Les frais de conversion habituels s’appliquent : 1 %, avec un minimum de 0,01 RLUSD."
                 ),
               },
               {
@@ -1318,7 +1318,7 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 ),
                 note: t(
                   "home_v2_essentials_lines_modal_flow_1_step_3_note_free_f5",
-                  "La désactivation est également gratuite (hors frais réseau XRPL)."
+                  "Si vous convertissez le solde restant, les frais de conversion habituels s’appliquent."
                 ),
               },
             ],

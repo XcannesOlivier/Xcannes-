@@ -79,7 +79,7 @@ export default function SEOHead({
             description: resolvedDescription,
             url: siteUrl,
             areaServed: "Cannes, France",
-            serviceType: "Currency Exchange, Cryptocurrency",
+            serviceType: t("seo_financial_service_type", "Currency Exchange, Cryptocurrency"),
           }),
         }}
       />

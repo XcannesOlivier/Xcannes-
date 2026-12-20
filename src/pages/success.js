@@ -14,10 +14,10 @@ export default function SuccessPage() {
   return (
     <>
       <SEOHead
-        title={t("success_seo_title", "Transaction confirmed - XCANNES")}
+        title={t("success_seo_title", "Track your payment – XCANNES")}
         description={t(
           "success_seo_description",
-          "Your transaction has been validated successfully. Your RLUSD tokens will be transferred to your XRPL wallet."
+          "Learn how to check your payment status and whether the funds have arrived in your XRPL wallet."
         )}
         canonical="https://xcannes.com/success" />
 

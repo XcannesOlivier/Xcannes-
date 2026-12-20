@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "next-i18next";
 import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
@@ -6,7 +6,7 @@ import { DemoDismissButton, useDemoDismissDrag, useDemoDismissLayer, useDemoSwip
 import styles from "../DemoWalletFrame.module.css";
 import { useDemoWalletPageClose, useDemoWalletPortal } from "./DemoWalletPortal";
 import { DEMO_RATES_USD_PER_UNIT } from "../DemoWalletModel";
-import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
+import { useDemoCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import DemoCurrencyAccount from "./DemoCurrencyAccount";
 
 const POPULAR_CODES = ["CNY", "HKD", "NZD", "SEK", "NOK"];
@@ -16,13 +16,11 @@ const CURRENCIES = Object.keys(DEMO_RATES_USD_PER_UNIT)
   .sort()
   .map((code) => ({
     code,
-    name: getCurrencyDescription(code) || code,
     flag: FLAG_OVERRIDES[code] ||
       String.fromCodePoint(...Array.from(code.slice(0, 2), (letter) =>
         0x1f1e6 + letter.charCodeAt(0) - "A".charCodeAt(0),
       )),
   }));
-const POPULAR_CURRENCIES = POPULAR_CODES.map((code) => CURRENCIES.find((entry) => entry.code === code));
 
 function AddCurrencyIcon({ className }) {
   return (
@@ -38,6 +36,11 @@ export default function DemoCurrencyPicker({
   walletLabel, walletAddress,
 }) {
   const { t } = useTranslation("common");
+  const getCurrencyDescription = useDemoCurrencyDescription();
+  const currencies = useMemo(() => CURRENCIES.map((currency) => ({
+    ...currency,
+    name: getCurrencyDescription(currency.code) || currency.code,
+  })), [getCurrencyDescription]);
   const renderPortal = useDemoWalletPortal();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -63,10 +66,13 @@ export default function DemoCurrencyPicker({
   }, [open, overlayRef]);
 
   const term = search.trim().toLowerCase();
-  const filtered = CURRENCIES.filter(({ code, name }) =>
+  const filtered = currencies.filter(({ code, name }) =>
     code.toLowerCase().includes(term) || name.toLowerCase().includes(term),
   );
-  const popular = [...POPULAR_CURRENCIES, ...CURRENCIES.filter(({ code }) => !POPULAR_CODES.includes(code))]
+  const popular = [
+    ...POPULAR_CODES.map((code) => currencies.find((entry) => entry.code === code)),
+    ...currencies.filter(({ code }) => !POPULAR_CODES.includes(code)),
+  ]
     .filter(({ code }) => !heldCurrencies?.has(code))
     .slice(0, 5);
   const select = (code) => {

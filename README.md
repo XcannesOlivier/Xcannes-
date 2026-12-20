@@ -46,11 +46,16 @@ Ces variables **ne doivent pas** être préfixées par `NEXT_PUBLIC_` :
 
 ### i18n / traductions
 
-Les locales sont dans `public/locales/`.
+Le catalogue [`public/locales/fr/common.json`](public/locales/fr/common.json) est la référence éditoriale et structurelle du namespace `common`. La langue par défaut du site et la langue de repli à l’exécution sont l’anglais. Les entrées du catalogue français conservent les variables d’interpolation et les variantes de pluriel requises par les appels.
 
-- `npm run i18n:sync` : synchronise les clés entre locales
-- `npm run i18n:audit` : détecte incohérences (clés manquantes, etc.)
-- `npm run translations:report` : génère un rapport HTML
+- `npm run --silent i18n:audit > /tmp/xcannes-i18n-audit.json` produit l’inventaire des usages et le rapport complet des 47 locales.
+- `npm run i18n:check` échoue sur les régressions et les exceptions devenues caduques. `npm run i18n:check -- --strict --json` inclut les écarts connus.
+- `npm run --silent i18n:sync -- --locale es` simule la synchronisation de l’espagnol. Omettre `--locale` pour obtenir le plan des 46 locales cibles. L’option `--apply` exige un fichier de traductions relues et ajoute uniquement des entrées absentes.
+- `npm run i18n:test` exécute les tests des outils sur des catalogues temporaires.
+
+Le [guide de maintenance i18n](scripts/i18n/README.md) décrit le registre d’exceptions, le format d’application des traductions relues et l’étude de chargement des catalogues.
+
+La PWA autonome (`public/wallet-app/`), le wallet React Native (`../xcannes-wallet-native/`) et les messages serveur (`src/pages/api/`, `../services/` et les services partenaires) ont leurs propres textes. Leur inventaire et leur intégration relèvent de chantiers distincts.
 
 ## Structure (repères)
 

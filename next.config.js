@@ -39,11 +39,20 @@ const contactFramePolicy = {
   value: `${framePolicy.value} https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/`,
 };
 
+const serverTranslationFiles = [
+  "./public/locales/*/common.json",
+  "./public/locales/ar-regional.json",
+];
+
 const nextConfig = {
   reactStrictMode: true,
   i18n,
   experimental: {
     externalDir: true,
+    // These pages read common.json from disk through serverSideTranslations.
+    outputFileTracingIncludes: {
+      "/{disclaimer,success,wallet}": serverTranslationFiles,
+    },
   },
 
   // Expose selected non-sensitive flags to the client bundle.

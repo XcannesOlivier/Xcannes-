@@ -3,15 +3,25 @@ import Image from "next/image";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/router";
 import { useTranslation } from "next-i18next";
+import PublicPageTranslations from "@/i18n/PublicPageTranslations";
 import ReCAPTCHA from "react-google-recaptcha";
 import SEOHead from "@/components/layout/SEOHead";
 import styles from "@/components/contact/ContactPage.module.css";
+import { contactI18nProps } from "@/components/contact/contactTranslations";
 
 const publicKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim();
 const RECAPTCHA_SITE_KEY = publicKey && publicKey !== "your_recaptcha_site_key_here" ? publicKey : null;
 const NORMAL_CAPTCHA_WIDTH = 304;
 
-export default function Contact() {
+export default function Contact({ contactTranslations }) {
+  return (
+    <PublicPageTranslations translations={contactTranslations}>
+      <ContactContent />
+    </PublicPageTranslations>
+  );
+}
+
+function ContactContent() {
   const router = useRouter();
   const { t } = useTranslation("common");
   const locale = router.locale || "en";
@@ -242,16 +252,5 @@ export async function getServerSideProps({ locale }) {
   const loadCatalog = require.context("../../public/locales", true, /\/common\.json$/, "lazy");
   const english = await loadCatalog("./en/common.json");
   const localized = activeLocale === "en" ? english : await loadCatalog(`./${activeLocale}/common.json`);
-  return {
-    props: {
-      _nextI18Next: {
-        initialLocale: activeLocale,
-        ns: ["common"],
-        initialI18nStore: {
-          en: { common: english },
-          [activeLocale]: { common: localized },
-        },
-      },
-    },
-  };
+  return { props: contactI18nProps(activeLocale, english, localized) };
 }

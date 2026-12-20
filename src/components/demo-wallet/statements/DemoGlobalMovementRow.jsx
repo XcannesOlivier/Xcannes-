@@ -1,4 +1,5 @@
 import { formatAmountWithSymbol } from '../demoWalletDashboardConfig';
+import { getDemoStatementPaymentLabel } from '../locales/demoStatementPaymentLabels';
 
 export function describeDemoGlobalMovement(movement, type, locale, t, usdRates, { status } = {}) {
   const { kind, displayAmount, displayCurrencyCode, fromCurrencyCode, toCurrencyCode } = movement;
@@ -35,9 +36,8 @@ export function describeDemoGlobalMovement(movement, type, locale, t, usdRates, 
   let detailTitle = t('ui_transaction', 'Transaction');
   let conversionDetails;
   if (payment) {
-    const action = incoming ? t('statement_xrpl_mobile_in', 'Reçu') : t('statement_xrpl_mobile_out', 'Envoyé');
-    title = party ? `${action} ${incoming ? 'de' : 'à'} ${party}` : action;
-    detailTitle = incoming ? t('ui_received', 'Reçu') : t('ui_sent', 'Envoyé');
+    title = getDemoStatementPaymentLabel(locale, incoming, party);
+    detailTitle = getDemoStatementPaymentLabel(locale, incoming);
   } else if (conversion) {
     const source = units(movement.fromAmount ?? NaN, from);
     const destination = units(movement.toAmount ?? NaN, to);
@@ -46,7 +46,11 @@ export function describeDemoGlobalMovement(movement, type, locale, t, usdRates, 
       base: source,
       quote: destination,
     });
-    detailTitle = `Convertion ${from || '—'} → ${to || '—'}`;
+    detailTitle = t('ui_global_tx_conversion_amounts_7b1c2a9d5e', {
+      defaultValue: 'Conversion {{base}} → {{quote}}',
+      base: from || '—',
+      quote: to || '—',
+    });
     const rate = Number(usdRates[to]);
     const fee = Number(movement.feeUsd);
     conversionDetails = {

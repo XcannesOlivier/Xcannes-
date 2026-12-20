@@ -553,6 +553,10 @@ export default function WalletDashboardUsdSwapModal({
     return t(
       "ui_usd_swap_invalid_receive_addr_network",
       `Adresse invalide pour ${expectedReceiveTicker || "cet actif"} sur ${expectedReceiveNetwork || "ce réseau"}.`,
+      {
+        asset: expectedReceiveTicker || "cet actif",
+        network: expectedReceiveNetwork || "ce réseau",
+      },
     );
   }, [
     effectiveReceiveAddress,
@@ -1425,10 +1429,13 @@ export default function WalletDashboardUsdSwapModal({
             setPairUnavailable(true);
             setApiError(
               t(
-                "ui_usd_swap_pair_not_supported",
+                pairIsUnavailable
+                  ? "ui_usd_swap_pair_unavailable"
+                  : "ui_usd_swap_pair_not_supported",
                 pairIsUnavailable
                   ? `Paire indisponible dans ce sens (XRP/XRP → ${toTicker}/${toNetwork}). Essayez un autre réseau.`
                   : `Paire non supportée dans ce sens (XRP/XRP → ${toTicker}/${toNetwork}). Essayez un autre réseau.`,
+                { fromAsset: "XRP/XRP", toAsset: `${toTicker}/${toNetwork}` },
               ),
             );
           } else {
@@ -1482,12 +1489,20 @@ export default function WalletDashboardUsdSwapModal({
             pairIsUnavailable;
           setApiError(
             t(
-              "ui_usd_swap_pair_not_supported",
+              rlusdPayoutBlocked
+                ? "ui_usd_swap_pair_unavailable_rlusd_diagnostic"
+                : pairIsUnavailable
+                  ? "ui_usd_swap_pair_unavailable"
+                  : "ui_usd_swap_pair_not_supported",
               rlusdPayoutBlocked
                 ? `SimpleSwap renvoie “Pair is unavailable” pour RLUSD (XRPL) en réception. Vérifiez que votre API-key autorise bien cette paire et que le tag XRPL est correctement géré côté serveur (variable SIMPLESWAP_TAG_RLUSD).`
                 : pairIsUnavailable
                   ? `Paire indisponible dans ce sens (${fromTicker}/${fromNetwork} → ${toTicker}/${toNetwork}). Essayez un autre réseau.`
                   : `Paire non supportée (${fromTicker}/${fromNetwork} → ${toTicker}/${toNetwork}). Essayez un autre réseau.`,
+              {
+                fromAsset: `${fromTicker}/${fromNetwork}`,
+                toAsset: `${toTicker}/${toNetwork}`,
+              },
             ),
           );
         } else {
@@ -1572,8 +1587,8 @@ export default function WalletDashboardUsdSwapModal({
           : "";
       setApiError(
         amountBelowMin
-          ? t("ui_usd_swap_min_amount", `Montant minimum : ${minText}.`)
-          : t("ui_usd_swap_max_amount", `Montant maximum : ${maxText}.`),
+          ? t("ui_usd_swap_min_amount", `Montant minimum : ${minText}.`, { minimum: minText })
+          : t("ui_usd_swap_max_amount", `Montant maximum : ${maxText}.`, { maximum: maxText }),
       );
       return;
     }
@@ -2550,12 +2565,21 @@ export default function WalletDashboardUsdSwapModal({
 	                        } ${partnerFromTicker || "l'actif sélectionné"} sur ${
 	                          partnerFromNetworkLabel || "le réseau sélectionné"
 	                        }.\nUn autre actif ou un autre réseau peut entraîner une perte des fonds.`,
+	                        {
+	                          amount: sendAmountExact || (hasValidAmount ? parsedAmount : "le montant indiqué"),
+	                          asset: partnerFromTicker || "l'actif sélectionné",
+	                          network: partnerFromNetworkLabel || "le réseau sélectionné",
+	                        },
 	                      )}
 	                    </span>
 	                  ) : (
 	                    t(
 	                      "ui_usd_swap_warning",
 	                      `Attention : envoyez uniquement ${partnerFromTicker || "l'actif sélectionné"} (${partnerFromNetwork || "réseau sélectionné"}). Envoyer un autre actif ou oublier un Tag/Memo peut entraîner une perte.`,
+	                      {
+	                        asset: partnerFromTicker || "l'actif sélectionné",
+	                        network: partnerFromNetwork || "réseau sélectionné",
+	                      },
 	                    )
 	                  )}
 	                </WarnBanner>
@@ -3410,7 +3434,7 @@ export default function WalletDashboardUsdSwapModal({
 		                                  {filteredStableOptions.length > MAX_STABLE_SEARCH_RESULTS
 		                                    ? t(
 		                                        "ui_search_limit",
-		                                        `Résultats limités à ${MAX_STABLE_SEARCH_RESULTS}. Affinez votre recherche.`,
+		                                        `Résultats limités à ${MAX_STABLE_SEARCH_RESULTS}. Affinez votre recherche.`, { limit: MAX_STABLE_SEARCH_RESULTS },
 		                                      )
 		                                    : direction === SWAP_DIRECTIONS.STABLE_TO_RLUSD &&
 		                                      walletTargetSelectionEnabled ? (
@@ -3452,7 +3476,7 @@ export default function WalletDashboardUsdSwapModal({
 		                                          </span>
 		                                        </div>
 		                                      ) : (
-		                                        t("ui_search_results", "Sélectionnez un actif.")
+		                                        t("ui_search_asset_results", "Sélectionnez un actif.")
 		                                      )}
 		                                </div>
 		                              </div>
@@ -3631,7 +3655,7 @@ export default function WalletDashboardUsdSwapModal({
 	                                  {filteredStableOptions.length > MAX_STABLE_SEARCH_RESULTS
 	                                    ? t(
 	                                        "ui_search_limit",
-	                                        `Résultats limités à ${MAX_STABLE_SEARCH_RESULTS}. Affinez votre recherche.`,
+	                                        `Résultats limités à ${MAX_STABLE_SEARCH_RESULTS}. Affinez votre recherche.`, { limit: MAX_STABLE_SEARCH_RESULTS },
 	                                      )
 	                                    : direction === SWAP_DIRECTIONS.STABLE_TO_RLUSD &&
 	                                      walletTargetSelectionEnabled ? (
@@ -3673,7 +3697,7 @@ export default function WalletDashboardUsdSwapModal({
 	                                          </span>
 	                                        </div>
 	                                      ) : (
-	                                        t("ui_search_results", "Sélectionnez un actif.")
+	                                        t("ui_search_asset_results", "Sélectionnez un actif.")
 	                                      )}
 	                                </div>
 	                              </div>
@@ -3841,7 +3865,7 @@ export default function WalletDashboardUsdSwapModal({
                                       </span>
                                     </div>
                                   ) : (
-                                    t("ui_search_results", "Sélectionnez un actif.")
+                                    t("ui_search_asset_results", "Sélectionnez un actif.")
                                   )}
                                 </div>
                               </div>
@@ -4005,7 +4029,7 @@ export default function WalletDashboardUsdSwapModal({
                                       </span>
                                     </div>
                                   ) : (
-                                    t("ui_search_results", "Sélectionnez un actif.")
+                                    t("ui_search_asset_results", "Sélectionnez un actif.")
                                   )}
                                 </div>
                               </div>
@@ -4278,6 +4302,7 @@ export default function WalletDashboardUsdSwapModal({
                         {t(
                           "ui_usd_swap_network_note",
                           `Note : ${toTicker || "Le stablecoin"} sera envoyé sur le réseau ${toNetwork}.`,
+                          { asset: toTicker || "Le stablecoin", network: toNetwork },
                         )}
                       </WarnBanner>
                     ) : null}
@@ -4298,7 +4323,9 @@ export default function WalletDashboardUsdSwapModal({
                           setApiError("");
                         }}
                         placeholder={t(
-                          "ui_usd_swap_receive_address_placeholder",
+                          direction === SWAP_DIRECTIONS.STABLE_TO_RLUSD
+                            ? "ui_usd_swap_receive_address_placeholder_xrpl"
+                            : "ui_usd_swap_receive_address_placeholder",
                           direction === SWAP_DIRECTIONS.STABLE_TO_RLUSD
                             ? "Adresse XRPL (ex: r…)"
                             : "Adresse sur le réseau choisi (ex: 0x… / T…)",
@@ -4668,7 +4695,7 @@ export default function WalletDashboardUsdSwapModal({
 					                </div>
 					                <div className="relative z-10 min-w-0">
 					                  <div className="text-white/90 font-semibold">
-					                    {t("ui_op_flow_step2_title", { defaultValue: "SimpleSwap traite l’opération" })}
+					                    {t("ui_op_flow_step2_title", { defaultValue: "SimpleSwap traite l’opération", partner: "SimpleSwap" })}
 					                  </div>
 					                  <div className="mt-1 text-white/55">
 					                    {t("ui_op_flow_step2_subtitle", "Conversion automatique via les services de liquidité.")}

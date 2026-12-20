@@ -12,6 +12,7 @@ import { useRouter } from 'next/router';
 import { getDemoCounterpartyLabel, getWalletAddress } from '../DemoWalletModel';
 import { formatDemoAddressShort } from '../utils/demoWalletHelpers';
 import { getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
+import { getDemoWalletDisplayLabel } from '../locales/demoAccountLabels';
 
 export function useDemoStatementData({
   state,
@@ -113,6 +114,7 @@ export function useDemoStatementData({
               counterpartyLabel:
                 savedCounterpartyLabels.get(String(counterparty || '').trim()) ||
                 (outgoing ? event.toLabel : event.fromLabel) ||
+                getDemoWalletDisplayLabel(state.wallets?.[partyId], locale) ||
                 getDemoCounterpartyLabel(state, partyId, counterparty),
             };
           }
@@ -122,7 +124,7 @@ export function useDemoStatementData({
           return null;
         })
         .filter(Boolean),
-    [activeWalletId, savedCounterpartyLabels, state, walletEvents],
+    [activeWalletId, locale, savedCounterpartyLabels, state, walletEvents],
   );
 
   // ── Statement balance ──
@@ -184,6 +186,7 @@ export function useDemoStatementData({
           counterparty = destAddress || destLabel;
           counterpartyLabel =
             evt.toLabel ||
+            getDemoWalletDisplayLabel(state.wallets?.[evt.to], locale) ||
             getDemoCounterpartyLabel(state, evt.to, destAddress) ||
             t('demo_counterparty_unknown', 'Destination');
           description = evt.to
@@ -206,8 +209,9 @@ export function useDemoStatementData({
           counterparty = srcAddress || srcLabel;
           counterpartyLabel =
             evt.fromLabel ||
+            getDemoWalletDisplayLabel(state.wallets?.[evt.from], locale) ||
             getDemoCounterpartyLabel(state, evt.from, srcAddress) ||
-            t('demo_counterparty_unknown', 'Source');
+            t('demo_counterparty_source_unknown', 'Source');
           description = evt.from
             ? t('demo_statement_receive_from_wallet', {
                 defaultValue: 'Recevoir depuis le wallet {{walletId}}',
@@ -215,7 +219,7 @@ export function useDemoStatementData({
               })
             : t('demo_statement_receive_from', {
                 defaultValue: 'Reçu de {{from}}',
-                from: srcLabel || t('demo_counterparty_unknown', 'Source'),
+                from: srcLabel || t('demo_counterparty_source_unknown', 'Source'),
               });
         } else {
           return;
@@ -293,7 +297,7 @@ export function useDemoStatementData({
     });
 
     return txs;
-  }, [activeWalletId, selectedStatementToken, statementBalance, state, t, walletEvents]);
+  }, [activeWalletId, locale, selectedStatementToken, statementBalance, state, t, walletEvents]);
 
   // ── Highlight transaction ID (for statement modal scroll-to) ──
   const highlightTransactionId = useMemo(() => {

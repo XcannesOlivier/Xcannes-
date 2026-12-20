@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { ComputerDesktopIcon, DevicePhoneMobileIcon } from "@heroicons/react/24/outline";
+import { useTranslation } from "next-i18next";
 import { QRCodeSVG } from "qrcode.react";
 import styles from "./HomeInstallSection.module.css";
 
 const PUBLIC_WALLET_APP_URL = "https://www.xcannes.com/wallet-app";
 
 export default function HomeInstallSection({ copy, nativeAppsAvailability }) {
+  const { t } = useTranslation("common");
   const [, titleLead, titleAccent] = copy.title.match(/^(.+?[.。।۔])\s*(.+)$/u) ?? [];
   const devices = [
     { Icon: DevicePhoneMobileIcon, title: copy.mobileTitle, description: copy.mobileBody },
@@ -44,7 +46,7 @@ export default function HomeInstallSection({ copy, nativeAppsAvailability }) {
           </ul>
 
           <a className={styles.installButton} href="/wallet-app/">
-            {copy.installAction ?? "Install XCANNES"}
+            {copy.installAction ?? t("home_install_action_fallback", "Install XCANNES")}
           </a>
 
           <div className={styles.webAccess}>

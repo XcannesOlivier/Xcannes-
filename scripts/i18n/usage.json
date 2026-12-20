@@ -1,0 +1,297 @@
+{
+  "catalogReads": {
+    "src/pages/index.jsx": [
+      "messages",
+      "english",
+      "localized"
+    ]
+  },
+  "dynamicRules": {
+    "src/components/demo-wallet/components/DemoRecentActivity.jsx": {
+      "...(labels[kind] || [\"ui_activity_short\", \"Activité\"])": [
+        "ui_activity_convert_short",
+        "ui_activity_receive_short",
+        "ui_activity_send_short",
+        "ui_activity_short"
+      ]
+    },
+    "src/components/demo-wallet/modals/DemoCashChoice.jsx": {
+      "key": [
+        "ui_funds_manage_subtitle",
+        "ui_funds_section_digital_dollars",
+        "ui_funds_stablecoin_liquidity_note",
+        "ui_funds_swap_in_hint",
+        "ui_funds_swap_in_title",
+        "ui_funds_swap_out_hint",
+        "ui_funds_swap_out_title"
+      ]
+    },
+    "src/components/home/ConvertExplanationPanel.jsx": {
+      "`${STATEMENT}.${filter}`": [
+        "home_convert_statement.all",
+        "home_convert_statement.conversions",
+        "home_convert_statement.incoming",
+        "home_convert_statement.outgoing"
+      ],
+      "`${STATEMENT}.${key}`": [
+        "home_convert_statement.received",
+        "home_convert_statement.sent"
+      ],
+      "`${stepCopy}.step_${index + 1}_title`": [
+        "home_convert_explanation.convert.step_1_title",
+        "home_convert_explanation.convert.step_2_title",
+        "home_convert_explanation.convert.step_3_title",
+        "home_convert_global_statement.step_1_title",
+        "home_convert_global_statement.step_3_title",
+        "home_convert_statement.step_1_title",
+        "home_convert_statement.step_2_title",
+        "home_convert_statement.step_3_title"
+      ],
+      "`${stepCopy}.step_${index + 1}_description`": [
+        "home_convert_explanation.convert.step_1_description",
+        "home_convert_explanation.convert.step_2_description",
+        "home_convert_explanation.convert.step_3_description",
+        "home_convert_global_statement.step_1_description",
+        "home_convert_global_statement.step_3_description",
+        "home_convert_statement.step_1_description",
+        "home_convert_statement.step_2_description",
+        "home_convert_statement.step_3_description"
+      ]
+    },
+    "src/components/home/FundsExplanationPanel.jsx": {
+      "`${copy}.heading`": [
+        "home_funds_explanation.buy.heading",
+        "home_funds_explanation.sell.heading"
+      ],
+      "`${copy}.step_${index + 1}_title`": [
+        "home_funds_explanation.buy.step_1_title",
+        "home_funds_explanation.buy.step_2_title",
+        "home_funds_explanation.buy.step_3_title",
+        "home_funds_explanation.sell.step_1_title",
+        "home_funds_explanation.sell.step_2_title",
+        "home_funds_explanation.sell.step_3_title"
+      ],
+      "`${copy}.step_${index + 1}_description`": [
+        "home_funds_explanation.buy.step_1_description",
+        "home_funds_explanation.buy.step_2_description",
+        "home_funds_explanation.buy.step_3_description",
+        "home_funds_explanation.sell.step_1_description",
+        "home_funds_explanation.sell.step_2_description",
+        "home_funds_explanation.sell.step_3_description"
+      ],
+      "`${copy}.notice`": [
+        "home_funds_explanation.buy.notice",
+        "home_funds_explanation.sell.notice"
+      ]
+    },
+    "src/components/home/ManageExplanationPanel.jsx": {
+      "`${SETTINGS}.${key}`": [
+        "home_manage_settings.faq",
+        "home_manage_settings.fees",
+        "home_manage_settings.security",
+        "home_manage_settings.stablecoin"
+      ],
+      "`${COPY}.step_${index + 1}_title`": [
+        "home_manage_explanation.step_1_title",
+        "home_manage_explanation.step_2_title",
+        "home_manage_explanation.step_3_title"
+      ],
+      "`${COPY}.step_${index + 1}_description`": [
+        "home_manage_explanation.step_1_description",
+        "home_manage_explanation.step_2_description",
+        "home_manage_explanation.step_3_description"
+      ]
+    },
+    "src/components/home/ReceiveExplanationPanel.jsx": {
+      "`${COPY}.${flowKey}.heading`": [
+        "home_receive_explanation.receive.heading",
+        "home_receive_explanation.request.heading"
+      ],
+      "`${COPY}.${flowKey}.step_${index + 1}_title`": [
+        "home_receive_explanation.receive.step_1_title",
+        "home_receive_explanation.receive.step_2_title",
+        "home_receive_explanation.receive.step_3_title",
+        "home_receive_explanation.request.step_1_title",
+        "home_receive_explanation.request.step_2_title",
+        "home_receive_explanation.request.step_3_title"
+      ],
+      "`${COPY}.${flowKey}.step_${index + 1}_description`": [
+        "home_receive_explanation.receive.step_1_description",
+        "home_receive_explanation.receive.step_2_description",
+        "home_receive_explanation.receive.step_3_description",
+        "home_receive_explanation.request.step_1_description",
+        "home_receive_explanation.request.step_2_description",
+        "home_receive_explanation.request.step_3_description"
+      ]
+    },
+    "src/components/home/SendExplanationPanel.jsx": {
+      "`${COPY}.${key}.heading`": [
+        "home_send_explanation.pay_request.heading",
+        "home_send_explanation.simple_send.heading"
+      ],
+      "`${COPY}.${key}.step_${index + 1}_title`": [
+        "home_send_explanation.pay_request.step_1_title",
+        "home_send_explanation.pay_request.step_2_title",
+        "home_send_explanation.pay_request.step_3_title",
+        "home_send_explanation.simple_send.step_1_title",
+        "home_send_explanation.simple_send.step_2_title",
+        "home_send_explanation.simple_send.step_3_title",
+        "home_send_explanation.simple_send.step_4_title"
+      ],
+      "`${COPY}.${key}.step_${index + 1}_description`": [
+        "home_send_explanation.pay_request.step_1_description",
+        "home_send_explanation.pay_request.step_2_description",
+        "home_send_explanation.pay_request.step_3_description",
+        "home_send_explanation.simple_send.step_1_description",
+        "home_send_explanation.simple_send.step_2_description",
+        "home_send_explanation.simple_send.step_3_description",
+        "home_send_explanation.simple_send.step_4_description"
+      ]
+    }
+  },
+  "projections": {
+    "home_hero_install": [
+      "home_hero_install.available",
+      "home_hero_install.desktopBody",
+      "home_hero_install.desktopTitle",
+      "home_hero_install.download",
+      "home_hero_install.identityNotice",
+      "home_hero_install.installAction",
+      "home_hero_install.mobileBody",
+      "home_hero_install.mobileTitle",
+      "home_hero_install.scan",
+      "home_hero_install.smartphoneOnly",
+      "home_hero_install.tagline",
+      "home_hero_install.title",
+      "home_hero_install.web"
+    ],
+    "home_hero_values": [
+      "home_hero_values.0.description",
+      "home_hero_values.0.title",
+      "home_hero_values.1.description",
+      "home_hero_values.1.title",
+      "home_hero_values.2.description",
+      "home_hero_values.2.title",
+      "home_hero_values.3.description",
+      "home_hero_values.3.title",
+      "home_hero_values.4.description",
+      "home_hero_values.4.title"
+    ],
+    "home_hero_pillar_fronts": [
+      "home_hero_pillar_fronts.0.subtitle",
+      "home_hero_pillar_fronts.0.title",
+      "home_hero_pillar_fronts.1.subtitle",
+      "home_hero_pillar_fronts.1.title",
+      "home_hero_pillar_fronts.2.subtitle",
+      "home_hero_pillar_fronts.2.title"
+    ],
+    "home_hero_pillar_backs": [
+      "home_hero_pillar_backs.0.benefits.0",
+      "home_hero_pillar_backs.0.benefits.1",
+      "home_hero_pillar_backs.0.benefits.2",
+      "home_hero_pillar_backs.0.benefits.3",
+      "home_hero_pillar_backs.0.description",
+      "home_hero_pillar_backs.0.signature",
+      "home_hero_pillar_backs.0.title",
+      "home_hero_pillar_backs.1.benefits.0",
+      "home_hero_pillar_backs.1.benefits.1",
+      "home_hero_pillar_backs.1.benefits.2",
+      "home_hero_pillar_backs.1.benefits.3",
+      "home_hero_pillar_backs.1.description",
+      "home_hero_pillar_backs.1.signature",
+      "home_hero_pillar_backs.1.title",
+      "home_hero_pillar_backs.2.benefits.0",
+      "home_hero_pillar_backs.2.benefits.1",
+      "home_hero_pillar_backs.2.benefits.2",
+      "home_hero_pillar_backs.2.benefits.3",
+      "home_hero_pillar_backs.2.description",
+      "home_hero_pillar_backs.2.signature",
+      "home_hero_pillar_backs.2.title"
+    ],
+    "home_footer": [
+      "home_footer.account",
+      "home_footer.borderless",
+      "home_footer.contact",
+      "home_footer.createAccount",
+      "home_footer.demo",
+      "home_footer.discover",
+      "home_footer.features",
+      "home_footer.fees",
+      "home_footer.help",
+      "home_footer.legalNotice",
+      "home_footer.navigation",
+      "home_footer.powered",
+      "home_footer.privacy",
+      "home_footer.signIn",
+      "home_footer.signOut",
+      "home_footer.social",
+      "home_footer.support",
+      "home_footer.terms"
+    ],
+    "home_demo_journeys": [
+      "home_demo_journeys.descriptions.buy",
+      "home_demo_journeys.descriptions.config",
+      "home_demo_journeys.descriptions.currency",
+      "home_demo_journeys.descriptions.global",
+      "home_demo_journeys.descriptions.lines",
+      "home_demo_journeys.descriptions.pay_request",
+      "home_demo_journeys.descriptions.receive",
+      "home_demo_journeys.descriptions.request",
+      "home_demo_journeys.descriptions.sell",
+      "home_demo_journeys.descriptions.simple_send",
+      "home_demo_journeys.headings.buy",
+      "home_demo_journeys.headings.config",
+      "home_demo_journeys.headings.convert",
+      "home_demo_journeys.headings.currency",
+      "home_demo_journeys.headings.global",
+      "home_demo_journeys.headings.lines",
+      "home_demo_journeys.headings.pay_request",
+      "home_demo_journeys.headings.receive",
+      "home_demo_journeys.headings.request",
+      "home_demo_journeys.headings.sell",
+      "home_demo_journeys.headings.simple_send",
+      "home_demo_journeys.labels.buy",
+      "home_demo_journeys.labels.config",
+      "home_demo_journeys.labels.convert",
+      "home_demo_journeys.labels.currency",
+      "home_demo_journeys.labels.global",
+      "home_demo_journeys.labels.lines",
+      "home_demo_journeys.labels.pay_request",
+      "home_demo_journeys.labels.receive",
+      "home_demo_journeys.labels.request",
+      "home_demo_journeys.labels.sell",
+      "home_demo_journeys.labels.simple_send",
+      "home_demo_journeys.statementBalances",
+      "home_demo_journeys.statements"
+    ]
+  },
+  "pluralFamilies": {
+    "ui_transactions_count_short": {
+      "ordinal": false,
+      "requiredBase": true,
+      "active": true
+    },
+    "home_send_explanation.count": {
+      "ordinal": false,
+      "requiredBase": false,
+      "active": false
+    },
+    "home_convert_explanation.activity.count": {
+      "ordinal": false,
+      "requiredBase": false,
+      "active": false
+    }
+  },
+  "invariantCountKeys": [
+    "home_convert_explanation.convert.heading",
+    "home_convert_global_statement.heading",
+    "home_convert_statement.heading",
+    "home_funds_explanation.buy.heading",
+    "home_funds_explanation.sell.heading",
+    "home_manage_explanation.heading",
+    "home_receive_explanation.receive.heading",
+    "home_receive_explanation.request.heading",
+    "home_send_explanation.pay_request.heading",
+    "home_send_explanation.simple_send.heading"
+  ]
+}

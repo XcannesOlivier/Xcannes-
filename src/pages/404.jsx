@@ -1,14 +1,26 @@
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
+import PublicPageTranslations from "@/i18n/PublicPageTranslations";
 import { getPageTranslations } from "@/i18n/getPageTranslations";
+import { NOT_FOUND_TRANSLATION_KEYS } from "@/i18n/secondaryPageTranslationKeys";
+import { selectPageTranslationProps } from "@/i18n/selectPageTranslationProps";
 import SEOHead from "@/components/layout/SEOHead";
 
-export default function Custom404() {
+export default function Custom404({ pageTranslations }) {
+  if (!pageTranslations) return <NotFoundContent />;
+  return (
+    <PublicPageTranslations translations={pageTranslations}>
+      <NotFoundContent />
+    </PublicPageTranslations>
+  );
+}
+
+function NotFoundContent() {
   const { t } = useTranslation("common");
 
   return (
     <>
-      <SEOHead title="404 - XCANNES" description="Page not found" />
+      <SEOHead title="404 - XCANNES" description={t("error_page_not_found_meta_description", "Page not found")} />
       <main className="min-h-screen flex flex-col items-center justify-center bg-xcannes-surface-demo text-white font-montserrat px-4">
         <h1 className="text-6xl font-bold text-[#c9a84c] mb-4">404</h1>
         <p className="text-white/60 text-lg mb-8">
@@ -26,9 +38,6 @@ export default function Custom404() {
 }
 
 export async function getStaticProps({ locale }) {
-  return {
-    props: {
-      ...(await getPageTranslations(locale, ["common"])),
-    },
-  };
+  const { _nextI18Next } = await getPageTranslations(locale, ["common"]);
+  return { props: selectPageTranslationProps(_nextI18Next, NOT_FOUND_TRANSLATION_KEYS) };
 }

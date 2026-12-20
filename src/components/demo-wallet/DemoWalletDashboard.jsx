@@ -27,8 +27,9 @@ import { useDemoConvertForm } from "./hooks/useDemoConvertForm";
 import { useDemoSavedAddresses } from "./hooks/useDemoSavedAddresses";
 import { useDemoRates } from "./hooks/useDemoRates";
 import { useDemoActions } from "./hooks/useDemoActions";
-import { useDemoTokens, renderDemoTokenIcon, getDemoCurrencyLabel } from "./hooks/useDemoTokens";
+import { useDemoTokens, renderDemoTokenIcon } from "./hooks/useDemoTokens";
 import { useDemoStatementData } from "./hooks/useDemoStatementData";
+import { getDemoWalletDisplayLabel } from "./locales/demoAccountLabels";
 import { computeSpreadQuote } from "./utils/demoWalletSpread";
 import {
   DEMO_SAVED_ADDRESSES_STORAGE_KEY,
@@ -41,6 +42,7 @@ import {
 export default function DemoWalletDashboard({
   navigationRef,
   defaultWalletId = "A",
+  demoReferenceTime,
   demoState,
   setDemoState,
   allowBackgroundScrollOnMobile = false,
@@ -52,7 +54,7 @@ export default function DemoWalletDashboard({
   const locale = router?.locale || "en";
 
   const resolvedDefaultWalletId = defaultWalletId;
-  const [localState, setLocalState] = useState(() => buildDefaultDemoState());
+  const [localState, setLocalState] = useState(() => buildDefaultDemoState(demoReferenceTime));
   const [isHydrated, setIsHydrated] = useState(false);
   const isExternalState = demoState && typeof setDemoState === "function";
   const state = isExternalState ? demoState : localState;
@@ -78,7 +80,7 @@ export default function DemoWalletDashboard({
 
   const activeWallet = state.wallets[activeWalletId];
   const walletContextLabel =
-    String(activeWallet?.label || "").trim() ||
+    getDemoWalletDisplayLabel(activeWallet, locale) ||
     `${t("demo_wallet_label", "Wallet")} ${activeWalletId}`;
   const wallet = getWalletAddress(state, activeWalletId);
   const prevActiveActionRef = useRef(activeAction);
@@ -300,10 +302,10 @@ export default function DemoWalletDashboard({
   const walletAddresses = useMemo(() => {
     return Object.values(state?.wallets || {}).map((w) => ({
       id: w?.id,
-      label: w?.label,
+      label: getDemoWalletDisplayLabel(w, locale),
       address: w?.address,
     }));
-  }, [state?.wallets]);
+  }, [state?.wallets, locale]);
 
   useEffect(() => {
     const upper = String(requestCurrency || "").toUpperCase();
@@ -513,7 +515,6 @@ export default function DemoWalletDashboard({
                   tokens={tokens}
                   augmentedTokens={augmentedTokens}
                   renderDemoTokenIcon={renderDemoTokenIcon}
-                  getDemoCurrencyLabel={getDemoCurrencyLabel}
                   setSelectedStatementToken={setSelectedStatementToken}
                   setShowGlobalStatement={setShowGlobalStatement}
                   setShowCurrencyStatement={setShowCurrencyStatement}

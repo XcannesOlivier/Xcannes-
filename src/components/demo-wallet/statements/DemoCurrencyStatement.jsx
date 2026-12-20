@@ -6,7 +6,7 @@ import { useTranslation } from 'next-i18next';
 import useDemoWalletSheetSwipe from '../modals/useDemoWalletSheetSwipe';
 import { useDemoWalletPortal } from '../components/DemoWalletPortal';
 import { formatAmountWithSymbol, getCurrencyFlag, getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
-import { getCurrencyDescription } from '../utils/demoCurrencyDescriptions';
+import { useDemoCurrencyDescription } from '../utils/demoCurrencyDescriptions';
 import { CRYPTO_ICONS } from '../utils/demoMarketConstants';
 import { buildDemoStatementHtml, escapeHtml } from '../utils/demoStatementExport';
 import {
@@ -21,6 +21,7 @@ import {
 import DemoStatementMonthSelect from './DemoStatementMonthSelect';
 import DemoStatementDetail from './DemoStatementDetail';
 import DemoStatementPreview from './DemoStatementPreview';
+import { getDemoStatementPaymentLabel } from '../locales/demoStatementPaymentLabels';
 
 const monthKey = date => date.slice(0, 7);
 
@@ -37,6 +38,7 @@ export default function DemoCurrencyStatement({
   onClose,
 }) {
   const { t, i18n } = useTranslation('common');
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const locale = i18n?.language || 'en';
   const portal = useDemoWalletPortal();
   const displayCurrency = getDisplayCurrencyCode(currency);
@@ -147,10 +149,7 @@ export default function DemoCurrencyStatement({
   function labelFor(entry) {
     if (entry.category === 'exchange') return `${entry.fromCurrencyCode} → ${entry.toCurrencyCode}`;
     if (entry.category !== 'other') return entry.description;
-    const incoming = entry.type === 'credit';
-    const label = incoming ? t('statement_xrpl_mobile_in', 'Reçu') : t('statement_xrpl_mobile_out', 'Envoyé');
-    const preposition = incoming ? 'de' : 'à';
-    return entry.counterpartyLabel ? `${label} ${preposition} ${entry.counterpartyLabel}` : label;
+    return getDemoStatementPaymentLabel(locale, entry.type === 'credit', entry.counterpartyLabel);
   }
 
   function openDetail(entry) {
@@ -160,7 +159,6 @@ export default function DemoCurrencyStatement({
     const demoPaymentNote = outgoingPayment ? 'Payment (demo)' : 'Settlement (demo)';
     let detailTitle = labelFor({ ...entry, counterpartyLabel: '' });
     if (conversion) detailTitle = t('statement_conversion_label', 'Conversion');
-    if (outgoingPayment) detailTitle = t('statement_xrpl_payment_out', 'Paiement envoyé');
 
     setDetail({
       id: entry.id,

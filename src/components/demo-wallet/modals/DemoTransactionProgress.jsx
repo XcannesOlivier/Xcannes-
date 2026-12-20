@@ -5,6 +5,7 @@ import { useDemoDismissLayer } from '../components/DemoDismissControls';
 import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import { getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
 import { formatMoney } from '../utils/demoWalletHelpers';
+import { useDemoCurrencyDescription } from '../utils/demoCurrencyDescriptions';
 import styles from './DemoTransactionProgress.module.css';
 
 const stepIntervalMs = 750;
@@ -41,7 +42,7 @@ function ConversionDetails({ event, locale, t }) {
   const source = formatMoney(locale, event.fromAmount, from);
   const destination = formatMoney(locale, event.toAmount, to);
   const rate = (event.toAmount / event.fromAmount).toLocaleString(locale, { maximumFractionDigits: 4 });
-  const currencyNames = new Intl.DisplayNames(locale, { type: 'currency' });
+  const getCurrencyDescription = useDemoCurrencyDescription();
 
   return (
     <>
@@ -50,12 +51,12 @@ function ConversionDetails({ event, locale, t }) {
         <dd className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
           <div className="min-w-0">
             <p className="break-words text-[24px] font-semibold leading-none text-white">{source}</p>
-            <p className="mt-1 text-xs text-white/50">{currencyNames.of(from)}</p>
+            <p className="mt-1 text-xs text-white/50">{getCurrencyDescription(from) || from}</p>
           </div>
           <span aria-hidden="true" className="grid size-10 place-items-center rounded-full border border-xcannes-green/45 bg-[#061a12] text-xl text-xcannes-green">→</span>
           <div className="min-w-0">
             <p className="break-words text-[24px] font-semibold leading-none text-white">{destination}</p>
-            <p className="mt-1 text-xs text-white/50">{currencyNames.of(to)}</p>
+            <p className="mt-1 text-xs text-white/50">{getCurrencyDescription(to) || to}</p>
           </div>
         </dd>
       </div>

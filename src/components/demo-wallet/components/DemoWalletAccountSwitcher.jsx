@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { useModalTransition } from "@/hooks/useModalTransition";
 import { useDemoDismissLayer } from "./DemoDismissControls";
+import { getDemoAccountLabels } from "../locales/demoAccountLabels";
 import styles from "../DemoWalletFrame.module.css";
 
 function AccountName({ name, limit, className = "" }) {
@@ -58,7 +59,7 @@ function AddressRow({ address, expanded, active, onToggle, onCopy }) {
 export default function DemoWalletAccountSwitcher({
   accountLabel, address, accounts = [], onSwitchWallet,
 }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const [open, setOpen] = useState(false);
   const [switched, setSwitched] = useState(false);
   const [shownAddresses, setShownAddresses] = useState(false);
@@ -79,9 +80,10 @@ export default function DemoWalletAccountSwitcher({
     otherAccounts.push(account);
   }
   const canSwitch = otherAccounts.length > 0;
-  const name = String(accountLabel || "").trim() || "Compte";
+  const walletLabel = t("demo_wallet_label", "Wallet");
+  const name = String(accountLabel || "").trim() || walletLabel;
   const viewAddresses = t("ui_view_wallet_addresses", "Voir les adresses");
-  const switchLabel = t("ui_switch_wallet", "Changer de compte");
+  const switchLabel = getDemoAccountLabels(i18n.language).switchAccount;
 
   useEffect(() => {
     if (!open) return;
@@ -229,7 +231,7 @@ export default function DemoWalletAccountSwitcher({
             <div className="px-2.5 pb-1 pt-2 text-[13px] text-white/60">{switchLabel}</div>
 
             {otherAccounts.map((account, index) => {
-              const displayName = String(account.label || "").trim() || `Compte ${index + 1}`;
+              const displayName = String(account.label || "").trim() || `${walletLabel} ${index + 1}`;
               return (
                 <div key={account.address} className="relative flex items-center gap-2 px-2.5 py-2.5 transition-colors duration-150 hover:bg-white/[0.06]">
                   <span className="h-2 w-2 shrink-0" aria-hidden="true" />

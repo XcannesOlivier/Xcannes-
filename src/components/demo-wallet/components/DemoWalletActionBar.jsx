@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
+import { getDemoNavigationLabels } from "../locales/demoNavigationLabels";
 import styles from "./DemoWalletActionBar.module.css";
 
 const CARD_CLASS =
@@ -46,7 +47,7 @@ export default function DemoWalletActionBar({
   setCashModalTab,
   scrolled,
 }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
 
   return (
     <div className="relative px-3 pt-[24px]" data-demo-actions-scrolled={scrolled}>
@@ -83,7 +84,7 @@ export default function DemoWalletActionBar({
 
         <ActionButton
           action="bank"
-          label="Banque"
+          label={getDemoNavigationLabels(i18n.language).bank}
           onClick={() => {
             setCashModalTab("choice");
             setActiveAction("cash");

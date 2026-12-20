@@ -5,7 +5,12 @@ import Header from "@/components/layout/Header";
 import SEOHead from "@/components/layout/SEOHead";
 import SupportAssistantWidget from "@/components/layout/SupportAssistantWidget";
 import { useTranslation } from "next-i18next";
+import PublicPageTranslations from "@/i18n/PublicPageTranslations";
+import { HOME_TRANSLATION_KEYS } from "@/i18n/homeTranslationKeys";
+import { getHomeLocalePreference } from "@/i18n/homeLocalePreference";
+import { selectPageTranslationProps } from "@/i18n/selectPageTranslationProps";
 import WalletProductSection from "@/components/home/WalletProductSection";
+import { DemoCurrencyNamesContext, getDemoCurrencyNames } from "@/components/demo-wallet/utils/demoCurrencyDescriptions";
 import { getWalletProductCopy } from "@/components/home/walletProductCopy";
 import HomePillarFront from "@/components/home/HomePillarFront";
 import HomePillarBack from "@/components/home/HomePillarBack";
@@ -24,7 +29,15 @@ import { lockBodyScroll } from "@/utils/bodyScrollLock";
 const HOME_INTRO_DURATION_MS = 2000;
 const AnimatedWorldMap = dynamic(() => import("@/components/home/AnimatedWorldMap"), { ssr: false });
 
-export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, demoFullscreenLabels, conclusionCopy, footerCopy }) {
+export default function Home({ pageTranslations, ...props }) {
+  return (
+    <PublicPageTranslations translations={pageTranslations}>
+      <HomeContent {...props} />
+    </PublicPageTranslations>
+  );
+}
+
+function HomeContent({ introSlogan, heroTitleLineOne, heroTitleLineTwo, heroTitleEmphasis, heroSubtitle, heroSignupMessage, discoverWalletLabel, heroInstall, nativeAppsAvailability, heroValues, heroPillarFronts, heroPillarBacks, pillarFlipLabels, demoHeading, demoJourneys, demoFullscreenLabels, demoReferenceTime, demoCurrencyNames, conclusionCopy, footerCopy }) {
   const { t } = useTranslation("common");
   const [keyboardFlippedCard, setKeyboardFlippedCard] = useState(null);
   const [frontFacingCard, setFrontFacingCard] = useState(null);
@@ -366,7 +379,10 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
     <>
       <SEOHead
         title={t("ui_xcannes_multi_currency_walle_51c5a96da0", "XCANNES - Multi-currency wallet with stable USD value")}
-        description="A non-custodial multi-currency wallet with a local-currency experience and stable USD value in the background. Send, pay, receive, and convert with clarity."
+        description={t(
+          "home_meta_description",
+          "A non-custodial multi-currency wallet with a local-currency experience and stable USD value in the background. Send, pay, receive, and convert with clarity.",
+        )}
         canonical="/" />
 
 
@@ -657,13 +673,16 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
           </div>
         </div>
 
-        <WalletProductSection
-          sectionRef={walletSectionRef}
-          openDemoRef={openWalletDemoRef}
-          heading={demoHeading}
-          journeys={demoJourneys}
-          fullscreenLabels={demoFullscreenLabels}
-        />
+        <DemoCurrencyNamesContext.Provider value={demoCurrencyNames}>
+          <WalletProductSection
+            sectionRef={walletSectionRef}
+            openDemoRef={openWalletDemoRef}
+            heading={demoHeading}
+            journeys={demoJourneys}
+            fullscreenLabels={demoFullscreenLabels}
+            demoReferenceTime={demoReferenceTime}
+          />
+        </DemoCurrencyNamesContext.Provider>
 
         <div className={immersiveStyles.coverLayer}>
           <HomeConclusion
@@ -915,15 +934,15 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                   {[
                     t(
                       "home_v2_hero_fees_modal_point_2",
-                      "Frais de conversion : 1 % quelle que soit la devise."
+                      "Les frais de conversion XCANNES sont de 1 % du montant, avec un minimum de 0,01 RLUSD."
                     ),
                     t(
                       "home_v2_hero_fees_modal_point_3",
-                      "Aucun frais XCANNES sur l’envoi et la réception."
+                      "L’envoi et la réception sans conversion ne donnent pas lieu à des frais XCANNES."
                     ),
                     t(
                       "home_v2_hero_fees_modal_point_currency_lines_free_f5",
-                      "Activation ou désactivation d’une ligne de compte : gratuit (hors frais réseau XRPL)."
+                      "Pour ouvrir une ligne de devise par conversion, les frais habituels s’appliquent : 1 %, avec un minimum de 0,01 RLUSD."
                     ),
                   ].map((line) => (
                     <div key={line} className="flex items-start gap-3">
@@ -936,7 +955,7 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
                 <div className="mt-5 text-[18.5px] sm:text-[12.5px] text-white/50 italic leading-relaxed">
                   {t(
                     "home_v2_hero_fees_modal_note_currency_lines_free_f5",
-                    "Aucun frais XCANNES n’est prélevé pour activer une devise."
+                    "Les commissions XCANNES sont distinctes des frais de transaction et des réserves du réseau XRPL."
                   )}
                 </div>
 
@@ -1168,8 +1187,22 @@ export default function Home({ introSlogan, heroTitleLineOne, heroTitleLineTwo, 
 
 }
 
-export async function getServerSideProps({ locale }) {
-  const activeLocale = locale || "en";
+export async function getServerSideProps({ locale, defaultLocale, req, res, resolvedUrl }) {
+  const siteDefault = defaultLocale || "en";
+  const activeLocale = locale || siteDefault;
+  if (activeLocale === siteDefault) {
+    const preferredLocale = getHomeLocalePreference({
+      cookie: req.cookies?.NEXT_LOCALE,
+      acceptLanguage: req.headers["accept-language"],
+      country: req.headers["x-vercel-ip-country"],
+    });
+    if (preferredLocale !== siteDefault) {
+      const queryIndex = resolvedUrl.indexOf("?");
+      const search = queryIndex < 0 ? "" : resolvedUrl.slice(queryIndex);
+      res.setHeader("Cache-Control", "private, no-store");
+      return { redirect: { destination: `/${preferredLocale}${search}`, permanent: false } };
+    }
+  }
   // Bundle the homepage catalogs so this route does not depend on public files at runtime.
   const loadCatalog = require.context("../../public/locales", true, /\/common\.json$/, "lazy");
   const english = await loadCatalog("./en/common.json");
@@ -1177,14 +1210,13 @@ export async function getServerSideProps({ locale }) {
   const messages = { ...english, ...localized };
   return {
     props: {
-      _nextI18Next: {
+      ...selectPageTranslationProps({
         initialLocale: activeLocale,
-        ns: ["common"],
         initialI18nStore: {
           en: { common: english },
           [activeLocale]: { common: localized },
         },
-      },
+      }, HOME_TRANSLATION_KEYS),
       introSlogan: messages.home_intro_slogan || "Your money. Without borders.",
       heroTitleLineOne: messages.home_hero_title_line_one || "Your money.",
       heroTitleLineTwo: messages.home_hero_title_line_two || "Without borders.",
@@ -1195,6 +1227,8 @@ export async function getServerSideProps({ locale }) {
       heroInstall: messages.home_hero_install,
       nativeAppsAvailability: messages.home_hero_native_apps_coming_soon || "Coming soon",
       demoJourneys: messages.home_demo_journeys,
+      demoReferenceTime: Date.now(),
+      demoCurrencyNames: getDemoCurrencyNames(activeLocale),
       demoFullscreenLabels: {
         expand: messages.home_demo_expand_wallet,
         reduce: messages.home_demo_reduce_wallet,

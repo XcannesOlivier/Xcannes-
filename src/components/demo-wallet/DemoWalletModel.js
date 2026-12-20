@@ -113,6 +113,10 @@ const LEGACY_DEFAULT_LABELS = {
   B: new Set(["Compte secondaire"]),
 };
 
+export function getDefaultDemoWalletLabel(walletId) {
+  return DEFAULT_DEMO_WALLETS[walletId]?.label;
+}
+
 const DEMO_EVENT_SPREAD_BPS = 100;
 const DEMO_EVENTS_MONTHS = 12;
 export const DEMO_COUNTERPARTIES = [
@@ -183,15 +187,14 @@ function resolveDemoUnitsFromAllocation(currency, allocationUsd, ratesUsdPerUnit
   return formatUnits(usd / rate);
 }
 
-function buildDemoTimestamp(nextIndex, rand) {
+function buildDemoTimestamp(nextIndex, rand, now) {
   const monthsAgo = nextIndex % DEMO_EVENTS_MONTHS;
-  const now = new Date();
   const date = new Date(now.getTime());
-  date.setMonth(now.getMonth() - monthsAgo);
-  const maxDay = monthsAgo === 0 ? now.getDate() : 26;
+  date.setUTCMonth(now.getUTCMonth() - monthsAgo);
+  const maxDay = monthsAgo === 0 ? now.getUTCDate() : 26;
   const safeMax = Math.max(1, maxDay);
-  date.setDate(1 + Math.floor(rand() * safeMax));
-  date.setHours(
+  date.setUTCDate(1 + Math.floor(rand() * safeMax));
+  date.setUTCHours(
     9 + Math.floor(rand() * 9),
     Math.floor(rand() * 60),
     Math.floor(rand() * 60),
@@ -301,12 +304,12 @@ function pickDemoAmount(
   return formatUnits(capped);
 }
 
-function buildDemoEvents(wallets, ratesUsdPerUnit) {
+function buildDemoEvents(wallets, ratesUsdPerUnit, now) {
   if (!wallets?.A) return [];
   const rand = createSeededRandom(0xcafebabe);
   let index = 0;
   const nextTs = () => {
-    const ts = buildDemoTimestamp(index, rand);
+    const ts = buildDemoTimestamp(index, rand, now);
     index += 1;
     return ts;
   };
@@ -447,11 +450,11 @@ export function getDemoCounterpartyLabel(state, walletId, address) {
     "";
 }
 
-export function buildDefaultDemoState() {
+export function buildDefaultDemoState(referenceTime = Date.now()) {
   const wallets = clone(DEFAULT_DEMO_WALLETS);
   return {
     wallets,
-    events: buildDemoEvents(wallets, DEMO_RATES_USD_PER_UNIT),
+    events: buildDemoEvents(wallets, DEMO_RATES_USD_PER_UNIT, new Date(referenceTime)),
     meta: { allocationsMode: DEMO_ALLOCATIONS_MODE },
   };
 }

@@ -56,7 +56,7 @@ export default function DemoWalletNetworkActivity({ displayBalance }) {
         </button>
         {showDetails && (
           <p className="px-4 pb-4 text-[12px] text-white/60">
-            {t("ui_xrp_explainer_trustlines_desc", "Une ligne RLUSD permet de recevoir et de convertir dans le compte.")}
+            {t("demo_xrp_explainer_trustlines_desc", "Une ligne RLUSD permet de recevoir et de convertir dans le compte.")}
           </p>
         )}
       </div>
@@ -78,7 +78,7 @@ export default function DemoWalletNetworkActivity({ displayBalance }) {
             </button>
           </div>
           <p className="mt-2 text-[12px] text-white/65 leading-relaxed">
-            {t("ui_xrp_network_explainer_intro", "Cette réserve fictive illustre l’activation du compte et les frais réseau.")}
+            {t("demo_xrp_network_explainer_intro", "Cette réserve fictive illustre l’activation du compte et les frais réseau.")}
           </p>
           {expanded && (
             <p className="mt-2 text-[12px] text-white/60">

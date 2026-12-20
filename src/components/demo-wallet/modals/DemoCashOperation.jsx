@@ -11,7 +11,7 @@ import {
   WalletIcon,
 } from '@heroicons/react/24/outline';
 import { QRCodeCanvas } from 'qrcode.react';
-import { getCurrencyDescription } from '@/utils/currencyDescriptions';
+import { useDemoCurrencyDescription } from '../utils/demoCurrencyDescriptions';
 import DemoAccountPill from '../components/DemoAccountPill';
 import DemoHomeIndicator from '../components/DemoHomeIndicator';
 import { useDemoDismissSurface } from '../components/DemoDismissControls';
@@ -349,6 +349,7 @@ export default function DemoCashOperation({
   panelRef,
 }) {
   const { t, i18n } = useTranslation('common');
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const stable = view === 'stableBuy' || view === 'stableSell';
   const outgoing = view === 'sell' || view === 'stableBuy';
   const accent = stable ? view : outgoing ? 'bankSell' : 'bankBuy';

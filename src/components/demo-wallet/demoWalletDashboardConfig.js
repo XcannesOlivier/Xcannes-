@@ -1,3 +1,5 @@
+import { formatDemoCurrencySymbol, formatDemoNumber } from "./utils/demoLocaleFormatting";
+
 const CURRENCY_FLAG_OVERRIDES = {
   EUR: "🇪🇺",
   XAF: "🌍",
@@ -76,14 +78,7 @@ export function getCurrencySymbol(code, locale = "en") {
   const upper = String(code || "").toUpperCase();
   if (!upper) return "";
   try {
-    const parts = new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: upper,
-      currencyDisplay: "narrowSymbol",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).formatToParts(0);
-    const symbol = parts.find((part) => part.type === "currency")?.value;
+    const symbol = formatDemoCurrencySymbol(locale, upper);
     if (symbol) return symbol;
   } catch {
     // ignore
@@ -101,10 +96,10 @@ export function formatAmountWithSymbol(
   if (!Number.isFinite(num)) return "-";
   const minimumFractionDigits = 2;
   const maximumFractionDigits = 2;
-  const value = new Intl.NumberFormat(locale || "en", {
+  const value = formatDemoNumber(locale, num, {
     minimumFractionDigits,
     maximumFractionDigits,
-  }).format(num);
+  });
   const symbol = getCurrencySymbol(currencyCode, locale);
   return symbol ? `${value} ${symbol}` : value;
 }

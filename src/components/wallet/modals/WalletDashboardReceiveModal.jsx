@@ -1509,7 +1509,7 @@ export default function WalletDashboardReceiveModal({
                           </div>
                           <div className="mt-1 text-[17px] md:text-[16px] font-light leading-snug text-white/60">
                             {t(
-                              'ui_receive_choice_share_desc',
+                              'ui_receive_display_address_desc',
                               'Affichez votre QR code et votre adresse de réception.',
                             )}
                           </div>

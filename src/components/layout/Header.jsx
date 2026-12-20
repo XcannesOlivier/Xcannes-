@@ -373,7 +373,8 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
         </nav>
 
         <HeaderLanguageStrip
-          className={`ml-4 hidden transition-opacity duration-300 md:flex ${animationComplete || !isHome ? 'opacity-100' : 'opacity-0'}`}
+          homeShortcut={isHome}
+          className={isHome ? "shrink-0 md:ms-4" : "ml-4 hidden opacity-100 transition-opacity duration-300 md:flex"}
         />
 
 	        <button
@@ -448,9 +449,11 @@ export default function Header({ fixed = true, introDuration = 0, introSlogan, o
             </button>
           </div>
 
-          <div className="pt-2 w-full flex justify-start px-8">
-            <HeaderLanguageStrip />
-          </div>
+          {!isHome && (
+            <div className="pt-2 w-full flex justify-start px-8">
+              <HeaderLanguageStrip />
+            </div>
+          )}
 
         </div>
       </header>

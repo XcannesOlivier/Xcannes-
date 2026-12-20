@@ -6,6 +6,7 @@
  */
 
 import { buildDemoPayreq, encodeDemoPayreqQR } from "./demoXrplMemo";
+import { formatDemoNumber } from "./demoLocaleFormatting";
 import {
   formatAmountWithSymbol,
   getCurrencySymbol,
@@ -69,11 +70,8 @@ export function formatMoney(locale, amount, currency) {
 }
 
 export function formatUnits(locale, amount) {
-  const safeLocale = locale || "en";
   try {
-    return new Intl.NumberFormat(safeLocale, {
-      maximumFractionDigits: 2,
-    }).format(amount);
+    return formatDemoNumber(locale, amount, { maximumFractionDigits: 2 });
   } catch {
     return String(amount);
   }

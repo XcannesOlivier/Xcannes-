@@ -1,11 +1,12 @@
 import { useTranslation } from "next-i18next";
 import DemoCurrencyPicker from "./DemoCurrencyPicker";
+import { getDemoNavigationLabels } from "../locales/demoNavigationLabels";
 
 const BUTTON = "w-full h-full flex flex-col items-center justify-center gap-[3px] text-white/75 transition-opacity duration-150 hover:opacity-75 active:opacity-50 group";
 const LABEL = "text-[14px] font-light tracking-wide leading-none text-white/55 group-hover:text-white/75 transition-colors";
 
 export default function DemoWalletFooter({ onScan, onHistory, onAddCurrency, heldCurrencies, walletLabel, walletAddress }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
 
   return (
     <div className="relative z-30 shrink-0 bg-[#0b0f10]" style={{ paddingBottom: "var(--demo-wallet-bottom-inset, env(safe-area-inset-bottom, 0px))" }}>
@@ -32,7 +33,7 @@ export default function DemoWalletFooter({ onScan, onHistory, onAddCurrency, hel
             <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
               <path d="M2.5 10V2.5H10M22 2.5H29.5V10M10 29.5H2.5V22M29.5 22V29.5H22" />
             </svg>
-            <span className={LABEL}>Scanner</span>
+            <span className={LABEL}>{getDemoNavigationLabels(i18n.language).scan}</span>
           </button>
         </div>
         <div aria-hidden="true" className="h-6 w-px shrink-0 bg-white/[0.08]" />

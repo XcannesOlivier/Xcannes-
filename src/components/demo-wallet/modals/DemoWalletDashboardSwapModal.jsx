@@ -14,7 +14,7 @@ import useDemoDropdownPlacement from "../hooks/useDemoDropdownPlacement";
 import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
 import { getDemoConversionQuote } from "../DemoWalletModel";
 import { formatAmountWithSymbol, getCurrencyFlag, getDisplayCurrencyCode } from "../demoWalletDashboardConfig";
-import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
+import { useDemoCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import styles from "../DemoWalletFrame.module.css";
 import conversionStyles from "./DemoConversion.module.css";
 import DemoTransactionProgress from "./DemoTransactionProgress";
@@ -39,6 +39,7 @@ function ConversionCurrencySelect({
   onToggle, onSelect, footer, isTarget = false, aboveBackdrop = false, disabled,
 }) {
   const { t } = useTranslation("common");
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const triggerRef = useRef(null);
   const dropdownRef = useRef(null);
   const panelId = useId();

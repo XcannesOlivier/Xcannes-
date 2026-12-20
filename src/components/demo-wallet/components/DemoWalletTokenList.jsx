@@ -6,13 +6,14 @@
 
 import { useTranslation } from "next-i18next";
 import { getDisplayCurrencyCode } from "../demoWalletDashboardConfig";
+import { formatDemoNumber } from "../utils/demoLocaleFormatting";
+import { useDemoCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 
 export default function DemoWalletTokenList({
   locale,
   tokens,
   augmentedTokens,
   renderDemoTokenIcon,
-  getDemoCurrencyLabel,
   setSelectedStatementToken,
   setShowGlobalStatement,
   setShowCurrencyStatement,
@@ -20,6 +21,7 @@ export default function DemoWalletTokenList({
   onScroll,
 }) {
   const { t } = useTranslation("common");
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const rowSurfaceClass = [
     "bg-[#0b0f10]",
     "border border-white/[0.03] border-b-0",
@@ -46,14 +48,14 @@ export default function DemoWalletTokenList({
           const iconSizeClass = nativeAsset
             ? "w-[50px] h-[50px] text-3xl rounded-lg ml-1"
             : "w-[52px] h-[52px] text-[31px] opacity-65";
-          const label = String(getDemoCurrencyLabel(row.code) || "").trim();
+          const label = getCurrencyDescription(row.code) || displayCode;
           const rawUnits = Number(row.units);
           const formattedUnits =
             Number.isFinite(rawUnits)
-              ? new Intl.NumberFormat(locale || "en", {
+              ? formatDemoNumber(locale, rawUnits, {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
-                }).format(rawUnits)
+                })
               : "0.00";
           return (
             <div key={row.code} className="w-full animate-slide-from-right" style={{ animationDelay: `${1000 + index * 55}ms` }}>

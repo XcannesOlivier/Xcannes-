@@ -4,7 +4,7 @@ import TokenAmountInput from '@/components/ui/TokenAmountInput';
 import DemoAccountPill from '../components/DemoAccountPill';
 import { useDemoDismissLayer } from '../components/DemoDismissControls';
 import useDemoDropdownPlacement from '../hooks/useDemoDropdownPlacement';
-import { getCurrencyDescription } from '../utils/demoCurrencyDescriptions';
+import { useDemoCurrencyDescription } from '../utils/demoCurrencyDescriptions';
 import { formatAmountWithSymbol, getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
 import { modalSelectButtonCls } from './demoWalletModalTokens';
 import amountStyles from './DemoSendAmount.module.css';
@@ -42,6 +42,7 @@ function BalanceLabel({ value }) {
 }
 
 function SendCurrencySelect({ tokens, selectedToken, setSendAssetKey, selectIconByAssetKey, balances, t, locale }) {
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const labelId = useId();
   const listId = useId();
   const rootRef = useRef(null);

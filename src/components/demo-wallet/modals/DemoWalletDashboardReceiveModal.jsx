@@ -18,7 +18,7 @@ import requestStyles from "./DemoReceiveRequest.module.css";
 import qrStyles from "./DemoReceiveQr.module.css";
 import useDemoVisibleFrame from "../hooks/useDemoVisibleFrame";
 import DemoReceiveAccount from "./DemoReceiveAccount";
-import { getCurrencyDescription } from "../utils/demoCurrencyDescriptions";
+import { useDemoCurrencyDescription } from "../utils/demoCurrencyDescriptions";
 import useDemoWalletSheetSwipe from "./useDemoWalletSheetSwipe";
 
 const ShareIcon = ({ className = "" }) => (
@@ -227,6 +227,7 @@ export default function DemoWalletDashboardReceiveModal({
   const renderPortal = useDemoWalletPortal();
   const { t, i18n } = useTranslation("common");
   const locale = i18n?.language || "en";
+  const getCurrencyDescription = useDemoCurrencyDescription();
   const [generatedRequest, setGeneratedRequest] = useState(null);
   const [generateError, setGenerateError] = useState(null);
   const [copyToast, setCopyToast] = useState("");
@@ -813,7 +814,7 @@ export default function DemoWalletDashboardReceiveModal({
                         </div>
                         <div className="mt-1 text-[15px] leading-snug text-white/60">
                           {t(
-                            "ui_receive_choice_share_desc",
+                            "ui_receive_display_address_desc",
                             "Affichez votre QR code et votre adresse de réception.",
                           )}
                         </div>
