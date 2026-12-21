@@ -19,7 +19,10 @@ import DemoWalletScanPage from "./DemoWalletScanPage";
 import { DEMO_FAUX_PAYREQ_EXAMPLE } from "../utils/demoWalletHelpers";
 import { DEMO_COUNTERPARTIES, DEMO_EXTERNAL_RECIPIENTS } from "../DemoWalletModel";
 
+import { DEMO_PRIMARY_RECIPIENT_ADDRESS, getDemoRecipientName } from "../locales/demoRecipientNames";
+
 export default function DemoWalletModals({
+  locale,
   // Info modal
   walletInfoOpen,
   setWalletInfoOpen,
@@ -102,10 +105,14 @@ export default function DemoWalletModals({
     );
     return [
       ...receiveAccounts.map((account) => ({ ...account, internal: true })),
-      ...DEMO_EXTERNAL_RECIPIENTS,
+      ...DEMO_EXTERNAL_RECIPIENTS.map((recipient) =>
+        recipient.address === DEMO_PRIMARY_RECIPIENT_ADDRESS
+          ? { ...recipient, label: getDemoRecipientName(locale) }
+          : recipient,
+      ),
       ...demoSavedAddresses.filter((entry) => !excludedAddresses.has(entry?.address)),
     ];
-  }, [receiveAccounts, demoSavedAddresses]);
+  }, [receiveAccounts, demoSavedAddresses, locale]);
 
   return (
     <>

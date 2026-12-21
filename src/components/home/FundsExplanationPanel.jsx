@@ -1,3 +1,4 @@
+import { getDemoAccountLabels } from "@/components/demo-wallet/locales/demoAccountLabels";
 import {
   ArrowDownIcon, ArrowRightIcon, ArrowsRightLeftIcon, BuildingLibraryIcon, CreditCardIcon,
   ShieldCheckIcon, UserIcon,
@@ -25,12 +26,12 @@ function PaymentMethods({ t }) {
   );
 }
 
-function AccountExample({ amount }) {
+function AccountExample({ amount, accountName }) {
   return (
     <div className={styles.account}>
       <Image src="/symbols/logoxcannestransaparent.png" alt="XCANNES" width={108} height={36} unoptimized />
       <div className={styles.accountBody}>
-        <span><UserIcon /> Alex Morgan</span>
+        <span><UserIcon /> {accountName}</span>
         <div><span><span>🇺🇸</span> USD</span><bdi>{amount}</bdi></div>
       </div>
     </div>
@@ -58,7 +59,7 @@ function FundsExample({ buying, t, locale }) {
   }).format(100);
   return (
     <figure className={styles.example} aria-hidden="true">
-      {buying ? <PaymentMethods t={t} /> : <AccountExample amount={amount} />}
+      {buying ? <PaymentMethods t={t} /> : <AccountExample amount={amount} accountName={getDemoAccountLabels(locale).A} />}
       <ArrowDownIcon className={styles.arrow} />
       <div className={styles.provider}>
         <svg className={styles.providerLogo} viewBox="0 0 1325 338" width="124" height="32" role="img" aria-label="MoonPay">
@@ -79,7 +80,7 @@ function FundsExample({ buying, t, locale }) {
         <p>{t(buying ? `${COPY}.provider` : `${COPY}.sell.provider`)}</p>
       </div>
       <ArrowDownIcon className={styles.arrow} />
-      {buying ? <AccountExample amount={amount} /> : <BankExample t={t} />}
+      {buying ? <AccountExample amount={amount} accountName={getDemoAccountLabels(locale).A} /> : <BankExample t={t} />}
     </figure>
   );
 }

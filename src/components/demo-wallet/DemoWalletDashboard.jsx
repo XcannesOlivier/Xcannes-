@@ -555,6 +555,7 @@ export default function DemoWalletDashboard({
               <>
                 <div ref={setPortalTarget} className={`absolute inset-0 z-[10000] pointer-events-none ${styles.portal}`}>
                   <DemoWalletModals
+                    locale={locale}
                     key={pageRevision}
                     walletInfoOpen={walletInfoOpen}
                     setWalletInfoOpen={setWalletInfoOpen}

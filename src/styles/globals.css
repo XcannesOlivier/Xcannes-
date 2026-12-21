@@ -1073,6 +1073,7 @@ body {
   border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: 999px;
   background: rgb(0 0 0 / 0.58);
+  backdrop-filter: blur(6px);
   color: #fff;
   font-size: 12px;
   font-weight: 500;

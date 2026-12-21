@@ -1,3 +1,5 @@
+import { DEMO_PRIMARY_RECIPIENT_ADDRESS, getDemoRecipientName } from "./locales/demoRecipientNames";
+
 // Fixed, fictional rates expressed as USD per unit.
 export const DEMO_RATES_USD_PER_UNIT = Object.freeze({
   USD: 1,
@@ -129,7 +131,7 @@ export const DEMO_COUNTERPARTIES = [
 ];
 
 export const DEMO_EXTERNAL_RECIPIENTS = [
-  { label: "Sofia García", address: "rDEMO_EXTERNAL_000000000001" },
+  { label: "Sofia García", address: DEMO_PRIMARY_RECIPIENT_ADDRESS },
   { label: "James Wilson", address: "rDEMO_EXTERNAL_000000000002" },
   { label: "Carlos Mendoza", address: "rDEMO_EXTERNAL_000000000003" },
   { label: "Emma Laurent", address: "rDEMO_EXTERNAL_000000000004" },
@@ -443,8 +445,9 @@ function buildDemoEvents(wallets, ratesUsdPerUnit, now) {
   return events.sort((a, b) => b.ts - a.ts);
 }
 
-export function getDemoCounterpartyLabel(state, walletId, address) {
+export function getDemoCounterpartyLabel(state, walletId, address, locale) {
   return state.wallets?.[walletId]?.label ||
+    (locale && address === DEMO_PRIMARY_RECIPIENT_ADDRESS ? getDemoRecipientName(locale) : "") ||
     DEMO_EXTERNAL_RECIPIENTS.find((party) => party.address === address)?.label ||
     DEMO_COUNTERPARTIES.find((party) => party.address === address)?.label ||
     "";

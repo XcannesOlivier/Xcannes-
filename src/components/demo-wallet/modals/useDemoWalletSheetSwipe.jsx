@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { DemoDismissButton, useDemoDismissLayer, useDemoSwipeScroll } from "../components/DemoDismissControls";
+import { DemoDismissButton, demoMouseCloseDistance, useDemoDismissLayer, useDemoSwipeScroll } from "../components/DemoDismissControls";
 import { useDemoWalletPageClose } from "../components/DemoWalletPortal";
 import styles from "../DemoWalletFrame.module.css";
 
@@ -87,7 +87,7 @@ export default function useDemoWalletSheetSwipe({
     };
     if (event.pointerType === "mouse") {
       event.preventDefault();
-      dragRef.current.captureTarget = capturePointer(statement ? surfaceRef.current : scrollRef.current, event.pointerId);
+      dragRef.current.captureTarget = capturePointer(surfaceRef.current, event.pointerId);
     }
     return true;
   }
@@ -101,13 +101,19 @@ export default function useDemoWalletSheetSwipe({
       releaseDrag(dragRef);
       return;
     }
-    if (distance <= 0) return;
+    if (distance <= 0) {
+      if (event.pointerType === "mouse" && drag.distance) {
+        drag.distance = 0;
+        setMotion({ distance: 0, dragging: false, closing: false });
+      }
+      return;
+    }
     if (!drag.distance) {
       if (details ? distance <= 6 : distance < 8) return;
       if (event.pointerType !== "mouse") {
         drag.captureTarget = capturePointer(statement ? surfaceRef.current : panel, event.pointerId);
       }
-      if (drag.fromList && panel && panel.scrollTop <= 0) {
+      if (drag.fromList && panel && panel.scrollTop <= 0 && !drag.lockedPanel) {
         drag.lockedPanel = panel;
         drag.overflowY = panel.style.overflowY;
         panel.style.overflowY = "hidden";
@@ -131,11 +137,16 @@ export default function useDemoWalletSheetSwipe({
     // The browser can cancel a list pointer when it takes over native scrolling.
     const canClose = event.type === "pointerup" ||
       (event.type === "pointercancel" && event.pointerType !== "mouse" && !((statement || fullPanelSwipe) && drag.fromList));
-    const reachesThreshold = details
-      ? event.clientY - drag.startY > 80
-      : stablecoin
-        ? distance > 160 || velocity > 1
-        : distance > threshold || (distance > threshold * 0.6 && velocity > 1.25);
+    let reachesThreshold;
+    if (details) {
+      reachesThreshold = event.clientY - drag.startY > 80;
+    } else if (event.pointerType === "mouse") {
+      reachesThreshold = distance >= demoMouseCloseDistance(surfaceRef.current);
+    } else if (stablecoin) {
+      reachesThreshold = distance > 160 || velocity > 1;
+    } else {
+      reachesThreshold = distance > threshold || (distance > threshold * 0.6 && velocity > 1.25);
+    }
     const closing = canClose && reachesThreshold;
 
     if (details && closing) {

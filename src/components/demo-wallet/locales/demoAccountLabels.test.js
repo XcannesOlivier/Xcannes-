@@ -1,7 +1,24 @@
 import { expect, it } from "vitest";
 import config from "../../../../next-i18next.config";
-import { buildDefaultDemoState, migrateDemoState } from "../DemoWalletModel";
+import { buildDefaultDemoState, getDemoCounterpartyLabel, migrateDemoState } from "../DemoWalletModel";
 import { getDemoAccountLabels, getDemoWalletDisplayLabel } from "./demoAccountLabels";
+
+import { DEMO_PRIMARY_RECIPIENT_ADDRESS, getDemoRecipientName } from "./demoRecipientNames";
+
+it("uses the same fictional recipient in the explanations and wallet history", () => {
+  const state = buildDefaultDemoState();
+  const names = config.i18n.locales.map((locale) => {
+    const name = getDemoRecipientName(locale);
+    expect(name, locale).toBeTruthy();
+    expect(name, locale).not.toBe(getDemoAccountLabels(locale).A);
+    expect(getDemoCounterpartyLabel(state, undefined, DEMO_PRIMARY_RECIPIENT_ADDRESS, locale)).toBe(name);
+    return name;
+  });
+  expect(new Set(names).size).toBe(47);
+  expect(getDemoRecipientName("es")).toBe("Sofía García");
+  expect(getDemoRecipientName("ar-MA")).toMatch(/\p{Script=Arabic}/u);
+  expect(getDemoRecipientName("ja")).toMatch(/\p{Script=Han}/u);
+});
 
 it("adapts the fictional holder and subaccount labels in the 47 locales", () => {
   const { wallets } = buildDefaultDemoState();

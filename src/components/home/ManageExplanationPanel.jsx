@@ -1,3 +1,4 @@
+import { getDemoAccountLabels } from "@/components/demo-wallet/locales/demoAccountLabels";
 import {
   ArrowDownIcon, ArrowDownTrayIcon, ArrowRightIcon, ArrowsRightLeftIcon,
   CheckCircleIcon, ChevronDownIcon,
@@ -70,13 +71,13 @@ function SettingsCard({ title, icon: Icon, framed = true, children }) {
   );
 }
 
-function SettingsExample({ t, titleId }) {
+function SettingsExample({ t, titleId, accountName }) {
   return (
     <section className={styles.settings} aria-labelledby={titleId}>
       <h3 id={titleId}>{t(`${SETTINGS}.heading`)}</h3>
       <div className={styles.settingsGrid}>
         <SettingsCard title={t(`${SETTINGS}.accounts`)} icon={PlusIcon}>
-          <p className={styles.settingsRow}><UserIcon aria-hidden="true" />Alex Morgan</p>
+          <p className={styles.settingsRow}><UserIcon aria-hidden="true" />{accountName}</p>
           <p className={styles.settingsRow}><PlusIcon aria-hidden="true" />{t(`${SETTINGS}.add_account`)}</p>
           <p>{t(`${SETTINGS}.accounts_help`)}</p>
         </SettingsCard>
@@ -138,7 +139,7 @@ export default function ManageExplanationPanel({
               ))}
             </ol>
           </section>
-        </div> : <SettingsExample t={t} titleId={`${titleId}-settings`} />}
+        </div> : <SettingsExample accountName={getDemoAccountLabels(i18n.language).A} t={t} titleId={`${titleId}-settings`} />}
         {managing && (
           <>
             <ul className={styles.benefits}>

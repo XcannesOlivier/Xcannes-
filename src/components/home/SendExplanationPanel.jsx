@@ -1,3 +1,4 @@
+import { getDemoRecipientName } from "@/components/demo-wallet/locales/demoRecipientNames";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -11,7 +12,6 @@ import { useTranslation } from "next-i18next";
 import styles from "./SendExplanationPanel.module.css";
 
 const COPY = "home_send_explanation";
-const RECIPIENT = "Sofia García";
 const AMOUNT = 10;
 const CURRENCY = "USD";
 
@@ -25,6 +25,7 @@ function ScanQrCodeIcon() {
 }
 
 function getExamples({ locale, payment, requestLabel, scanLabel, recipientLabel, confirmationLabel }) {
+  const recipientName = getDemoRecipientName(locale);
   const borderClass = payment ? "xcannes-irregular-amber-border" : "xcannes-irregular-green-border";
   const exampleClass = `${styles.example} ${borderClass}`;
   const amount = new Intl.NumberFormat(locale, {
@@ -46,7 +47,7 @@ function getExamples({ locale, payment, requestLabel, scanLabel, recipientLabel,
     <div key="summary" className={exampleClass}>
       <span className={styles.exampleIcon}><ClipboardDocumentCheckIcon /></span>
       <span className={styles.recipient}>
-        {RECIPIENT}
+        {recipientName}
         <small>{recipientLabel}</small>
       </span>
       <span className={styles.total}>
@@ -74,7 +75,7 @@ function getExamples({ locale, payment, requestLabel, scanLabel, recipientLabel,
   return [
     <div key="recipient" className={exampleClass}>
       <span className={styles.exampleIcon}><UserIcon /></span>
-      <span className={styles.recipient}>{RECIPIENT}</span>
+      <span className={styles.recipient}>{recipientName}</span>
     </div>,
     <div key="amount" className={exampleClass}>
       <span className={styles.currency}><span>🇺🇸</span> {CURRENCY}</span>

@@ -12,6 +12,7 @@ import { useRouter } from 'next/router';
 import { getDemoCounterpartyLabel, getWalletAddress } from '../DemoWalletModel';
 import { formatDemoAddressShort } from '../utils/demoWalletHelpers';
 import { getDisplayCurrencyCode } from '../demoWalletDashboardConfig';
+import { DEMO_PRIMARY_RECIPIENT_ADDRESS, getDemoRecipientName } from '../locales/demoRecipientNames';
 import { getDemoWalletDisplayLabel } from '../locales/demoAccountLabels';
 
 export function useDemoStatementData({
@@ -113,9 +114,10 @@ export function useDemoStatementData({
               feeUsd: outgoing ? event.feeUsd : undefined,
               counterpartyLabel:
                 savedCounterpartyLabels.get(String(counterparty || '').trim()) ||
+                (counterparty === DEMO_PRIMARY_RECIPIENT_ADDRESS ? getDemoRecipientName(locale) : "") ||
                 (outgoing ? event.toLabel : event.fromLabel) ||
                 getDemoWalletDisplayLabel(state.wallets?.[partyId], locale) ||
-                getDemoCounterpartyLabel(state, partyId, counterparty),
+                getDemoCounterpartyLabel(state, partyId, counterparty, locale),
             };
           }
           if (event.kind === 'buy') return { ...base, kind: 'MOONPAY_BUY', direction: 'receive' };
@@ -185,9 +187,10 @@ export function useDemoStatementData({
             String(evt.toLabel || '').trim() || formatDemoAddressShort(destAddress) || (evt.to ? String(evt.to) : '');
           counterparty = destAddress || destLabel;
           counterpartyLabel =
+            (destAddress === DEMO_PRIMARY_RECIPIENT_ADDRESS ? getDemoRecipientName(locale) : "") ||
             evt.toLabel ||
             getDemoWalletDisplayLabel(state.wallets?.[evt.to], locale) ||
-            getDemoCounterpartyLabel(state, evt.to, destAddress) ||
+            getDemoCounterpartyLabel(state, evt.to, destAddress, locale) ||
             t('demo_counterparty_unknown', 'Destination');
           description = evt.to
             ? t('demo_statement_send_to_wallet', {
@@ -208,9 +211,10 @@ export function useDemoStatementData({
             (evt.from ? String(evt.from) : '');
           counterparty = srcAddress || srcLabel;
           counterpartyLabel =
+            (srcAddress === DEMO_PRIMARY_RECIPIENT_ADDRESS ? getDemoRecipientName(locale) : "") ||
             evt.fromLabel ||
             getDemoWalletDisplayLabel(state.wallets?.[evt.from], locale) ||
-            getDemoCounterpartyLabel(state, evt.from, srcAddress) ||
+            getDemoCounterpartyLabel(state, evt.from, srcAddress, locale) ||
             t('demo_counterparty_source_unknown', 'Source');
           description = evt.from
             ? t('demo_statement_receive_from_wallet', {

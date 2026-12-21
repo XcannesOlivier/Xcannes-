@@ -1,3 +1,4 @@
+import { getDemoAccountLabels } from "@/components/demo-wallet/locales/demoAccountLabels";
 import {
   ArrowDownIcon, ArrowRightIcon, ChatBubbleOvalLeftIcon,
   CurrencyDollarIcon, EnvelopeIcon, ShareIcon, ShieldCheckIcon,
@@ -20,13 +21,13 @@ function SharePreview() {
   );
 }
 
-function AddressPreview({ account }) {
+function AddressPreview({ accountName }) {
   return (
     <div className={styles.addressPreview}>
       <div className={styles.qr}>
         <QRCodeSVG value="XCANNES DEMO" size={49} bgColor="#d8eee3" fgColor="#07231b" marginSize={1} />
       </div>
-      {account && <span className={styles.account}><i />Alex Morgan</span>}
+      {accountName && <span className={styles.account}><i />{accountName}</span>}
     </div>
   );
 }
@@ -51,7 +52,7 @@ export default function ReceiveExplanationPanel({
   );
   const previews = isRequest
     ? [paymentPreview, <AddressPreview key="qr" />, <SharePreview key="share" />]
-    : [<AddressPreview key="address" account />, <SharePreview key="share" />, paymentPreview];
+    : [<AddressPreview key="address" accountName={getDemoAccountLabels(i18n.language).A} />, <SharePreview key="share" />, paymentPreview];
 
   return (
     <div className={`${className} ${illustrated.panel} ${styles.panel}`} data-receive-flow={flowKey}>
