@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "next-i18next";
 import { getWalletPageTranslations } from "@/i18n/getWalletPageTranslations";
+import { getWalletCurrencyNames } from "@/i18n/walletCurrencyNames";
 import { getLocaleRedirect } from "@/i18n/localePreference";
 import WalletDashboard from "@/components/wallet/WalletDashboard";
 import WalletConnectScreen from "@/components/wallet/WalletConnectScreen";
@@ -109,7 +110,7 @@ function useIsEmbedded() {
   return embedded;
 }
 
-export default function Wallet() {
+export default function Wallet({ currencyNames }) {
   const { t } = useTranslation("common");
   const { isConnected, isSessionReady, disconnect } = useWallet();
   const isEmbedded = useIsEmbedded();
@@ -484,6 +485,7 @@ export default function Wallet() {
         <div className="w-full h-full">
           <div className="bg-xcannes-surface-demo h-full overflow-hidden">
             <WalletDashboard
+              currencyNames={currencyNames}
               showDesktopStatement={!isEmbedded}
               qrSizingVariant="dex"
               showMobileHomeLink={!isEmbedded}
@@ -508,6 +510,7 @@ export async function getServerSideProps(context) {
   return {
     props: {
       ...(await getWalletPageTranslations(context.locale)),
+      currencyNames: getWalletCurrencyNames(context.locale),
     },
   };
 }

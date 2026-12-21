@@ -744,7 +744,7 @@ export default function WalletDashboardHeader({
           </div>
         )}
 
-        <div ref={balanceAnimRef} className="animate-slide-from-left" style={{ animationDelay: '1000ms' }}>
+        <div ref={balanceAnimRef} className="animate-slide-from-left text-center" style={{ animationDelay: '1000ms' }}>
         <div className="text-[21px] md:text-[27px] text-white/55 mb-0.5 md:mb-0">
           {t("ui_total_balance_label_a91b6b8c1e", "Solde total")}
         </div>
@@ -763,7 +763,7 @@ export default function WalletDashboardHeader({
               onClick={onOpenInfo}
               className="text-[11px] md:text-sm text-white/50 hover:text-white/70 transition-colors duration-150 mt-0.5 mb-1 md:mb-0 cursor-pointer"
             >
-              Devises numériques
+              {t("ui_digital_currencies_label_demo", "Devises numériques")}
             </button>
           )}
         </div>

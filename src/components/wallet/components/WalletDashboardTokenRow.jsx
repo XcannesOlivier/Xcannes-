@@ -41,6 +41,7 @@ function isStablecoin(currency) {
 
 export default function WalletDashboardTokenRow({
   token,
+  currencyNames,
   tokenRowClass = "",
   onClick,
   animationDelay = 1000,
@@ -80,7 +81,7 @@ export default function WalletDashboardTokenRow({
   const iconScaleClass = SQUARE_FLAG_CURRENCIES.has(displayCode) ? "scale-[1.35]" : "";
   const displayValue = rawValue;
 
-  const currencyLabel =
+  const currencyLabel = currencyNames?.[displayCode] ?? (
     currencyCode === "XRP"
       ? "XRP · Native"
       : isDisplayOverride
@@ -90,7 +91,8 @@ export default function WalletDashboardTokenRow({
             ? "XRPL Stablecoin"
             : isLineCurrency
               ? `${getCurrencyDescription(currencyCode)}`
-              : "XRPL Token");
+              : "XRPL Token")
+  );
 
   // Style surface calqué sur les cartes du bloc "Support" (Paramètres) :
   // fond elevated + voile blanc léger + ombres internes.

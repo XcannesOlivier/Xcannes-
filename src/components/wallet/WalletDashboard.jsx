@@ -50,6 +50,7 @@ import WalletCurrencySelector from '@/components/ui/WalletCurrencySelector';
 import WalletSettingsDropdown from '@/components/wallet/components/WalletSettingsDropdown';
 
 export default function WalletDashboard({
+  currencyNames,
   showDesktopStatement = false,
   qrSizingVariant = 'default',
   showMobileHomeLink = false,
@@ -610,11 +611,12 @@ export default function WalletDashboard({
       <WalletDashboardTokenRow
         key={token.key}
         token={token}
+        currencyNames={currencyNames}
         onClick={() => handleOpenCurrencyStatement(token)}
         animationDelay={1000 + index * 55}
       />
     ),
-    [handleOpenCurrencyStatement],
+    [currencyNames, handleOpenCurrencyStatement],
   );
 
   const handleOpenXrplActivity = useCallback(() => {
@@ -1140,14 +1142,14 @@ export default function WalletDashboard({
                   {/* Barre md→lg : boutons Ajouter / Historique */}
                   <div className="hidden md:flex lg:hidden items-center justify-between gap-x-2">
                     <span className="pl-0.5 text-[13px] font-light text-white/30 tracking-wide uppercase">
-                      Mes devises
+                      {t('ui_currencies_5e5bf1a8a1', 'Devises')}
                     </span>
                     <div className="flex items-center gap-x-2">
                     <WalletCurrencySelector
                       value=""
                       onChange={handleAddDevise}
                       triggerVariant="text"
-                      triggerLabel={<span>+ Ajouter une devise</span>}
+                      triggerLabel={<span>+ {t('demo_trustlines_add', 'Ajouter une devise')}</span>}
                       buttonClassName="shrink-0 inline-flex items-center gap-1 text-[15px] font-normal text-white/55 hover:text-white/85 transition-colors px-3 py-1.5 rounded-lg -ml-1"
                       placeholder={t('ui_search_all_currencies_c5d6e7f8', 'Search currency...')}
                       excludeCodes={['USD', 'RLUSD', 'XRP']}
@@ -1206,7 +1208,7 @@ export default function WalletDashboard({
                   triggerLabel={
                     <span className="flex items-center gap-2">
                       <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                      <span>Ajouter une devise</span>
+                      <span>{t('demo_trustlines_add', 'Ajouter une devise')}</span>
                     </span>
                   }
                   buttonClassName="w-full flex items-center gap-2 text-base font-light text-white/45 hover:text-white/80 transition-colors px-3 py-2 rounded-lg"
@@ -1279,7 +1281,7 @@ export default function WalletDashboard({
                   triggerLabel={
                     <span className="flex flex-col items-center justify-center gap-[3px]">
                       <span className="text-[20px] font-light leading-none text-white/75 group-hover:text-white/90 transition-colors">+</span>
-                      <span className="text-[14px] font-light tracking-wide leading-none text-white/55 group-hover:text-white/75 transition-colors">Devises</span>
+                      <span className="text-[14px] font-light tracking-wide leading-none text-white/55 group-hover:text-white/75 transition-colors">{t('ui_currencies_5e5bf1a8a1', 'Devises')}</span>
                     </span>
                   }
                   buttonClassName="w-full h-full flex flex-col items-center justify-center gap-[3px] transition-opacity hover:opacity-75 active:opacity-50 focus-visible:outline-none px-3 group"

@@ -64,7 +64,7 @@ export default function WalletDashboardActionRow({ onAction, vertical = false, s
                 <text x="12" y="17" textAnchor="middle" fill="currentColor" fontSize="18" fontWeight="700" fontFamily="system-ui, sans-serif">+/−</text>
               </svg>
             </div>
-            <span className="wallet-action-label !text-[15px] !font-light !leading-tight -mt-1 text-center"><span className="block">Banque</span></span>
+            <span className="wallet-action-label !text-[15px] !font-light !leading-tight -mt-1 text-center"><span className="block">{t("ui_wallet_bank_action", "Banque")}</span></span>
           </button>
         </div>
       </div>
@@ -204,7 +204,7 @@ export default function WalletDashboardActionRow({ onAction, vertical = false, s
               </text>
             </svg>
 	          </div>
-	          <span className="wallet-action-label !text-[15px] md:!text-[18px] !font-light">Banque</span>
+	          <span className="wallet-action-label !text-[15px] md:!text-[18px] !font-light">{t("ui_wallet_bank_action", "Banque")}</span>
 	        </button>
 	        </div>
       </div>
