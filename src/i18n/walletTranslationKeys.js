@@ -751,6 +751,7 @@ export const WALLET_TRANSLATION_KEYS = [
   "ui_variable_rate",
   "ui_verified_on_xrp_ledger_334f28ce50",
   "ui_view_wallet_addresses",
+  "ui_wallet_activity_tab",
   "ui_wallet_address_label",
   "ui_wallet_address_label_2f7a1c9b5e",
   "ui_wallet_bank_action",

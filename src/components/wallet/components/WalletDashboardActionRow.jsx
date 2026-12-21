@@ -26,7 +26,7 @@ export default function WalletDashboardActionRow({ onAction, vertical = false, s
 
   if (vertical) {
     return (
-      <div className="flex flex-col gap-4 h-full py-5 px-8" data-scrolled={scrolled}>
+      <div className="flex flex-col gap-4 h-full py-5 px-8 md:max-lg:gap-2 md:max-lg:px-3 md:max-lg:py-3" data-scrolled={scrolled}>
         <div className={`flex-1 wallet-action-grid-card ${CARD_CLASS}`}>
           <button type="button" onClick={() => onAction("sendChoice")} onTouchStart={sendTouch.onTouchStart} onTouchEnd={sendTouch.onTouchEnd} className={`wallet-action-btn wallet-action-send group w-full h-full justify-center${sendTouch.isTouched ? " is-touched" : ""}`}>
             <div className="wallet-action-icon">

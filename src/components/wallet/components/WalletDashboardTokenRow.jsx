@@ -43,6 +43,7 @@ export default function WalletDashboardTokenRow({
   token,
   currencyNames,
   tokenRowClass = "",
+  compactOnTablet = false,
   onClick,
   animationDelay = 1000,
 }) {
@@ -127,7 +128,7 @@ export default function WalletDashboardTokenRow({
         className="w-full text-left"
       >
         <div
-          className={`flex items-center gap-3 md:gap-6 rounded-[14px] px-3.5 py-2 md:py-2.5 transition-colors cursor-pointer ${rowSurfaceClass} ${tokenRowClass}`}
+          className={`flex items-center gap-3 md:gap-6 rounded-[14px] px-3.5 py-2 md:py-2.5 transition-colors cursor-pointer ${rowSurfaceClass} ${tokenRowClass} ${compactOnTablet ? "md:max-lg:gap-2 md:max-lg:px-2.5" : ""}`}
         >
           {/* Icône — identique mobile et desktop */}
           <div
@@ -154,20 +155,19 @@ export default function WalletDashboardTokenRow({
             <span className="text-base font-light text-white/30 leading-none" aria-hidden>+</span>
           </div>
 
-          {/* ── Desktop : une seule ligne — nom | montant+code | "+" ── */}
-          <div className="hidden md:flex items-center gap-3 flex-1 min-w-0">
-            <span className="text-2xl text-white/70 truncate leading-tight flex-1">
+          <div className={`hidden md:flex items-center gap-3 flex-1 min-w-0 ${compactOnTablet ? "md:max-lg:grid md:max-lg:grid-cols-[minmax(0,1fr)_auto] md:max-lg:gap-x-2 md:max-lg:gap-y-0.5" : ""}`}>
+            <span className={`text-2xl text-white/70 truncate leading-tight flex-1 ${compactOnTablet ? "md:max-lg:break-words md:max-lg:whitespace-normal md:max-lg:text-base" : ""}`}>
               {currencyLabel}
             </span>
-            <div className="flex items-center gap-4 shrink-0">
-              <span className="text-2xl font-mono text-white/90 leading-tight">
+            <div className={`flex items-center gap-4 shrink-0 ${compactOnTablet ? "md:max-lg:gap-1.5" : ""}`}>
+              <span className={`text-2xl font-mono text-white/90 leading-tight ${compactOnTablet ? "md:max-lg:text-base" : ""}`}>
                 {Number.isFinite(displayValue)
                   ? new Intl.NumberFormat(locale || "en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(displayValue)
                   : "0.00"}
               </span>
-              <span className="text-base font-light text-white/50">{displayCode}</span>
+              <span className={`text-base font-light text-white/50 ${compactOnTablet ? "md:max-lg:text-xs" : ""}`}>{displayCode}</span>
             </div>
-            <span className="text-lg font-light text-white/30 leading-none shrink-0 ml-2" aria-hidden>+</span>
+            <span className={`text-lg font-light text-white/30 leading-none shrink-0 ml-2 ${compactOnTablet ? "md:max-lg:col-start-2 md:max-lg:row-[1/span_2] md:max-lg:ml-0" : ""}`} aria-hidden>+</span>
           </div>
         </div>
       </div>

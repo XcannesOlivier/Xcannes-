@@ -700,7 +700,7 @@ export default function WalletDashboardHeader({
               {/* Copier / Refresh removed (mobile UI simplification) */}
 
               <div className="ml-auto flex shrink-0 items-start gap-2">
-                <div className="flex items-center gap-1 lg:hidden rtl:flex-row-reverse">
+                <div className={`flex items-center gap-1 lg:hidden rtl:flex-row-reverse ${isDesktopPanel ? 'md:hidden' : ''}`}>
                   <HeaderLanguageStrip
                     compact
                     clientNavigation

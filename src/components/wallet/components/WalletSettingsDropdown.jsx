@@ -338,10 +338,7 @@ export default function WalletSettingsDropdown({
       ? window.matchMedia?.("(min-width: 768px)")?.matches
       : false;
 
-  const isDesktopInlinePanel =
-    isDesktopPanel &&
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(min-width: 1024px)")?.matches;
+  const isDesktopInlinePanel = isDesktopPanel;
 
   const [desktopInlinePanelTarget, setDesktopInlinePanelTarget] = useState(null);
 
@@ -581,6 +578,7 @@ export default function WalletSettingsDropdown({
           inlineButton
             ? "shrink-0 h-10 px-2.5 flex items-center justify-center gap-2 rounded-md transition-all active:scale-95 max-md:text-white md:drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]"
             : "shrink-0 h-9 px-2.5 flex items-center justify-center gap-2 rounded-lg border transition-all active:scale-95 drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]",
+          isDesktopInlinePanel ? "md:max-lg:w-full md:max-lg:justify-start md:max-lg:gap-1.5 md:max-lg:px-1" : "",
           isOpen
             ? inlineButton
               ? "text-white"
@@ -592,7 +590,7 @@ export default function WalletSettingsDropdown({
         aria-expanded={isOpen}
       >
         <svg
-          className={inlineButton ? "w-[30px] h-[30px] lg:w-[20px] lg:h-[20px] md:opacity-70 md:hover:opacity-90" : "w-6 h-6 lg:w-5 lg:h-5"}
+          className={inlineButton ? "w-[30px] h-[30px] lg:w-[20px] lg:h-[20px] md:opacity-70 md:hover:opacity-90" : `w-6 h-6 lg:w-5 lg:h-5 ${isDesktopInlinePanel ? "md:max-lg:w-4 md:max-lg:h-4 md:max-lg:shrink-0" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -605,7 +603,7 @@ export default function WalletSettingsDropdown({
           />
           <circle cx="12" cy="12" r="3" />
         </svg>
-        <span className="hidden lg:inline text-base font-light text-white/80">
+        <span className={`hidden lg:inline text-base font-light text-white/80 ${isDesktopInlinePanel ? 'md:inline md:max-lg:min-w-0 md:max-lg:truncate md:max-lg:text-sm' : ''}`}>
           {t("ui_settings_label", "Paramètres")}
         </span>
       </button>

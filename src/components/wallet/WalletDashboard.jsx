@@ -156,8 +156,8 @@ export default function WalletDashboard({
 
   // ── Desktop panel media query ──────────────────────────────
   // ── Desktop panel: derived from showDesktopStatementPanel + media query
-  const isLargeViewport = useIsDesktop(1024);
-  const isDesktopPanel = showDesktopStatementPanel && isLargeViewport;
+  const isWideViewport = useIsDesktop(showDesktopStatementPanel ? 768 : 1024);
+  const isDesktopPanel = showDesktopStatementPanel && isWideViewport;
 
   useEffect(() => {
     if (!isDesktopPanel) desktopDefaultActionSetRef.current = false;
@@ -612,11 +612,12 @@ export default function WalletDashboard({
         key={token.key}
         token={token}
         currencyNames={currencyNames}
+        compactOnTablet={showDesktopStatementPanel}
         onClick={() => handleOpenCurrencyStatement(token)}
         animationDelay={1000 + index * 55}
       />
     ),
-    [currencyNames, handleOpenCurrencyStatement],
+    [currencyNames, handleOpenCurrencyStatement, showDesktopStatementPanel],
   );
 
   const handleOpenXrplActivity = useCallback(() => {
@@ -674,13 +675,13 @@ export default function WalletDashboard({
   // ── Desktop: reset to sendChoice on wallet switch ──────────
   const prevWalletForResetRef = useRef(wallet);
   useEffect(() => {
-    if (!isLargeViewport) return;
+    if (!isWideViewport) return;
     if (wallet === prevWalletForResetRef.current) return;
     prevWalletForResetRef.current = wallet;
     desktopDefaultActionSetRef.current = false;
     setActiveAction('sendChoice');
     desktopDefaultActionSetRef.current = true;
-  }, [wallet, isLargeViewport]);
+  }, [wallet, isWideViewport]);
 
   // ── Desktop inline flags ───────────────────────────────────
   const inlineFlags = useDesktopInlineFlags({
@@ -803,11 +804,11 @@ export default function WalletDashboard({
       <div
         className={`bg-xcannes-surface-demo h-full min-h-0 overflow-hidden ${
           showDesktopStatementPanel
-            ? 'flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(560px,680px)] lg:gap-0'
+            ? 'flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_min(46.5%,calc(30%_+_8rem))]'
             : 'flex flex-col'
         }`}
       >
-        <div className="flex flex-col min-h-0 relative inline-panel-left">
+        <div className={`flex flex-col min-h-0 relative inline-panel-left ${showDesktopStatementPanel ? 'md:max-lg:after:!block' : ''}`}>
           {/* Header */}
           <WalletDashboardHeader
             isConnected={isConnected}
@@ -872,9 +873,8 @@ export default function WalletDashboard({
           ) : null}
 
           {/* Token list */}
-          <div className="relative flex-1 flex flex-col lg:flex-row min-h-0">
-            {/* Action row: absolute overlay on mobile only — bg masks tokens scrolling behind */}
-            <div className="lg:hidden absolute top-0 left-0 right-0 z-[8] pointer-events-none bg-[#0b0f10]" data-scrolled={tokenListScrolled}>
+          <div className={`relative flex-1 flex flex-col min-h-0 ${showDesktopStatementPanel ? 'md:flex-row' : 'lg:flex-row'}`}>
+            <div className={`absolute top-0 left-0 right-0 z-[8] pointer-events-none bg-[#0b0f10] ${showDesktopStatementPanel ? 'md:hidden' : 'lg:hidden'}`} data-scrolled={tokenListScrolled}>
               <div className="pointer-events-auto">
                 <WalletDashboardActionRow onAction={handleAction} />
               </div>
@@ -1140,8 +1140,8 @@ export default function WalletDashboard({
                       </div>
                     ) : null}
                   </div>
-                  {/* Barre md→lg : boutons Ajouter / Historique */}
-                  <div className="hidden md:flex lg:hidden items-center justify-between gap-x-2">
+                  {/* Barre des vues intégrées sur tablette */}
+                  <div className={`hidden lg:hidden items-center justify-between gap-x-2 ${showDesktopStatementPanel ? '' : 'md:flex'}`}>
                     <span className="pl-0.5 text-[13px] font-light text-white/30 tracking-wide uppercase">
                       {t('ui_currencies_5e5bf1a8a1', 'Devises')}
                     </span>
@@ -1195,13 +1195,12 @@ export default function WalletDashboard({
               }
               onScroll={handleTokenListScroll}
               className="relative z-[1] touch-pan-y"
-              style={isLargeViewport ? undefined : { WebkitOverflowScrolling: 'touch' }}
+              style={isWideViewport ? undefined : { WebkitOverflowScrolling: 'touch' }}
             />
             </div>
-            {/* Vertical action column — desktop only */}
-            <div className="hidden lg:flex flex-col min-h-0 border-l border-white/5 w-[230px] shrink-0">
+            <div className={`hidden lg:flex flex-col min-h-0 border-l border-white/5 w-[230px] shrink-0 ${showDesktopStatementPanel ? 'md:flex md:max-lg:w-[132px]' : ''}`}>
               <WalletDashboardActionRow onAction={handleActionWithCsClose} vertical scrolled={tokenListScrolled} />
-              <div className="border-t border-white/5 flex flex-col gap-1 px-5 py-5">
+              <div className="border-t border-white/5 flex flex-col gap-1 px-5 py-5 md:max-lg:px-2 md:max-lg:py-3">
                 <WalletCurrencySelector
                   value=""
                   onChange={handleAddDevise}
@@ -1212,7 +1211,7 @@ export default function WalletDashboard({
                       <span>{t('demo_trustlines_add', 'Ajouter une devise')}</span>
                     </span>
                   }
-                  buttonClassName="w-full flex items-center gap-2 text-base font-light text-white/45 hover:text-white/80 transition-colors px-3 py-2 rounded-lg"
+                  buttonClassName="w-full flex items-center gap-2 text-base font-light text-white/45 hover:text-white/80 transition-colors px-3 py-2 rounded-lg md:max-lg:px-2 md:max-lg:text-sm"
                   placeholder={t('ui_search_all_currencies_c5d6e7f8', 'Search currency...')}
                   excludeCodes={['USD', 'RLUSD', 'XRP']}
                   showQuickAdd={false}
@@ -1230,7 +1229,7 @@ export default function WalletDashboard({
                 <button
                   type="button"
                   onClick={() => { if (isDesktopPanel) setDesktopCsNonce(n => n + 1); handleOpenGlobalStatementPlain(); }}
-                  className="w-full flex items-center gap-2 text-base font-light text-white/45 hover:text-white/80 transition-colors px-3 py-2 rounded-lg"
+                  className="w-full flex items-center gap-2 text-base font-light text-white/45 hover:text-white/80 transition-colors px-3 py-2 rounded-lg md:max-lg:px-2 md:max-lg:text-sm"
                   aria-label={t('ui_open_statement', 'Ouvrir le relevé des transactions')}
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -1263,7 +1262,7 @@ export default function WalletDashboard({
             </div>
           </div>
 
-          <div className="lg:mr-[229px]">
+          <div className={`lg:mr-[229px] ${showDesktopStatementPanel ? 'md:max-lg:mr-[131px]' : ''}`}>
           <WalletDashboardFooter
             scrolled={tokenListScrolled}
             onScan={

@@ -5,6 +5,7 @@ import { useTranslation } from 'next-i18next';
 import { useModalTransition } from '@/hooks/useModalTransition';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { normalizeQrImageFile } from '@/utils/qrImage';
+import styles from './WalletDashboardSendChoiceModal.module.css';
 
 const EyeIcon = ({ className = '', slashed = false }) => (
   <svg
@@ -566,7 +567,15 @@ export default function WalletDashboardSendChoiceModal({
   );
 
   const cardClassName =
-    'relative overflow-hidden w-full text-left rounded-[18px] px-4 py-4 md:px-6 md:py-5 bg-white/[0.02] hover:bg-white/[0.035] active:bg-white/[0.03] transition-all duration-[140ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-px active:translate-y-0 active:scale-[0.99]';
+    `relative overflow-hidden w-full text-left rounded-[18px] px-4 py-4 md:px-6 md:py-5 bg-white/[0.02] hover:bg-white/[0.035] active:bg-white/[0.03] transition-all duration-[140ms] ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-px active:translate-y-0 active:scale-[0.99] ${styles.card}`;
+  const cardBodyClassName =
+    `grid grid-cols-[48px_1px_1fr_28px] md:grid-cols-[56px_1px_1fr_32px] gap-3 md:gap-4 items-start ${styles.cardBody}`;
+  const cardIconClassName =
+    `relative w-12 h-12 md:w-14 md:h-14 rounded-[16px] bg-[#0b0f10] flex items-center justify-center ${styles.cardIcon}`;
+  const cardTitleClassName =
+    `text-[18px] md:text-[22px] text-white font-light tracking-tight truncate md:whitespace-normal md:break-words ${styles.cardTitle}`;
+  const cardHintClassName =
+    `mt-1 text-[14px] md:text-[17px] font-light leading-snug text-white/50 ${styles.cardHint}`;
 
   // Helper: className + style for staggered entrance animation
   const scStyle = (delayMs) => ({ animationDelay: `${delayMs}ms` });
@@ -799,7 +808,7 @@ export default function WalletDashboardSendChoiceModal({
             className={panelClass}
             onClick={e => { if (!inline) e.stopPropagation(); }}
           >
-            <div className="relative z-10 flex flex-col flex-1 min-h-0">
+            <div className={`relative z-10 flex flex-col flex-1 min-h-0 ${inline ? styles.inlinePanel : ''}`}>
               {/* Drag handle (mobile) */}
               {!inline ? (
                 <div
@@ -825,12 +834,12 @@ export default function WalletDashboardSendChoiceModal({
               <div className="flex-1 min-h-0 flex flex-col">
                 {/* Title + subtitle + arrow */}
                 <div
-                  className="pt-[40px] md:pt-[66px] pb-3 flex flex-col items-center text-center"
+                  className={`pt-[40px] md:pt-[66px] pb-3 flex flex-col items-center text-center ${styles.header}`}
                   onPointerDown={event => { maybeStartOverlayDrag(event, 'fixed'); }}
                 >
                   <h3
                     key={`title-${animKey}`}
-                    className="mt-1 px-6 text-[30px] md:text-[34px] font-light text-white tracking-tight sc-enter"
+                    className={`mt-1 px-6 text-[30px] md:text-[34px] font-light text-white tracking-tight sc-enter ${styles.heading}`}
                     style={scStyle(80)}
                   >
                     {t('ui_send_choice_subtitle', "Comment souhaitez-vous envoyer de l'argent ?")}
@@ -838,7 +847,7 @@ export default function WalletDashboardSendChoiceModal({
                   {/* Wallet meta pill */}
                   <div
                     key={`pill-${animKey}`}
-                    className="mt-[40px] flex justify-center px-4 w-full sc-enter"
+                    className={`mt-[40px] flex justify-center px-4 w-full sc-enter ${styles.account}`}
                     style={scStyle(180)}
                   >
 	                    {renderWalletMeta?.({
@@ -855,7 +864,7 @@ export default function WalletDashboardSendChoiceModal({
                 {/* Cards — vertically centred in remaining space */}
                 <div
                   ref={overlayListRef}
-                  className={`flex-1 min-h-0 flex flex-col justify-start gap-[32px] mt-8 pt-1 px-4 md:px-5 [--list-pad:1rem] md:[--list-pad:1.25rem] ${showQuickscanSavedPicker ? 'overflow-visible' : 'overflow-y-auto'}`}
+                  className={`flex-1 min-h-0 flex flex-col justify-start gap-[32px] mt-8 pt-1 px-4 md:px-5 [--list-pad:1rem] md:[--list-pad:1.25rem] ${styles.list} ${showQuickscanSavedPicker ? 'overflow-visible' : 'overflow-y-auto'}`}
                   onPointerDown={event => { maybeStartOverlayDrag(event, 'list'); }}
                 >
 
@@ -905,13 +914,13 @@ export default function WalletDashboardSendChoiceModal({
 	                      onClick={() => openSubModal('quickscan')}
 	                      className="relative w-full text-left"
 	                    >
-                      <div className="grid grid-cols-[48px_1px_1fr_28px] md:grid-cols-[56px_1px_1fr_32px] gap-3 md:gap-4 items-start">
+                      <div className={cardBodyClassName}>
                         <div
                           key={`icon1-${animKey}`}
                           className="relative self-center sc-enter"
                           style={scStyle(350)}
                         >
-                          <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-[16px] bg-[#0b0f10] xcannes-irregular-green-border-icon flex items-center justify-center">
+                          <div className={`${cardIconClassName} xcannes-irregular-green-border-icon`}>
                             <QuickScanIcon />
                           </div>
                         </div>
@@ -922,11 +931,11 @@ export default function WalletDashboardSendChoiceModal({
                           style={scStyle(380)}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-[18px] md:text-[22px] text-white font-light tracking-tight truncate md:whitespace-normal md:break-words">
+                            <p className={cardTitleClassName}>
                               {t('ui_send_simple_title', 'Envoi simple')}
                             </p>
                           </div>
-                          <p className="mt-1 text-[14px] md:text-[17px] font-light leading-snug text-white/50">
+                          <p className={cardHintClassName}>
                             {t('ui_send_simple_hint_long', 'Saisissez une adresse, choisissez la devise et indiquez le montant.')}
                           </p>
 	                          <div
@@ -946,7 +955,7 @@ export default function WalletDashboardSendChoiceModal({
                           className="self-center flex justify-end mr-2 md:mr-0 sc-enter"
                           style={scStyle(480)}
                         >
-                          <svg className="w-7 h-7 md:w-8 md:h-8 text-xcannes-green/90 flex-shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden>
+                          <svg className={`w-7 h-7 md:w-8 md:h-8 text-xcannes-green/90 flex-shrink-0 ${styles.cardArrow}`} viewBox="0 0 24 24" fill="none" aria-hidden>
                             <path d="M7 18L13 12L7 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             <path d="M13 18L19 12L13 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
@@ -989,13 +998,13 @@ export default function WalletDashboardSendChoiceModal({
 	                      onClick={() => openSubModal('payreq')}
 	                      className="relative w-full text-left"
 	                    >
-                      <div className="grid grid-cols-[48px_1px_1fr_28px] md:grid-cols-[56px_1px_1fr_32px] gap-3 md:gap-4 items-start">
+                      <div className={cardBodyClassName}>
                         <div
                           key={`icon2-${animKey}`}
                           className="relative self-center sc-enter"
                           style={scStyle(510)}
                         >
-                          <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-[16px] bg-[#0b0f10] xcannes-irregular-amber-border-icon flex items-center justify-center">
+                          <div className={`${cardIconClassName} xcannes-irregular-amber-border-icon`}>
                             <PayRequestIcon />
                           </div>
                         </div>
@@ -1006,11 +1015,11 @@ export default function WalletDashboardSendChoiceModal({
                           style={scStyle(540)}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-[18px] md:text-[22px] text-white font-light tracking-tight truncate md:whitespace-normal md:break-words">
+                            <p className={cardTitleClassName}>
                               {t('ui_send_choice_pay_request_title', 'Payer une demande')}
                             </p>
                           </div>
-                          <p className="mt-1 text-[14px] md:text-[17px] font-light leading-snug text-white/50">
+                          <p className={cardHintClassName}>
                             {t('ui_send_pay_request_hint', 'Scannez, importez un QR code ou saisissez une demande de paiement.')}
                           </p>
 	                          <div
@@ -1030,7 +1039,7 @@ export default function WalletDashboardSendChoiceModal({
                           className="self-center flex justify-end mr-2 md:mr-0 sc-enter"
                           style={scStyle(640)}
                         >
-                          <svg className="w-7 h-7 md:w-8 md:h-8 text-[#f5a623]/90 flex-shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden>
+                          <svg className={`w-7 h-7 md:w-8 md:h-8 text-[#f5a623]/90 flex-shrink-0 ${styles.cardArrow}`} viewBox="0 0 24 24" fill="none" aria-hidden>
                             <path d="M7 18L13 12L7 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             <path d="M13 18L19 12L13 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>

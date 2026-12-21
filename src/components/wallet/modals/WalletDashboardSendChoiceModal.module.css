@@ -1,0 +1,60 @@
+.inlinePanel {
+  container: wallet-send-choice / inline-size;
+}
+
+@container wallet-send-choice (max-width: 600px) {
+  .inlinePanel .header {
+    padding-block-start: clamp(2rem, 11cqi, 4.125rem);
+  }
+
+  .inlinePanel .heading {
+    font-size: clamp(1.5rem, 5.67cqi, 2.125rem);
+    overflow-wrap: anywhere;
+  }
+
+  .inlinePanel .account {
+    margin-block-start: clamp(1rem, 6.67cqi, 2.5rem);
+  }
+
+  .inlinePanel .list {
+    --list-pad: clamp(0.75rem, 3.33cqi, 1.25rem);
+    padding-inline: var(--list-pad);
+    gap: clamp(1rem, 5.33cqi, 2rem);
+    margin-block-start: clamp(1rem, 5.33cqi, 2rem);
+  }
+
+  .inlinePanel .card {
+    padding: clamp(0.75rem, 3.33cqi, 1.25rem) clamp(0.75rem, 4cqi, 1.5rem);
+  }
+
+  .inlinePanel .cardBody {
+    --card-icon-size: clamp(2.25rem, 9.33cqi, 3.5rem);
+    --card-arrow-size: clamp(1.25rem, 5.33cqi, 2rem);
+    grid-template-columns: var(--card-icon-size) 1px minmax(0, 1fr) var(--card-arrow-size);
+    gap: clamp(0.5rem, 2.67cqi, 1rem);
+  }
+
+  .inlinePanel .cardIcon {
+    inline-size: var(--card-icon-size);
+    block-size: var(--card-icon-size);
+  }
+
+  .inlinePanel .cardIcon > svg {
+    inline-size: 72%;
+    block-size: 72%;
+  }
+
+  .inlinePanel .cardArrow {
+    inline-size: var(--card-arrow-size);
+    block-size: var(--card-arrow-size);
+  }
+
+  .inlinePanel .cardTitle {
+    font-size: clamp(1.0625rem, 3.67cqi, 1.375rem);
+  }
+
+  .inlinePanel .cardHint {
+    font-size: clamp(0.875rem, 2.83cqi, 1.0625rem);
+    overflow-wrap: anywhere;
+  }
+}
