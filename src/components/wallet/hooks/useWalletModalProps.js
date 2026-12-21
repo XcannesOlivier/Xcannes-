@@ -11,6 +11,7 @@
 import { useMemo } from 'react';
 
 export function useWalletModalProps({
+  currencyNames,
   // --- identité du wallet ---
   wallet,
   walletAddresses,
@@ -366,6 +367,7 @@ export function useWalletModalProps({
   // --- Statement shared props ---
   const statementSharedProps = useMemo(
     () => ({
+      currencyNames,
       augmentedTokens: displayTokensWithCurrencyLines || augmentedTokens,
       backendWalletAddress,
       wallet,
@@ -389,6 +391,7 @@ export function useWalletModalProps({
       toast,
     }),
     [
+      currencyNames,
       displayTokensWithCurrencyLines,
       augmentedTokens,
       backendWalletAddress,

@@ -11,7 +11,8 @@ import {
   formatAmountWithSymbol,
   USD_STABLECOINS,
 } from "../walletDashboardConfig";
-import { ShareIcon } from "./statementShared";
+import { getStatementPaymentLabel } from "./statementPaymentLabel";
+import { ShareIcon, stripCountSuffix } from "./statementShared";
 import useStatementWalletLabel from "./useStatementWalletLabel";
 import useStatementDocHash from "./useStatementDocHash";
 import { useSavedAddresses } from "../hooks/useSavedAddresses";
@@ -58,6 +59,10 @@ export default function GlobalStatement({
   const globalTitle = t(
     "ui_global_statement_13e29aa8aa",
     "Activité récente",
+  );
+  const relativePeriod = new Intl.RelativeTimeFormat(
+    locale === "wuu" ? "zh-CN" : [locale, "en"],
+    { numeric: "auto" },
   );
   const MAX_RECENT_TRANSACTIONS = 20;
 
@@ -428,10 +433,10 @@ export default function GlobalStatement({
         });
       }
       if (kind === "PAYMENT_IN" || kind === "XRPL_PAYMENT_IN") {
-        return t("ui_global_tx_received_1c7b2a9d5e", "Payment received");
+        return getStatementPaymentLabel(t, true);
       }
       if (kind === "PAYMENT_OUT" || kind === "XRPL_PAYMENT_OUT") {
-        return t("ui_global_tx_sent_2c7a1d9b5e", "Payment sent");
+        return getStatementPaymentLabel(t, false);
       }
       if (kind === "MOONPAY_BUY") {
         return t("ui_global_tx_moonpay_buy_3c7a1d9b5e", "Purchase");
@@ -641,11 +646,11 @@ export default function GlobalStatement({
           : "";
 
       const title = isConversion
-        ? `Convertion ${from || "—"} → ${to || "—"}`
+        ? t("ui_global_tx_conversion_amounts_7b1c2a9d5e", { defaultValue: "Conversion {{base}} → {{quote}}", base: from || "—", quote: to || "—" })
         : isPaymentOut
-          ? t("ui_sent", "Envoyé")
+          ? getStatementPaymentLabel(t, false)
           : isPaymentIn
-            ? t("ui_received", "Reçu")
+            ? getStatementPaymentLabel(t, true)
             : getMovementTitle(detailMovement);
 
       const subtitle = formatMovementDateTime(detailMovement) || "";
@@ -2210,7 +2215,7 @@ export default function GlobalStatement({
         return `
         <tr>
           <td>${escapeHtml(when)}</td>
-          <td>${escapeHtml(m?.kind || "")}</td>
+          <td>${escapeHtml(normalizeKind(m?.kind) === "CONVERSION" ? t("statement_conversion_label", "Conversion") : getMovementTitle(m))}</td>
           <td>${escapeHtml(from)}</td>
           <td>${escapeHtml(to)}</td>
           <td class="right">${escapeHtml(
@@ -2261,6 +2266,7 @@ export default function GlobalStatement({
     fallbackPeriod,
     formatAmountWithSymbolLocal,
     globalTitle,
+    getMovementTitle,
     ledgerStatusLabel,
     locale,
     recentMovements,
@@ -2483,9 +2489,9 @@ export default function GlobalStatement({
     const kind = normalizeKind(detailMovement?.kind);
     if (kind === "CONVERSION") return t("ui_conversion", "Conversion");
     if (kind === "PAYMENT_IN" || kind === "XRPL_PAYMENT_IN")
-      return t("ui_received", "Reçu");
+      return getStatementPaymentLabel(t, true);
     if (kind === "PAYMENT_OUT" || kind === "XRPL_PAYMENT_OUT")
-      return t("ui_sent", "Envoyé");
+      return getStatementPaymentLabel(t, false);
     if (kind === "XRPL_FEES_TOTAL") return t("ui_fee", "Frais");
     if (kind === "RECONCILE") return t("ui_adjustment", "Ajustement");
     return t("ui_transaction", "Transaction");
@@ -2552,8 +2558,8 @@ export default function GlobalStatement({
     const to = String(detailMovement?.toCurrencyCode || "")
       .toUpperCase()
       .trim();
-    return `Convertion ${from || "—"} → ${to || "—"}`;
-  }, [detailMovement]);
+    return t("ui_global_tx_conversion_amounts_7b1c2a9d5e", { defaultValue: "Conversion {{base}} → {{quote}}", base: from || "—", quote: to || "—" });
+  }, [detailMovement, t]);
 
   const detailConversionFrom = useMemo(() => {
     if (!detailMovement) return "—";
@@ -2813,8 +2819,8 @@ export default function GlobalStatement({
                     </svg>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-white/40 font-light">{t("ui_credits_b8166276a0", "Entrées")}</div>
-                    <div className="text-[13px] font-medium text-emerald-400 leading-tight">{cntIn} transaction{cntIn !== 1 ? "s" : ""}</div>
+                    <div className="text-[11px] text-white/40 font-light">{stripCountSuffix(t("ui_credits_b8166276a0", "Entrées"))}</div>
+                    <div className="text-[13px] font-medium text-emerald-400 leading-tight">{t("ui_transactions_count_short", { count: cntIn })}</div>
                   </div>
                 </div>
                 {/* Sorties */}
@@ -2832,8 +2838,8 @@ export default function GlobalStatement({
                     </svg>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-white/40 font-light">{t("ui_debits_38c870b18f", "Sorties")}</div>
-                    <div className="text-[13px] font-medium text-red-400 leading-tight">{cntOut} transaction{cntOut !== 1 ? "s" : ""}</div>
+                    <div className="text-[11px] text-white/40 font-light">{stripCountSuffix(t("ui_debits_38c870b18f", "Sorties"))}</div>
+                    <div className="text-[13px] font-medium text-red-400 leading-tight">{t("ui_transactions_count_short", { count: cntOut })}</div>
                   </div>
                 </div>
                 {/* Conversions */}
@@ -2851,8 +2857,8 @@ export default function GlobalStatement({
                     </svg>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-white/40 font-light">{t("ui_conversions_b604b5ef8b", "Conversions")}</div>
-                    <div className="text-[13px] font-medium text-blue-400 leading-tight">{cntConv} transaction{cntConv !== 1 ? "s" : ""}</div>
+                    <div className="text-[11px] text-white/40 font-light">{stripCountSuffix(t("ui_conversions_b604b5ef8b", "Conversions"))}</div>
+                    <div className="text-[13px] font-medium text-blue-400 leading-tight">{t("ui_transactions_count_short", { count: cntConv })}</div>
                   </div>
                 </div>
                 {/* Total */}
@@ -2863,9 +2869,9 @@ export default function GlobalStatement({
                     </svg>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] text-white/40 font-light">Total</div>
-                    <div className="text-[14px] font-medium text-white/75 leading-tight">{total} transaction{total !== 1 ? "s" : ""}</div>
-                    <div className="text-[10px] text-white/30">ce mois-ci</div>
+                    <div className="text-[11px] text-white/40 font-light">{t("ui_total", "Total")}</div>
+                    <div className="text-[14px] font-medium text-white/75 leading-tight">{t("ui_transactions_count_short", { count: total })}</div>
+                    <div className="text-[10px] text-white/30">{relativePeriod.format(0, "month")}</div>
                   </div>
                 </div>
               </div>
@@ -2878,10 +2884,10 @@ export default function GlobalStatement({
           <div className="flex flex-1 rounded-[16px] ring-1 ring-white/[0.05] ring-inset bg-gradient-to-b from-[#101415] to-[#0d1214]">
             <SegmentedFilterControl
               tabs={[
-                { key: "all",        label: t("ui_all_0c90d41d71", "Tout") },
-                { key: "credit",     label: t("ui_credits_b8166276a0", "Entrées") },
-                { key: "debit",      label: t("ui_debits_38c870b18f", "Sorties") },
-                { key: "conversion", label: t("ui_conversions_b604b5ef8b", "Conversions") },
+                { key: "all",        label: stripCountSuffix(t("ui_all_0c90d41d71", "Tout")) },
+                { key: "credit",     label: stripCountSuffix(t("ui_credits_b8166276a0", "Entrées")) },
+                { key: "debit",      label: stripCountSuffix(t("ui_debits_38c870b18f", "Sorties")) },
+                { key: "conversion", label: stripCountSuffix(t("ui_conversions_b604b5ef8b", "Conversions")) },
               ]}
               value={txFilter}
               onChange={setTxFilter}
@@ -2935,10 +2941,10 @@ export default function GlobalStatement({
                   };
 
                   const groupLabels = {
-                    today: "Aujourd'hui",
-                    week: "Cette semaine",
-                    month: "Ce mois-ci",
-                    earlier: "Plus ancien",
+                    today: relativePeriod.format(0, "day"),
+                    week: relativePeriod.format(0, "week"),
+                    month: relativePeriod.format(0, "month"),
+                    earlier: t("ui_older", "Plus ancien"),
                   };
                   const groupOrder = ["today", "week", "month", "earlier"];
 
@@ -3033,9 +3039,9 @@ export default function GlobalStatement({
                         <div className="min-w-0">
                           <div className="text-[15px] font-light text-white/90 truncate">
                             {isPaymentOut
-                              ? `${t("statement_xrpl_mobile_out", "Envoyé")} ${rowCounterpartyLabel ? `à ${rowCounterpartyLabel}` : ""}`
+                              ? getStatementPaymentLabel(t, false, rowCounterpartyLabel)
                               : isPaymentIn
-                                ? `${t("statement_xrpl_mobile_in", "Reçu")} ${rowCounterpartyLabel ? `de ${rowCounterpartyLabel}` : ""}`
+                                ? getStatementPaymentLabel(t, true, rowCounterpartyLabel)
                                 : getMovementTitle(m)}
                           </div>
                           {isPaymentOut || isPaymentIn ? (

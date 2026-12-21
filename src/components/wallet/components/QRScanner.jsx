@@ -607,13 +607,13 @@ export default function QRScanner({
             <div className="bg-xcannes-green/10 border border-xcannes-green/30 rounded-lg p-3">
               <p className="text-sm text-white/80 text-center">
                 {isStarting
-                  ? "Démarrage de la caméra…"
-                  : "Recherche d'un QR code…"}
+                  ? t("demo_scan_camera_starting", "Activation de la caméra…")
+                  : t("ui_wallet_scan_searching", "Recherche d’un QR code…")}
               </p>
             </div>
             <div className="text-center mt-2">
-              <p className="text-xs text-white/50">Détection automatique activée</p>
-              <p className="text-xs text-white/30 mt-0.5">Adresse de compte · Paiement · Connexion</p>
+              <p className="text-xs text-white/50">{t("ui_wallet_scan_auto_detection", "Détection automatique activée")}</p>
+              <p className="text-xs text-white/30 mt-0.5">{t("ui_wallet_scan_qr_types", "Adresse de compte · Paiement · Connexion")}</p>
             </div>
           </>
         )}

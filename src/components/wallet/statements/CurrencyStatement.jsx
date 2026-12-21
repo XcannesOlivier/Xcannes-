@@ -12,6 +12,7 @@ import Image from "next/image";
 import CurrencyTransactionDetailModal from "./CurrencyTransactionDetailModal";
 import StatementPreviewModal from "./StatementPreviewModal";
 import { ChevronLeftIcon } from "@heroicons/react/24/outline";
+import { getStatementPaymentLabel } from "./statementPaymentLabel";
 import { getCurrencyDescription } from "@/utils/currencyDescriptions";
 import { CRYPTO_ICONS } from "@/utils/marketConstants";
 import { escapeHtml, openPrintWindow, buildFullHtml } from "@/utils/statementExport";
@@ -54,6 +55,7 @@ export default function CurrencyStatement({
   isPreviewMode = false,
   noticeVariant = "preview",
   transactions = [],
+  currencyNames,
   loading = false,
   error = null,
   period = "",
@@ -87,8 +89,8 @@ export default function CurrencyStatement({
     [normalizedCurrency],
   );
   const currencyDescription = useMemo(
-    () => String(getCurrencyDescription(normalizedCurrency) || "").trim(),
-    [normalizedCurrency],
+    () => currencyNames?.[displayCurrency] || String(getCurrencyDescription(displayCurrency) || "").trim(),
+    [currencyNames, displayCurrency],
   );
   const headerTitle = useMemo(() => {
     if (isXrpNetworkView) {
@@ -691,16 +693,12 @@ export default function CurrencyStatement({
         const localized = String(getLocalizedDescription(tx) || "").trim();
         return localized.replace(/^Conversion\\s*/i, "").trim() || localized;
       }
-      const base =
-        tx?.type === "credit"
-          ? t("statement_xrpl_mobile_in", "Reçu")
-          : t("statement_xrpl_mobile_out", "Envoyé");
       const addr = getCounterpartyAddressFromTx(tx);
       const cachedLabel =
         (addr && (counterpartyLabels?.[addr] ?? labelCacheRef.current.get(addr))) ||
         "";
       const name = cachedLabel ? cachedLabel : formatCounterpartyCompact(addr);
-      return name ? `${base} de ${name}` : base;
+      return getStatementPaymentLabel(t, tx?.type === "credit", name);
     },
     [
       counterpartyLabels,
@@ -1107,8 +1105,7 @@ export default function CurrencyStatement({
     if (detailTx?.category === "exchange") {
       return t("statement_conversion_label", "Conversion");
     }
-    if (detailIsOutgoing) return t("statement_xrpl_payment_out", "Paiement envoyé");
-    return t("statement_xrpl_mobile_in", "Reçu");
+    return getStatementPaymentLabel(t, !detailIsOutgoing);
   }, [detailIsOutgoing, detailTx, t]);
 
   const detailIsConversion = detailTx?.category === "exchange";

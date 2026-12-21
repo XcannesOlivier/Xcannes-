@@ -295,8 +295,8 @@ export default function WalletDashboardHeader({
     if (fromList) return fromList;
     const fromMap = trimmed(labelsByAddress?.[wallet]);
     if (fromMap) return fromMap;
-    return "Compte";
-  }, [labelsByAddress, wallet, walletAddresses, walletLabel, trimmed]);
+    return t("ui_account", "Compte");
+  }, [labelsByAddress, wallet, walletAddresses, walletLabel, trimmed, t]);
 
   const otherWalletEntries = useMemo(() => {
     const out = [];
@@ -576,14 +576,14 @@ export default function WalletDashboardHeader({
                         {/* Subtitle */}
                         <div className="px-2.5 md:px-3 pt-2 pb-1">
                           <div className="text-[13px] md:text-[14px] text-white/60">
-                            Changer de compte
+                            {t("ui_switch_wallet", "Changer de compte")}
                           </div>
                         </div>
 
 		                        {otherWalletEntries.map((entry, index) => {
 		                          const addr = entry.addr;
 		                          const label = entry.label;
-	                          const displayName = label || `Compte ${index + 1}`;
+		                          const displayName = label || `${t("ui_account", "Compte")} ${index + 1}`;
 	                          const addressesVisible = Object.keys(addressModes || {}).length > 0;
 	                          const mode = addressModes?.[addr] || "truncated";
 	                          const displayAddress =
@@ -677,7 +677,7 @@ export default function WalletDashboardHeader({
                       type="button"
                       onClick={toggleSwitcher}
                       className="p-0.5 bg-transparent border border-transparent hover:bg-transparent text-white/55 hover:text-white/80 rounded-md transition-all active:scale-95"
-                      aria-label={t("ui_switch_wallet", "Changer de wallet")}
+                      aria-label={t("ui_switch_wallet", "Changer de compte")}
                     >
                       <svg
                         className={`w-[16px] h-[16px] transition-transform duration-[550ms] ${isSwitcherVisible ? "rotate-180 ease-[cubic-bezier(0.16,1,0.3,1)]" : "ease-[cubic-bezier(0.4,0,1,1)]"}`}

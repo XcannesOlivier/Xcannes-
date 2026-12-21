@@ -698,6 +698,7 @@ export default function WalletDashboard({
 
   // ── Modal props (shared desktop & mobile) ──────────────────
   const modalProps = useWalletModalProps({
+    currencyNames,
     wallet,
     walletAddresses,
     switchWallet,

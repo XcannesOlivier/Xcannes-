@@ -1733,7 +1733,7 @@ export default function WalletDashboardReceiveModal({
                                 .filter((opt) => opt?.value && opt.value !== wallet)
                                 .map((opt, idx) => {
                                   const addr = opt.value;
-                                  const displayName = opt.label || `Compte ${idx + 1}`;
+                                  const displayName = opt.label || `${t('ui_account', 'Compte')} ${idx + 1}`;
                                   const addressesVisible = Object.keys(shareAddressModes || {}).length > 0;
                                   const mode = shareAddressModes?.[addr] || 'truncated';
                                   const displayAddress =
@@ -2047,7 +2047,7 @@ export default function WalletDashboardReceiveModal({
                                     .filter((opt) => opt?.value && opt.value !== wallet)
                                     .map((opt, idx) => {
                                       const addr = opt.value;
-                                      const displayName = opt.label || `Compte ${idx + 1}`;
+                                      const displayName = opt.label || `${t('ui_account', 'Compte')} ${idx + 1}`;
                                       const addressesVisible = Object.keys(requestAddressModes || {}).length > 0;
                                       const mode = requestAddressModes?.[addr] || 'truncated';
                                       const displayAddress =

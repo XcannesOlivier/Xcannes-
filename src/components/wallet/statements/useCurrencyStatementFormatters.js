@@ -6,6 +6,7 @@ import {
   formatAmountWithSymbol,
   getDisplayCurrencyCode,
 } from "../walletDashboardConfig";
+import { getStatementPaymentLabel } from "./statementPaymentLabel";
 import { getCurrencyFlag, isSvgIcon } from "./statementShared";
 
 /**
@@ -121,34 +122,16 @@ export default function useCurrencyStatementFormatters({
         .toLowerCase();
 
       if (kind === "PAYMENT_OUT") {
-        if (compactLabels) {
-          return t("statement_xrpl_mobile_out", "Sent");
-        }
-        return counterparty
-          ? t("statement_payment_out_to", "Envoyé à {{counterparty}}", {
-              counterparty,
-            })
-          : t("statement_payment_out_generic", "Paiement envoyé");
+        return getStatementPaymentLabel(t, false, compactLabels ? undefined : counterparty);
       }
       if (kind === "PAYMENT_IN") {
-        if (compactLabels) {
-          return t("statement_xrpl_mobile_in", "Received");
-        }
-        return counterparty
-          ? t("statement_payment_in_from", "Reçu de {{counterparty}}", {
-              counterparty,
-            })
-          : t("statement_payment_in_generic", "Paiement reçu");
+        return getStatementPaymentLabel(t, true, compactLabels ? undefined : counterparty);
       }
       if (kind === "XRPL_PAYMENT_OUT") {
-        return compactLabels
-          ? t("statement_xrpl_mobile_out", "Sent")
-          : t("statement_xrpl_payment_out", "Paiement envoyé");
+        return getStatementPaymentLabel(t, false);
       }
       if (kind === "XRPL_PAYMENT_IN") {
-        return compactLabels
-          ? t("statement_xrpl_mobile_in", "Received")
-          : t("statement_xrpl_payment_in", "Paiement reçu");
+        return getStatementPaymentLabel(t, true);
       }
       if (kind === "MOONPAY_BUY") {
         return t("statement_buy_bank", "Purchase by bank payment");

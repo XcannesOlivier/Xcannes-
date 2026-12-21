@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import WalletWordmark from "../components/WalletWordmark";
 
 /**
  * GlobalMovementDetailModal
@@ -398,9 +399,8 @@ export default function GlobalMovementDetailModal({
           ) : null}
         </div>
 
-        {/* Footer XCANNES */}
-        <div className="mt-1.5 text-center text-[11px] tracking-[0.08em] text-white/30">
-          XCANNES
+        <div className="mt-1.5 flex min-h-4 items-center justify-center">
+          <WalletWordmark width={74} />
         </div>
       </div>
     </div>,

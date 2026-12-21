@@ -14,6 +14,7 @@ import GlobalStatement from "../statements/GlobalStatement";
 import { useModalTransition } from "@/hooks/useModalTransition";
 
 export default function WalletDashboardStatementModals({
+  currencyNames,
   augmentedTokens,
   backendWalletAddress,
   wallet,
@@ -511,6 +512,7 @@ export default function WalletDashboardStatementModals({
         <div className={inlineCurrencyStatementClassName}>
           <CurrencyStatement
             currency={selectedStatementToken.currency}
+            currencyNames={currencyNames}
             balance={
               statementBalance !== null &&
               statementBalance !== undefined &&
@@ -604,6 +606,7 @@ export default function WalletDashboardStatementModals({
       !inlineCurrencyStatement ? (
         <CurrencyStatement
           currency={effectiveCurrencyToken.currency}
+          currencyNames={currencyNames}
           balance={
             statementBalance !== null &&
             statementBalance !== undefined &&

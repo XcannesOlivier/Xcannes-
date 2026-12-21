@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslation } from "next-i18next";
+import WalletWordmark from "./WalletWordmark";
 
 const SCAN_LABEL_KEY = "ui_scan_qr_code_12fa63d927";
-const BRAND_KEY = "ui_xcannes_3cdc66a392";
 const TAGLINE_KEY = "ui_global_usd_wallet_202f7e48be";
 
 function ScanIcon() {
@@ -58,7 +58,7 @@ export default function WalletDashboardFooter({ onScan, addCurrencySlot, onHisto
                 aria-label={t(SCAN_LABEL_KEY, "Scan QR Code")}
               >
                 <ScanIcon />
-                <span className="text-[14px] font-light tracking-wide leading-none text-white/55 group-hover:text-white/75 transition-colors">Scanner</span>
+                <span className="text-[14px] font-light tracking-wide leading-none text-white/55 group-hover:text-white/75 transition-colors">{t("ui_wallet_scan_action", "Scanner")}</span>
               </button>
             </div>
           ) : null}
@@ -97,9 +97,7 @@ export default function WalletDashboardFooter({ onScan, addCurrencySlot, onHisto
 
       {/* Desktop footer */}
       <div className="hidden min-h-[52px] items-center justify-center px-5 py-4 md:flex md:min-h-[36px] md:px-4 md:py-2 md:bg-[#0b0f10]">
-        <span className="font-orbitron text-xl font-light uppercase leading-none tracking-[0.24em] text-white/80">
-          {t(BRAND_KEY, "XCANNES")}
-        </span>
+        <WalletWordmark width={120} />
       </div>
     </div>
   );

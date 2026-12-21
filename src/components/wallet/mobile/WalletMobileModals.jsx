@@ -26,6 +26,7 @@ const INITIAL_USD_SWAP_STATE = {
   subtitleOverride: "",
 };
 import QRScanner from "../components/QRScanner";
+import { useTranslation } from "next-i18next";
 import WalletDashboardSendModal from "../modals/WalletDashboardSendModal";
 import WalletDashboardReceiveModal from "../modals/WalletDashboardReceiveModal";
 import WalletDashboardSwapModal from "../modals/WalletDashboardSwapModal";
@@ -87,6 +88,7 @@ export default function WalletMobileModals({
   // mobile cash uses augmentedTokens (not selectableTokens)
   augmentedTokens,
 }) {
+  const { t } = useTranslation("common");
   const [usdSwapState, setUsdSwapState] = useState(INITIAL_USD_SWAP_STATE);
   const {
     prefillAmount: usdSwapPrefillAmount,
@@ -434,7 +436,7 @@ export default function WalletMobileModals({
                 </div>
                 {/* Titre */}
                 <p className="w-full text-center text-sm text-white/45 px-6 pt-4 pb-0">
-                  Scannez une adresse, une demande de paiement ou un QR de connexion.
+                  {t("demo_scan_frame_instructions", "Scannez une adresse, une demande de paiement ou un QR de connexion.")}
                 </p>
                   <QRScanner
                     isOpen={true}

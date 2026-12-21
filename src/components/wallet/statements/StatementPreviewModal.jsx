@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { createPortal } from "react-dom";
 
 /**
@@ -6,6 +7,8 @@ import { createPortal } from "react-dom";
  * (plus petit que le modal principal, les côtés sont visibles).
  */
 export default function StatementPreviewModal({ html, title, onClose, onPrint, printing }) {
+  const { t } = useTranslation("common");
+  const previewLabel = t("ui_status_preview", "Aperçu");
   if (typeof document === "undefined") return null;
 
   return createPortal(
@@ -24,7 +27,7 @@ export default function StatementPreviewModal({ html, title, onClose, onPrint, p
         {/* Header blanc */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 bg-white border-b border-gray-200 shrink-0">
           <span className="text-[13px] font-semibold text-gray-700 truncate min-w-0">
-            {title || "Relevé"}
+            {title || previewLabel}
           </span>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -47,13 +50,13 @@ export default function StatementPreviewModal({ html, title, onClose, onPrint, p
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                 <rect x="6" y="14" width="12" height="8" />
               </svg>
-              <span>{printing ? "…" : "Imprimer / PDF"}</span>
+              <span>{printing ? "…" : t("ui_print_1313eff37c", "Imprimer")}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
               className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-gray-800 transition-colors text-sm font-bold leading-none"
-              aria-label="Fermer l'aperçu"
+              aria-label={t("close", "Fermer")}
             >
               ✕
             </button>
@@ -63,7 +66,7 @@ export default function StatementPreviewModal({ html, title, onClose, onPrint, p
         {/* iframe avec le relevé */}
         <iframe
           srcDoc={html}
-          title="Aperçu du relevé"
+          title={title || previewLabel}
           className="w-full flex-1 bg-white"
           style={{ border: "none", minHeight: "400px" }}
         />
