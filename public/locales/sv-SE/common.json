@@ -362,7 +362,7 @@
     },
     {
       "title": "Dina pengar förtjänar bättre.",
-      "description": "Skicka pengar mellan XCANNES-konton med nästan inga avgifter, även till andra sidan jorden.",
+      "description": "Skicka pengar mellan XCANNES-konton med nästan inga avgifter*, även till andra sidan jorden.\n* Endast XRPL-nätverkets avgifter tillkommer. Minimiavgiften för en standardtransaktion är 0,00001 XRP (en bråkdel av en amerikansk cent).",
       "benefits": [
         "Betalningar till minimal kostnad mellan XCANNES-konton",
         "Ingen XCANNES-provision på dessa betalningar",
@@ -1182,6 +1182,7 @@
     "total_received": "Totalt mottogs"
   },
   "home_convert_global_statement": {
+    "download": "Ladda ned",
     "balances": "Kontobalanser",
     "export_description": "Förhandsgranskning av uttalanden med den totala balansen och de senaste transaktionerna.",
     "heading": "{{count}} steg för att se ditt globala uttalande",

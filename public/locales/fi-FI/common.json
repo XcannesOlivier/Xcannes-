@@ -362,7 +362,7 @@
     },
     {
       "title": "Rahasi ansaitsevat parempaa.",
-      "description": "Lähetä rahaa XCANNES-tilien välillä lähes ilman kuluja, vaikka toiselle puolelle maailmaa.",
+      "description": "Lähetä rahaa XCANNES-tilien välillä lähes ilman kuluja*, vaikka toiselle puolelle maailmaa.\n* Vain XRPL-verkon maksut veloitetaan. Tavallisen tapahtuman vähimmäismaksu on 0,00001 XRP (murto-osa Yhdysvaltain sentistä).",
       "benefits": [
         "Edulliset maksut XCANNES-tilien välillä",
         "XCANNES ei peri näistä maksuista provisiota",
@@ -1182,6 +1182,7 @@
     "total_received": "Saadut yhteensä"
   },
   "home_convert_global_statement": {
+    "download": "Lataa",
     "balances": "Tilien saldot",
     "export_description": "Lausuma esikatselu kokonaissaldosta ja viimeaikaisista tapahtumista.",
     "heading": "{{count}}-askeleet nähdäksesi yleisen lausumasi",

@@ -362,7 +362,7 @@
     },
     {
       "title": "侬个铜钿值得更加好。",
-      "description": "XCANNES 账户之间转账几乎勿要手续费，哪怕勒地球另外一头。",
+      "description": "XCANNES 账户之间转账几乎勿要手续费*，哪怕勒地球另外一头。\n* 只收 XRPL 网络费。标准交易最低收 0.00001 XRP（勿到一美分）。",
       "benefits": [
         "XCANNES 账户之间低成本付款",
         "迭些付款 XCANNES 勿收佣金",
@@ -1121,6 +1121,7 @@
     "intro": "直接勒账户里向兑换搭跟踪交易。"
   },
   "home_convert_global_statement": {
+    "download": "下载",
     "heading": "看总账单有 {{count}} 步",
     "total_balance": "总余额",
     "balances": "账户余额",

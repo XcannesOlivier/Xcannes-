@@ -362,7 +362,7 @@
     },
     {
       "title": "Tiền của bạn xứng đáng được nhiều hơn.",
-      "description": "Gửi tiền giữa các tài khoản XCANNES với phí gần như bằng không, dù ở bên kia thế giới.",
+      "description": "Gửi tiền giữa các tài khoản XCANNES với phí gần như bằng không*, dù ở bên kia thế giới.\n* Chỉ áp dụng phí mạng XRPL. Mức phí tối thiểu cho một giao dịch tiêu chuẩn là 0,00001 XRP (chưa đến một xu Mỹ).",
       "benefits": [
         "Thanh toán chi phí thấp giữa các tài khoản XCANNES",
         "XCANNES không thu hoa hồng cho các khoản thanh toán này",
@@ -1180,6 +1180,7 @@
     "total_received": "Đã nhận hoàn toàn"
   },
   "home_convert_global_statement": {
+    "download": "Tải về",
     "balances": "Tài khoản cân bằng",
     "export_description": "Xem trước bài phát biểu với toàn bộ sự cân bằng và giao dịch gần đây.",
     "heading": "{{count}} bước để xem tuyên bố toàn cục của bạn",

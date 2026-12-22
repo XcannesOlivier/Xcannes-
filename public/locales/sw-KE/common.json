@@ -362,7 +362,7 @@
     },
     {
       "title": "Pesa zako zinastahili zaidi.",
-      "description": "Tuma pesa kati ya akaunti za XCANNES kwa ada ndogo sana, hata upande mwingine wa dunia.",
+      "description": "Tuma pesa kati ya akaunti za XCANNES kwa ada ndogo sana*, hata upande mwingine wa dunia.\n* Ada za mtandao wa XRPL pekee ndizo zinazotumika. Ada ya chini kwa muamala wa kawaida ni XRP 0.00001 (sehemu ya senti moja ya dola ya Marekani).",
       "benefits": [
         "Malipo ya gharama ndogo kati ya akaunti za XCANNES",
         "Hakuna kamisheni ya XCANNES kwenye malipo haya",
@@ -1178,6 +1178,7 @@
     "total_received": "Jumla ya waliopokewa"
   },
   "home_convert_global_statement": {
+    "download": "Pakua",
     "balances": "Usawaziko wa Hesabu",
     "export_description": "Taarifa za kimbele kwa usawaziko kamili na shughuli za hivi karibuni.",
     "heading": "{{count}} hatua za kuona taarifa yako ya duniani pote",

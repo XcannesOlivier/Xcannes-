@@ -125,6 +125,7 @@
     }
   },
   "home_convert_global_statement": {
+    "download": "Download",
     "balances": "Account balances",
     "total_balance": "Total balance",
     "print_pdf": "Print / PDF",
@@ -784,7 +785,7 @@
     },
     {
       "title": "Your money deserves better.",
-      "description": "Send money between XCANNES accounts with almost no fees*, even halfway around the world.\n* Only XRPL network fees apply to transfers between XCANNES accounts. The minimum for a standard transaction is 0.00001 XRP (10 drops) and may rise with network load.",
+      "description": "Send money between XCANNES accounts with almost no fees*, even halfway around the world.\n* Only XRPL network fees apply. The minimum for a standard transaction is 0.00001 XRP (a fraction of a U.S. cent).",
       "benefits": [
         "Low-cost payments between XCANNES accounts",
         "No XCANNES commission on these payments",

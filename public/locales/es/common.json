@@ -122,6 +122,7 @@
     }
   },
   "home_convert_global_statement": {
+    "download": "Descargar",
     "balances": "Saldos de la cuenta",
     "total_balance": "Saldo total",
     "print_pdf": "Imprimir / PDF",
@@ -704,7 +705,7 @@
     },
     {
       "title": "Tu dinero se merece más.",
-      "description": "Envía dinero entre cuentas XCANNES con comisiones casi inexistentes, incluso al otro lado del mundo.",
+      "description": "Envía dinero entre cuentas XCANNES con comisiones casi inexistentes*, incluso al otro lado del mundo.\n* Solo se aplican las comisiones de la red XRPL. El mínimo para una transacción estándar es de 0,00001 XRP (una fracción de un centavo de dólar estadounidense).",
       "benefits": [
         "Pagos de coste mínimo entre cuentas XCANNES",
         "XCANNES no cobra comisión en estos pagos",

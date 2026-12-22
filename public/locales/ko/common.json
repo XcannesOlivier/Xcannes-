@@ -362,7 +362,7 @@
     },
     {
       "title": "내 돈에는 더 나은 선택이 필요합니다.",
-      "description": "지구 반대편이라도 XCANNES 계정 간 거의 수수료 없이 돈을 보내세요.",
+      "description": "지구 반대편이라도 XCANNES 계정 간 거의 수수료 없이* 돈을 보내세요.\n* XRPL 네트워크 수수료만 적용됩니다. 표준 거래의 최소 수수료는 0.00001 XRP(미화 1센트 미만)입니다.",
       "benefits": [
         "XCANNES 계정 간 최소 비용 결제",
         "해당 결제에 XCANNES 수수료 없음",
@@ -1186,6 +1186,7 @@
     "total_received": "의논하기"
   },
   "home_convert_global_statement": {
+    "download": "다운로드",
     "balances": "계정 잔고",
     "export_description": "성명 전체 잔액 및 최근 거래와 미리보기.",
     "heading": "{{count}} 단계는 글로벌 문헌을 볼 수 있습니다.",

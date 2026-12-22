@@ -362,7 +362,7 @@
     },
     {
       "title": "Voss daners meritan dapli.",
-      "description": "Tramettai daners tranter contos XCANNES quasi senza taxas, era da l’autra vart dal mund.",
+      "description": "Tramettai daners tranter contos XCANNES quasi senza taxas*, era da l’autra vart dal mund.\n* I valan mo las taxas da la rait XRPL. La taxa minimala per ina transacziun da standard è 0,00001 XRP (ina fracziun d’in cent american).",
       "benefits": [
         "Pajaments tranter contos XCANNES a custs minimals",
         "Naginas cumissiuns XCANNES sin quests pajaments",
@@ -1121,6 +1121,7 @@
     "intro": "Converti Voss daners e suandai Vossas operaziuns directamain da Voss conto."
   },
   "home_convert_global_statement": {
+    "download": "Telechargiar",
     "heading": "Extract general en {{count}} pass",
     "total_balance": "Saldo total",
     "balances": "Saldos dal conto",

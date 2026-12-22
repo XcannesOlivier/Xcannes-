@@ -362,7 +362,7 @@
     },
     {
       "title": "Twoje pieniądze zasługują na więcej.",
-      "description": "Przesyłaj pieniądze między kontami XCANNES niemal bez opłat, nawet na drugi koniec świata.",
+      "description": "Przesyłaj pieniądze między kontami XCANNES niemal bez opłat*, nawet na drugi koniec świata.\n* Obowiązują tylko opłaty sieci XRPL. Minimalna opłata za standardową transakcję wynosi 0,00001 XRP (ułamek centa amerykańskiego).",
       "benefits": [
         "Płatności między kontami XCANNES przy minimalnym koszcie",
         "Brak prowizji XCANNES od tych płatności",
@@ -1184,6 +1184,7 @@
     "total_received": "Ogółem otrzymane"
   },
   "home_convert_global_statement": {
+    "download": "Pobierz",
     "balances": "Salda rachunków",
     "export_description": "Podgląd deklaracji z saldem całkowitym i ostatnich transakcji.",
     "heading": "{{count}} kroki, aby zobaczyć swoje globalne oświadczenie",

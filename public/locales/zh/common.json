@@ -362,7 +362,7 @@
     },
     {
       "title": "您的资金值得更好的选择。",
-      "description": "即使远在世界另一端，也能在 XCANNES 账户间以近乎零成本转账。",
+      "description": "即使远在世界另一端，也能在 XCANNES 账户间以近乎零成本*转账。\n* 仅收取 XRPL 网络费用。标准交易的最低手续费为 0.00001 XRP（不到一美分）。",
       "benefits": [
         "XCANNES 账户间低成本支付",
         "XCANNES 不对这些支付收取佣金",
@@ -1180,6 +1180,7 @@
     "total_received": "实收共计"
   },
   "home_convert_global_statement": {
+    "download": "下载",
     "balances": "账户余额",
     "export_description": "报表预览总余额和最近的交易。",
     "heading": "{{count}} 查看您全球声明的步骤",

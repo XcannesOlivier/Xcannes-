@@ -125,6 +125,7 @@
     }
   },
   "home_convert_global_statement": {
+    "download": "Télécharger",
     "balances": "Soldes du compte",
     "total_balance": "Solde total",
     "print_pdf": "Imprimer / PDF",
@@ -751,7 +752,7 @@
   "home_hero_pillar_backs": [
     {"title": "Votre argent, à votre rythme.", "description": "Envoyez, recevez et convertissez vos devises en quelques secondes, où que vous soyez.", "benefits": ["Plusieurs devises, un seul compte", "Paiements internationaux en quelques secondes", "Conversion instantanée de devises", "Disponible 24 h/24 et 7 j/7"], "signature": "Votre argent, sans contraintes."},
     {"title": "Vous seul gardez le contrôle.", "description": "Votre smartphone est votre clé personnelle de sécurité. Gardez la maîtrise de votre compte et de vos transactions.", "benefits": ["Authentification par Face ID ou Touch ID", "Validation des transactions sur smartphone", "Connexion sécurisée par QR code", "Accès sur smartphone, tablette et ordinateur"], "signature": "Votre argent. Votre autorisation."},
-    {"title": "Votre argent mérite mieux.", "description": "Envoyez de l'argent entre comptes XCANNES avec des frais quasi inexistants*, même à l'autre bout du monde.\n* Pour les transferts entre comptes XCANNES, seuls les frais du réseau XRPL s’appliquent. Le minimum pour une transaction standard est de 0,00001 XRP (10 drops) et peut augmenter selon la charge du réseau.", "benefits": ["Paiements entre comptes XCANNES à coût minime", "Aucune commission XCANNES sur ces paiements", "Frais affichés avant chaque validation", "Transparence sur chaque transaction"], "signature": "Votre argent va plus loin."}
+    {"title": "Votre argent mérite mieux.", "description": "Envoyez de l'argent entre comptes XCANNES avec des frais quasi inexistants*, même à l'autre bout du monde.\n* Seuls les frais du réseau XRPL s’appliquent. Le minimum pour une transaction standard est de 0,00001 XRP (une fraction de centime de dollar).", "benefits": ["Paiements entre comptes XCANNES à coût minime", "Aucune commission XCANNES sur ces paiements", "Frais affichés avant chaque validation", "Transparence sur chaque transaction"], "signature": "Votre argent va plus loin."}
   ],
   "home_hero_values": [
     {"title": "L'accessibilité financière", "description": "Un compte accessible à tous sans justificatif d'identité à l'ouverture."},

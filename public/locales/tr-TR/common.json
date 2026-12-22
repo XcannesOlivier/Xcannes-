@@ -362,7 +362,7 @@
     },
     {
       "title": "Paranız daha iyisini hak ediyor.",
-      "description": "Dünyanın öbür ucuna bile XCANNES hesapları arasında yok denecek kadar düşük ücretlerle para gönderin.",
+      "description": "Dünyanın öbür ucuna bile XCANNES hesapları arasında yok denecek kadar düşük ücretlerle* para gönderin.\n* Yalnızca XRPL ağ ücretleri uygulanır. Standart bir işlem için asgari ücret 0,00001 XRP’dir (bir ABD sentinin küçük bir kesri).",
       "benefits": [
         "XCANNES hesapları arasında düşük maliyetli ödemeler",
         "Bu ödemelerde XCANNES komisyonu yok",
@@ -1180,6 +1180,7 @@
     "total_received": "Alınan toplam"
   },
   "home_convert_global_statement": {
+    "download": "İndir",
     "balances": "Hesap dengeleri",
     "export_description": "Tüm denge ve son işlemlerle önizleme.",
     "heading": "{{count}}, küresel ifadenizi görüntülemek için adımlar",

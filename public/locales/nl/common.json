@@ -362,7 +362,7 @@
     },
     {
       "title": "Je geld verdient beter.",
-      "description": "Verstuur geld tussen XCANNES-accounts met vrijwel geen kosten, zelfs naar de andere kant van de wereld.",
+      "description": "Verstuur geld tussen XCANNES-accounts met vrijwel geen kosten*, zelfs naar de andere kant van de wereld.\n* Alleen de netwerkkosten van XRPL zijn van toepassing. Het minimum voor een standaardtransactie is 0,00001 XRP (een fractie van een Amerikaanse cent).",
       "benefits": [
         "Betalen tussen XCANNES-accounts tegen minimale kosten",
         "Geen XCANNES-commissie op deze betalingen",
@@ -1181,6 +1181,7 @@
     "total_received": "Totaal"
   },
   "home_convert_global_statement": {
+    "download": "Downloaden",
     "balances": "Rekeningsaldo's",
     "export_description": "Overzicht van de verklaringen met het totale saldo en recente transacties.",
     "heading": "{{count}} stappen om uw globale verklaring te bekijken",

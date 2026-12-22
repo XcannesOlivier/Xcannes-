@@ -362,7 +362,7 @@
     },
     {
       "title": "Pengene dine fortjener bedre.",
-      "description": "Send penger mellom XCANNES-kontoer med nesten ingen gebyrer, selv til den andre siden av verden.",
+      "description": "Send penger mellom XCANNES-kontoer med nesten ingen gebyrer*, selv til den andre siden av verden.\n* Kun gebyrene i XRPL-nettverket gjelder. Minstegebyret for en standardtransaksjon er 0,00001 XRP (en brøkdel av en amerikansk cent).",
       "benefits": [
         "Betalinger til minimal kostnad mellom XCANNES-kontoer",
         "Ingen XCANNES-provisjon på disse betalingene",
@@ -1182,6 +1182,7 @@
     "total_received": "Totalt mottatt"
   },
   "home_convert_global_statement": {
+    "download": "Last ned",
     "balances": "Kontobalanser",
     "export_description": "Erklæringsoversikt med den totale saldoen og nylige transaksjoner.",
     "heading": "{{count}} trinn for å vise din globale uttalelse",

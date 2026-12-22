@@ -362,7 +362,7 @@
     },
     {
       "title": "Il tuo denaro merita di più.",
-      "description": "Invia denaro tra conti XCANNES con costi quasi nulli, anche dall’altra parte del mondo.",
+      "description": "Invia denaro tra conti XCANNES con costi quasi nulli*, anche dall’altra parte del mondo.\n* Si applicano solo le commissioni della rete XRPL. Il minimo per una transazione standard è di 0,00001 XRP (una frazione di centesimo di dollaro statunitense).",
       "benefits": [
         "Pagamenti tra conti XCANNES a costo minimo",
         "Nessuna commissione XCANNES su questi pagamenti",
@@ -1183,6 +1183,7 @@
     "total_received": "Totale ricevuto"
   },
   "home_convert_global_statement": {
+    "download": "Scarica",
     "balances": "Bilanci degli account",
     "export_description": "Anteprima dichiarazione con il saldo totale e le transazioni recenti.",
     "heading": "{{count}} si impegna a visualizzare la tua dichiarazione globale",

@@ -362,7 +362,7 @@
     },
     {
       "title": "Ihr Geld verdient mehr.",
-      "description": "Senden Sie Geld zwischen XCANNES-Konten zu nahezu null Gebühren, selbst ans andere Ende der Welt.",
+      "description": "Senden Sie Geld zwischen XCANNES-Konten zu nahezu null Gebühren*, selbst ans andere Ende der Welt.\n* Es fallen nur die Gebühren des XRPL-Netzwerks an. Die Mindestgebühr für eine Standardtransaktion beträgt 0,00001 XRP (ein Bruchteil eines US-Cents).",
       "benefits": [
         "Günstige Zahlungen zwischen XCANNES-Konten",
         "Keine XCANNES-Provision auf diese Zahlungen",
@@ -1182,6 +1182,7 @@
     "total_received": "Gesamtbetrag"
   },
   "home_convert_global_statement": {
+    "download": "Herunterladen",
     "balances": "Bilanzsummen",
     "export_description": "Prognose mit dem Gesamtsaldo und den letzten Transaktionen.",
     "heading": "{{count}} Schritte, um Ihre globale Aussage zu sehen",

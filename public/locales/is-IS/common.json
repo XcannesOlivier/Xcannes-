@@ -362,7 +362,7 @@
     },
     {
       "title": "Peningarnir þínir eiga betra skilið.",
-      "description": "Sendu peninga milli XCANNES-reikninga með nánast engum gjöldum, jafnvel hinum megin á hnettinum.",
+      "description": "Sendu peninga milli XCANNES-reikninga með nánast engum gjöldum*, jafnvel hinum megin á hnettinum.\n* Aðeins gjöld XRPL-netsins eiga við. Lágmarksgjald fyrir hefðbundna færslu er 0,00001 XRP (brot úr bandarísku senti).",
       "benefits": [
         "Ódýrar greiðslur milli XCANNES-reikninga",
         "Engin þóknun frá XCANNES fyrir þessar greiðslur",
@@ -1181,6 +1181,7 @@
     "total_received": "Samtals móttekið"
   },
   "home_convert_global_statement": {
+    "download": "Sækja",
     "balances": "Millibil milli tenginga",
     "export_description": "Forsýn með heildarjafnvægi og nýlegum viðskiptum.",
     "heading": "{{count}} skref til að skoða víðværa yfirlýsingu þínaName",

@@ -362,7 +362,7 @@
     },
     {
       "title": "Äert Geld verdéngt Besseres.",
-      "description": "Schéckt Geld tëscht XCANNES-Konte mat bal kenge Käschten, och op déi aner Säit vun der Welt.",
+      "description": "Schéckt Geld tëscht XCANNES-Konte mat bal kenge Käschten*, och op déi aner Säit vun der Welt.\n* Et falen nëmmen d’Fraisen vum XRPL-Netzwierk un. D’Mindestfrais fir eng Standardtransaktioun ass 0,00001 XRP (e Brochdeel vun engem US-Cent).",
       "benefits": [
         "Gënschteg Bezuelungen tëscht XCANNES-Konten",
         "Keng XCANNES-Kommissioun op dëse Bezuelungen",
@@ -1121,6 +1121,7 @@
     "intro": "Wiesselt Är Suen direkt am Kont ëm a verfollegt Är Transaktiounen."
   },
   "home_convert_global_statement": {
+    "download": "Eroflueden",
     "heading": "Gesamtkontoauszuch a {{count}} Schrëtt",
     "total_balance": "Gesamtsolde",
     "balances": "Solde vum Kont",

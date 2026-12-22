@@ -362,7 +362,7 @@
     },
     {
       "title": "あなたのお金に、より良い選択を。",
-      "description": "世界の反対側にいても、XCANNESアカウント間ならほとんど手数料をかけずに送金できます。",
+      "description": "世界の反対側にいても、XCANNESアカウント間ならほとんど手数料をかけずに*送金できます。\n* かかるのはXRPLのネットワーク手数料のみです。標準的な取引の最低手数料は0.00001 XRP（1米セント未満）です。",
       "benefits": [
         "XCANNESアカウント間の低コストな支払い",
         "対象の支払いにXCANNESの手数料なし",
@@ -1181,6 +1181,7 @@
     "total_received": "受領総額"
   },
   "home_convert_global_statement": {
+    "download": "ダウンロード",
     "balances": "口座残高",
     "export_description": "残高と最近の取引でステートメントプレビュー。",
     "heading": "{{count}} は、グローバルステートメントを閲覧するための手順です。",

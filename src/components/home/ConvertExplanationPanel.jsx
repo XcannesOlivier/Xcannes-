@@ -1,5 +1,5 @@
 import {
-  ArrowDownIcon, ArrowsRightLeftIcon, ArrowRightIcon, ArrowUpIcon,
+  ArrowDownIcon, ArrowDownTrayIcon, ArrowsRightLeftIcon, ArrowRightIcon, ArrowUpIcon,
   ChevronRightIcon, PrinterIcon, ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import ExplanationTitle from "./ExplanationTitle";
@@ -49,8 +49,8 @@ function GlobalStatementExample({ t, locale }) {
         ))}
       </ul>
       <div className={styles.exportPreview}>
-        <PrinterIcon aria-hidden="true" />
-        <div><strong>{t(`${GLOBAL}.print_pdf`)}</strong><p>{t(`${GLOBAL}.export_description`)}</p></div>
+        <ArrowDownTrayIcon aria-hidden="true" />
+        <div><strong>{t("home_convert_global_statement.download")}</strong><p>{t(`${GLOBAL}.export_description`)}</p></div>
       </div>
     </figure>
   );
