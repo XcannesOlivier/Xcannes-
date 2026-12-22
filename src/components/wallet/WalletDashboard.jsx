@@ -13,6 +13,7 @@ import { useWalletMeta } from './hooks/useWalletMeta';
 import { lockBodyScroll } from '@/utils/bodyScrollLock';
 import { useXrplConnectionIndicator } from './hooks/useXrplConnectionIndicator';
 import { useWalletLabel } from './hooks/useWalletLabel';
+import { useWalletDisplayLabels } from './hooks/useWalletDisplayLabels';
 import WalletDashboardFooter from './components/WalletDashboardFooter';
 import WalletDashboardHeader from './components/WalletDashboardHeader';
 import WalletDashboardActionRow from './components/WalletDashboardActionRow';
@@ -202,9 +203,12 @@ export default function WalletDashboard({
   const walletHasCustomLabel = Boolean(
     String(walletLabel || '').trim() && String(walletLabel || '').trim() !== t('nav_wallet', 'Wallet'),
   );
+  const { activeWalletLabel, otherWalletEntries } = useWalletDisplayLabels(
+    walletAddresses, wallet, clWalletLabel, t("ui_account", "Compte"),
+  );
   const { renderWalletMeta } = useWalletMeta({
     walletAddress: wallet,
-    walletLabel,
+    walletLabel: activeWalletLabel,
     hideAddress: true,
     labelPrefix: t('ui_current_account_prefix', 'Compte actuel:'),
   });
@@ -817,6 +821,8 @@ export default function WalletDashboard({
             totalInUsd={totalInUsd}
             xrplConnectionIndicator={xrplConnectionIndicator}
             walletLabel={walletLabel}
+            activeWalletLabel={activeWalletLabel}
+            otherWalletEntries={otherWalletEntries}
             walletHeaderToast={walletHeaderToast}
             onCopyAddress={handleCopyAddress}
             onRefreshWallet={handleRefreshWallet}

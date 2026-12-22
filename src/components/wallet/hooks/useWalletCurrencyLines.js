@@ -58,7 +58,7 @@ export function useWalletCurrencyLines(address) {
     unallocatedRlusd: null,
   });
   const [reconciliation, setReconciliation] = useState(null);
-  const [walletLabel, setWalletLabel] = useState('');
+  const [walletLabel, setWalletLabel] = useState(null);
   const [defaultCurrency, setDefaultCurrency] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -72,7 +72,7 @@ export function useWalletCurrencyLines(address) {
   activeAddressRef.current = String(address || "");
 
   // ── Apply a data payload to all state slices ───────────────
-  const applyData = useCallback((data) => {
+  const applyData = useCallback((data, labelAddress) => {
     setLines(Array.isArray(data.lines) ? data.lines : []);
     setSummary({
       rlusdOnChain: data.rlusdOnChain ?? null,
@@ -80,7 +80,7 @@ export function useWalletCurrencyLines(address) {
       unallocatedRlusd: data.unallocatedRlusd ?? null,
     });
     setReconciliation(data.reconciliation || null);
-    setWalletLabel(data.walletLabel || '');
+    setWalletLabel({ address: labelAddress, label: data.walletLabel || '' });
     setDefaultCurrency(data.defaultCurrency || null);
   }, []);
 
@@ -93,7 +93,7 @@ export function useWalletCurrencyLines(address) {
         unallocatedRlusd: null,
       });
       setReconciliation(null);
-      setWalletLabel('');
+      setWalletLabel(null);
       setDefaultCurrency(null);
       setLoading(false);
       setError(null);
@@ -121,7 +121,7 @@ export function useWalletCurrencyLines(address) {
       if (seq !== requestSeqRef.current) return;
       if (activeAddressRef.current !== requestAddress) return;
 
-      applyData(data);
+      applyData(data, address);
       writeClCache(address, data);
       setInitialReady(true);
     } catch (err) {
@@ -167,7 +167,7 @@ export function useWalletCurrencyLines(address) {
           throw new Error(data.error || "Failed to save wallet currency line");
         }
 
-        applyData(data);
+        applyData(data, address);
         writeClCache(address, data);
 
         return data;
@@ -196,7 +196,7 @@ export function useWalletCurrencyLines(address) {
       unallocatedRlusd: null,
     });
     setReconciliation(null);
-    setWalletLabel("");
+    setWalletLabel(null);
     setDefaultCurrency(null);
     setError(null);
     setInitialReady(false);
@@ -207,7 +207,7 @@ export function useWalletCurrencyLines(address) {
     // SWR: hydrate from stale cache (up to CL_CACHE_MAX_STALE_MS), then revalidate.
     const cached = peekClCache(address) || readClCache(address);
     if (cached) {
-      applyData(cached);
+      applyData(cached, address);
       setInitialReady(true);
       hydratedRef.current = true;
       // Revalidate silently in the background
@@ -221,7 +221,7 @@ export function useWalletCurrencyLines(address) {
     lines,
     summary,
     reconciliation,
-    walletLabel,
+    walletLabel: walletLabel && walletLabel.address === address ? walletLabel.label : "",
     defaultCurrency,
     loading,
     error,

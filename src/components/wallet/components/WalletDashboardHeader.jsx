@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useMemo, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import WalletConnectButton from "@/components/wallet/WalletConnectButton";
 import WalletSettingsDropdown from "@/components/wallet/components/WalletSettingsDropdown";
@@ -8,12 +8,6 @@ import WalletSetupDropdown from "@/components/wallet/components/WalletSetupDropd
 import HeaderLanguageStrip from "@/components/layout/HeaderLanguageStrip";
 import Link from "next/link";
 import { useTranslation } from "next-i18next";
-import { apiUrl } from "@/lib/runtimeConfig";
-import {
-  readWalletLabelCache,
-  writeWalletLabelCache,
-} from "../hooks/walletLabelCache";
-
 function EyeIcon({ className = "h-4 w-4", slashed = false } = {}) {
   return (
     <svg
@@ -58,6 +52,8 @@ export default function WalletDashboardHeader({
   totalInUsd,
   xrplConnectionIndicator,
   walletLabel,
+  activeWalletLabel,
+  otherWalletEntries,
   walletHeaderToast,
   isWalletLabelLocked,
   onOpenInfo,
@@ -126,15 +122,7 @@ export default function WalletDashboardHeader({
     void el.offsetWidth;
     el.classList.add('animate-slide-from-left');
   }, [wallet]);
-  const hasMultipleWallets = useMemo(() => {
-    const set = new Set();
-    for (const w of walletAddresses || []) {
-      const addr = typeof w === "string" ? w : w?.address;
-      if (addr) set.add(addr);
-    }
-    if (wallet) set.add(wallet);
-    return set.size > 1;
-  }, [wallet, walletAddresses]);
+  const hasMultipleWallets = otherWalletEntries.length > 0;
 
   // Fade-out duration: slow (1800ms) after wallet switch, fast (100ms) otherwise
 
@@ -174,144 +162,11 @@ export default function WalletDashboardHeader({
     }, unmountDelay);
   };
   const toggleSwitcher = () => (isSwitcherOpen && !isSwitcherClosingRef.current ? closeSwitcher() : !isSwitcherOpen ? openSwitcher() : undefined);
-  const [labelsByAddress, setLabelsByAddress] = useState({});
-
-  const trimmed = useCallback((v) => String(v || "").trim(), []);
-
-  const walletAddressSet = useMemo(() => {
-    const set = new Set();
-    for (const w of walletAddresses || []) {
-      const addr = typeof w === "string" ? w : w?.address;
-      if (addr) set.add(addr);
-    }
-    if (wallet) set.add(wallet);
-    return set;
-  }, [wallet, walletAddresses]);
-
   useEffect(() => {
     if (!isSwitcherOpen) return;
     closeSwitcher();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wallet]);
-
-  // Hydrate cached labels once (client-side).
-  useEffect(() => {
-    try {
-      const cached = readWalletLabelCache();
-      if (cached && Object.keys(cached).length > 0) {
-        setLabelsByAddress((prev) => ({ ...cached, ...prev }));
-      }
-    } catch {
-      /* ignore */
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Seed/clean label map from walletAddresses and active walletLabel,
-  // so the UI updates immediately on wallet switch.
-  useEffect(() => {
-    if (!hasMultipleWallets) return;
-    setLabelsByAddress((prev) => {
-      const next = { ...prev };
-      for (const w of walletAddresses) {
-        const addr = typeof w === "string" ? w : w?.address;
-        const label = typeof w === "string" ? "" : trimmed(w?.label);
-        if (addr && label) next[addr] = label;
-      }
-      const active = trimmed(walletLabel);
-      if (wallet && active && isWalletLabelLocked) next[wallet] = active;
-      for (const addr of Object.keys(next)) {
-        if (!walletAddressSet.has(addr)) delete next[addr];
-      }
-      writeWalletLabelCache(next);
-      return next;
-    });
-  }, [hasMultipleWallets, isWalletLabelLocked, walletAddresses, walletAddressSet, wallet, walletLabel, trimmed]);
-
-  // Best-effort: resolve missing wallet labels in the background (prefetch).
-  // In native relay mode, the multi-wallet list may not have labels.
-  useEffect(() => {
-    if (!hasMultipleWallets) return;
-
-    let cancelled = false;
-    const controller = new AbortController();
-
-    const addrsToFetch = walletAddresses
-      .map((w) => (typeof w === "string" ? w : w?.address))
-      .filter(Boolean)
-      .filter((addr) => {
-        const entry = walletAddresses.find((w) =>
-          typeof w === "string" ? w === addr : w?.address === addr,
-        );
-        const fromList = typeof entry === "string" ? "" : trimmed(entry?.label);
-        if (fromList) return false;
-        if (trimmed(labelsByAddress?.[addr])) return false;
-        return true;
-      });
-
-    (async () => {
-      // Fetch in parallel (small list) to reduce "late labels" feeling.
-      await Promise.all(
-        addrsToFetch.map(async (addr) => {
-          if (cancelled) return;
-          try {
-            const res = await fetch(
-              apiUrl(
-                `/wallet/label?address=${encodeURIComponent(addr)}&allowFullReplay=false`,
-              ),
-              { signal: controller.signal },
-            );
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) return;
-            const label = trimmed(data?.label);
-            if (!label) return;
-            if (cancelled) return;
-            setLabelsByAddress((prev) => {
-              const next = { ...prev, [addr]: label };
-              writeWalletLabelCache(next);
-              return next;
-            });
-          } catch {
-            // ignore (offline/cancelled)
-          }
-        }),
-      );
-    })();
-
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasMultipleWallets, walletAddresses, walletAddressSet, labelsByAddress]);
-
-  const activeWalletLabel = useMemo(() => {
-    const direct = trimmed(walletLabel);
-    if (direct) return direct;
-    const entry = walletAddresses.find((w) =>
-      typeof w === "string" ? w === wallet : w?.address === wallet,
-    );
-    const fromList = typeof entry === "string" ? "" : trimmed(entry?.label);
-    if (fromList) return fromList;
-    const fromMap = trimmed(labelsByAddress?.[wallet]);
-    if (fromMap) return fromMap;
-    return t("ui_account", "Compte");
-  }, [labelsByAddress, wallet, walletAddresses, walletLabel, trimmed, t]);
-
-  const otherWalletEntries = useMemo(() => {
-    const out = [];
-    const seen = new Set();
-    for (const w of walletAddresses || []) {
-      const addr = typeof w === "string" ? w : w?.address;
-      if (!addr || addr === wallet) continue;
-      if (seen.has(addr)) continue;
-      seen.add(addr);
-      const label =
-        typeof w === "string" ? "" : trimmed(w?.label) || trimmed(labelsByAddress?.[addr]);
-      out.push({ addr, label });
-    }
-    return out;
-  }, [labelsByAddress, trimmed, wallet, walletAddresses]);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -580,10 +435,7 @@ export default function WalletDashboardHeader({
                           </div>
                         </div>
 
-		                        {otherWalletEntries.map((entry, index) => {
-		                          const addr = entry.addr;
-		                          const label = entry.label;
-		                          const displayName = label || `${t("ui_account", "Compte")} ${index + 1}`;
+		                        {otherWalletEntries.map(({ addr, label: displayName }) => {
 	                          const addressesVisible = Object.keys(addressModes || {}).length > 0;
 	                          const mode = addressModes?.[addr] || "truncated";
 	                          const displayAddress =
