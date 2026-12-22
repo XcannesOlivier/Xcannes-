@@ -16,11 +16,12 @@ export function resolveWalletDisplayLabels(walletAddresses, wallet, walletLabel,
   }
   if (wallet && !entries.has(wallet)) entries.set(wallet, "");
 
-  const accounts = Array.from(entries, ([addr, label], index) => ({
-    addr,
-    label: (addr === wallet ? trimmed(walletLabel) : "") ||
-      label || trimmed(cachedLabels[addr]) || `${accountLabel} ${index + 1}`,
-  }));
+  let unnamedCount = 0;
+  const accounts = Array.from(entries, ([addr, label]) => {
+    const name = (addr === wallet ? trimmed(walletLabel) : "") ||
+      label || trimmed(cachedLabels[addr]);
+    return { addr, label: name || `${accountLabel} ${++unnamedCount}` };
+  });
 
   return {
     activeWalletLabel: accounts.find(({ addr }) => addr === wallet)?.label || accountLabel,

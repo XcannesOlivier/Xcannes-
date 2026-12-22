@@ -10,7 +10,7 @@ describe("wallet display labels", () => {
     expect(after.activeWalletLabel).toBe("Compte 1");
     expect(after.otherWalletEntries).toEqual([
       { addr: "named", label: "Camille" },
-      { addr: "third", label: "Compte 3" },
+      { addr: "third", label: "Compte 2" },
     ]);
   });
 
@@ -20,8 +20,18 @@ describe("wallet display labels", () => {
     expect(result.activeWalletLabel).toBe("Current name");
     expect(result.otherWalletEntries).toEqual([
       { addr: "second", label: "Cached" },
-      { addr: "third", label: "Account 3" },
+      { addr: "third", label: "Account 1" },
     ]);
+  });
+
+  it("closes the numbering gap when an account is given a name", () => {
+    const accounts = ["first", "second", "third"];
+    const before = resolveWalletDisplayLabels(accounts, "second", "", {}, "Compte");
+    const after = resolveWalletDisplayLabels(accounts, "second", "Olivier", {}, "Compte");
+    expect(before.activeWalletLabel).toBe("Compte 2");
+    expect(before.otherWalletEntries[1].label).toBe("Compte 3");
+    expect(after.activeWalletLabel).toBe("Olivier");
+    expect(after.otherWalletEntries[1].label).toBe("Compte 2");
   });
 
   it("numbers the active account while the account list is being loaded", () => {
