@@ -1182,6 +1182,19 @@
     "total_received": "受領総額"
   },
   "home_convert_global_statement": {
+    "recent_activity": "最近のアクティビティ",
+    "all": "すべて",
+    "incoming": "受取",
+    "outgoing": "送金",
+    "conversions": "通貨換算",
+    "activity_intro": "すべての通貨の直近20件の取引を一か所で確認できます。",
+    "overview_heading": "取引履歴をひと目で",
+    "overview_title": "複数通貨の取引をまとめて確認",
+    "overview_description": "送金、受け取り、通貨換算を含む、全通貨の直近20件の取引を確認できます。",
+    "details_title": "取引の詳細",
+    "details_description": "取引を種類別に絞り込み、金額、日付、ステータス、手数料（該当する場合）を確認できます。",
+    "sharing_title": "ダウンロードと共有",
+    "sharing_description": "取引明細をダウンロードしたり、個別の取引の詳細を共有したりできます。",
     "download": "ダウンロード",
     "balances": "口座残高",
     "export_description": "最近の活動",
@@ -1196,6 +1209,13 @@
     "total_balance": "総残高"
   },
   "home_convert_statement": {
+    "features_heading": "通貨別の取引明細",
+    "tracking_title": "通貨ごとに確認",
+    "tracking_description": "各通貨の利用可能残高と関連する取引を確認できます。",
+    "history_title": "取引履歴を絞り込み",
+    "history_description": "受取、送金、通貨換算で絞り込み、月ごとの取引履歴を確認できます。",
+    "sharing_title": "ダウンロードと共有",
+    "sharing_description": "月ごとの取引明細をダウンロードし、取引の詳細を共有できます。",
     "all": "すべて",
     "balance": "利用可能な残高",
     "conversions": "変換",

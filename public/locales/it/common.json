@@ -1184,6 +1184,19 @@
     "total_received": "Totale ricevuto"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Attività recente",
+    "all": "Tutte",
+    "incoming": "Entrate",
+    "outgoing": "Uscite",
+    "conversions": "Conversioni",
+    "activity_intro": "Trova in un unico posto le tue 20 operazioni più recenti in tutte le valute.",
+    "overview_heading": "La tua attività a colpo d’occhio",
+    "overview_title": "Una panoramica multivaluta",
+    "overview_description": "Consulta le tue 20 operazioni più recenti in tutte le valute, inclusi i pagamenti inviati e ricevuti e le conversioni.",
+    "details_title": "Dettagli delle operazioni",
+    "details_description": "Filtra per categoria e consulta importi, date, stati ed eventuali commissioni.",
+    "sharing_title": "Scarica e condividi",
+    "sharing_description": "Scarica il riepilogo delle tue operazioni o condividi i dettagli di una singola operazione.",
     "download": "Scarica",
     "balances": "Bilanci degli account",
     "export_description": "Attività recente",
@@ -1198,6 +1211,13 @@
     "total_balance": "Bilancio totale"
   },
   "home_convert_statement": {
+    "features_heading": "Il tuo estratto conto per valuta",
+    "tracking_title": "Segui ogni valuta separatamente",
+    "tracking_description": "Consulta il saldo disponibile e le operazioni associate a ciascuna valuta.",
+    "history_title": "Una cronologia personalizzabile",
+    "history_description": "Filtra entrate, uscite e conversioni e consulta la cronologia per mese.",
+    "sharing_title": "Scarica e condividi",
+    "sharing_description": "Scarica i tuoi estratti conto mensili e condividi i dettagli delle tue operazioni.",
     "all": "Tutti",
     "balance": "Bilancio disponibile",
     "conversions": "Conversioni",

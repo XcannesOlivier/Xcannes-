@@ -125,6 +125,19 @@
     }
   },
   "home_convert_global_statement": {
+    "recent_activity": "Activité récente",
+    "all": "Tous",
+    "incoming": "Entrées",
+    "outgoing": "Sorties",
+    "conversions": "Conversions",
+    "activity_intro": "Retrouvez vos 20 dernières transactions, toutes devises confondues, dans un espace unique.",
+    "overview_heading": "Votre activité en un coup d’œil",
+    "overview_title": "Une vision globale et multidevise",
+    "overview_description": "Retrouvez vos 20 dernières transactions : paiements envoyés, reçus et conversions, toutes devises confondues.",
+    "details_title": "Des opérations détaillées",
+    "details_description": "Filtrez vos transactions par catégorie et consultez leurs montants, dates, statuts et frais éventuels.",
+    "sharing_title": "Téléchargez et partagez",
+    "sharing_description": "Téléchargez votre relevé d’activité ou partagez le détail d’une transaction.",
     "download": "Télécharger",
     "balances": "Soldes du compte",
     "total_balance": "Solde total",
@@ -139,6 +152,13 @@
     "step_3_description": "Ouvrez « Activité récente » pour consulter et télécharger votre relevé."
   },
   "home_convert_statement": {
+    "features_heading": "Votre relevé par devise",
+    "tracking_title": "Un suivi dédié à chaque devise",
+    "tracking_description": "Consultez votre solde disponible et les opérations associées à chaque devise.",
+    "history_title": "Un historique personnalisable",
+    "history_description": "Filtrez vos entrées, sorties et conversions, et consultez votre historique par mois.",
+    "sharing_title": "Téléchargez et partagez",
+    "sharing_description": "Téléchargez vos relevés mensuels et partagez le détail de vos transactions.",
     "title_lead": "Convertissez vos devises. En quelques",
     "title_accent": "secondes.",
     "currency": "Dollar américain",

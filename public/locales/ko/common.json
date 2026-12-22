@@ -1187,6 +1187,19 @@
     "total_received": "의논하기"
   },
   "home_convert_global_statement": {
+    "recent_activity": "최근 활동",
+    "all": "전체",
+    "incoming": "받은 내역",
+    "outgoing": "보낸 내역",
+    "conversions": "환전",
+    "activity_intro": "모든 통화의 최근 거래 20건을 한곳에서 확인하세요.",
+    "overview_heading": "내 활동을 한눈에",
+    "overview_title": "모든 통화의 거래를 한눈에",
+    "overview_description": "모든 통화의 최근 거래 20건을 확인하세요. 보낸 결제, 받은 결제, 환전 거래가 포함됩니다.",
+    "details_title": "거래 상세 내역",
+    "details_description": "거래를 유형별로 필터링하고 금액, 날짜, 상태 및 해당 수수료를 확인하세요.",
+    "sharing_title": "다운로드 및 공유",
+    "sharing_description": "거래 명세서를 다운로드하거나 개별 거래의 상세 내역을 공유하세요.",
     "download": "다운로드",
     "balances": "계정 잔고",
     "export_description": "최근 활동",
@@ -1201,6 +1214,13 @@
     "total_balance": "총 균형"
   },
   "home_convert_statement": {
+    "features_heading": "통화별 거래 명세서",
+    "tracking_title": "통화별로 따로 확인",
+    "tracking_description": "각 통화의 사용 가능 잔액과 관련 거래를 확인하세요.",
+    "history_title": "맞춤 거래 내역",
+    "history_description": "받은 내역, 보낸 내역, 환전 거래를 필터링하고 월별 내역을 확인하세요.",
+    "sharing_title": "다운로드 및 공유",
+    "sharing_description": "월별 거래 명세서를 다운로드하고 거래 상세 내역을 공유하세요.",
     "all": "모두",
     "balance": "유효한 균형",
     "conversions": "의 전환",

@@ -1183,6 +1183,19 @@
     "total_received": "Gesamtbetrag"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Letzte Aktivitäten",
+    "all": "Alle",
+    "incoming": "Eingänge",
+    "outgoing": "Ausgänge",
+    "conversions": "Währungsumtausch",
+    "activity_intro": "Sehen Sie Ihre letzten 20 Transaktionen in allen Währungen an einem Ort.",
+    "overview_heading": "Ihre Aktivitäten auf einen Blick",
+    "overview_title": "Ein Überblick über alle Währungen",
+    "overview_description": "Sehen Sie Ihre letzten 20 Transaktionen: gesendete und empfangene Zahlungen sowie Währungsumtausch in allen Währungen.",
+    "details_title": "Transaktionsdetails",
+    "details_description": "Filtern Sie nach Kategorie und prüfen Sie Beträge, Daten, Status und etwaige Gebühren.",
+    "sharing_title": "Herunterladen und teilen",
+    "sharing_description": "Laden Sie Ihre Transaktionsübersicht herunter oder teilen Sie die Details einer Transaktion.",
     "download": "Herunterladen",
     "balances": "Bilanzsummen",
     "export_description": "Letzte Aktivität",
@@ -1197,6 +1210,13 @@
     "total_balance": "Gesamtsaldo"
   },
   "home_convert_statement": {
+    "features_heading": "Ihr Kontoauszug pro Währung",
+    "tracking_title": "Jede Währung einzeln verfolgen",
+    "tracking_description": "Sehen Sie den verfügbaren Saldo und die zugehörigen Transaktionen für jede Währung.",
+    "history_title": "Eine anpassbare Transaktionshistorie",
+    "history_description": "Filtern Sie nach Ein- und Ausgängen oder Währungsumtausch und rufen Sie Ihre Historie monatsweise ab.",
+    "sharing_title": "Herunterladen und teilen",
+    "sharing_description": "Laden Sie Ihre monatlichen Kontoauszüge herunter und teilen Sie die Details Ihrer Transaktionen.",
     "all": "Alle",
     "balance": "Verfügbare Bilanz",
     "conversions": "Umrechnungen",

@@ -1181,6 +1181,19 @@
     "total_received": "Alınan toplam"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Son etkinlik",
+    "all": "Tümü",
+    "incoming": "Gelenler",
+    "outgoing": "Gidenler",
+    "conversions": "Döviz dönüşümleri",
+    "activity_intro": "Tüm para birimlerindeki son 20 işleminizi tek bir yerde görün.",
+    "overview_heading": "Aktivitenize bir bakış",
+    "overview_title": "Tüm para birimlerine genel bakış",
+    "overview_description": "Gönderilen ve alınan ödemeler ile döviz dönüşümleri dâhil, tüm para birimlerindeki son 20 işleminizi görüntüleyin.",
+    "details_title": "İşlem ayrıntıları",
+    "details_description": "İşlemleri kategoriye göre filtreleyin ve tutarları, tarihleri, durumları ve varsa ücretleri inceleyin.",
+    "sharing_title": "İndirin ve paylaşın",
+    "sharing_description": "İşlem ekstrenizi indirin veya bir işlemin ayrıntılarını paylaşın.",
     "download": "İndir",
     "balances": "Hesap dengeleri",
     "export_description": "Son Aktivite",
@@ -1195,6 +1208,13 @@
     "total_balance": "Toplam denge"
   },
   "home_convert_statement": {
+    "features_heading": "Para birimine göre hesap ekstreniz",
+    "tracking_title": "Her para birimini ayrı ayrı takip edin",
+    "tracking_description": "Her para biriminin kullanılabilir bakiyesini ve ilgili işlemlerini görüntüleyin.",
+    "history_title": "Özelleştirilebilir işlem geçmişi",
+    "history_description": "Gelen ve giden ödemeleri ve döviz dönüşümlerini filtreleyin, geçmişinizi ay bazında inceleyin.",
+    "sharing_title": "İndirin ve paylaşın",
+    "sharing_description": "Aylık ekstrelerinizi indirin ve işlemlerinizin ayrıntılarını paylaşın.",
     "all": "Tümü",
     "balance": "Mevcut denge dengesi",
     "conversions": "Dönüşümler",

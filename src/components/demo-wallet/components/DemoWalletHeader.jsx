@@ -5,10 +5,12 @@
  */
 
 import { useTranslation } from "next-i18next";
+import HeaderLanguageStrip from "@/components/layout/HeaderLanguageStrip";
 import { formatMoney } from "../utils/demoWalletHelpers";
 import DemoWalletAccountSwitcher from "./DemoWalletAccountSwitcher";
 import DemoWalletSettingsDropdown from "./demoWalletsettingsDropdown";
 import DemoWalletSetup from "./DemoWalletSetup";
+import styles from "../DemoWalletFrame.module.css";
 
 export default function DemoWalletHeader({
   locale,
@@ -36,7 +38,7 @@ export default function DemoWalletHeader({
   return (
     <div className="relative flex flex-col shrink-0 bg-[#0b0f10] px-3 pt-3 pb-2">
       <div className="flex flex-col items-center gap-2">
-        <div className="mb-1 flex h-10 w-full justify-start">
+        <div className="mb-1 flex min-h-10 w-full justify-start">
           <div className="relative flex items-center gap-2.5 w-full">
             <div inert={previewInert} className="contents">
               <DemoWalletAccountSwitcher
@@ -48,7 +50,14 @@ export default function DemoWalletHeader({
               />
             </div>
 
-            <div className={`ms-auto shrink-0${fullscreenControl ? " max-md:flex max-md:items-center" : ""}`}>
+            <div className={`ms-auto flex shrink-0 items-center ${styles.headerActions}`}>
+              <HeaderLanguageStrip
+                compact
+                clientNavigation
+                showEnglishShortcut={false}
+                globeSize={22}
+                className={styles.headerLanguage}
+              />
               <DemoWalletSettingsDropdown
                 key={controlKey}
                 previewOnly={previewOnly}

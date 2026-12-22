@@ -1121,6 +1121,19 @@
     "intro": "Converti Voss daners e suandai Vossas operaziuns directamain da Voss conto."
   },
   "home_convert_global_statement": {
+    "recent_activity": "Activitad recenta",
+    "all": "Tut",
+    "incoming": "Entradas",
+    "outgoing": "Sortidas",
+    "conversions": "Conversiuns",
+    "activity_intro": "Chattai Vossas 20 ultimas transacziuns en tut las valutas en in sulet lieu.",
+    "overview_heading": "Vossa activitad cun in sguard",
+    "overview_title": "Ina survista da tut las valutas",
+    "overview_description": "Consultai Vossas 20 ultimas transacziuns en tut las valutas: pajaments tramess e retschavids sco era conversiuns.",
+    "details_title": "Detagls da las transacziuns",
+    "details_description": "Filtrai las transacziuns tenor categoria e consultai ils imports, las datas, ils status e las eventualas taxas.",
+    "sharing_title": "Telechargiai e cundividai",
+    "sharing_description": "Telechargiai Voss extract d’activitad u cundividai ils detagls d’ina transacziun.",
     "download": "Telechargiar",
     "heading": "Extract general en {{count}} pass",
     "total_balance": "Saldo total",
@@ -1135,6 +1148,13 @@
     "step_2_title": "Avri ina lingia da conto"
   },
   "home_convert_statement": {
+    "features_heading": "Voss extract tenor valuta",
+    "tracking_title": "Suandai mintga valuta separadamain",
+    "tracking_description": "Consultai il saldo disponibel e las operaziuns da mintga valuta.",
+    "history_title": "In istoric persunalisabel",
+    "history_description": "Filtrai entradas, sortidas e conversiuns e consultai Voss istoric tenor mais.",
+    "sharing_title": "Telechargiai e cundividai",
+    "sharing_description": "Telechargiai Voss extracts mensils e cundividai ils detagls da Vossas transacziuns.",
     "all": "Tut",
     "balance": "Saldo disponibel",
     "conversions": "Conversiuns",

@@ -20,6 +20,18 @@
   pointer-events: auto;
 }
 
+.headerActions .headerLanguage { position: static; }
+.headerActions .headerLanguage > button { width: 2.25rem; height: 2.5rem; }
+.headerActions .headerLanguage > button + div {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+  z-index: 60;
+  width: min(17.5rem, 100%);
+}
+.headerActions .headerLanguage > button + div > div { position: static; width: 100%; }
+
 /* Keep the mobile branches of the generic form controls inside this frame. */
 .frame :global([class~="hidden"][class~="md:inline"]),
 .frame :global([class~="hidden"][class~="md:block"]) {

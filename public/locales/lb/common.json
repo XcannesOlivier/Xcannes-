@@ -1121,6 +1121,19 @@
     "intro": "Wiesselt Är Suen direkt am Kont ëm a verfollegt Är Transaktiounen."
   },
   "home_convert_global_statement": {
+    "recent_activity": "Rezent Aktivitéit",
+    "all": "All",
+    "incoming": "Agäng",
+    "outgoing": "Ausgäng",
+    "conversions": "Ëmwiesslungen",
+    "activity_intro": "Fannt Är 20 rezentst Transaktiounen an alle Währungen op enger Plaz.",
+    "overview_heading": "Är Aktivitéit op ee Bléck",
+    "overview_title": "En Iwwerbléck iwwer all Währungen",
+    "overview_description": "Kuckt Är 20 rezentst Transaktiounen an alle Währungen, dorënner geschéckt an empfaange Bezuelungen a Währungsëmrechnungen.",
+    "details_title": "Detailer vun den Transaktiounen",
+    "details_description": "Filtert no Kategorie a kuckt d’Montanten, d’Datumer, de Status an eventuell Fraisen no.",
+    "sharing_title": "Eroflueden an deelen",
+    "sharing_description": "Luet Ären Aktivitéitsauszuch erof oder deelt d’Detailer vun enger Transaktioun.",
     "download": "Eroflueden",
     "heading": "Gesamtkontoauszuch a {{count}} Schrëtt",
     "total_balance": "Gesamtsolde",
@@ -1135,6 +1148,13 @@
     "step_2_title": "Maacht eng Kontolinn op"
   },
   "home_convert_statement": {
+    "features_heading": "Äre Kontoauszuch pro Währung",
+    "tracking_title": "All Währung getrennt am Bléck",
+    "tracking_description": "Kuckt de verfügbare Saldo an déi zougehéiereg Transaktioune fir all Währung.",
+    "history_title": "En Transaktiounsverlaf, deen Dir upasse kënnt",
+    "history_description": "Filtert Agäng, Ausgäng an Ëmwiesslungen a kuckt de Verlaf no Mount.",
+    "sharing_title": "Eroflueden an deelen",
+    "sharing_description": "Luet Är monatlech Kontoauszich erof an deelt d’Detailer vun Ären Transaktiounen.",
     "all": "All",
     "balance": "Disponibele Solde",
     "conversions": "Ëmwiesslungen",

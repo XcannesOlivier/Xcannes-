@@ -647,13 +647,13 @@ export default function DemoWalletSettingsDropdown({
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         data-demo-navigation="settings"
-        className={`flex h-10 shrink-0 items-center justify-center rounded-md px-2.5 transition-all active:scale-95 ${isOpen ? "text-white" : "text-white/60 hover:text-white"}`}
+        className="flex h-10 shrink-0 items-center justify-center rounded-md px-2.5 text-white transition-all active:scale-95"
         aria-label={t("ui_settings_label", "Paramètres")}
         aria-haspopup="menu"
         aria-expanded={isOpen}
       >
         <svg
-          className="h-[30px] w-[30px] opacity-70 hover:opacity-90"
+          className="h-[30px] w-[30px]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"

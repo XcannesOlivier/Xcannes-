@@ -1185,6 +1185,19 @@
     "total_received": "Ogółem otrzymane"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Ostatnia aktywność",
+    "all": "Wszystkie",
+    "incoming": "Wpływy",
+    "outgoing": "Wydatki",
+    "conversions": "Przewalutowania",
+    "activity_intro": "Zobacz 20 swoich najnowszych transakcji we wszystkich walutach w jednym miejscu.",
+    "overview_heading": "Twoja aktywność w skrócie",
+    "overview_title": "Przegląd transakcji we wszystkich walutach",
+    "overview_description": "Zobacz 20 swoich najnowszych transakcji we wszystkich walutach, w tym wysłane i odebrane płatności oraz przewalutowania.",
+    "details_title": "Szczegóły transakcji",
+    "details_description": "Filtruj według kategorii i sprawdzaj kwoty, daty, statusy oraz ewentualne opłaty.",
+    "sharing_title": "Pobieraj i udostępniaj",
+    "sharing_description": "Pobierz zestawienie aktywności lub udostępnij szczegóły wybranej transakcji.",
     "download": "Pobierz",
     "balances": "Salda rachunków",
     "export_description": "Ostatnia aktywność",
@@ -1199,6 +1212,13 @@
     "total_balance": "Saldo ogółem"
   },
   "home_convert_statement": {
+    "features_heading": "Twój wyciąg według waluty",
+    "tracking_title": "Monitoruj każdą walutę osobno",
+    "tracking_description": "Sprawdzaj dostępne saldo i operacje w każdej walucie.",
+    "history_title": "Historia dopasowana do Twoich potrzeb",
+    "history_description": "Filtruj wpływy, wydatki i przewalutowania oraz przeglądaj historię według miesięcy.",
+    "sharing_title": "Pobieraj i udostępniaj",
+    "sharing_description": "Pobieraj miesięczne wyciągi i udostępniaj szczegóły transakcji.",
     "all": "Wszystkie",
     "balance": "Dostępne saldo",
     "conversions": "Konwersja",

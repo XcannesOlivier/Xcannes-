@@ -1187,6 +1187,19 @@
     "total_received": "إجمالي المبلغ المستلم"
   },
   "home_convert_global_statement": {
+    "recent_activity": "النشاط الأخير",
+    "all": "الكل",
+    "incoming": "الواردة",
+    "outgoing": "الصادرة",
+    "conversions": "تحويل العملات",
+    "activity_intro": "اطّلع على آخر 20 معاملة بجميع العملات في مكان واحد.",
+    "overview_heading": "نشاطك في لمحة",
+    "overview_title": "نظرة شاملة على جميع العملات",
+    "overview_description": "راجع آخر 20 معاملة بجميع العملات، بما فيها المدفوعات المرسلة والمستلمة وعمليات التحويل بين العملات.",
+    "details_title": "تفاصيل المعاملات",
+    "details_description": "صفِّ المعاملات حسب الفئة واطّلع على المبالغ والتواريخ والحالات وأي رسوم مترتبة.",
+    "sharing_title": "تنزيل ومشاركة",
+    "sharing_description": "نزّل كشف نشاطك أو شارك تفاصيل إحدى المعاملات.",
     "download": "تحميل",
     "balances": "أرصدة الحساب",
     "export_description": "النشاط الأخير",
@@ -1201,6 +1214,13 @@
     "total_balance": "الرصيد الإجمالي"
   },
   "home_convert_statement": {
+    "features_heading": "كشف حسابك لكل عملة",
+    "tracking_title": "متابعة مستقلة لكل عملة",
+    "tracking_description": "اطّلع على رصيدك المتاح والعمليات المرتبطة بكل عملة.",
+    "history_title": "سجل معاملات قابل للتخصيص",
+    "history_description": "صفِّ المعاملات الواردة والصادرة وعمليات تحويل العملات، واعرض سجلك حسب الشهر.",
+    "sharing_title": "تنزيل ومشاركة",
+    "sharing_description": "نزّل كشوف حسابك الشهرية وشارك تفاصيل معاملاتك.",
     "all": "الكل",
     "balance": "الرصيد المتاح",
     "conversions": "التحويلات",

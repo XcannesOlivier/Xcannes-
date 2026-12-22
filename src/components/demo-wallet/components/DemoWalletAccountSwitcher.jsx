@@ -175,7 +175,9 @@ export default function DemoWalletAccountSwitcher({
                 title={t("demo_xrpl_indicator", "XRPL (démo)")}
                 aria-hidden="true"
               />
-              <AccountName name={name} limit={11} className="text-[17px] font-light text-white" />
+              <span className="min-w-0 whitespace-normal text-[17px] leading-5 font-light text-white [overflow-wrap:anywhere]">
+                {name}
+              </span>
             </span>
           </button>
           {canSwitch ? (

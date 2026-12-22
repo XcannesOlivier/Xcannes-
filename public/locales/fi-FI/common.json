@@ -1183,6 +1183,19 @@
     "total_received": "Saadut yhteensä"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Viimeisimmät tapahtumat",
+    "all": "Kaikki",
+    "incoming": "Saapuvat",
+    "outgoing": "Lähtevät",
+    "conversions": "Valuutanvaihdot",
+    "activity_intro": "Löydä 20 viimeisintä tapahtumaasi kaikissa valuutoissa samasta paikasta.",
+    "overview_heading": "Tapahtumasi yhdellä silmäyksellä",
+    "overview_title": "Yleiskuva kaikista valuutoista",
+    "overview_description": "Katso 20 viimeisintä tapahtumaasi kaikissa valuutoissa: lähetetyt ja vastaanotetut maksut sekä valuutanvaihdot.",
+    "details_title": "Tapahtumien tiedot",
+    "details_description": "Suodata tapahtumat luokan mukaan ja tarkista summat, päivämäärät, tilat ja mahdolliset maksut.",
+    "sharing_title": "Lataa ja jaa",
+    "sharing_description": "Lataa tapahtumaraporttisi tai jaa yksittäisen tapahtuman tiedot.",
     "download": "Lataa",
     "balances": "Tilien saldot",
     "export_description": "Viimeaikainen toiminta",
@@ -1197,6 +1210,13 @@
     "total_balance": "Yhteensä"
   },
   "home_convert_statement": {
+    "features_heading": "Tiliotteesi valuutoittain",
+    "tracking_title": "Seuraa jokaista valuuttaa erikseen",
+    "tracking_description": "Tarkista käytettävissä oleva saldosi ja kunkin valuutan tapahtumat.",
+    "history_title": "Muokattava tapahtumahistoria",
+    "history_description": "Suodata saapuvat ja lähtevät maksut sekä valuutanvaihdot ja selaa historiaasi kuukausittain.",
+    "sharing_title": "Lataa ja jaa",
+    "sharing_description": "Lataa kuukausittaiset tiliotteesi ja jaa tapahtumiesi tiedot.",
     "all": "Nappi sanoo:",
     "balance": "Käytettävissä oleva saldo",
     "conversions": "Muunnokset",

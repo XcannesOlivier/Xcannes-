@@ -1179,6 +1179,19 @@
     "total_received": "Jumla ya waliopokewa"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Shughuli za hivi karibuni",
+    "all": "Zote",
+    "incoming": "Zinazoingia",
+    "outgoing": "Zinazotoka",
+    "conversions": "Ubadilishaji wa sarafu",
+    "activity_intro": "Pata miamala yako 20 ya hivi karibuni katika sarafu zote mahali pamoja.",
+    "overview_heading": "Shughuli zako kwa muhtasari",
+    "overview_title": "Muhtasari wa sarafu zote",
+    "overview_description": "Tazama miamala yako 20 ya hivi karibuni katika sarafu zote, ikiwemo malipo yaliyotumwa, yaliyopokewa na ubadilishaji wa sarafu.",
+    "details_title": "Maelezo ya miamala",
+    "details_description": "Chuja miamala kulingana na aina na uangalie kiasi, tarehe, hali na ada zozote zinazotumika.",
+    "sharing_title": "Pakua na shiriki",
+    "sharing_description": "Pakua taarifa ya shughuli zako au shiriki maelezo ya muamala mmoja.",
     "download": "Pakua",
     "balances": "Usawaziko wa Hesabu",
     "export_description": "Shughuli za Hivi Karibuni",
@@ -1193,6 +1206,13 @@
     "total_balance": "Usawaziko kamili"
   },
   "home_convert_statement": {
+    "features_heading": "Taarifa yako kwa kila sarafu",
+    "tracking_title": "Fuatilia kila sarafu kivyake",
+    "tracking_description": "Angalia salio linalopatikana na miamala ya kila sarafu.",
+    "history_title": "Historia unayoweza kubinafsisha",
+    "history_description": "Chuja malipo yanayoingia, yanayotoka na mabadiliko ya sarafu, kisha angalia historia yako kwa kila mwezi.",
+    "sharing_title": "Pakua na shiriki",
+    "sharing_description": "Pakua taarifa zako za kila mwezi na ushiriki maelezo ya miamala yako.",
     "all": "Zote",
     "balance": "Usawaziko Unaopatikana",
     "conversions": "Kugeuzwa",

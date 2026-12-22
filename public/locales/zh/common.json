@@ -1181,6 +1181,19 @@
     "total_received": "实收共计"
   },
   "home_convert_global_statement": {
+    "recent_activity": "最近活动",
+    "all": "全部",
+    "incoming": "转入",
+    "outgoing": "转出",
+    "conversions": "兑换",
+    "activity_intro": "在一个地方查看所有币种的最近20笔交易。",
+    "overview_heading": "一目了然地查看交易活动",
+    "overview_title": "多币种交易总览",
+    "overview_description": "查看所有币种的最近20笔交易，包括付款、收款和货币兑换。",
+    "details_title": "交易详情",
+    "details_description": "按类别筛选交易，查看金额、日期、状态及可能产生的费用。",
+    "sharing_title": "下载和分享",
+    "sharing_description": "下载交易账单，或分享单笔交易的详情。",
     "download": "下载",
     "balances": "账户余额",
     "export_description": "最近活动",
@@ -1195,6 +1208,13 @@
     "total_balance": "余额共计"
   },
   "home_convert_statement": {
+    "features_heading": "按币种查看账单",
+    "tracking_title": "分别跟踪每种货币",
+    "tracking_description": "查看每种货币的可用余额及相关交易。",
+    "history_title": "可自定义的交易记录",
+    "history_description": "筛选转入、转出和货币兑换，并按月查看交易记录。",
+    "sharing_title": "下载和分享",
+    "sharing_description": "下载月度账单并分享交易详情。",
     "all": "全部",
     "balance": "可用余额",
     "conversions": "改划",

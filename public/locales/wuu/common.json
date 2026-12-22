@@ -1121,6 +1121,19 @@
     "intro": "直接勒账户里向兑换搭跟踪交易。"
   },
   "home_convert_global_statement": {
+    "recent_activity": "最近个活动",
+    "all": "全部",
+    "incoming": "转进",
+    "outgoing": "转出",
+    "conversions": "换汇",
+    "activity_intro": "勒一个地方就好看侬最近20笔交易，啥个币种侪包括。",
+    "overview_heading": "侬个活动一眼就好看明白",
+    "overview_title": "各个币种个交易总览",
+    "overview_description": "看侬各个币种里最近20笔交易，包括付出去个款、收着个款搭换汇。",
+    "details_title": "交易详情",
+    "details_description": "按类别筛交易，再看金额、日期、状态搭有呒手续费。",
+    "sharing_title": "下载搭分享",
+    "sharing_description": "下载侬个交易账单，或者分享一笔交易个详情。",
     "download": "下载",
     "heading": "看总账单有 {{count}} 步",
     "total_balance": "总余额",
@@ -1135,6 +1148,13 @@
     "step_2_title": "打开一条账户行"
   },
   "home_convert_statement": {
+    "features_heading": "侬各个币种个账单",
+    "tracking_title": "每个币种分开看",
+    "tracking_description": "看每个币种个可用余额搭相关交易。",
+    "history_title": "交易记录可以自家筛",
+    "history_description": "筛转进、转出搭换汇，再按月看交易记录。",
+    "sharing_title": "下载搭分享",
+    "sharing_description": "下载侬每个月个账单，再分享交易详情。",
     "all": "全部",
     "balance": "好用个余额",
     "conversions": "兑换",

@@ -37,25 +37,15 @@
         "home_convert_statement.received",
         "home_convert_statement.sent"
       ],
-      "`${stepCopy}.step_${index + 1}_title`": [
+      "`${COPY}.convert.step_${index + 1}_title`": [
         "home_convert_explanation.convert.step_1_title",
         "home_convert_explanation.convert.step_2_title",
-        "home_convert_explanation.convert.step_3_title",
-        "home_convert_global_statement.step_1_title",
-        "home_convert_global_statement.step_3_title",
-        "home_convert_statement.step_1_title",
-        "home_convert_statement.step_2_title",
-        "home_convert_statement.step_3_title"
+        "home_convert_explanation.convert.step_3_title"
       ],
-      "`${stepCopy}.step_${index + 1}_description`": [
+      "`${COPY}.convert.step_${index + 1}_description`": [
         "home_convert_explanation.convert.step_1_description",
         "home_convert_explanation.convert.step_2_description",
-        "home_convert_explanation.convert.step_3_description",
-        "home_convert_global_statement.step_1_description",
-        "home_convert_global_statement.step_3_description",
-        "home_convert_statement.step_1_description",
-        "home_convert_statement.step_2_description",
-        "home_convert_statement.step_3_description"
+        "home_convert_explanation.convert.step_3_description"
       ]
     },
     "src/components/home/FundsExplanationPanel.jsx": {
@@ -284,8 +274,6 @@
   },
   "invariantCountKeys": [
     "home_convert_explanation.convert.heading",
-    "home_convert_global_statement.heading",
-    "home_convert_statement.heading",
     "home_funds_explanation.buy.heading",
     "home_funds_explanation.sell.heading",
     "home_manage_explanation.heading",

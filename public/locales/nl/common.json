@@ -1182,6 +1182,19 @@
     "total_received": "Totaal"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Recente activiteit",
+    "all": "Alles",
+    "incoming": "Inkomend",
+    "outgoing": "Uitgaand",
+    "conversions": "Valutawissels",
+    "activity_intro": "Vind je 20 meest recente transacties in alle valuta op één plek.",
+    "overview_heading": "Je activiteit in één oogopslag",
+    "overview_title": "Een overzicht van alle valuta",
+    "overview_description": "Bekijk je 20 meest recente transacties in alle valuta, waaronder verzonden en ontvangen betalingen en valutawissels.",
+    "details_title": "Transactiedetails",
+    "details_description": "Filter op categorie en bekijk bedragen, datums, statussen en eventuele kosten.",
+    "sharing_title": "Downloaden en delen",
+    "sharing_description": "Download je transactieoverzicht of deel de details van een transactie.",
     "download": "Downloaden",
     "balances": "Rekeningsaldo's",
     "export_description": "Recente activiteit",
@@ -1196,6 +1209,13 @@
     "total_balance": "Totaal saldo"
   },
   "home_convert_statement": {
+    "features_heading": "Je rekeningoverzicht per valuta",
+    "tracking_title": "Volg elke valuta afzonderlijk",
+    "tracking_description": "Bekijk je beschikbare saldo en de transacties voor elke valuta.",
+    "history_title": "Een aanpasbare transactiegeschiedenis",
+    "history_description": "Filter inkomende en uitgaande betalingen en valutawissels en bekijk je geschiedenis per maand.",
+    "sharing_title": "Downloaden en delen",
+    "sharing_description": "Download je maandelijkse rekeningoverzichten en deel de details van je transacties.",
     "all": "Alle",
     "balance": "Beschikbaar saldo",
     "conversions": "Omzettingen",

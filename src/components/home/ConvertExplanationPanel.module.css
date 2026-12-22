@@ -145,6 +145,11 @@ dialog .panel[data-convert-flow="convert"] {
 .guide { min-inline-size: 0; padding-inline-start: 18px; border-inline-start: 1px solid var(--convert-border); }
 .guide h3 { margin-block-end: 14px; font-size: 14px; font-weight: 600; }
 .guide p { color: var(--convert-muted); font-size: 12px; line-height: 1.5; }
+.currencyGuide { overflow-wrap: anywhere; }
+.guide.currencyGuide h3 { margin-block-end: 12px; font-size: 17px; }
+.guide.currencyGuide ul { gap: 12px; }
+.guide.currencyGuide h4 { font-size: 14px; }
+.guide.currencyGuide p { font-size: 12px; }
 
 .steps { display: grid; }
 .steps > li {
@@ -358,4 +363,22 @@ dialog .panel[data-convert-flow="convert"] {
   .statement .balance { gap: 2px; padding-inline: 5px; }
   .statement .balance bdi { font-size: 21px; }
   .statement > :not(figcaption, .balance) { grid-column: 1 / -1; }
+}
+
+dialog .panel[data-convert-flow="global"] {
+  inline-size: min(100%, 900px);
+  --send-gutter: clamp(16px, 4.5vw, 40px);
+}
+
+.panel[data-convert-flow="global"] .header h2 strong {
+  display: block;
+  color: inherit;
+  font-weight: 700;
+}
+
+.panel[data-convert-flow="global"] .header p { max-inline-size: none; }
+.panel[data-convert-flow="global"] .footer > button {
+  inline-size: min(100%, 412px);
+  min-block-size: clamp(42px, 6vw, 54px);
+  font-size: clamp(14px, 2vw, 18px);
 }

@@ -141,12 +141,17 @@ export default function useWalletProductLayout(sectionRef, headingRef, gridRef, 
 
     function measure() {
       pending = 0;
+      if (disposed) return;
       if (!desktop.matches) {
         setLayout(null);
         return;
       }
 
       if (!features.offsetWidth) return;
+      // React can commit the new locale before the previous effect is cleaned up.
+      // Range offsets are only valid when the effect and the DOM use the same text.
+      if (titleNode.firstElementChild?.textContent !== title ||
+          subtitleNode.firstElementChild?.textContent !== subtitle) return;
       const featureSlot = features.parentElement.getBoundingClientRect();
       const column = { left: featureSlot.left, width: features.parentElement.clientWidth };
       const headingBox = heading.getBoundingClientRect();
@@ -215,7 +220,12 @@ export default function useWalletProductLayout(sectionRef, headingRef, gridRef, 
           },
         }));
       }
-      const next = { title: movingRuns(titleBoxes.runs), subtitle: movingRuns(subtitleBoxes.runs) };
+      const next = {
+        sourceTitle: title,
+        sourceSubtitle: subtitle,
+        title: movingRuns(titleBoxes.runs),
+        subtitle: movingRuns(subtitleBoxes.runs),
+      };
       setLayout((previous) => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
     }
 
@@ -241,5 +251,5 @@ export default function useWalletProductLayout(sectionRef, headingRef, gridRef, 
     };
   }, [sectionRef, headingRef, gridRef, featuresRef, phoneRef, title, subtitle]);
 
-  return layout;
+  return layout?.sourceTitle === title && layout?.sourceSubtitle === subtitle ? layout : null;
 }

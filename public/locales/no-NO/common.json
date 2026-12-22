@@ -1183,6 +1183,19 @@
     "total_received": "Totalt mottatt"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Nylig aktivitet",
+    "all": "Alle",
+    "incoming": "Innkommende",
+    "outgoing": "Utgående",
+    "conversions": "Valutavekslinger",
+    "activity_intro": "Finn de 20 nyeste transaksjonene dine i alle valutaer på ett sted.",
+    "overview_heading": "Aktiviteten din med et blikk",
+    "overview_title": "Oversikt på tvers av valutaer",
+    "overview_description": "Se de 20 nyeste transaksjonene dine i alle valutaer, inkludert sendte og mottatte betalinger og valutavekslinger.",
+    "details_title": "Transaksjonsdetaljer",
+    "details_description": "Filtrer etter kategori og se beløp, datoer, status og eventuelle gebyrer.",
+    "sharing_title": "Last ned og del",
+    "sharing_description": "Last ned aktivitetsoversikten din eller del detaljene for en transaksjon.",
     "download": "Last ned",
     "balances": "Kontobalanser",
     "export_description": "Nylig aktivitet",
@@ -1197,6 +1210,13 @@
     "total_balance": "Totalbalanse"
   },
   "home_convert_statement": {
+    "features_heading": "Kontoutskriften din per valuta",
+    "tracking_title": "Følg hver valuta for seg",
+    "tracking_description": "Se tilgjengelig saldo og transaksjonene for hver valuta.",
+    "history_title": "En historikk du kan tilpasse",
+    "history_description": "Filtrer innbetalinger, utbetalinger og valutavekslinger, og se historikken måned for måned.",
+    "sharing_title": "Last ned og del",
+    "sharing_description": "Last ned de månedlige kontoutskriftene dine og del transaksjonsdetaljene.",
     "all": "Alle",
     "balance": "Tilgjengelig saldo",
     "conversions": "Konverteringer",

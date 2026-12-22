@@ -373,7 +373,6 @@ export default function WalletExplanationModal({ action, flow, journeys, trigger
             intro={introText}
             introId={introId}
             flow={flow}
-            statementBalances={journeys?.statementBalances}
             bodyRef={bodyRef}
             closeButton={closeButton}
             tryDemo={canTry ? tryDemo : undefined}

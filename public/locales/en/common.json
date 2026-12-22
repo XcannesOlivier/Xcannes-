@@ -125,6 +125,19 @@
     }
   },
   "home_convert_global_statement": {
+    "recent_activity": "Recent activity",
+    "all": "All",
+    "incoming": "Incoming",
+    "outgoing": "Outgoing",
+    "conversions": "Conversions",
+    "activity_intro": "Find your 20 most recent transactions across all currencies in one place.",
+    "overview_heading": "Your activity at a glance",
+    "overview_title": "An overview across currencies",
+    "overview_description": "See your 20 most recent transactions across all currencies, including payments sent, payments received and conversions.",
+    "details_title": "Detailed transactions",
+    "details_description": "Filter transactions by category and review amounts, dates, statuses and any applicable fees.",
+    "sharing_title": "Download and share",
+    "sharing_description": "Download your activity statement or share a transaction’s details.",
     "download": "Download",
     "balances": "Account balances",
     "total_balance": "Total balance",
@@ -139,6 +152,13 @@
     "step_3_description": "Open Recent activity to view and download your statement."
   },
   "home_convert_statement": {
+    "features_heading": "Your statement by currency",
+    "tracking_title": "Track each currency separately",
+    "tracking_description": "View your available balance and the transactions for each currency.",
+    "history_title": "A customizable history",
+    "history_description": "Filter incoming payments, outgoing payments and conversions, and view your history by month.",
+    "sharing_title": "Download and share",
+    "sharing_description": "Download your monthly statements and share your transaction details.",
     "title_lead": "Convert currencies. In a few",
     "title_accent": "seconds.",
     "currency": "US Dollar",

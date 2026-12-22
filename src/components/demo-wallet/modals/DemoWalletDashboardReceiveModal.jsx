@@ -342,13 +342,6 @@ export default function DemoWalletDashboardReceiveModal({
     receivePanelRef.current?.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  const returnToRequest = () => {
-    setGeneratedRequest(null);
-    setCopyToast("");
-    setQrZoomValue(null);
-    receivePanelRef.current?.scrollTo({ top: 0, behavior: "instant" });
-  };
-
   const flashCopyToast = (message, autoClose = false) => {
     const text = String(message || "").trim();
     if (!text) return;
@@ -1221,9 +1214,6 @@ export default function DemoWalletDashboardReceiveModal({
                   </button>
                 </div>
                 <p role="status" className={`!mt-2 min-h-4 text-center text-[11px] text-xcannes-green/90 ${qrStyles.status}`}>{copyToast}</p>
-                <button type="button" onClick={returnToRequest} className="mx-auto block px-3 py-1 text-sm text-white/60 transition-colors hover:text-white max-md:hidden">
-                  {t("ui_back", "Retour")}
-                </button>
               </div>
             ) : null}
 

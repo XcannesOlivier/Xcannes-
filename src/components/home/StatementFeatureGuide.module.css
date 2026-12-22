@@ -1,0 +1,23 @@
+.guide .heading { font-size: clamp(17px, 2.3vw, 21px); font-weight: 650; margin-block-end: 18px; }
+.features { display: grid; gap: clamp(12px, 2.5vw, 20px); }
+.features li { --feature-tone: #00e6a0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(10px, 2vw, 16px); }
+.features li:nth-child(2) { --feature-tone: #56bfff; }
+.features li:nth-child(3) { --feature-tone: #c697ff; }
+.featureIcon {
+  display: grid;
+  inline-size: clamp(38px, 5.6vw, 50px);
+  aspect-ratio: 1;
+  place-items: center;
+  align-self: start;
+  border: 1px solid color-mix(in srgb, var(--feature-tone) 65%, #101415);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--feature-tone) 10%, transparent);
+  color: var(--feature-tone);
+}
+.featureIcon svg { inline-size: 58%; }
+.features .title { font-size: clamp(14px, 2vw, 18px); font-weight: 650; }
+.features .description { margin-block-start: 3px; font-size: clamp(12px, 1.8vw, 15px); line-height: 1.35; color: #e4eaed; overflow-wrap: anywhere; }
+
+@media (max-width: 680px) {
+  .guide .heading { margin-block-end: 12px; }
+}

@@ -122,6 +122,19 @@
     }
   },
   "home_convert_global_statement": {
+    "recent_activity": "Actividad reciente",
+    "all": "Todas",
+    "incoming": "Entradas",
+    "outgoing": "Salidas",
+    "conversions": "Conversiones",
+    "activity_intro": "Encuentra en un solo lugar tus 20 transacciones más recientes en todas las monedas.",
+    "overview_heading": "Tu actividad de un vistazo",
+    "overview_title": "Una visión global y multidivisa",
+    "overview_description": "Consulta tus 20 transacciones más recientes en todas las monedas, incluidos los pagos enviados, los recibidos y las conversiones.",
+    "details_title": "Detalles de las transacciones",
+    "details_description": "Filtra por categoría y consulta los montos, las fechas, los estados y las posibles comisiones.",
+    "sharing_title": "Descarga y comparte",
+    "sharing_description": "Descarga tu extracto de actividad o comparte el detalle de una transacción.",
     "download": "Descargar",
     "balances": "Saldos de la cuenta",
     "total_balance": "Saldo total",
@@ -136,6 +149,13 @@
     "step_3_description": "Abre «Actividad reciente» para consultar y descargar tu extracto."
   },
   "home_convert_statement": {
+    "features_heading": "Tu extracto por moneda",
+    "tracking_title": "Un seguimiento para cada moneda",
+    "tracking_description": "Consulta tu saldo disponible y las operaciones de cada moneda.",
+    "history_title": "Un historial personalizable",
+    "history_description": "Filtra tus entradas, salidas y conversiones y consulta tu historial por mes.",
+    "sharing_title": "Descarga y comparte",
+    "sharing_description": "Descarga tus extractos mensuales y comparte el detalle de tus transacciones.",
     "title_lead": "Convierte tus divisas. En pocos",
     "title_accent": "segundos.",
     "currency": "Dólar estadounidense",

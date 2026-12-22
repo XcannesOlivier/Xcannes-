@@ -1182,6 +1182,19 @@
     "total_received": "Samtals móttekið"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Nýleg virkni",
+    "all": "Allt",
+    "incoming": "Innborganir",
+    "outgoing": "Útborganir",
+    "conversions": "Gjaldeyrisskipti",
+    "activity_intro": "Finndu 20 nýjustu færslurnar þínar í öllum gjaldmiðlum á einum stað.",
+    "overview_heading": "Virknin þín í hnotskurn",
+    "overview_title": "Yfirlit yfir alla gjaldmiðla",
+    "overview_description": "Skoðaðu 20 nýjustu færslurnar þínar í öllum gjaldmiðlum, þar á meðal sendar og mótteknar greiðslur og gjaldeyrisskipti.",
+    "details_title": "Upplýsingar um færslur",
+    "details_description": "Síaðu færslur eftir flokki og skoðaðu fjárhæðir, dagsetningar, stöðu og möguleg gjöld.",
+    "sharing_title": "Sækja og deila",
+    "sharing_description": "Sæktu færsluyfirlitið þitt eða deildu upplýsingum um einstaka færslu.",
     "download": "Sækja",
     "balances": "Millibil milli tenginga",
     "export_description": "Nýleg virkni",
@@ -1196,6 +1209,13 @@
     "total_balance": "Heildarjafnvægi"
   },
   "home_convert_statement": {
+    "features_heading": "Yfirlitið þitt eftir gjaldmiðlum",
+    "tracking_title": "Fylgstu með hverjum gjaldmiðli fyrir sig",
+    "tracking_description": "Skoðaðu ráðstöfunarfé og færslur fyrir hvern gjaldmiðil.",
+    "history_title": "Sérsníðanleg færslusaga",
+    "history_description": "Síaðu innborganir, útborganir og gjaldeyrisskipti og skoðaðu færslusöguna eftir mánuðum.",
+    "sharing_title": "Sækja og deila",
+    "sharing_description": "Sæktu mánaðarleg yfirlit og deildu upplýsingum um færslurnar þínar.",
     "all": "Allt",
     "balance": "Fáanlegt jafnvægi",
     "conversions": "Umbreyting",

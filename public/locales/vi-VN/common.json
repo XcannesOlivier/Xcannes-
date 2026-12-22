@@ -1181,6 +1181,19 @@
     "total_received": "Đã nhận hoàn toàn"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Hoạt động gần đây",
+    "all": "Tất cả",
+    "incoming": "Tiền vào",
+    "outgoing": "Tiền ra",
+    "conversions": "Đổi tiền tệ",
+    "activity_intro": "Xem 20 giao dịch gần nhất của bạn bằng mọi loại tiền ở cùng một nơi.",
+    "overview_heading": "Tổng quan nhanh về hoạt động của bạn",
+    "overview_title": "Tổng quan giao dịch đa tiền tệ",
+    "overview_description": "Xem 20 giao dịch gần nhất bằng mọi loại tiền, bao gồm các khoản thanh toán đã gửi, đã nhận và các giao dịch chuyển đổi tiền tệ.",
+    "details_title": "Chi tiết giao dịch",
+    "details_description": "Lọc giao dịch theo danh mục và xem số tiền, ngày, trạng thái và các khoản phí nếu có.",
+    "sharing_title": "Tải xuống và chia sẻ",
+    "sharing_description": "Tải sao kê hoạt động hoặc chia sẻ thông tin chi tiết của một giao dịch.",
     "download": "Tải về",
     "balances": "Tài khoản cân bằng",
     "export_description": "Hoạt động gần đây",
@@ -1195,6 +1208,13 @@
     "total_balance": "Tổng cân bằng"
   },
   "home_convert_statement": {
+    "features_heading": "Sao kê theo từng loại tiền",
+    "tracking_title": "Theo dõi riêng từng loại tiền",
+    "tracking_description": "Xem số dư khả dụng và các giao dịch của từng loại tiền.",
+    "history_title": "Lịch sử giao dịch tùy chỉnh",
+    "history_description": "Lọc khoản tiền vào, tiền ra và giao dịch chuyển đổi, rồi xem lịch sử theo từng tháng.",
+    "sharing_title": "Tải xuống và chia sẻ",
+    "sharing_description": "Tải sao kê hằng tháng và chia sẻ chi tiết các giao dịch của bạn.",
     "all": "Tất cả",
     "balance": "Số cân bằng sẵn sàng",
     "conversions": "Quay số",

@@ -1184,6 +1184,19 @@
     "total_received": "Total recebido"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Atividade recente",
+    "all": "Todas",
+    "incoming": "Entradas",
+    "outgoing": "Saídas",
+    "conversions": "Conversões",
+    "activity_intro": "Encontre as suas 20 transações mais recentes em todas as moedas num só lugar.",
+    "overview_heading": "A sua atividade num relance",
+    "overview_title": "Uma visão geral em várias moedas",
+    "overview_description": "Consulte as suas 20 transações mais recentes em todas as moedas, incluindo pagamentos enviados, recebidos e conversões.",
+    "details_title": "Detalhes das transações",
+    "details_description": "Filtre as transações por categoria e consulte os montantes, as datas, os estados e as eventuais comissões.",
+    "sharing_title": "Transfira e partilhe",
+    "sharing_description": "Transfira o extrato de atividade ou partilhe os detalhes de uma transação.",
     "download": "Transferir",
     "balances": "Saldos de contas",
     "export_description": "Atividade recente",
@@ -1198,6 +1211,13 @@
     "total_balance": "Saldo total"
   },
   "home_convert_statement": {
+    "features_heading": "O seu extrato por moeda",
+    "tracking_title": "Acompanhe cada moeda separadamente",
+    "tracking_description": "Consulte o saldo disponível e as operações associadas a cada moeda.",
+    "history_title": "Um histórico personalizável",
+    "history_description": "Filtre entradas, saídas e conversões e consulte o histórico por mês.",
+    "sharing_title": "Transfira e partilhe",
+    "sharing_description": "Transfira os extratos mensais e partilhe os detalhes das suas transações.",
     "all": "Todos",
     "balance": "Saldo disponível",
     "conversions": "Conversões",

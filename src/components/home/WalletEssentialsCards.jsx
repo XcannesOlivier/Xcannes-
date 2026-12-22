@@ -1507,7 +1507,9 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 trigger: event.currentTarget,
               })}
             >
-              <span className={styles.journeyLabel}>{journeys.labels[flow.key]}</span>
+              <span className={styles.journeyLabel}>
+                {flow.key === "global" ? t("home_convert_global_statement.recent_activity") : journeys.labels[flow.key]}
+              </span>
             </button>
           </span>
         ))}

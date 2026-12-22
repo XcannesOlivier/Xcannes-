@@ -1183,6 +1183,19 @@
     "total_received": "Totalt mottogs"
   },
   "home_convert_global_statement": {
+    "recent_activity": "Senaste aktivitet",
+    "all": "Alla",
+    "incoming": "Inkommande",
+    "outgoing": "Utgående",
+    "conversions": "Valutaväxlingar",
+    "activity_intro": "Hitta dina 20 senaste transaktioner i alla valutor på ett ställe.",
+    "overview_heading": "Din aktivitet vid en överblick",
+    "overview_title": "En överblick över alla valutor",
+    "overview_description": "Se dina 20 senaste transaktioner i alla valutor, inklusive skickade och mottagna betalningar och valutaväxlingar.",
+    "details_title": "Transaktionsdetaljer",
+    "details_description": "Filtrera efter kategori och se belopp, datum, status och eventuella avgifter.",
+    "sharing_title": "Ladda ned och dela",
+    "sharing_description": "Ladda ned din transaktionsöversikt eller dela uppgifterna om en transaktion.",
     "download": "Ladda ned",
     "balances": "Kontobalanser",
     "export_description": "Senaste aktivitet",
@@ -1197,6 +1210,13 @@
     "total_balance": "Total balans"
   },
   "home_convert_statement": {
+    "features_heading": "Ditt kontoutdrag per valuta",
+    "tracking_title": "Följ varje valuta separat",
+    "tracking_description": "Se tillgängligt saldo och transaktioner för varje valuta.",
+    "history_title": "En historik du kan anpassa",
+    "history_description": "Filtrera inkommande och utgående betalningar och valutaväxlingar och visa historiken per månad.",
+    "sharing_title": "Ladda ned och dela",
+    "sharing_description": "Ladda ned dina månatliga kontoutdrag och dela information om dina transaktioner.",
     "all": "Alla",
     "balance": "Tillgänglig balans",
     "conversions": "Konverteringar",
