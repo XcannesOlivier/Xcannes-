@@ -2427,5 +2427,13 @@
   "legal_public_risks": "RLUSD 旨在与美元保持平价，市场价格可能偏离这一目标。数字资产存在损失风险。付款请求或签名不代表已付款。重试前请核对付款状态。XCANNES 无法撤销 XRPL 上已验证的交易。",
   "legal_public_company": "法律声明",
   "legal_public_wallet_heading": "钱包与服务商",
-  "legal_public_risk_heading": "风险与付款状态"
+  "legal_public_risk_heading": "风险与付款状态",
+  "wallet_app_choice": {
+    "choose": "请选择一个选项以继续。",
+    "create_title": "创建新账户",
+    "create_description": "创建一个新账户并开始使用。",
+    "import_title": "导入现有账户",
+    "import_description": "使用恢复短语导入现有账户。",
+    "private_keys": "您的私钥受到保护，始终保留在您的设备上。"
+  }
 }

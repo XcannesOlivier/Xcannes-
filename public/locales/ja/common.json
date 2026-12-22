@@ -2428,5 +2428,13 @@
   "legal_public_risks": "RLUSD は米ドルとの等価を目指していますが、市場価格が乖離する場合があります。デジタル資産には損失のリスクがあります。支払いの要求や署名だけでは支払いは確定しません。再試行の前に状況を確認してください。XCANNES は XRPL で検証済みの取引を取り消せません。",
   "legal_public_company": "法的表示",
   "legal_public_wallet_heading": "ウォレットとサービス事業者",
-  "legal_public_risk_heading": "リスクと支払い状況"
+  "legal_public_risk_heading": "リスクと支払い状況",
+  "wallet_app_choice": {
+    "choose": "続行するにはオプションを選択してください。",
+    "create_title": "新しいアカウントを作成",
+    "create_description": "新しいアカウントを作成して、利用を開始します。",
+    "import_title": "既存のアカウントをインポート",
+    "import_description": "復元フレーズを使って既存のアカウントをインポートします。",
+    "private_keys": "秘密鍵は安全に保護され、端末の外に出ることはありません。"
+  }
 }

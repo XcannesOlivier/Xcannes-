@@ -2430,5 +2430,13 @@
   "legal_public_risks": "RLUSD miðar við jafngildi Bandaríkjadollars. Markaðsverðið getur vikið frá því. Stafrænar eignir fela í sér tapshættu. Beiðni eða undirritun staðfestir ekki greiðslu. Athugaðu stöðuna áður en þú reynir aftur. XCANNES getur ekki afturkallað færslu sem hefur verið staðfest á XRPL.",
   "legal_public_company": "Lagaleg tilkynning",
   "legal_public_wallet_heading": "Veski og þjónustuveitendur",
-  "legal_public_risk_heading": "Áhætta og staða greiðslna"
+  "legal_public_risk_heading": "Áhætta og staða greiðslna",
+  "wallet_app_choice": {
+    "choose": "Veldu valkost til að halda áfram.",
+    "create_title": "Stofna nýjan reikning",
+    "create_description": "Stofnaðu nýjan reikning og byrjaðu að nota hann.",
+    "import_title": "Flytja inn núverandi reikning",
+    "import_description": "Flyttu inn núverandi reikning með endurheimtarsetningunni þinni.",
+    "private_keys": "Einkalyklarnir þínir eru varðir og fara aldrei úr tækinu þínu."
+  }
 }

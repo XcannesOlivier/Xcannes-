@@ -2418,5 +2418,13 @@
   "legal_public_risks": "RLUSD ha la finamira da mantegnair la paritad cun il dollar american. Il pretsch da martgà po divergiar da questa finamira. Valurs digitalas cumpiglian la ristga da perdita. Ina dumonda u suttascripziun na conferma betg in pajament. Controllai il status avant da reempruvar. XCANNES na po betg revocar ina transacziun validada sin XRPL.",
   "legal_public_company": "Indicaziuns giuridicas",
   "legal_public_wallet_heading": "Bursa digitala e purschiders",
-  "legal_public_risk_heading": "Riscs e status dals pajaments"
+  "legal_public_risk_heading": "Riscs e status dals pajaments",
+  "wallet_app_choice": {
+    "choose": "Tscherner ina opziun per cuntinuar.",
+    "create_title": "Crear in nov conto",
+    "create_description": "Creai in nov conto e cumenzai a l'utilisar.",
+    "import_title": "Importar in conto existent",
+    "import_description": "Importai Voss conto existent cun Vossa frasa da recuperaziun.",
+    "private_keys": "Vossas clav privatas restan protegidas e na bandunan mai Voss apparat."
+  }
 }

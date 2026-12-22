@@ -770,8 +770,23 @@ body.keyboard-open .screen-content.center.keyboard-avoid {
   color: rgba(255, 255, 255, 0.58);
   font-size: 10px;
   line-height: 1.45;
-  text-align: left;
+  text-align: start;
   border-top: none;
+}
+
+#screen-choice[dir="rtl"] .choice-close {
+  right: auto;
+  left: 16px;
+}
+
+#screen-choice[dir="rtl"] .choice-btn-text {
+  text-align: start;
+}
+
+#screen-choice[dir="rtl"] .choice-btn-arrow {
+  margin-left: 0;
+  margin-right: 10px;
+  transform: translateY(-1px) scaleX(-1);
 }
 
 .choice-security-icon {

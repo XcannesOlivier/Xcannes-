@@ -1,4 +1,7 @@
 {
+  "staticCatalogMarkup": [
+    "public/wallet-app/index.html"
+  ],
   "catalogReads": {
     "src/pages/index.jsx": [
       "messages",

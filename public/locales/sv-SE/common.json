@@ -2425,5 +2425,13 @@
   "legal_public_risks": "RLUSD eftersträvar paritet med den amerikanska dollarn. Marknadspriset kan avvika. Digitala tillgångar innebär risk för förlust. En begäran eller signatur bekräftar inte betalning. Kontrollera status före ett nytt försök. XCANNES kan inte återkalla en validerad XRPL-transaktion.",
   "legal_public_company": "Rättsliga upplysningar",
   "legal_public_wallet_heading": "Plånbok och leverantörer",
-  "legal_public_risk_heading": "Risker och betalningsstatus"
+  "legal_public_risk_heading": "Risker och betalningsstatus",
+  "wallet_app_choice": {
+    "choose": "Välj ett alternativ för att fortsätta.",
+    "create_title": "Skapa ett nytt konto",
+    "create_description": "Skapa ett nytt konto och börja använda det.",
+    "import_title": "Importera ett befintligt konto",
+    "import_description": "Importera ditt befintliga konto med din återställningsfras.",
+    "private_keys": "Dina privata nycklar förblir skyddade och lämnar aldrig din enhet."
+  }
 }

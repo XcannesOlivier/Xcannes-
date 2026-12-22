@@ -2425,5 +2425,13 @@
   "legal_public_risks": "RLUSD hướng đến mức ngang giá với đô la Mỹ. Giá thị trường có thể lệch khỏi mục tiêu đó. Tài sản số có rủi ro thua lỗ. Yêu cầu hoặc chữ ký không xác nhận đã thanh toán. Hãy kiểm tra trạng thái trước khi thử lại. XCANNES không thể đảo ngược giao dịch đã được xác thực trên XRPL.",
   "legal_public_company": "Thông báo pháp lý",
   "legal_public_wallet_heading": "Ví và nhà cung cấp",
-  "legal_public_risk_heading": "Rủi ro và trạng thái thanh toán"
+  "legal_public_risk_heading": "Rủi ro và trạng thái thanh toán",
+  "wallet_app_choice": {
+    "choose": "Chọn một tùy chọn để tiếp tục.",
+    "create_title": "Tạo tài khoản mới",
+    "create_description": "Tạo tài khoản mới và bắt đầu sử dụng.",
+    "import_title": "Nhập tài khoản hiện có",
+    "import_description": "Dùng cụm từ khôi phục để nhập tài khoản hiện có.",
+    "private_keys": "Khóa riêng tư của bạn được bảo vệ và không bao giờ rời khỏi thiết bị."
+  }
 }

@@ -2429,5 +2429,13 @@
   "legal_public_risks": "RLUSD har som mål å holde paritet med amerikanske dollar. Markedsprisen kan avvike. Digitale eiendeler innebærer risiko for tap. En forespørsel eller signatur bekrefter ikke betaling. Kontroller status før du prøver igjen. XCANNES kan ikke reversere en validert XRPL-transaksjon.",
   "legal_public_company": "Juridiske opplysninger",
   "legal_public_wallet_heading": "Lommebok og leverandører",
-  "legal_public_risk_heading": "Risiko og betalingsstatus"
+  "legal_public_risk_heading": "Risiko og betalingsstatus",
+  "wallet_app_choice": {
+    "choose": "Velg et alternativ for å fortsette.",
+    "create_title": "Opprett en ny konto",
+    "create_description": "Opprett en ny konto og begynn å bruke den.",
+    "import_title": "Importer en eksisterende konto",
+    "import_description": "Importer den eksisterende kontoen din med gjenopprettingsfrasen.",
+    "private_keys": "De private nøklene dine er beskyttet og forlater aldri enheten din."
+  }
 }

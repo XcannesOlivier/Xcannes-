@@ -2425,5 +2425,13 @@
   "legal_public_risks": "RLUSD inalenga kuwa na thamani sawa na dola ya Marekani. Bei yake sokoni inaweza kutofautiana na lengo hilo. Mali za kidijitali zina hatari ya hasara. Ombi au sahihi haithibitishi kwamba malipo yamefanyika. Angalia hali kabla ya kujaribu tena. XCANNES haiwezi kutengua muamala uliothibitishwa kwenye XRPL.",
   "legal_public_company": "Ilani ya kisheria",
   "legal_public_wallet_heading": "Pochi na watoa huduma",
-  "legal_public_risk_heading": "Hatari na hali ya malipo"
+  "legal_public_risk_heading": "Hatari na hali ya malipo",
+  "wallet_app_choice": {
+    "choose": "Chagua chaguo ili uendelee.",
+    "create_title": "Fungua akaunti mpya",
+    "create_description": "Fungua akaunti mpya na uanze kuitumia.",
+    "import_title": "Leta akaunti iliyopo",
+    "import_description": "Leta akaunti yako iliyopo kwa kutumia kifungu cha urejeshaji.",
+    "private_keys": "Funguo zako za faragha zinalindwa na haziondoki kwenye kifaa chako."
+  }
 }

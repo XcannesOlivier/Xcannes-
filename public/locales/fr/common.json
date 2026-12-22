@@ -2381,5 +2381,13 @@
   "legal_public_risks": "Le RLUSD vise une parité avec le dollar américain. Son cours peut s’en écarter. Les actifs numériques comportent un risque de perte. Une demande ou une signature ne confirme pas un paiement. Vérifiez son statut avant de recommencer. Une transaction validée sur XRPL ne peut pas être annulée par XCANNES.",
   "legal_public_company": "Mentions légales",
   "legal_public_wallet_heading": "Portefeuille et prestataires",
-  "legal_public_risk_heading": "Risques et statut des paiements"
+  "legal_public_risk_heading": "Risques et statut des paiements",
+  "wallet_app_choice": {
+    "choose": "Choisissez une option pour continuer.",
+    "create_title": "Créer un nouveau compte",
+    "create_description": "Créez un nouveau compte et commencez à l’utiliser.",
+    "import_title": "Importer un compte existant",
+    "import_description": "Importez votre compte existant avec votre phrase de récupération.",
+    "private_keys": "Vos clés privées restent sécurisées et ne quittent jamais votre appareil."
+  }
 }

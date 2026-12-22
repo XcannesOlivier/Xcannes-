@@ -76,7 +76,7 @@ export default function WalletSettingsDropdown({
   onPreferredCurrencyChange,
   allowedCurrencyCodes = null,
 }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const { goToChoice } = useWallet();
   const [isOpen, setIsOpen] = useState(false);
   const [overlayDragging, setOverlayDragging] = useState(false);
@@ -747,7 +747,8 @@ export default function WalletSettingsDropdown({
                     if (isDesktop) {
                       setShowQrModal(true);
                     } else {
-                      window.open("/wallet-app/?action=choice", "_blank");
+                      const params = new URLSearchParams({ action: "choice", locale: i18n.language || "en" });
+                      window.open(`/wallet-app/?${params}`, "_blank");
                     }
                   }}
                   className={settingsRowClassName}

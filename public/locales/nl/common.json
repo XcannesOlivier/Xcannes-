@@ -2424,5 +2424,13 @@
   "legal_public_risks": "RLUSD streeft naar pariteit met de Amerikaanse dollar. De marktprijs kan daarvan afwijken. Digitale activa brengen verliesrisico mee. Een verzoek of handtekening bevestigt geen betaling. Controleer de status voordat u het opnieuw probeert. XCANNES kan een gevalideerde XRPL-transactie niet terugdraaien.",
   "legal_public_company": "Wettelijke kennisgeving",
   "legal_public_wallet_heading": "Wallet en aanbieders",
-  "legal_public_risk_heading": "Risico’s en betalingsstatus"
+  "legal_public_risk_heading": "Risico’s en betalingsstatus",
+  "wallet_app_choice": {
+    "choose": "Kies een optie om door te gaan.",
+    "create_title": "Een nieuw account aanmaken",
+    "create_description": "Maak een nieuw account aan en ga ermee aan de slag.",
+    "import_title": "Een bestaand account importeren",
+    "import_description": "Importeer je bestaande account met je herstelzin.",
+    "private_keys": "Je privésleutels blijven veilig en verlaten je apparaat nooit."
+  }
 }

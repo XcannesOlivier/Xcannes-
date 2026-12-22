@@ -216,6 +216,19 @@ function scanSource(root, usage) {
     reachable.add(file);
     pending.push(...records.get(file).imports);
   }
+  for (const file of usage.staticCatalogMarkup ?? []) {
+    const markupFile = path.join(root, file);
+    if (!fs.existsSync(markupFile)) {
+      errors.push({ file, message: "Fichier HTML déclaré pour i18n introuvable." });
+      continue;
+    }
+    const calls = fs.readFileSync(markupFile, "utf8").split("\n").flatMap((line, index) =>
+      Array.from(line.matchAll(/\b(data-i18n(?:-label)?)="([^"]+)"/g), ([, kind, key]) => ({
+        file, line: index + 1, expression: key, kind, keys: [key],
+      })));
+    records.set(file, { calls, reads: [], literals: [], hardcoded: [], imports: new Set() });
+    reachable.add(file);
+  }
   return { records, reachable, errors };
 }
 

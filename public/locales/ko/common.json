@@ -2434,5 +2434,13 @@
   "legal_public_risks": "RLUSD는 미국 달러와의 등가를 목표로 하지만 시장 가격은 이 목표에서 벗어날 수 있습니다. 디지털 자산에는 손실 위험이 있습니다. 요청이나 서명만으로 결제가 확인되지는 않습니다. 재시도 전에 상태를 확인하세요. XCANNES는 XRPL에서 검증된 거래를 취소할 수 없습니다.",
   "legal_public_company": "법적 고지",
   "legal_public_wallet_heading": "지갑 및 제공업체",
-  "legal_public_risk_heading": "위험 및 결제 상태"
+  "legal_public_risk_heading": "위험 및 결제 상태",
+  "wallet_app_choice": {
+    "choose": "계속하려면 옵션을 선택하세요.",
+    "create_title": "새 계정 만들기",
+    "create_description": "새 계정을 만들고 사용을 시작하세요.",
+    "import_title": "기존 계정 가져오기",
+    "import_description": "복구 문구로 기존 계정을 가져오세요.",
+    "private_keys": "개인 키는 안전하게 보호되며 기기 외부로 나가지 않습니다."
+  }
 }

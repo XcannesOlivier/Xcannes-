@@ -2418,5 +2418,13 @@
   "legal_public_risks": "RLUSD 个目标是搭美元保持平价，市场价有可能偏离迭个目标。数字资产有损失风险。付款请求或者签名并呒表示已经付款。再试之前请核对状态。XRPL 浪已验证个交易，XCANNES 呒办法撤销。",
   "legal_public_company": "法律声明",
   "legal_public_wallet_heading": "钱包搭服务商",
-  "legal_public_risk_heading": "风险搭付款状态"
+  "legal_public_risk_heading": "风险搭付款状态",
+  "wallet_app_choice": {
+    "choose": "选一样继续。",
+    "create_title": "新开一个账户",
+    "create_description": "新开一个账户，就好开始用了。",
+    "import_title": "导入已经有个账户",
+    "import_description": "用恢复助记词导入侬已经有个账户。",
+    "private_keys": "侬个私钥会保护好，一直留勒侬个设备浪。"
+  }
 }

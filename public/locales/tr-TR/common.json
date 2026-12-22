@@ -2426,5 +2426,13 @@
   "legal_public_risks": "RLUSD, ABD dolarıyla pariteyi hedefler. Piyasa fiyatı bu hedeften sapabilir. Dijital varlıklar kayıp riski taşır. Bir talep veya imza ödemenin gerçekleştiğini doğrulamaz. Tekrar denemeden önce durumunu kontrol edin. XCANNES, XRPL’de doğrulanmış bir işlemi geri alamaz.",
   "legal_public_company": "Yasal bildirim",
   "legal_public_wallet_heading": "Cüzdan ve sağlayıcılar",
-  "legal_public_risk_heading": "Riskler ve ödeme durumu"
+  "legal_public_risk_heading": "Riskler ve ödeme durumu",
+  "wallet_app_choice": {
+    "choose": "Devam etmek için bir seçenek belirleyin.",
+    "create_title": "Yeni hesap oluştur",
+    "create_description": "Yeni bir hesap oluşturup kullanmaya başlayın.",
+    "import_title": "Mevcut hesabı içe aktar",
+    "import_description": "Mevcut hesabınızı kurtarma ifadenizle içe aktarın.",
+    "private_keys": "Özel anahtarlarınız güvende kalır ve cihazınızdan asla çıkmaz."
+  }
 }

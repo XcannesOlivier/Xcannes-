@@ -2429,5 +2429,13 @@
   "legal_public_risks": "RLUSD pyrkii säilyttämään saman arvon kuin Yhdysvaltain dollari. Markkinahinta voi poiketa tavoitteesta. Digitaalisiin varoihin liittyy tappioriski. Pyyntö tai allekirjoitus ei vahvista maksua. Tarkista tila ennen uutta yritystä. XCANNES ei voi peruuttaa XRPL:ssä vahvistettua tapahtumaa.",
   "legal_public_company": "Oikeudellinen ilmoitus",
   "legal_public_wallet_heading": "Lompakko ja palveluntarjoajat",
-  "legal_public_risk_heading": "Riskit ja maksun tila"
+  "legal_public_risk_heading": "Riskit ja maksun tila",
+  "wallet_app_choice": {
+    "choose": "Jatka valitsemalla vaihtoehto.",
+    "create_title": "Luo uusi tili",
+    "create_description": "Luo uusi tili ja aloita sen käyttö.",
+    "import_title": "Tuo olemassa oleva tili",
+    "import_description": "Tuo olemassa oleva tilisi palautuslauseella.",
+    "private_keys": "Yksityiset avaimesi pysyvät suojattuina eivätkä koskaan poistu laitteeltasi."
+  }
 }

@@ -2418,5 +2418,13 @@
   "legal_public_risks": "RLUSD zielt op Paritéit mam US-Dollar. De Maartpräis ka vun dësem Zil ofwäichen. Digital Verméigenswäerter kënne Verloschter mat sech bréngen. Eng Ufro oder eng Ënnerschrëft confirméiert keng Bezuelung. Kontrolléiert de Status, éier Dir et nach emol probéiert. XCANNES kann eng validéiert XRPL-Transaktioun net réckgängeg maachen.",
   "legal_public_company": "Juristesch Mentiounen",
   "legal_public_wallet_heading": "Wallet an Ubidder",
-  "legal_public_risk_heading": "Risiken a Bezuelstatus"
+  "legal_public_risk_heading": "Risiken a Bezuelstatus",
+  "wallet_app_choice": {
+    "choose": "Wielt eng Optioun, fir virunzefueren.",
+    "create_title": "En neie Kont erstellen",
+    "create_description": "Erstellt en neie Kont a fänkt un, en ze benotzen.",
+    "import_title": "En existente Kont importéieren",
+    "import_description": "Importéiert Ären existente Kont mat Ärer Erhuelungsphrase.",
+    "private_keys": "Är privat Schlëssele bleiwe geschützt a verloossen Ären Apparat ni."
+  }
 }
