@@ -38,7 +38,7 @@
       "sell": "通过我们的合作伙伴 MoonPay 将资金提取到银行账户。",
       "lines": "添加一种当地货币，并在账户中查看。",
       "config": "管理您的账户、偏好和安全设置。",
-      "global": "查看总余额和所有交易。"
+      "global": "在一处查看所有交易。"
     },
     "statementBalances": "在总对账单中查看不同币种的余额。"
   },
@@ -1133,6 +1133,7 @@
   "demo_scan_frame_instructions": "扫描地址、 付款请求或 QR 连接 。",
   "demo_scan_preview_only": "仅预览视频",
   "demo_scan_simulate": "模拟应用程序扫描",
+  "demo_scan_simulate_recipient": "模拟扫描地址",
   "demo_security_body": "此演示不会在任何交易上签名。 它只显示接口和一些路径 。",
   "demo_send_progress_done": "你的模拟付款记录在演示钱包里了",
   "demo_send_progress_pending": "你虚构的付款正在处理中",
@@ -1182,14 +1183,14 @@
   "home_convert_global_statement": {
     "download": "下载",
     "balances": "账户余额",
-    "export_description": "报表预览总余额和最近的交易。",
+    "export_description": "最近活动",
     "heading": "{{count}} 查看您全球声明的步骤",
     "print_pdf": "打印/ PDF",
-    "step_1_description": "查看您的账户价值 USD 仪表板上的",
-    "step_1_title": "检查你的总余额",
+    "step_1_description": "在「最近活动」中查看交易记录。",
+    "step_1_title": "打开账单",
     "step_2_description": "从余额中选择货币来打开其报表。",
     "step_2_title": "打开货币账户",
-    "step_3_description": "打开最近的活动,然后预览该语句打印或保存为PDF.",
+    "step_3_description": "打开「最近活动」，即可查看并下载账单。",
     "step_3_title": "查看和导出您的活动",
     "total_balance": "余额共计"
   },

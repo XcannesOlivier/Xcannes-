@@ -60,13 +60,9 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 ),
                 desc: t(
                   "home_v2_essentials_1_modal_flow_1_step_2_desc",
-                  "Le solde total et chaque devise apparaissent au même endroit."
+                  "Les soldes de chaque devise apparaissent au même endroit."
                 ),
                 details: [
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_2_detail_1",
-                    "Solde total"
-                  ),
                   t(
                     "home_v2_essentials_1_modal_flow_1_step_2_detail_2",
                     "Balances par devise"
@@ -729,13 +725,9 @@ export default function WalletEssentialsCards({ variant = "home", onDiscover, on
                 ),
                 desc: t(
                   "home_v2_essentials_1_modal_flow_1_step_2_desc",
-                  "Le solde total et chaque devise apparaissent au même endroit."
+                  "Les soldes de chaque devise apparaissent au même endroit."
                 ),
                 details: [
-                  t(
-                    "home_v2_essentials_1_modal_flow_1_step_2_detail_1",
-                    "Solde total"
-                  ),
                   t(
                     "home_v2_essentials_1_modal_flow_1_step_2_detail_2",
                     "Balances par devise"

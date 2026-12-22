@@ -1,6 +1,6 @@
 import {
   ArrowDownIcon, ArrowDownTrayIcon, ArrowsRightLeftIcon, ArrowRightIcon, ArrowUpIcon,
-  ChevronRightIcon, PrinterIcon, ShieldCheckIcon,
+  ChevronRightIcon, ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import ExplanationTitle from "./ExplanationTitle";
 import { useTranslation } from "next-i18next";
@@ -34,10 +34,6 @@ function GlobalStatementExample({ t, locale }) {
   return (
     <figure className={styles.statement}>
       <figcaption>{t(`${GLOBAL}.balances`)}</figcaption>
-      <div className={styles.balance}>
-        <p>{t(`${GLOBAL}.total_balance`)}</p>
-        <bdi>{formatCurrency(locale, "USD", 1000)}</bdi>
-      </div>
       <ul className={styles.movements}>
         {EXAMPLE_BALANCES.map(({ currency, flag, value }) => (
           <li key={currency} data-balance={currency}>
@@ -114,8 +110,8 @@ function StatementExample({ t, locale }) {
         ))}
       </ul>
       <div className={styles.exportPreview}>
-        <PrinterIcon aria-hidden="true" />
-        <strong>{t(`${GLOBAL}.print_pdf`)}</strong>
+        <ArrowDownTrayIcon aria-hidden="true" />
+        <strong>{t("home_convert_global_statement.download")}</strong>
       </div>
     </figure>
   );

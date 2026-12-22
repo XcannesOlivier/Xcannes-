@@ -38,7 +38,7 @@
       "sell": "Overfør penge til din bankkonto via vores partner MoonPay.",
       "lines": "Tilføj en lokal valuta, og se den på din konto.",
       "config": "Administrer dine konti, præferencer og sikkerhedsindstillinger.",
-      "global": "Se din samlede saldo og alle dine transaktioner."
+      "global": "Se alle dine transaktioner ét sted."
     },
     "statementBalances": "Se saldoen for dine valutaer i det samlede kontoudtog."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Scan en adresse, betalingsanmodning eller QR forbindelse.",
   "demo_scan_preview_only": "Kun video- forhåndsvisning",
   "demo_scan_simulate": "Simulér scanningen af en applikation",
+  "demo_scan_simulate_recipient": "Simulér scanning af en adresse",
   "demo_security_body": "Denne demo ikke underskrive nogen transaktioner. Det kun illustrerer grænsefladen og nogle stier.",
   "demo_send_progress_done": "Din simulerede betaling blev registreret i demo tegnebogen.",
   "demo_send_progress_pending": "Din fiktive betaling bliver behandlet.",
@@ -1184,14 +1185,14 @@
   "home_convert_global_statement": {
     "download": "Download",
     "balances": "Kontosaldi",
-    "export_description": "Uddrag forhåndsvisning med den samlede saldo og de seneste transaktioner.",
+    "export_description": "Seneste aktivitet",
     "heading": "{{count}} trin for at se din globale erklæring",
     "print_pdf": "Udskriv / PDF",
-    "step_1_description": "Se din konto værdi i USD fra instrumentbrættet.",
-    "step_1_title": "Tjek din samlede saldo",
+    "step_1_description": "Se din historik under «Seneste aktivitet».",
+    "step_1_title": "Åbn kontoudtoget",
     "step_2_description": "Vælg en valuta fra dine saldi for at åbne sin erklæring.",
     "step_2_title": "Åbn en valutakonto",
-    "step_3_description": "Åbn Nylig aktivitet, og få vist erklæringen til at udskrive det eller gemme det som en PDF.",
+    "step_3_description": "Åbn «Seneste aktivitet» for at se og hente dit kontoudtog.",
     "step_3_title": "Se og eksportere din aktivitet",
     "total_balance": "Saldo i alt"
   },

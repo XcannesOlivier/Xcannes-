@@ -38,7 +38,7 @@
       "sell": "Nosta varoja pankkitilillesi kumppanimme MoonPayn kautta.",
       "lines": "Lisää paikallinen valuutta tilillesi.",
       "config": "Hallitse tilejä, asetuksia ja suojausta.",
-      "global": "Näet kokonaissaldosi ja kaikki tapahtumasi."
+      "global": "Katso kaikki tapahtumasi yhdestä paikasta."
     },
     "statementBalances": "Tarkista eri valuuttojesi saldot yleiseltä tiliotteelta."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Skannaa osoite, maksupyyntö tai QR-yhteys.",
   "demo_scan_preview_only": "Vain videon esikatselu",
   "demo_scan_simulate": "Simuloi sovelluksen skannaus",
+  "demo_scan_simulate_recipient": "Simuloi osoitteen skannausta",
   "demo_security_body": "Tämä demo ei allekirjoita mitään tapahtumia. Se vain kuvaa käyttöliittymää ja joitakin polkuja.",
   "demo_send_progress_done": "Simuloitu maksusi tallennettiin demolompakossa.",
   "demo_send_progress_pending": "Tekaistua maksuasi käsitellään.",
@@ -1184,14 +1185,14 @@
   "home_convert_global_statement": {
     "download": "Lataa",
     "balances": "Tilien saldot",
-    "export_description": "Lausuma esikatselu kokonaissaldosta ja viimeaikaisista tapahtumista.",
+    "export_description": "Viimeaikainen toiminta",
     "heading": "{{count}}-askeleet nähdäksesi yleisen lausumasi",
     "print_pdf": "Tulosta / PDF",
-    "step_1_description": "Katso tilisi arvo USD:ssa kojelautaan.",
-    "step_1_title": "Tarkista koko saldo",
+    "step_1_description": "Katso tapahtumahistoriasi kohdasta Viimeaikainen toiminta.",
+    "step_1_title": "Avaa tiliote",
     "step_2_description": "Valitse valuutta saldoistasi avata sen lausunto.",
     "step_2_title": "Avaa valuuttatili",
-    "step_3_description": "Avaa Viimeaikainen toiminta, sitten esikatsele lausuma tulostaa sen tai tallentaa sen PDF .",
+    "step_3_description": "Avaa Viimeaikainen toiminta, niin voit katsella ja ladata tiliotteesi.",
     "step_3_title": "Näytä ja vie toimintosi",
     "total_balance": "Yhteensä"
   },

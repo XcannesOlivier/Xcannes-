@@ -38,7 +38,7 @@
       "sell": "Hief Suen iwwer eise Partner MoonPay op däi Bankkonto of.",
       "lines": "Foeg eng lokal Währung derbäi a kuck se op dengem Kont no.",
       "config": "Verwalt deng Konten, Virléiften a Sécherheetsastellungen.",
-      "global": "Kuck däi Gesamtsaldo an all deng Transaktiounen no."
+      "global": "Kuckt all Är Transaktiounen op enger Plaz."
     },
     "statementBalances": "Kuck d’Salde vun den eenzele Währungen am Gesamtauszug no."
   },
@@ -1125,11 +1125,11 @@
     "heading": "Gesamtkontoauszuch a {{count}} Schrëtt",
     "total_balance": "Gesamtsolde",
     "balances": "Solde vum Kont",
-    "export_description": "Virschau vum Kontoauszuch mam Gesamtsolde an de leschten Transaktiounen.",
+    "export_description": "Rezent Aktivitéit",
     "print_pdf": "Drécken / PDF",
-    "step_1_description": "Kuckt am Tableau de bord de Wäert vun Ärem Kont an USD.",
-    "step_1_title": "Kuckt Äre Gesamtsolde",
-    "step_3_description": "Maacht „Rezent Aktivitéit“ op an duerno d’Virschau vum Kontoauszuch. Dir kënnt den Auszuch drécken oder als PDF späicheren.",
+    "step_1_description": "Kuckt Ären Transaktiounsverlaf ënner „Rezent Aktivitéit“.",
+    "step_1_title": "Maacht de Kontoauszuch op",
+    "step_3_description": "Maacht „Rezent Aktivitéit“ op, fir Äre Kontoauszuch unzekucken an erofzelueden.",
     "step_3_title": "Kuckt oder exportéiert Är Aktivitéit",
     "step_2_description": "Wielt eng Wärung an Äre Solde fir de Kontoauszuch ze kucken.",
     "step_2_title": "Maacht eng Kontolinn op"
@@ -1681,6 +1681,7 @@
   "demo_scan_frame_instructions": "Scannt eng Adress, eng Bezuelungsufro oder e QR-Code fir d’Umeldung.",
   "demo_scan_preview_only": "Nëmmen d’Videovirschau",
   "demo_scan_simulate": "D’Scanne vun enger Ufro simuléieren",
+  "demo_scan_simulate_recipient": "D’Scanne vun enger Adress simuléieren",
   "demo_security_body": "Dës Demo ënnerschreift keng Transaktiounen. Si weist nëmmen den Interface an e puer Ablief.",
   "demo_statement_receive_from": "Kritt vu(n) {{from}}",
   "demo_statement_send_to": "Geschéckt un {{to}}",

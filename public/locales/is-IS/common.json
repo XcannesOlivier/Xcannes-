@@ -38,7 +38,7 @@
       "sell": "Taktu fé út á bankareikninginn í gegnum samstarfsaðila okkar MoonPay.",
       "lines": "Bættu staðbundnum gjaldmiðli við reikninginn þinn.",
       "config": "Hafðu umsjón með reikningum, kjörstillingum og öryggisstillingum.",
-      "global": "Skoðaðu heildarstöðuna þína og allar færslur."
+      "global": "Skoðaðu allar færslurnar þínar á einum stað."
     },
     "statementBalances": "Sjáðu stöðu gjaldmiðlanna þinna í heildaryfirlitinu."
   },
@@ -1133,6 +1133,7 @@
   "demo_scan_frame_instructions": "Skanna heimilisfang, greiðslubeiðni eða QR tengingu.",
   "demo_scan_preview_only": "Aðeins til að skoða vídeó",
   "demo_scan_simulate": "Líkja eftir skönnun forrits",
+  "demo_scan_simulate_recipient": "Líkja eftir skönnun á vistfangi",
   "demo_security_body": "Þessi demili skrifar ekki undir nein viðskipti heldur lýsir einungis viðmótinu og sumum slóðum.",
   "demo_send_progress_done": "Eftirlíkingargreiđslur ūínar voru skráðar í deáūemaveski.",
   "demo_send_progress_pending": "Ūađ er veriđ ađ vinna úr upplũsandi greiđslu ūinni.",
@@ -1183,14 +1184,14 @@
   "home_convert_global_statement": {
     "download": "Sækja",
     "balances": "Millibil milli tenginga",
-    "export_description": "Forsýn með heildarjafnvægi og nýlegum viðskiptum.",
+    "export_description": "Nýleg virkni",
     "heading": "{{count}} skref til að skoða víðværa yfirlýsingu þínaName",
     "print_pdf": "Prenta / PDF",
-    "step_1_description": "Sjá reikningsgildi þitt í USD frá Strickboard.",
-    "step_1_title": "Athugaðu heildarjafnvægið",
+    "step_1_description": "Skoðaðu færslusöguna undir «Nýleg virkni».",
+    "step_1_title": "Opnaðu reikningsyfirlitið",
     "step_2_description": "Veldu gjaldmiðil úr jafnvægi þínu til að opna yfirlýsinguna.",
     "step_2_title": "Opna gjaldeyrisreikning",
-    "step_3_description": "Opna nýlegar athafnir, forsýna síðan yfirlýsinguna til að prenta hana eða vista sem PDF.",
+    "step_3_description": "Opnaðu «Nýleg virkni» til að skoða og sækja reikningsyfirlitið.",
     "step_3_title": "Skoða og flytja út virkni þína",
     "total_balance": "Heildarjafnvægi"
   },

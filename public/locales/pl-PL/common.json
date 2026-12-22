@@ -38,7 +38,7 @@
       "sell": "Wypłać środki na konto bankowe za pośrednictwem naszego partnera MoonPay.",
       "lines": "Dodaj lokalną walutę i wyświetl ją na swoim koncie.",
       "config": "Zarządzaj rachunkami, preferencjami i ustawieniami bezpieczeństwa.",
-      "global": "Sprawdź całkowite saldo i wszystkie transakcje."
+      "global": "Zobacz wszystkie swoje transakcje w jednym miejscu."
     },
     "statementBalances": "Sprawdź salda poszczególnych walut na wyciągu ogólnym."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Przeskanuj adres, wniosek o płatność lub połączenie QR.",
   "demo_scan_preview_only": "Podgląd wideo tylko",
   "demo_scan_simulate": "Symulować skanowanie aplikacji",
+  "demo_scan_simulate_recipient": "Symuluj skanowanie adresu",
   "demo_security_body": "Demo nie podpisuje żadnych transakcji, tylko ilustruje interfejs i ścieżki.",
   "demo_send_progress_done": "Twoja symulacja płatności została zarejestrowana w portfelu demo.",
   "demo_send_progress_pending": "Twoja fikcyjna zapłata jest w trakcie przetwarzania.",
@@ -1186,14 +1187,14 @@
   "home_convert_global_statement": {
     "download": "Pobierz",
     "balances": "Salda rachunków",
-    "export_description": "Podgląd deklaracji z saldem całkowitym i ostatnich transakcji.",
+    "export_description": "Ostatnia aktywność",
     "heading": "{{count}} kroki, aby zobaczyć swoje globalne oświadczenie",
     "print_pdf": "Drukuj / PDF",
-    "step_1_description": "Zobacz wartość konta w USD z deski rozdzielczej.",
-    "step_1_title": "Sprawdź swoje saldo",
+    "step_1_description": "Sprawdź historię w sekcji „Ostatnia aktywność”.",
+    "step_1_title": "Otwórz wyciąg",
     "step_2_description": "Wybierz walutę z Twojego salda, aby otworzyć jej oświadczenie.",
     "step_2_title": "Otwórz konto walutowe",
-    "step_3_description": "Otwórz działanie Ostatnie, a następnie podglądaj oświadczenie, aby wydrukować lub zapisać jako PDF.",
+    "step_3_description": "Otwórz „Ostatnia aktywność”, aby wyświetlić i pobrać wyciąg.",
     "step_3_title": "Zobacz i eksportuj swoją działalność",
     "total_balance": "Saldo ogółem"
   },

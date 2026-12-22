@@ -38,7 +38,7 @@
       "sell": "Ta ut penger til bankkontoen via partneren vår MoonPay.",
       "lines": "Legg til en lokal valuta og se den på kontoen din.",
       "config": "Administrer kontoer, preferanser og sikkerhetsinnstillinger.",
-      "global": "Se den totale saldoen og alle transaksjonene dine."
+      "global": "Se alle transaksjonene dine på ett sted."
     },
     "statementBalances": "Se saldoene for valutaene dine i den samlede kontoutskriften."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Skann en adresse, betalingsforespørsel eller QR-tilkobling.",
   "demo_scan_preview_only": "Kun forhåndsvisning av video",
   "demo_scan_simulate": "Simulere skanningen av et program",
+  "demo_scan_simulate_recipient": "Simuler skanning av en adresse",
   "demo_security_body": "Denne demoen signerer ikke transaksjoner. Det illustrerer bare grensesnittet og noen stier.",
   "demo_send_progress_done": "Din simulerte betaling ble registrert i demo lommeboken.",
   "demo_send_progress_pending": "Din fiktive betaling behandles.",
@@ -1184,14 +1185,14 @@
   "home_convert_global_statement": {
     "download": "Last ned",
     "balances": "Kontobalanser",
-    "export_description": "Erklæringsoversikt med den totale saldoen og nylige transaksjoner.",
+    "export_description": "Nylig aktivitet",
     "heading": "{{count}} trinn for å vise din globale uttalelse",
     "print_pdf": "Skriv ut / PDF",
-    "step_1_description": "Se kontoverdien i USD fra dashboard.",
-    "step_1_title": "Sjekk din totale saldo",
+    "step_1_description": "Se historikken din under «Nylig aktivitet».",
+    "step_1_title": "Åpne kontoutskriften",
     "step_2_description": "Velg en valuta fra balansen din for å åpne sin uttalelse.",
     "step_2_title": "Åpne en valutakonto",
-    "step_3_description": "Åpne Nylig aktivitet, og forhåndsvise uttalelsen for å skrive den ut eller lagre den som en PDF .",
+    "step_3_description": "Åpne «Nylig aktivitet» for å se og laste ned kontoutskriften.",
     "step_3_title": "Se og eksporter aktiviteten din",
     "total_balance": "Totalbalanse"
   },

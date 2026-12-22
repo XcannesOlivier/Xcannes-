@@ -1,9 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'next-i18next';
-import { QRCodeCanvas } from 'qrcode.react';
 import { useModalTransition } from '@/hooks/useModalTransition';
 import { DEMO_COUNTERPARTIES, DEMO_RATES_USD_PER_UNIT } from '../DemoWalletModel';
-import DemoQRScanner from '../components/DemoQRScanner';
+import DemoWalletScanPage from '../components/DemoWalletScanPage';
 import { decodeDemoQrImage } from '../utils/demoQrImage';
 import { isSimulatedDemoAddress } from '../utils/demoWalletHelpers';
 import { buildDemoPayreq, DEMO_PAYREQ_SCHEMA, decodeDemoPayreqQR, encodeDemoPayreqQR } from '../utils/demoXrplMemo';
@@ -192,19 +191,13 @@ export default function DemoSendPaymentRequest({ open, onClose, onContinue, acco
         </div>
       </EntrySurface>
 
-      <DemoQRScanner
-        isOpen={open && scannerOpen}
-        enableCamera={false}
-        showStaticImage
-        onClose={() => setScannerOpen(false)}
-        onScan={value => validate(value, 'scan')}
-        staticContent={
-          <button type="button" aria-label={scanTitle} onClick={() => validate(sampleRequest, 'scan')}>
-            <QRCodeCanvas value={sampleRequest} size={220} />
-          </button>
-        }
-        staticContentClassName="bg-black/60"
-      />
+      {open && scannerOpen && (
+        <DemoWalletScanPage
+          returnToEntry
+          onClose={() => setScannerOpen(false)}
+          onSimulate={() => validate(sampleRequest, 'scan')}
+        />
+      )}
     </>
   );
 }

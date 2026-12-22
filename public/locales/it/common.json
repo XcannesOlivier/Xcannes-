@@ -38,7 +38,7 @@
       "sell": "Trasferisci fondi sul conto bancario tramite il nostro partner MoonPay.",
       "lines": "Aggiungi una valuta locale al tuo conto.",
       "config": "Gestisci conti, preferenze e impostazioni di sicurezza.",
-      "global": "Consulta il saldo totale e ritrova tutte le tue transazioni."
+      "global": "Consulta tutte le tue operazioni in un unico posto."
     },
     "statementBalances": "Consulta i saldi delle tue valute nell’estratto conto globale."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Scansiona un indirizzo, una richiesta di pagamento o una connessione QR.",
   "demo_scan_preview_only": "Video anteprima solo",
   "demo_scan_simulate": "Simula la scansione di un'applicazione",
+  "demo_scan_simulate_recipient": "Simula la scansione di un indirizzo",
   "demo_security_body": "Questa demo non firma alcuna transazione, illustra solo l'interfaccia e alcuni percorsi.",
   "demo_send_progress_done": "Il pagamento simulato è stato registrato nel portafoglio demo.",
   "demo_send_progress_pending": "Il pagamento fittizio viene effettuato.",
@@ -1185,14 +1186,14 @@
   "home_convert_global_statement": {
     "download": "Scarica",
     "balances": "Bilanci degli account",
-    "export_description": "Anteprima dichiarazione con il saldo totale e le transazioni recenti.",
+    "export_description": "Attività recente",
     "heading": "{{count}} si impegna a visualizzare la tua dichiarazione globale",
     "print_pdf": "Stampa / PDF",
-    "step_1_description": "Vedi il valore del tuo account in USD dal cruscotto.",
-    "step_1_title": "Controlla il saldo totale",
+    "step_1_description": "Accedi allo storico da «Attività recente».",
+    "step_1_title": "Apri l’estratto conto",
     "step_2_description": "Scegli una valuta dai tuoi saldi per aprire la sua dichiarazione.",
     "step_2_title": "Aprire un conto in valuta",
-    "step_3_description": "Aprire attività recenti, quindi visualizzare in anteprima la dichiarazione per stamparlo o salvarlo come PDF .",
+    "step_3_description": "Apri «Attività recente» per consultare e scaricare l’estratto conto.",
     "step_3_title": "Visualizza ed esporta la tua attività",
     "total_balance": "Bilancio totale"
   },

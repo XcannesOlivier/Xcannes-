@@ -38,7 +38,7 @@
       "sell": "通过阿拉个合作伙伴 MoonPay 提现到银行账户。",
       "lines": "加一种本地货币，再来账户里向查看。",
       "config": "管理侬个账户、偏好搭仔安全设置。",
-      "global": "查看侬个总余额搭仔全部交易。"
+      "global": "所有个交易勒一个地方就能看到。"
     },
     "statementBalances": "来总对账单里向查看侬各个币种个余额。"
   },
@@ -1125,11 +1125,11 @@
     "heading": "看总账单有 {{count}} 步",
     "total_balance": "总余额",
     "balances": "账户余额",
-    "export_description": "预览账单，里向有总余额搭最近个交易。",
+    "export_description": "最近活动",
     "print_pdf": "打印 / PDF",
-    "step_1_description": "勒仪表板看侬个账户值多少 USD。",
-    "step_1_title": "看侬个总余额",
-    "step_3_description": "打开「最近活动」，再预览账单，就好打印或者保存成 PDF。",
+    "step_1_description": "到「最近活动」里向看交易记录。",
+    "step_1_title": "打开账单",
+    "step_3_description": "打开「最近活动」，就好查看搭下载账单。",
     "step_3_title": "查看搭导出侬个活动记录",
     "step_2_description": "勒余额里向拣个币种来查看账单。",
     "step_2_title": "打开一条账户行"
@@ -1684,6 +1684,7 @@
   "demo_scan_frame_instructions": "扫地址、付款请求，或者登录个 QR 码。",
   "demo_scan_preview_only": "只预览画面",
   "demo_scan_simulate": "模拟扫一趟请求",
+  "demo_scan_simulate_recipient": "模拟扫地址",
   "demo_security_body": "搿个演示呒会签署交易，只拨侬看看界面搭几种操作。",
   "demo_statement_receive_from": "收着 {{from}} 转来个钞票",
   "demo_statement_send_to": "转拨 {{to}}",

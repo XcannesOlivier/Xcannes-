@@ -38,7 +38,7 @@
       "sell": "Ta ut pengar till ditt bankkonto via vår partner MoonPay.",
       "lines": "Lägg till en lokal valuta och se den på ditt konto.",
       "config": "Hantera konton, inställningar och säkerhet.",
-      "global": "Se ditt totala saldo och alla dina transaktioner."
+      "global": "Se alla dina transaktioner på ett ställe."
     },
     "statementBalances": "Se saldot för dina valutor i det samlade kontoutdraget."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Skanna en adress, betalningsförfrågan eller QR-anslutning.",
   "demo_scan_preview_only": "Video förhandsvisning endast",
   "demo_scan_simulate": "Simulera skanningen av en applikation",
+  "demo_scan_simulate_recipient": "Simulera skanning av en adress",
   "demo_security_body": "Denna demo undertecknar inte några transaktioner. Det illustrerar bara gränssnittet och vissa vägar.",
   "demo_send_progress_done": "Din simulerade betalning registrerades i demo plånboken.",
   "demo_send_progress_pending": "Din fiktiva betalning behandlas.",
@@ -1184,14 +1185,14 @@
   "home_convert_global_statement": {
     "download": "Ladda ned",
     "balances": "Kontobalanser",
-    "export_description": "Förhandsgranskning av uttalanden med den totala balansen och de senaste transaktionerna.",
+    "export_description": "Senaste aktivitet",
     "heading": "{{count}} steg för att se ditt globala uttalande",
     "print_pdf": "Skriv ut / PDF",
-    "step_1_description": "Se ditt kontovärde i USD från instrumentpanelen.",
-    "step_1_title": "Kontrollera din totala balans",
+    "step_1_description": "Se din historik under «Senaste aktivitet».",
+    "step_1_title": "Öppna kontoutdraget",
     "step_2_description": "Välj en valuta från dina saldon för att öppna sitt uttalande.",
     "step_2_title": "Öppna ett valutakonto",
-    "step_3_description": "Öppen Ny aktivitet, förhandsgranska sedan uttalandet för att skriva ut det eller spara det som en PDF.",
+    "step_3_description": "Öppna «Senaste aktivitet» för att se och ladda ned ditt kontoutdrag.",
     "step_3_title": "Visa och exportera din aktivitet",
     "total_balance": "Total balans"
   },

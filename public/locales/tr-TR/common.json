@@ -38,7 +38,7 @@
       "sell": "İş ortağımız MoonPay aracılığıyla banka hesabınıza para çekin.",
       "lines": "Hesabınıza yerel bir para birimi ekleyin ve hesabınızda görüntüleyin.",
       "config": "Hesaplarınızı, tercihlerinizi ve güvenlik ayarlarınızı yönetin.",
-      "global": "Toplam bakiyenizi ve tüm işlemlerinizi görüntüleyin."
+      "global": "Tüm işlemlerinizi tek bir yerde görün."
     },
     "statementBalances": "Her para biriminin bakiyesini genel hesap ekstrenizde görün."
   },
@@ -1132,6 +1132,7 @@
   "demo_scan_frame_instructions": "Bir adres, ödeme talebi veya QR bağlantısı.",
   "demo_scan_preview_only": "Video önizleme sadece sadece",
   "demo_scan_simulate": "Bir uygulamanın taramasını Simulate",
+  "demo_scan_simulate_recipient": "Adres taramayı simüle et",
   "demo_security_body": "Bu demo herhangi bir işlemi imzalamaz. Sadece arayüz ve bazı yolları gösterir.",
   "demo_send_progress_done": "Simüle edilen ödeme demo cüzdanında kaydedildi.",
   "demo_send_progress_pending": "Sinirli ödemeniz işleniyor.",
@@ -1182,14 +1183,14 @@
   "home_convert_global_statement": {
     "download": "İndir",
     "balances": "Hesap dengeleri",
-    "export_description": "Tüm denge ve son işlemlerle önizleme.",
+    "export_description": "Son Aktivite",
     "heading": "{{count}}, küresel ifadenizi görüntülemek için adımlar",
     "print_pdf": "Baskı / PDF",
-    "step_1_description": "Hesap değerini USD'da panodan görün.",
-    "step_1_title": "Toplam bakiyenizi kontrol edin",
+    "step_1_description": "İşlem geçmişinize «Son etkinlik» bölümünden erişin.",
+    "step_1_title": "Hesap özetini açın",
     "step_2_description": "Açıklamasını açmak için bakiyenizden bir para seçin.",
     "step_2_title": "Bir para hesabı açın",
-    "step_3_description": "Son etkinlik, sonra onu yazdırma veya PDF olarak kurtarma ifadesinin bir kısmını önle.",
+    "step_3_description": "Hesap özetinizi görüntülemek ve indirmek için «Son etkinlik» bölümünü açın.",
     "step_3_title": "Uygulama ve ihracat faaliyetleriniz",
     "total_balance": "Toplam denge"
   },

@@ -38,7 +38,7 @@
       "sell": "Überweisen Sie Geld über unseren Partner MoonPay auf Ihr Bankkonto.",
       "lines": "Fügen Sie Ihrem Konto eine lokale Währung hinzu.",
       "config": "Verwalten Sie Ihre Konten, Einstellungen und Sicherheit.",
-      "global": "Rufen Sie Ihren Gesamtsaldo und alle Transaktionen ab."
+      "global": "Finden Sie alle Ihre Transaktionen an einem Ort."
     },
     "statementBalances": "Sehen Sie die Salden Ihrer Währungen im Gesamtauszug ein."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Scannen Sie eine Adresse, Zahlungsanforderung oder QR-Verbindung.",
   "demo_scan_preview_only": "Video Vorschau nur",
   "demo_scan_simulate": "Simulieren Sie den Scan einer Anwendung",
+  "demo_scan_simulate_recipient": "Adressscan simulieren",
   "demo_security_body": "Diese Demo unterschreibt keine Transaktionen, sondern zeigt nur die Schnittstelle und einige Pfade.",
   "demo_send_progress_done": "Ihre simulierte Zahlung wurde in der Demo-Walte aufgezeichnet.",
   "demo_send_progress_pending": "Ihre fiktive Zahlung wird verarbeitet.",
@@ -1184,14 +1185,14 @@
   "home_convert_global_statement": {
     "download": "Herunterladen",
     "balances": "Bilanzsummen",
-    "export_description": "Prognose mit dem Gesamtsaldo und den letzten Transaktionen.",
+    "export_description": "Letzte Aktivität",
     "heading": "{{count}} Schritte, um Ihre globale Aussage zu sehen",
     "print_pdf": "Drucken / PDF",
-    "step_1_description": "Siehe Ihren Kontowert in USD aus dem Dashboard.",
-    "step_1_title": "Überprüfen Sie Ihre Gesamtbilanz",
+    "step_1_description": "Rufen Sie Ihren Transaktionsverlauf unter „Letzte Aktivitäten“ auf.",
+    "step_1_title": "Kontoauszug öffnen",
     "step_2_description": "Wählen Sie eine Währung aus Ihren Salden, um ihre Aussage zu öffnen.",
     "step_2_title": "Währungskonto eröffnen",
-    "step_3_description": "Öffne die neusten Aktivitäten, dann Vorschau der Erklärung, um es zu drucken oder speichern als PDF .",
+    "step_3_description": "Öffnen Sie „Letzte Aktivitäten“, um Ihren Kontoauszug anzusehen und herunterzuladen.",
     "step_3_title": "Ihre Aktivität ansehen und exportieren",
     "total_balance": "Gesamtsaldo"
   },

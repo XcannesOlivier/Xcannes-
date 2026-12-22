@@ -38,7 +38,7 @@
       "sell": "파트너인 MoonPay를 통해 은행 계좌로 자금을 인출하세요.",
       "lines": "현지 통화를 추가하고 계정에서 확인하세요.",
       "config": "계좌, 환경설정 및 보안 설정을 관리하세요.",
-      "global": "총잔액과 모든 거래를 확인하세요."
+      "global": "모든 거래를 한곳에서 확인하세요."
     },
     "statementBalances": "전체 명세서에서 각 통화의 잔액을 확인하세요."
   },
@@ -1139,6 +1139,7 @@
   "demo_scan_frame_instructions": "주소, 지불 요청 또는 QR 연결을 스캔합니다.",
   "demo_scan_preview_only": "Video Preview 전용",
   "demo_scan_simulate": "응용 프로그램의 스캔을 시뮬레이션",
+  "demo_scan_simulate_recipient": "주소 스캔 시뮬레이션",
   "demo_security_body": "이 데모는 어떤 거래에 서명하지 않습니다. 그것은 인터페이스와 일부 경로 만 설명합니다.",
   "demo_send_progress_done": "가장 가장 큰 결제는 데모 지갑에 기록되었습니다.",
   "demo_send_progress_pending": "당신의 fictitious 지불은 가공됩니다.",
@@ -1188,14 +1189,14 @@
   "home_convert_global_statement": {
     "download": "다운로드",
     "balances": "계정 잔고",
-    "export_description": "성명 전체 잔액 및 최근 거래와 미리보기.",
+    "export_description": "최근 활동",
     "heading": "{{count}} 단계는 글로벌 문헌을 볼 수 있습니다.",
     "print_pdf": "인쇄 / PDF",
-    "step_1_description": "대시보드에서 USD의 계정값을 확인하세요.",
-    "step_1_title": "전체 잔액 확인",
+    "step_1_description": "‘최근 활동’에서 거래 내역을 확인하세요.",
+    "step_1_title": "거래 명세서 열기",
     "step_2_description": "당신의 잔액에서 통화를 선택하여 진술을 열 수 있습니다.",
     "step_2_title": "계좌 개설",
-    "step_3_description": "최근 활동을 열고, 그 진술을 인쇄하거나 PDF로 저장하십시오.",
+    "step_3_description": "‘최근 활동’을 열어 거래 명세서를 확인하고 다운로드하세요.",
     "step_3_title": "당신의 활동을 전망하고 수출하십시오",
     "total_balance": "총 균형"
   },

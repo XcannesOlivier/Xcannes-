@@ -38,7 +38,7 @@
       "sell": "Rút tiền về tài khoản ngân hàng qua đối tác MoonPay của chúng tôi.",
       "lines": "Thêm một loại tiền địa phương và xem trong tài khoản.",
       "config": "Quản lý tài khoản, tùy chọn và cài đặt bảo mật.",
-      "global": "Xem tổng số dư và tất cả giao dịch của bạn."
+      "global": "Xem tất cả giao dịch của bạn ở một nơi."
     },
     "statementBalances": "Xem số dư của từng loại tiền trong sao kê tổng quan."
   },
@@ -1133,6 +1133,7 @@
   "demo_scan_frame_instructions": "Quét địa chỉ, yêu cầu thanh toán hoặc kết nối QR.",
   "demo_scan_preview_only": "Chỉ xem thử phim",
   "demo_scan_simulate": "Mô phỏng việc quét mô phỏng một ứng dụng",
+  "demo_scan_simulate_recipient": "Mô phỏng quét địa chỉ",
   "demo_security_body": "Bản mẫu này không ký bất kỳ giao dịch nào. Nó chỉ minh họa giao diện và một số đường dẫn.",
   "demo_send_progress_done": "Tiền trả giả của anh đã được ghi lại trong ví tiền thử nghiệm.",
   "demo_send_progress_pending": "Tiền công giả tưởng của anh đang được xử lý.",
@@ -1182,14 +1183,14 @@
   "home_convert_global_statement": {
     "download": "Tải về",
     "balances": "Tài khoản cân bằng",
-    "export_description": "Xem trước bài phát biểu với toàn bộ sự cân bằng và giao dịch gần đây.",
+    "export_description": "Hoạt động gần đây",
     "heading": "{{count}} bước để xem tuyên bố toàn cục của bạn",
     "print_pdf": "In / PDF",
-    "step_1_description": "Xem giá trị tài khoản của bạn trong USD từ bảng điều khiển.",
-    "step_1_title": "Kiểm tra toàn bộ cân bằng của bạn",
+    "step_1_description": "Xem lịch sử giao dịch trong mục «Hoạt động gần đây».",
+    "step_1_title": "Mở sao kê",
     "step_2_description": "Chọn một loại tiền tệ từ cân bằng của bạn để mở lời khai.",
     "step_2_title": "Mở tài khoản tiền tệ",
-    "step_3_description": "Mở hoạt động gần đây, rồi xem trước câu để in hoặc lưu nó như là PDF.",
+    "step_3_description": "Mở «Hoạt động gần đây» để xem và tải sao kê.",
     "step_3_title": "Xem và xuất khẩu các hoạt động của bạn",
     "total_balance": "Tổng cân bằng"
   },

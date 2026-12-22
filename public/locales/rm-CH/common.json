@@ -38,7 +38,7 @@
       "sell": "Retira daners sin tes conto bancar sur noss partenari MoonPay.",
       "lines": "Agiuntescha ina valuta locala a tes quint.",
       "config": "Administrescha tes quints, tias preferenzas e tes parameters da segirezza.",
-      "global": "Consultescha tes saldo total e tut tias transacziuns."
+      "global": "Consultai tut Vossas transacziuns en in sulet lieu."
     },
     "statementBalances": "Consultescha ils saldos da tias valutas en l’extract general."
   },
@@ -1125,11 +1125,11 @@
     "heading": "Extract general en {{count}} pass",
     "total_balance": "Saldo total",
     "balances": "Saldos dal conto",
-    "export_description": "Prevista da l’extract cun il saldo total e las ultimas operaziuns.",
+    "export_description": "Activitad recenta",
     "print_pdf": "Stampar / PDF",
-    "step_1_description": "Consultai sin il tableau da bord la valur da Voss conto en USD.",
-    "step_1_title": "Consultai Voss saldo total",
-    "step_3_description": "Avri «Activitad da curt» e lura la prevista da l’extract. Vus pudais stampar l’extract u al memorisar sco PDF.",
+    "step_1_description": "Consultai Voss istoric sut «Activitad da curt».",
+    "step_1_title": "Avri l’extract",
+    "step_3_description": "Avri «Activitad da curt» per consultar e telechargiar voss extract dal conto.",
     "step_3_title": "Consultai ed exportai Vossa activitad",
     "step_2_description": "Tscherni ina valuta tranter Voss saldos per consultar ses extract.",
     "step_2_title": "Avri ina lingia da conto"
@@ -1688,6 +1688,7 @@
   "demo_scan_frame_instructions": "Scannai in’adressa, ina dumonda da pajament u in code QR per la colliaziun.",
   "demo_scan_preview_only": "Mo la prevista dal video",
   "demo_scan_simulate": "Simular il scan d’ina dumonda",
+  "demo_scan_simulate_recipient": "Simular il scan d’ina adressa",
   "demo_security_body": "Questa demonstraziun na suttascriva naginas transacziuns. Ella mussa mo l’interfatscha ed intgins pass.",
   "demo_statement_receive_from": "Retschavì da {{from}}",
   "demo_statement_send_to": "Tramess a {{to}}",

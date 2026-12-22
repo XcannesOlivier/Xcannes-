@@ -19,12 +19,12 @@ function cameraMessage(t, status) {
   }
 }
 
-export default function DemoWalletScanPage({ onClose, onSimulate }) {
+export default function DemoWalletScanPage({ onClose, onSimulate, recipient = false, returnToEntry = false }) {
   const { t } = useTranslation("common");
   const renderPortal = useDemoWalletPortal();
   const videoRef = useRef(null);
   const [cameraStatus, setCameraStatus] = useState("starting");
-  const dismiss = useDemoDismissSurface(true, onClose, 10100);
+  const dismiss = useDemoDismissSurface(true, onClose, 10100, { closeAllPages: !returnToEntry });
 
   useEffect(() => {
     const video = videoRef.current;
@@ -112,7 +112,9 @@ export default function DemoWalletScanPage({ onClose, onSimulate }) {
               </div>
             </div>
             <button type="button" onClick={onSimulate} className="mt-4 block w-full rounded-lg border border-xcannes-green/30 bg-xcannes-green/10 p-3 text-center text-sm text-white/80 hover:bg-xcannes-green/20 hover:text-white">
-              {t("demo_scan_simulate", "Simuler le scan d’une demande")}
+              {recipient
+                ? t("demo_scan_simulate_recipient", "Simuler le scan d’une adresse")
+                : t("demo_scan_simulate", "Simuler le scan d’une demande")}
             </button>
             <p className="mt-2 text-center text-xs text-white/50">
               {t("demo_scan_preview_only", "Aperçu vidéo uniquement")}

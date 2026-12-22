@@ -38,7 +38,7 @@
       "sell": "Retira fondos a tu cuenta bancaria a través de nuestro socio MoonPay.",
       "lines": "Añade una divisa local y consúltala en tu cuenta.",
       "config": "Gestiona tus cuentas, preferencias y ajustes de seguridad.",
-      "global": "Consulta tu saldo total y encuentra todas tus transacciones."
+      "global": "Consulta todas tus transacciones en un solo lugar."
     },
     "statementBalances": "Consulta los saldos de tus divisas en el extracto global."
   },
@@ -126,14 +126,14 @@
     "balances": "Saldos de la cuenta",
     "total_balance": "Saldo total",
     "print_pdf": "Imprimir / PDF",
-    "export_description": "Vista previa del extracto con el saldo total y los últimos movimientos.",
+    "export_description": "Actividad reciente",
     "heading": "{{count}} pasos para consultar el extracto global",
-    "step_1_title": "Consulta el saldo total",
-    "step_1_description": "Consulta el valor de tu cuenta en USD desde el panel principal.",
+    "step_1_title": "Abre el extracto",
+    "step_1_description": "Accede a tu historial desde «Actividad reciente».",
     "step_2_title": "Abre una cuenta por divisa",
     "step_2_description": "Selecciona una divisa de tus saldos para consultar su extracto.",
     "step_3_title": "Consulta y exporta tu actividad",
-    "step_3_description": "Abre Actividad reciente y usa la vista previa del extracto para imprimirlo o guardarlo en PDF."
+    "step_3_description": "Abre «Actividad reciente» para consultar y descargar tu extracto."
   },
   "home_convert_statement": {
     "title_lead": "Convierte tus divisas. En pocos",
@@ -1486,6 +1486,7 @@
   "demo_scan_frame_instructions": "Escanear una dirección, solicitud de pago o conexión QR.",
   "demo_scan_preview_only": "Vista previa del vídeo sólo",
   "demo_scan_simulate": "Simular el escaneo de una aplicación",
+  "demo_scan_simulate_recipient": "Simular el escaneo de una dirección",
   "demo_security_body": "Esta demo no firma ninguna transacción. Sólo ilustra la interfaz y algunos caminos.",
   "demo_send_progress_done": "Su pago simulado se registró en la cartera demo.",
   "demo_send_progress_pending": "Su pago ficticio está siendo procesado.",

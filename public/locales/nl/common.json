@@ -38,7 +38,7 @@
       "sell": "Neem geld op naar je bankrekening via onze partner MoonPay.",
       "lines": "Voeg een lokale valuta toe aan je rekening.",
       "config": "Beheer je rekeningen, voorkeuren en beveiligingsinstellingen.",
-      "global": "Bekijk je totale saldo en al je transacties."
+      "global": "Bekijk al je transacties op één plek."
     },
     "statementBalances": "Bekijk de saldi van je valuta in het totaaloverzicht."
   },
@@ -1133,6 +1133,7 @@
   "demo_scan_frame_instructions": "Scan een adres, betalingsverzoek of QR-verbinding.",
   "demo_scan_preview_only": "Alleen videovoorbeeld",
   "demo_scan_simulate": "Simuleer de scan van een toepassing",
+  "demo_scan_simulate_recipient": "Het scannen van een adres simuleren",
   "demo_security_body": "Deze demo tekent geen transacties. Het illustreert alleen de interface en sommige paden.",
   "demo_send_progress_done": "Je simulatie betaling werd opgenomen in de demo portemonnee.",
   "demo_send_progress_pending": "Je fictieve betaling wordt verwerkt.",
@@ -1183,14 +1184,14 @@
   "home_convert_global_statement": {
     "download": "Downloaden",
     "balances": "Rekeningsaldo's",
-    "export_description": "Overzicht van de verklaringen met het totale saldo en recente transacties.",
+    "export_description": "Recente activiteit",
     "heading": "{{count}} stappen om uw globale verklaring te bekijken",
     "print_pdf": "Afdrukken / PDF",
-    "step_1_description": "Zie uw accountwaarde in USD vanaf het dashboard.",
-    "step_1_title": "Controleer uw totale saldo",
+    "step_1_description": "Ga naar ‘Recente activiteit’ om je transactiegeschiedenis te bekijken.",
+    "step_1_title": "Open het rekeningoverzicht",
     "step_2_description": "Kies een valuta uit uw saldi om de verklaring te openen.",
     "step_2_title": "Een valutarekening openen",
-    "step_3_description": "Open Recente activiteit, dan een voorbeeld van de verklaring af te drukken of opslaan als een PDF .",
+    "step_3_description": "Open ‘Recente activiteit’ om je rekeningoverzicht te bekijken en te downloaden.",
     "step_3_title": "Uw activiteit bekijken en exporteren",
     "total_balance": "Totaal saldo"
   },

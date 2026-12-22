@@ -141,9 +141,6 @@
     ["no-NO","moonpay_buy_trustlines_notice","444eded19a27a9a00ddd2f52"]
   ],
   "hardcoded": [
-    [null,"src/components/demo-wallet/components/DemoQRScanner.jsx","4b0a3c106683dcbd79a1859d"],
-    [null,"src/components/demo-wallet/components/DemoQRScanner.jsx","8848142163f07f714e48d8b7"],
-    [null,"src/components/demo-wallet/components/DemoQRScanner.jsx","8f75d69a8928f90e02e0edf3"],
     [null,"src/components/demo-wallet/components/DemoWalletNetworkActivity.jsx","7b222a2166fb451c95f24e0a"],
     [null,"src/components/demo-wallet/components/DemoWalletNetworkActivity.jsx","82b299cff89c6fe6a83a6a5c"],
     [null,"src/components/demo-wallet/components/DemoWalletNetworkActivity.jsx","894ab31b8982e1c22a053faf"],

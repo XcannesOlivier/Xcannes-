@@ -38,7 +38,7 @@
       "sell": "Retire fundos para sua conta bancária por meio da nossa parceira MoonPay.",
       "lines": "Adicione uma moeda local e encontre-a na sua conta.",
       "config": "Gerencie suas contas, preferências e configurações de segurança.",
-      "global": "Consulte seu saldo total e encontre todas as suas transações."
+      "global": "Consulte todas as suas transações num só lugar."
     },
     "statementBalances": "Consulte os saldos das suas moedas no extrato global."
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "Analise um endereço, pedido de pagamento ou conexão QR.",
   "demo_scan_preview_only": "Apenas a antevisão do vídeo",
   "demo_scan_simulate": "Simular a verificação de uma aplicação",
+  "demo_scan_simulate_recipient": "Simular a leitura de um endereço",
   "demo_security_body": "Esta demonstração não assina nenhuma transação. Ela só ilustra a interface e alguns caminhos.",
   "demo_send_progress_done": "O seu pagamento simulado foi gravado na carteira de demonstração.",
   "demo_send_progress_pending": "O seu pagamento fictício está a ser processado.",
@@ -1185,14 +1186,14 @@
   "home_convert_global_statement": {
     "download": "Transferir",
     "balances": "Saldos de contas",
-    "export_description": "Previsão da declaração com o saldo total e as transações recentes.",
+    "export_description": "Atividade recente",
     "heading": "{{count}} passos para visualizar sua declaração global",
     "print_pdf": "Imprimir / PDF",
-    "step_1_description": "Veja o valor da sua conta no USD do painel.",
-    "step_1_title": "Verifique o seu saldo total",
+    "step_1_description": "Aceda ao seu histórico em «Atividade recente».",
+    "step_1_title": "Abra o extrato",
     "step_2_description": "Escolha uma moeda de seus saldos para abrir sua declaração.",
     "step_2_title": "Abrir uma conta de moeda",
-    "step_3_description": "Abra a atividade recente, em seguida, visualize a instrução para imprimi-lo ou salvá-lo como um PDF .",
+    "step_3_description": "Abra «Atividade recente» para consultar e transferir o extrato.",
     "step_3_title": "Ver e exportar a sua atividade",
     "total_balance": "Saldo total"
   },

@@ -38,7 +38,7 @@
       "sell": "Toa pesa hadi kwenye akaunti ya benki kupitia mshirika wetu MoonPay.",
       "lines": "Ongeza sarafu ya ndani na uione kwenye akaunti yako.",
       "config": "Dhibiti akaunti, mapendeleo na mipangilio ya usalama.",
-      "global": "Angalia salio lako la jumla na miamala yako yote."
+      "global": "Tazama miamala yako yote mahali pamoja."
     },
     "statementBalances": "Tazama salio la kila sarafu kwenye taarifa ya jumla."
   },
@@ -1130,6 +1130,7 @@
   "demo_scan_frame_instructions": "Scan anwani, ombi la malipo au anwani ya QR.",
   "demo_scan_preview_only": "Taswira ya vidio pekee",
   "demo_scan_simulate": "Zima picha ya ombi",
+  "demo_scan_simulate_recipient": "Iga uchanganuzi wa anwani",
   "demo_security_body": "Okoni hiyo haionyeshi tu mapatano na njia nyingine za mawasiliano.",
   "demo_send_progress_done": "Malipo yako ya kuigiza yalirekodiwa katika kibeti cha demo.",
   "demo_send_progress_pending": "Malipo yako ya kiubuni yanatayarishwa.",
@@ -1180,14 +1181,14 @@
   "home_convert_global_statement": {
     "download": "Pakua",
     "balances": "Usawaziko wa Hesabu",
-    "export_description": "Taarifa za kimbele kwa usawaziko kamili na shughuli za hivi karibuni.",
+    "export_description": "Shughuli za Hivi Karibuni",
     "heading": "{{count}} hatua za kuona taarifa yako ya duniani pote",
     "print_pdf": "Chapa / PDF",
-    "step_1_description": "Tazama thamani ya akaunti yako huko USD kutoka kwenye ubao wa matangazo.",
-    "step_1_title": "Chunguza usawaziko wako kamili",
+    "step_1_description": "Tazama historia ya miamala katika sehemu ya «Shughuli za hivi karibuni».",
+    "step_1_title": "Fungua taarifa ya akaunti",
     "step_2_description": "Chagua fedha kutoka kwenye mizani yako ili ufungue taarifa yayo.",
     "step_2_title": "Fungua akaunti ya fedha",
-    "step_3_description": "Hebu anza kazi ya hivi karibuni, kisha pitia taarifa hiyo ili kuichapisha au kuihifadhi kama PDF.",
+    "step_3_description": "Fungua «Shughuli za hivi karibuni» ili kuona na kupakua taarifa ya akaunti yako.",
     "step_3_title": "Kutazama na kupeleka nje utendaji wako",
     "total_balance": "Usawaziko kamili"
   },

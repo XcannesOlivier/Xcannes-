@@ -134,8 +134,9 @@ export function useDemoSwipeScroll(open, scrollContainerRef) {
   } : undefined;
 }
 
-export function useDemoDismissSurface(open, onClose, order, { ref, scrollContainerRef } = {}) {
-  const closePage = useDemoWalletPageClose(onClose);
+export function useDemoDismissSurface(open, onClose, order, { ref, scrollContainerRef, closeAllPages = true } = {}) {
+  const closeWalletPages = useDemoWalletPageClose(onClose);
+  const closePage = closeAllPages ? closeWalletPages : onClose;
   const gesture = useDemoDismissDrag({ open, onClose: closePage, scrollContainerRef });
   const surfaceRef = ref || gesture.overlayRef;
   const scrollProps = useDemoSwipeScroll(open, scrollContainerRef);

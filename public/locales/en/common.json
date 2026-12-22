@@ -41,7 +41,7 @@
       "sell": "Withdraw funds to your bank account through our partner MoonPay.",
       "lines": "Add a local currency and find it in your account.",
       "config": "Manage your accounts, preferences and security settings.",
-      "global": "Check your total balance and find all your transactions."
+      "global": "Find all your transactions in one place."
     },
     "statementBalances": "Review the balances of your currencies in the global statement."
   },
@@ -129,14 +129,14 @@
     "balances": "Account balances",
     "total_balance": "Total balance",
     "print_pdf": "Print / PDF",
-    "export_description": "Statement preview with the total balance and recent transactions.",
+    "export_description": "Recent activity",
     "heading": "{{count}} steps to view your global statement",
-    "step_1_title": "Check your total balance",
-    "step_1_description": "See your account value in USD from the dashboard.",
+    "step_1_title": "Open the statement",
+    "step_1_description": "Access your history from Recent activity.",
     "step_2_title": "Open a currency account",
     "step_2_description": "Choose a currency from your balances to open its statement.",
     "step_3_title": "View and export your activity",
-    "step_3_description": "Open Recent activity, then preview the statement to print it or save it as a PDF."
+    "step_3_description": "Open Recent activity to view and download your statement."
   },
   "home_convert_statement": {
     "title_lead": "Convert currencies. In a few",
@@ -1686,6 +1686,7 @@
   "demo_scan_frame_instructions": "Scan an address, payment request or QR connection.",
   "demo_scan_preview_only": "Video preview only",
   "demo_scan_simulate": "Simulate the scan of an application",
+  "demo_scan_simulate_recipient": "Simulate scanning an address",
   "demo_security_body": "This demo does not sign any transactions. It only illustrates the interface and some paths.",
   "demo_send_progress_done": "Your simulated payment was recorded in the demo wallet.",
   "demo_send_progress_pending": "Your fictitious payment is being processed.",

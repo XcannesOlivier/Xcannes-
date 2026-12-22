@@ -41,7 +41,7 @@
       "sell": "Retirez des fonds vers votre compte bancaire via notre partenaire MoonPay.",
       "lines": "Ajoutez une devise locale et retrouvez-la dans votre compte.",
       "config": "Gérez vos comptes, personnalisez votre environnement et gardez le contrôle.",
-      "global": "Consultez votre solde total et retrouvez l'ensemble de vos transactions."
+      "global": "Retrouvez toutes vos transactions au même endroit."
     },
     "statementBalances": "Consultez les soldes de vos différentes devises dans le relevé global."
   },
@@ -129,14 +129,14 @@
     "balances": "Soldes du compte",
     "total_balance": "Solde total",
     "print_pdf": "Imprimer / PDF",
-    "export_description": "Aperçu du relevé avec le solde total et les dernières opérations.",
+    "export_description": "Activité récente",
     "heading": "Les {{count}} étapes du relevé global",
-    "step_1_title": "Consultez votre solde total",
-    "step_1_description": "Consultez la valeur de votre compte en USD depuis le tableau de bord.",
+    "step_1_title": "Ouvrez le relevé",
+    "step_1_description": "Accédez à votre historique depuis la rubrique « Activité récente ».",
     "step_2_title": "Ouvrez une ligne de compte",
     "step_2_description": "Sélectionnez une devise dans vos soldes pour consulter son relevé.",
     "step_3_title": "Consultez et exportez votre activité",
-    "step_3_description": "Ouvrez Activité récente, puis l’aperçu du relevé pour l’imprimer ou l’enregistrer en PDF."
+    "step_3_description": "Ouvrez « Activité récente » pour consulter et télécharger votre relevé."
   },
   "home_convert_statement": {
     "title_lead": "Convertissez vos devises. En quelques",
@@ -1671,6 +1671,7 @@
   "demo_scan_frame_instructions": "Scannez une adresse, une demande de paiement ou un QR de connexion.",
   "demo_scan_preview_only": "Aperçu vidéo uniquement",
   "demo_scan_simulate": "Simuler le scan d’une demande",
+  "demo_scan_simulate_recipient": "Simuler le scan d’une adresse",
   "demo_security_body": "Cette démo ne signe aucune transaction. Elle illustre uniquement l’interface et certains parcours.",
   "demo_send_progress_done": "Votre paiement fictif a été enregistré dans le portefeuille de démonstration.",
   "demo_send_progress_pending": "Votre paiement fictif est en cours de traitement.",

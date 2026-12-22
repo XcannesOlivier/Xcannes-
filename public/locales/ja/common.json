@@ -38,7 +38,7 @@
       "sell": "提携先のMoonPayを通じて銀行口座に資金を引き出します。",
       "lines": "現地通貨を追加して口座で確認できます。",
       "config": "口座、各種設定、セキュリティを管理します。",
-      "global": "総残高とすべての取引を確認できます。"
+      "global": "すべての取引をまとめて確認できます。"
     },
     "statementBalances": "全体の明細で各通貨の残高を確認します。"
   },
@@ -1134,6 +1134,7 @@
   "demo_scan_frame_instructions": "アドレス、支払いリクエスト、QR接続をスキャンします。",
   "demo_scan_preview_only": "ビデオプレビューのみ",
   "demo_scan_simulate": "アプリケーションのスキャンをシミュレートする",
+  "demo_scan_simulate_recipient": "アドレスのスキャンをシミュレート",
   "demo_security_body": "このデモは、任意のトランザクションに署名しません。 インターフェイスといくつかのパスのみを説明します。",
   "demo_send_progress_done": "デモウォレットにシミュレートされた支払いが記録されました。",
   "demo_send_progress_pending": "虚偽の支払いが処理されます。",
@@ -1183,14 +1184,14 @@
   "home_convert_global_statement": {
     "download": "ダウンロード",
     "balances": "口座残高",
-    "export_description": "残高と最近の取引でステートメントプレビュー。",
+    "export_description": "最近の活動",
     "heading": "{{count}} は、グローバルステートメントを閲覧するための手順です。",
     "print_pdf": "プリント/PDF",
-    "step_1_description": "ダッシュボードからUSDでアカウントの値を確認できます。",
-    "step_1_title": "残高確認",
+    "step_1_description": "「最近のアクティビティ」から取引履歴を確認できます。",
+    "step_1_title": "取引明細を開く",
     "step_2_description": "残高から通貨を選択し、そのステートメントを開きます。",
     "step_2_title": "通貨口座を開く",
-    "step_3_description": "最近の活動を開き、それを印刷するか、PDFとして保存するためにステートメントをプレビューします。",
+    "step_3_description": "「最近のアクティビティ」を開くと、取引明細を確認してダウンロードできます。",
     "step_3_title": "アクティビティを表示およびエクスポート",
     "total_balance": "総残高"
   },
